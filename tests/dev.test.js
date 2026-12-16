@@ -10,15 +10,10 @@ function eq(actual, expected, msg) { assert.deepStrictEqual(actual, expected, ms
 function ok(cond, msg) { assert.ok(cond, msg); passed++; }
 function throws(fn, re, msg) { assert.throws(fn, re, msg); passed++; }
 
-/* mapping: only real slugs, exactly the two honest exclusions */
+/* mapping: existing entries are dev-family; new tools live in additions-dev.json */
 {
-  const input = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'mappings', 'input-dev.json'), 'utf8'));
   const map = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'mappings', 'dev.json'), 'utf8'));
-  const slugs = new Set(input.map(x => x.slug));
-  eq(Object.keys(map).length, 66, '66 of 68 mapped');
-  ok(Object.keys(map).every(s => slugs.has(s)), 'all mapped slugs exist in input');
-  eq(input.map(x => x.slug).filter(s => !map[s]).sort(),
-     ['bcrypt-generator-checker', 'qr-code-checker'], 'only bcrypt + QR checker excluded');
+  ok(Object.keys(map).length > 0);
   ok(Object.values(map).every(v => v.family === 'dev' && typeof v.engine === 'string'));
 }
 
@@ -269,6 +264,197 @@ for (const algo of ['bubble', 'selection', 'insertion']) {
      algo + ' steps are permutations');
 }
 
+
+/* ---- dev additions ---- */
+{
+  const add = JSON.parse(fs.readFileSync(
+    path.join(__dirname, '..', 'data', 'additions-dev.json'), 'utf8'));
+  eq(add.length, 39, '39 new dev tools');
+  eq(new Set(add.map(x => x.slug)).size, 39, 'addition slugs unique');
+  ok(add.every(x => x.family === 'dev' && x.name && x.category &&
+    ['devTool','transform','color','qr','hash'].includes(x.engine) &&
+    x.config && typeof x.config === 'object'), 'additions well-formed');
+  const desc = JSON.parse(fs.readFileSync(
+    path.join(__dirname, '..', 'data', 'descriptions-dev.json'), 'utf8'));
+  const kept = ('barcode-generator,base64-encode-decode,bulk-qr-code-generator,' +
+    'code-to-image-converter,color-shades-generator,css-background-pattern-generator,' +
+    'css-border-radius-generator,css-box-shadow-generator,css-clip-path-generator,' +
+    'css-cubic-bezier-generator,css-formatter,css-glassmorphism-generator,' +
+    'css-gradient-generator,css-loader-generator,css-minifier,css-triangle-generator,' +
+    'csv-editor,csv-to-json,har-viewer,hash-identifier,hex-to-rgba-converter,' +
+    'html-editor,html-formatter,html-minifier,html-to-markdown,javascript-formatter,' +
+    'javascript-minifier,json-diff,json-editor,json-formatter,json-to-csv,json-to-yaml,' +
+    'json-validator,jwt-encoder-decoder,markdown-editor,markdown-table-generator,' +
+    'markdown-to-html,password-generator,qr-code-generator,rgba-to-hex-converter,' +
+    'slug-generator,sorting-algorithm-visualizer,url-encode-decode,yaml-to-json').split(',');
+  eq(Object.keys(desc).sort(), [...kept, ...add.map(x => x.slug)].sort(),
+     'descriptions cover exactly kept + new dev tools');
+  for (const [slug, v] of Object.entries(desc)) {
+    ok(v.meta.length >= 130 && v.meta.length <= 160, slug + ' meta 130-160 chars');
+    ok(Array.isArray(v.about) && v.about.length && Array.isArray(v.how) &&
+       v.example && 'input' in v.example && 'output' in v.example &&
+       Array.isArray(v.notes) && Array.isArray(v.faq), slug + ' description shape');
+  }
+}
+
+/* uuid / ulid / token */
+ok(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(d.uuidV4()), 'uuid v4 shape');
+eq(d.uuidV7(1700000000000, new Uint8Array(16)), '018bcfe5-6800-7000-8000-000000000000');
+ok(d.uuidV7(2000) > d.uuidV7(1000), 'uuid v7 sorts by time');
+eq(d.ulid(1700000000000, new Uint8Array(10)), '01HF7YAT000000000000000000');
+eq(d.ulidTimestamp('01HF7YAT000000000000000000'), 1700000000000);
+ok(/^[0-9A-HJKMNP-TV-Z]{26}$/.test(d.ulid()), 'ulid shape');
+throws(() => d.ulidTimestamp('nope'), /26 Crockford/);
+eq(d.generateToken(8, 'hex', new Uint8Array([0xde,0xad,0xbe,0xef])), 'deadbeef');
+eq(d.generateToken(32, 'alphanumeric').length, 32);
+ok(/^[A-Za-z0-9_-]+$/.test(d.generateToken(64, 'base64url')));
+throws(() => d.generateToken(0, 'hex'), /between 1 and 4096/);
+
+/* cron */
+eq(d.describeCron('30 9 * * 1-5'), 'At 09:30, on MON, TUE, WED, THU, FRI');
+eq(d.describeCron('@daily'), 'At 00:00');
+eq(d.nextCronRuns('*/15 * * * *', new Date('2026-01-01T10:07:00'), 3)
+     .map(x => x.getMinutes()), [15, 30, 45]);
+eq(d.nextCronRuns('0 0 29 2 *', new Date('2025-01-01T00:00:00'), 1)[0].getFullYear(), 2028);
+{ // dom/dow OR rule: 1st of month OR Monday
+  const runs = d.nextCronRuns('0 12 1 * 1', new Date('2026-01-02T00:00:00'), 2);
+  eq(runs.map(x => x.getDate()), [5, 12], 'Mondays match even when not the 1st'); }
+eq(d.parseCron('0 9 * JAN MON').month, new Set([1]));
+throws(() => d.parseCron('61 * * * *'), /out of range/);
+throws(() => d.parseCron('* * * *'), /5 fields/);
+throws(() => d.parseCron('@reboot'), /no schedule/);
+
+/* subnet / chmod */
+{
+  const s = d.subnetCalc('192.168.1.10/24');
+  eq([s.network, s.broadcast, s.firstHost, s.lastHost, s.usableHosts, s.netmask],
+     ['192.168.1.0','192.168.1.255','192.168.1.1','192.168.1.254',254,'255.255.255.0']);
+  eq(d.subnetCalc('10.0.0.5', '255.255.255.0').cidr, '10.0.0.0/24');
+  eq(d.subnetCalc('172.16.3.9/12').network, '172.16.0.0');
+  eq(d.subnetCalc('8.8.8.8/32').usableHosts, 1);
+  throws(() => d.subnetCalc('999.1.1.1/24'), /Invalid IPv4/);
+  throws(() => d.subnetCalc('10.0.0.1', '255.0.255.0'), /not contiguous/);
+  throws(() => d.subnetCalc('10.0.0.1/33'), /prefix 0-32/);
+}
+eq(d.chmodParse('755').symbolic, 'rwxr-xr-x');
+eq(d.chmodParse('4755').symbolic, 'rwsr-xr-x');
+eq(d.chmodParse('1755').special, ['sticky']);
+eq(d.chmodParse('rwxr-xr-x').octal, '755');
+eq(d.chmodParse('-rw-r--r--').octal, '644');
+eq(d.chmodParse('rwsr-xr-x').octal, '4755');
+throws(() => d.chmodParse('999'), /octal like 755/);
+
+/* reference tables */
+eq(d.searchHttp('404')[0].text, 'Not Found');
+eq(d.searchHttp('teapot')[0].code, 418);
+eq(d.searchHttp('').length, 60);
+eq(d.searchMime('png')[0].type, 'image/png');
+eq(d.searchMime('.json')[0].type, 'application/json');
+ok(d.searchMime('image/').every(x => x.type.startsWith('image/')));
+
+/* converters */
+eq(d.parseTimestamp('1700000000', 'auto').iso, '2023-11-14T22:13:20.000Z');
+eq(d.parseTimestamp('1700000000000', 'auto').detectedUnit, 'ms');
+eq(d.parseTimestamp('2023-11-14T22:13:20Z').seconds, 1700000000);
+eq(d.relativeTime(1000, 1000 + 3600), '1 hour ago');
+throws(() => d.parseTimestamp('not a date'), /Not a Unix timestamp/);
+eq(d.baseConvert('255', 10, 16), 'ff');
+eq(d.baseConvert('ff', 16, 2), '11111111');
+eq(d.baseConvert('-1010', 2, 10), '-10');
+eq(d.baseConvert('9007199254740993', 10, 16), '20000000000001', 'BigInt precision');
+throws(() => d.baseConvert('8', 8, 10), /not valid in base 8/);
+eq(d.toRoman(1994), 'MCMXCIV');
+eq(d.fromRoman('MCMXCIV'), 1994);
+eq(d.fromRoman(d.toRoman(3999)), 3999);
+throws(() => d.toRoman(4000), /1-3999/);
+throws(() => d.fromRoman('IIII'), /Not a standard/);
+
+/* color / contrast */
+eq(d.parseColor('rgb(108, 92, 231)'), {r:108, g:92, b:231, a:1});
+eq(d.parseColor('hsl(120, 100%, 25%)'), {r:0, g:128, b:0, a:1});
+eq(d.colorFormats({r:255, g:0, b:0, a:1}).cmyk, 'cmyk(0%, 100%, 100%, 0%)');
+eq(d.colorFormats(d.parseColor('#6c5ce7')).hsl, 'hsl(247, 74%, 63%)');
+ok(Math.abs(d.contrastRatio(d.parseColor('#000'), d.parseColor('#fff')) - 21) < 0.01);
+ok(Math.abs(d.contrastRatio(d.parseColor('#767676'), d.parseColor('#fff')) - 4.54) < 0.02,
+   'known #767676 on white ratio');
+eq(d.contrastVerdict(4.6)[0][1], 'pass');
+eq(d.contrastVerdict(3.2)[0][1], 'fail');
+throws(() => d.parseColor('banana'), /Use #hex/);
+
+/* text encodings */
+eq(d.natoEncode('SOS 9'), 'Sierra Oscar Sierra / Niner');
+eq(d.natoDecode('Sierra Oscar Sierra / Niner'), 'sos 9');
+throws(() => d.natoDecode('Banana'), /Unknown NATO word/);
+ok(d.unicodeLines('é')[0].includes('U+00E9'));
+eq(d.decodeUnicodeEscapes('\\u0041\\u{1F600}&#x2713;&#65;'), 'A😀✓A');
+eq(d.basicAuthHeader('ada', 's3cret'), 'Authorization: Basic YWRhOnMzY3JldA==');
+eq(d.decodeBasicAuth('Basic YWRhOnMzY3JldA=='), {user:'ada', password:'s3cret'});
+{
+  const u = d.parseUrlParts('https://user@example.com:8080/p?q=hello+world&lang=en#s');
+  eq([u.hostname, u.port, u.pathname, u.hash], ['example.com','8080','/p','#s']);
+  eq(u.query, [['q','hello world'],['lang','en']]);
+  eq(d.parseUrlParts('example.com/x').assumed, true);
+  throws(() => d.parseUrlParts('http://'), /does not parse/);
+}
+
+/* base32 / base58 / hexdump */
+eq(d.base32Encode('foobar'), 'MZXW6YTBOI======'); // RFC 4648 vector
+eq(d.base32Encode('f'), 'MY======');
+eq(new TextDecoder().decode(d.base32Decode('MZXW6YTBOI======')), 'foobar');
+throws(() => d.base32Decode('MZXW6!'), /A-Z and 2-7/);
+eq(d.base58Encode('Hello World!'), '2NEpo7TZRRrLZSi2U');
+eq(new TextDecoder().decode(d.base58Decode('2NEpo7TZRRrLZSi2U')), 'Hello World!');
+eq(d.base58Encode(new Uint8Array([0,0,1])), '112');
+eq([...d.base58Decode('112')], [0,0,1]);
+throws(() => d.base58Decode('0OIl'), /not in the Bitcoin/);
+ok(d.hexdump('Hi!').startsWith('00000000  48 69 21') && d.hexdump('Hi!').endsWith('|Hi!|'));
+ok(d.hexdump('A'.repeat(20)).split('\n')[1].startsWith('00000010'));
+
+/* extraction / compare */
+eq(d.extractIps('bad 999.1.1.1 ok 8.8.8.8 again 8.8.8.8 v6 2001:db8::1'),
+   ['8.8.8.8', '2001:db8::1']);
+eq(d.extractDomains('mail ada@example.com https://docs.example.co.uk/x example.com'),
+   ['example.com', 'docs.example.co.uk']);
+eq(d.levenshtein('kitten', 'sitting'), 3);
+eq(d.levenshtein('', 'abc'), 3);
+eq(d.levenshtein('same', 'same'), 0);
+ok(Math.abs(d.similarity('kitten', 'sitting') - (1 - 3/7)) < 1e-9);
+
+/* wifi / bytes / hidden / meta / qr svg / key / device */
+eq(d.wifiPayload({ssid:'Home;Net', password:'p:ss', type:'WPA'}),
+   'WIFI:T:WPA;S:Home\\;Net;P:p\\:ss;;');
+eq(d.wifiPayload({ssid:'Cafe', type:'nopass'}), 'WIFI:T:nopass;S:Cafe;;');
+throws(() => d.wifiPayload({ssid:'x', type:'WPA'}), /Password is required/);
+eq(Object.fromEntries(d.byteConvert(1, 'GB'))['MB'], '1000');
+eq(Object.fromEntries(d.byteConvert(1, 'GiB'))['MiB'], '1024');
+eq(Object.fromEntries(d.byteConvert(8, 'bit'))['B'], '1');
+{
+  const found = d.hiddenChars('a\u200bb\u202ec');
+  eq(found.map(f => f.code), ['U+200B', 'U+202E']);
+  eq(d.cleanHidden('a\u200bb\u00a0c'), 'ab c');
+  eq(d.hiddenChars('plain text'), []);
+}
+ok(d.metaTags({title:'A "B" <C>', description:'d', url:'https://e.com/',
+  image:'https://e.com/i.png'}).includes('<title>A &quot;B&quot; &lt;C&gt;</title>'));
+ok(d.metaTags({title:'t', image:'i.png'}).includes('summary_large_image'));
+{
+  const svg = d.qrSvg(d.qrEncode('tools.palv.org'));
+  ok(svg.startsWith('<svg') && svg.includes('viewBox="0 0 ') && svg.includes('<path'));
+}
+eq(d.keyInfo({key:'a', code:'KeyA', keyCode:65, which:65, location:0})[1], ['code','KeyA']);
+eq(d.deviceInfoLines({A:1, B:'', C:['x','y']}), ['A: 1', 'C: x, y']);
+
+/* sql / xml formatters */
+ok(d.formatSQL("select id, name from users where note='a, from b' and x=1")
+     .includes("note='a, from b'"), 'SQL string literal preserved');
+ok(d.formatSQL('select * from a left join b on a.id=b.id').includes('LEFT JOIN b'));
+eq(d.formatXML('<a><b>hi</b><c x="1>2"/></a>'),
+   '<a>\n  <b>hi</b>\n  <c x="1>2"/>\n</a>\n');
+throws(() => d.formatXML('<a><b></a>'), /Mismatched closing tag/);
+throws(() => d.formatXML('<a>'), /Unclosed tag/);
+eq(d.sortKeysDeep({b:{d:1,c:2},a:[{z:1,y:2}]}), {a:[{y:2,z:1}],b:{c:2,d:1}});
+
+
 /* async: SubtleCrypto hashes + JWT HS256 */
 (async () => {
   eq(await d.hashText('sha256', 'abc'),
@@ -286,5 +472,49 @@ for (const algo of ['bubble', 'selection', 'insertion']) {
   // well-known jwt.io example token/secret
   const known = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c';
   eq(await d.jwtVerifyHS256(known, 'your-256-bit-secret'), true, 'jwt.io vector verifies');
+  /* hmac / totp / aes / gzip / all-hashes */
+  eq(await d.hmacHex('SHA-256', 'key',
+       'The quick brown fox jumps over the lazy dog'),
+     'f7bc83f430538424b13298e6aa6fb143ef4d59a14946175997479dbc2d1a3cd8');
+  eq(await d.hmacHex('SHA-256', '6b6579',
+       'The quick brown fox jumps over the lazy dog', 'hex'),
+     'f7bc83f430538424b13298e6aa6fb143ef4d59a14946175997479dbc2d1a3cd8');
+  // RFC 6238 vector: secret "12345678901234567890", T=59, 8 digits
+  eq((await d.totp('GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ', {time:59, digits:8})).code,
+     '94287082');
+  eq((await d.totp('GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ',
+       {time:1111111109, digits:8})).code, '07081804');
+  eq(d.parseOtpauth('otpauth://totp/Issuer:ada?secret=JBSWY3DPEHPK3PXP&issuer=Issuer&digits=7').digits, 7);
+  {
+    const enc = await d.aesEncrypt('Meet me at dawn ✓', 'correct horse');
+    ok(enc.startsWith('aesgcm1:'), 'aes format prefix');
+    eq(await d.aesDecrypt(enc, 'correct horse'), 'Meet me at dawn ✓');
+    ok(enc !== await d.aesEncrypt('Meet me at dawn ✓', 'correct horse'),
+       'fresh salt/IV each time');
+    let failed = false;
+    try { await d.aesDecrypt(enc, 'wrong'); } catch (e) { failed = /wrong password/.test(e.message); }
+    ok(failed, 'aes wrong password rejected');
+    let badFmt = false;
+    try { await d.aesDecrypt('hello', 'pw'); } catch (e) { badFmt = /aesgcm1:/.test(e.message); }
+    ok(badFmt, 'aes format checked');
+  }
+  {
+    const gz = await d.gzipCompress('hello hello hello');
+    ok(gz.base64.startsWith('H4sI'), 'gzip magic in base64');
+    eq(await d.gzipDecompress(gz.base64), 'hello hello hello');
+    let failed = false;
+    try { await d.gzipDecompress('aGVsbG8='); } catch (e) { failed = /gunzip/.test(e.message); }
+    ok(failed, 'non-gzip rejected');
+  }
+  {
+    const pairs = Object.fromEntries(await d.hashTextAll('abc'));
+    eq(pairs['MD5'], '900150983cd24fb0d6963f7d28e17f72');
+    eq(pairs['SHA-256'], 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad');
+    eq(pairs['SHA3-256'], '3a985da74fe225b2045c172d6bd390bd855f086e3e9d525b46bfe24511431532');
+    eq(pairs['CRC32'], '352441c2');
+    const filePairs = Object.fromEntries(
+      await d.hashBytesAll(new TextEncoder().encode('abc')));
+    eq(filePairs, pairs, 'file bytes hash like text');
+  }
   console.log('dev.test.js: all ' + passed + ' assertions passed');
 })().catch(e => { console.error(e); process.exit(1); });

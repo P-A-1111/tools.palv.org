@@ -464,13 +464,54 @@ function minifyHTML(src){
   return out.trim();
 }
 function formatSQL(src){
-  let s=String(src).replace(/\s+/g,' ').trim();
-  const kw=['SELECT','FROM','WHERE','GROUP BY','ORDER BY','HAVING','LIMIT','OFFSET','INSERT INTO','VALUES','UPDATE','SET','DELETE FROM','JOIN','LEFT JOIN','RIGHT JOIN','INNER JOIN','OUTER JOIN','UNION','AND','OR','ON','CREATE TABLE','DROP TABLE','ALTER TABLE'];
-  kw.forEach(k=>{ s=s.replace(new RegExp('\\b'+k.replace(/ /g,'\\s+')+'\\b','gi'),'\n'+k); });
-  return s.replace(/ +\n/g,'\n').replace(/^\n/,'').replace(/,\s*/g,',\n  ').trim()+(s.endsWith(';')?'':';')+'\n';
+  const stash=[];
+  let s=String(src).replace(/'(?:[^']|'')*'|"(?:[^"]|"")*"|`[^`]*`|--[^\n]*|\/\*[\s\S]*?\*\//g,
+    m=>{ stash.push(m); return '\u0001'+(stash.length-1)+'\u0002'; });
+  s=s.replace(/\s+/g,' ').trim();
+  const kw=['LEFT OUTER JOIN','RIGHT OUTER JOIN','FULL OUTER JOIN','INSERT INTO','DELETE FROM',
+    'CREATE TABLE','DROP TABLE','ALTER TABLE','GROUP BY','ORDER BY','INNER JOIN','LEFT JOIN',
+    'RIGHT JOIN','CROSS JOIN','SELECT','FROM','WHERE','HAVING','LIMIT','OFFSET','VALUES',
+    'UPDATE','SET','JOIN','UNION','AND','OR','ON'];
+  kw.forEach(k=>{ const guard=k==='JOIN'?
+      '(?<!LEFT |RIGHT |INNER |CROSS |FULL |OUTER )':'';
+    s=s.replace(new RegExp(guard+'\\b'+k.replace(/ /g,'\\s+')+'\\b','gi'),'\n'+k); });
+  let depth=0, out='';
+  for(let i=0;i<s.length;i++){ const c=s[i];
+    if(c==='(')depth++; if(c===')')depth=Math.max(0,depth-1);
+    out+=c;
+    if(c===','&&depth===0){ out+='\n  '; while(s[i+1]===' ') i++; } }
+  s=out.replace(/ +\n/g,'\n').replace(/^\n/,'')
+    .replace(/,\n {2}(?=(?:FROM|WHERE|GROUP|ORDER|HAVING|LIMIT|OFFSET|JOIN|LEFT|RIGHT|INNER|CROSS|FULL|UNION|AND|OR|ON|VALUES|SET)\b)/g,',\n')
+    .trim();
+  s=s.replace(/\u0001(\d+)\u0002/g,(_,i)=>stash[+i]);
+  return s+(s.endsWith(';')?'':';')+'\n';
 }
-function formatXML(src){ return formatHTML(src); }
-
+function formatXML(src){
+  const toks=String(src).match(/<!--[\s\S]*?-->|<!\[CDATA\[[\s\S]*?\]\]>|<\?[\s\S]*?\?>|<![^>]*>|<\/?[A-Za-z_][\w:.-]*(?:\s(?:[^<>"']|"[^"]*"|'[^']*')*)?\/?>|[^<]+/g)||[];
+  if(toks.join('')!==String(src)) throw new Error('Invalid XML: stray "<" or malformed tag');
+  const lines=[]; const stack=[]; let roots=0;
+  const pad=()=> '  '.repeat(stack.length);
+  for(let i=0;i<toks.length;i++){ const t=toks[i];
+    if(!t.startsWith('<')){ const txt=t.replace(/\s+/g,' ').trim();
+      if(txt) lines.push(pad()+txt); continue; }
+    if(t.startsWith('<!--')||t.startsWith('<?')||t.startsWith('<![')||/^<!DOCTYPE/i.test(t)){
+      lines.push(pad()+t.trim()); continue; }
+    const m=t.match(/^<(\/?)([A-Za-z_][\w:.-]*)/); const name=m[2];
+    if(m[1]==='/'){ const open=stack.pop();
+      if(open!==name) throw new Error('Mismatched closing tag </'+name+'>'+
+        (open?' — expected </'+open+'>':' with no opening tag'));
+      lines.push(pad()+t.trim()); }
+    else if(/\/>$/.test(t)){ if(!stack.length)roots++; lines.push(pad()+t.trim()); }
+    else { if(!stack.length)roots++;
+      const next=toks[i+1], after=toks[i+2];
+      if(next&&!next.startsWith('<')&&after&&after.trim()==='</'+name+'>'){
+        lines.push(pad()+t.trim()+next.replace(/\s+/g,' ').trim()+after.trim());
+        i+=2; }
+      else { lines.push(pad()+t.trim()); stack.push(name); } } }
+  if(stack.length) throw new Error('Unclosed tag <'+stack[stack.length-1]+'>');
+  if(!roots) throw new Error('No XML element found');
+  return lines.join('\n')+'\n';
+}
 /* ================= hashes (pure) ================= */
 const rotl=(x,n)=>(x<<n)|(x>>>(32-n)), rotr=(x,n)=>(x>>>n)|(x<<(32-n));
 function mdPad(bytes, littleEndianLen){
@@ -582,7 +623,7 @@ function sha3(s, bits){
       for(let x=0;x<5;x++) for(let y=0;y<5;y++)
         A[x+5*y]=(B[x+5*y]^((~B[(x+1)%5+5*y])&B[(x+2)%5+5*y]))&MASK;
       A[0]^=RC[round]; } }
-  const data=utf8(s);
+  const data=typeof s==='string'?utf8(s):s;
   const padded=new Uint8Array(Math.ceil((data.length+1)/rate)*rate);
   padded.set(data); padded[data.length]=0x06; padded[padded.length-1]|=0x80;
   const A=new Array(25).fill(0n);
@@ -912,6 +953,660 @@ function sortingSteps(arr, algo){
   return steps;
 }
 
+
+/* ================= dev additions (pure) ================= */
+const randBytes=n=>{ const b=new Uint8Array(n); crypto.getRandomValues(b); return b; };
+const b64FromBytes=b=>{ let s=''; for(let i=0;i<b.length;i+=0x8000)
+  s+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000)); return btoa(s); };
+function b64ToBytes(s){ const bin=atob(String(s).replace(/\s+/g,''));
+  const b=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) b[i]=bin.charCodeAt(i); return b; }
+const hexToBytes=h=>{ h=String(h).replace(/\s+/g,'');
+  if(!/^([0-9a-f]{2})*$/i.test(h)) throw new Error('Expected even-length hex');
+  const b=new Uint8Array(h.length/2);
+  for(let i=0;i<b.length;i++) b[i]=parseInt(h.slice(i*2,i*2+2),16); return b; };
+
+function uuidFormat(b){ const h=bytesToHex(b);
+  return h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20); }
+function uuidV4(bytes){ const b=Uint8Array.from(bytes||randBytes(16));
+  b[6]=(b[6]&0x0f)|0x40; b[8]=(b[8]&0x3f)|0x80; return uuidFormat(b); }
+function uuidV7(now,bytes){ const b=Uint8Array.from(bytes||randBytes(16));
+  let t=BigInt(now==null?Date.now():now);
+  for(let i=5;i>=0;i--){ b[i]=Number(t&0xffn); t>>=8n; }
+  b[6]=(b[6]&0x0f)|0x70; b[8]=(b[8]&0x3f)|0x80; return uuidFormat(b); }
+const ULID_ALPHA='0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+function ulid(now,bytes){ let t=BigInt(now==null?Date.now():now); const time=new Array(10);
+  for(let i=9;i>=0;i--){ time[i]=ULID_ALPHA[Number(t%32n)]; t/=32n; }
+  if(t>0n) throw new Error('Timestamp too large for a ULID');
+  const b=bytes||randBytes(10); let bits=0n;
+  for(const x of b) bits=(bits<<8n)|BigInt(x);
+  const rand=new Array(16);
+  for(let i=15;i>=0;i--){ rand[i]=ULID_ALPHA[Number(bits%32n)]; bits/=32n; }
+  return time.join('')+rand.join(''); }
+function ulidTimestamp(id){ id=String(id).trim().toUpperCase();
+  if(!/^[0-9A-HJKMNP-TV-Z]{26}$/.test(id)) throw new Error('A ULID is 26 Crockford Base32 characters');
+  let t=0n; for(let i=0;i<10;i++) t=t*32n+BigInt(ULID_ALPHA.indexOf(id[i]));
+  return Number(t); }
+
+const TOKEN_SETS={hex:'0123456789abcdef',
+  base64url:'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_',
+  alphanumeric:'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789',
+  letters:'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz',
+  digits:'0123456789',
+  symbols:'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()-_=+[]{}'};
+function generateToken(length,setName,bytes){
+  const set=TOKEN_SETS[setName]; if(!set) throw new Error('Unknown character set: '+setName);
+  length=Math.floor(length);
+  if(!(length>=1&&length<=4096)) throw new Error('Length must be between 1 and 4096');
+  if(setName==='hex'){ const b=bytes||randBytes(Math.ceil(length/2));
+    return bytesToHex(b).slice(0,length); }
+  const limit=Math.floor(256/set.length)*set.length; let out='';
+  while(out.length<length){ const b=bytes||randBytes(Math.max(16,length-out.length));
+    for(const x of b){ if(x<limit){ out+=set[x%set.length]; if(out.length===length) break; } }
+    if(bytes) break; }
+  if(out.length<length) throw new Error('Not enough random bytes supplied');
+  return out; }
+
+/* ---- cron ---- */
+const CRON_ALIASES={'@yearly':'0 0 1 1 *','@annually':'0 0 1 1 *','@monthly':'0 0 1 * *',
+  '@weekly':'0 0 * * 0','@daily':'0 0 * * *','@midnight':'0 0 * * *','@hourly':'0 * * * *'};
+const MONTH_NAMES=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+const DOW_NAMES=['SUN','MON','TUE','WED','THU','FRI','SAT'];
+function cronField(str,min,max,names,label){
+  const vals=new Set();
+  const num=s=>{ const up=s.toUpperCase();
+    if(names&&names.includes(up)) return min+names.indexOf(up);
+    if(!/^\d+$/.test(s)) throw new Error('Bad '+label+' value: '+s);
+    return +s; };
+  for(const part of str.split(',')){
+    const m=part.match(/^([^/]+)(?:\/(\d+))?$/);
+    if(!m) throw new Error('Bad '+label+' field: '+part);
+    const step=m[2]?+m[2]:1;
+    if(step<1) throw new Error('Step must be at least 1 in '+label);
+    let lo,hi;
+    if(m[1]==='*'){ lo=min; hi=max; }
+    else if(m[1].includes('-')){ const p=m[1].split('-'); lo=num(p[0]); hi=num(p[1]); }
+    else { lo=num(m[1]); hi=m[2]?max:lo; }
+    if(lo<min||hi>max||lo>hi)
+      throw new Error(label+' out of range ('+min+'-'+max+'): '+part);
+    for(let v=lo;v<=hi;v+=step) vals.add(v);
+  }
+  return vals;
+}
+function parseCron(expr){
+  expr=String(expr).trim().toLowerCase();
+  if(CRON_ALIASES[expr]) expr=CRON_ALIASES[expr];
+  if(expr==='@reboot') throw new Error('@reboot has no schedule — it runs at startup');
+  const f=expr.split(/\s+/);
+  if(f.length!==5) throw new Error('Cron needs 5 fields: minute hour day-of-month month day-of-week');
+  const dow=cronField(f[4],0,7,DOW_NAMES,'day-of-week');
+  if(dow.has(7)){ dow.delete(7); dow.add(0); }
+  return {minute:cronField(f[0],0,59,null,'minute'),
+    hour:cronField(f[1],0,23,null,'hour'),
+    dom:cronField(f[2],1,31,null,'day-of-month'),
+    month:cronField(f[3],1,12,MONTH_NAMES,'month'), dow,
+    domRestricted:f[2]!=='*', dowRestricted:f[4]!=='*', expr:f.join(' ')};
+}
+function cronDayMatches(c,d){
+  if(!c.month.has(d.getMonth()+1)) return false;
+  const domOk=c.dom.has(d.getDate()), dowOk=c.dow.has(d.getDay());
+  if(c.domRestricted&&c.dowRestricted) return domOk||dowOk; // classic cron OR rule
+  if(c.domRestricted) return domOk;
+  if(c.dowRestricted) return dowOk;
+  return true;
+}
+function nextCronRuns(expr,from,count){
+  const c=parseCron(expr); count=count||5;
+  const start=new Date(from==null?Date.now():from);
+  start.setSeconds(0,0); start.setMinutes(start.getMinutes()+1);
+  const hours=[...c.hour].sort((a,b)=>a-b), mins=[...c.minute].sort((a,b)=>a-b);
+  const out=[]; const day=new Date(start); day.setHours(0,0,0,0);
+  for(let i=0;i<366*8&&out.length<count;i++){
+    if(cronDayMatches(c,day)){
+      for(const h of hours) for(const m of mins){
+        const t=new Date(day); t.setHours(h,m,0,0);
+        if(t>=start){ out.push(t); if(out.length===count) return out; } } }
+    day.setDate(day.getDate()+1);
+  }
+  if(!out.length) throw new Error('No run found in the next 8 years (check day/month combination)');
+  return out;
+}
+function describeCron(expr){
+  const c=parseCron(expr); const f=c.expr.split(' ');
+  const pad=n=>String(n).padStart(2,'0');
+  const list=(set,names)=>[...set].sort((a,b)=>a-b)
+    .map(v=>names?names[v-(names===MONTH_NAMES?1:0)]:v).join(', ');
+  let when;
+  if(c.minute.size===1&&c.hour.size===1)
+    when='At '+pad([...c.hour][0])+':'+pad([...c.minute][0]);
+  else if(f[0].startsWith('*/')&&c.hour.size===24)
+    when='Every '+f[0].slice(2)+' minutes';
+  else if(c.minute.size===1&&c.hour.size===24)
+    when='Every hour at minute '+[...c.minute][0];
+  else when='Minute '+list(c.minute)+' of hour '+list(c.hour);
+  const parts=[when];
+  if(c.domRestricted) parts.push('on day-of-month '+list(c.dom));
+  if(c.month.size<12) parts.push('in '+list(c.month,MONTH_NAMES));
+  if(c.dowRestricted) parts.push('on '+list(c.dow,DOW_NAMES));
+  if(c.domRestricted&&c.dowRestricted)
+    parts.push('(day-of-month OR day-of-week, per classic cron)');
+  return parts.join(', ');
+}
+
+/* ---- network / permissions ---- */
+const ipToInt=ip=>{ const p=String(ip).trim().split('.');
+  if(p.length!==4||p.some(x=>!/^\d+$/.test(x)||+x>255))
+    throw new Error('Invalid IPv4 address: '+ip);
+  return p.reduce((a,x)=>a*256+ +x,0); };
+const intToIp=n=>[24,16,8,0].map(s=>Math.floor(n/2**s)%256).join('.');
+function subnetCalc(input,maskInput){
+  let ip=String(input).trim(), prefix=null;
+  if(ip.includes('/')){ const p=ip.split('/'); ip=p[0]; prefix=+p[1]; }
+  else if(maskInput!=null&&String(maskInput).trim()!==''){
+    const m=String(maskInput).trim().replace(/^\//,'');
+    if(/^\d+$/.test(m)) prefix=+m;
+    else { const mi=ipToInt(m);
+      prefix=mi.toString(2).split('1').length-1;
+      if(mi!==2**32-2**(32-prefix)) throw new Error('Netmask is not contiguous: '+m); } }
+  if(prefix==null||!(prefix>=0&&prefix<=32))
+    throw new Error('Give a CIDR prefix like 192.168.1.10/24 (prefix 0-32)');
+  const addr=ipToInt(ip), size=2**(32-prefix);
+  const network=Math.floor(addr/size)*size, broadcast=network+size-1;
+  const usable=prefix>=31?size:Math.max(0,size-2);
+  return {address:ip,prefix,netmask:intToIp(2**32-size),
+    wildcard:intToIp(size-1),network:intToIp(network),
+    broadcast:intToIp(broadcast),
+    firstHost:intToIp(prefix>=31?network:network+1),
+    lastHost:intToIp(prefix>=31?broadcast:broadcast-1),
+    totalAddresses:size,usableHosts:usable,
+    cidr:intToIp(network)+'/'+prefix,
+    isPrivate:/^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|127\.)/.test(ip),
+    binary:ip.split('.').map(x=>(+x).toString(2).padStart(8,'0')).join('.')};
+}
+function chmodParse(input){
+  const s=String(input).trim();
+  let mode;
+  if(/^[0-7]{3,4}$/.test(s)) mode=parseInt(s,8);
+  else { const t=s.length===10?s.slice(1):s;
+    if(!/^[rwxstST-]{9}$/.test(t))
+      throw new Error('Give octal like 755 or 4755, or symbolic like rwxr-xr-x');
+    mode=0; const bits=[0o400,0o200,0o100,0o040,0o020,0o010,0o004,0o002,0o001];
+    const want='rwxrwxrwx';
+    for(let i=0;i<9;i++){ const c=t[i];
+      if(c===want[i]) mode|=bits[i];
+      else if(c==='s'||c==='S'){ if(i===2)mode|=0o4000; else if(i===5)mode|=0o2000;
+        if(c==='s') mode|=bits[i]; }
+      else if(c==='t'||c==='T'){ if(i===8)mode|=0o1000; if(c==='t') mode|=bits[i]; }
+      else if(c!=='-') throw new Error('Bad permission character: '+c+' at position '+(i+1)); } }
+  const who=['owner','group','others'], names=['read','write','execute'];
+  let symbolic='';
+  for(let g=0;g<3;g++) for(let i=0;i<3;i++){
+    const bit=1<<(8-(g*3+i)); let c=mode&bit?'rwx'[i]:'-';
+    if(i===2){ if(g===0&&mode&0o4000) c=mode&bit?'s':'S';
+      if(g===1&&mode&0o2000) c=mode&bit?'s':'S';
+      if(g===2&&mode&0o1000) c=mode&bit?'t':'T'; }
+    symbolic+=c; }
+  const perms=[];
+  for(let g=0;g<3;g++){ const got=names.filter((_,i)=>mode&(1<<(8-(g*3+i))));
+    perms.push(who[g]+': '+(got.length?got.join(', '):'none')); }
+  const special=[mode&0o4000?'setuid':null,mode&0o2000?'setgid':null,
+    mode&0o1000?'sticky':null].filter(Boolean);
+  return {octal:mode.toString(8).padStart(special.length?4:3,'0'),symbolic,perms,special};
+}
+
+/* ---- reference tables ---- */
+const HTTP_CODES=('100 Continue|101 Switching Protocols|102 Processing|103 Early Hints|'+
+'200 OK|201 Created|202 Accepted|203 Non-Authoritative Information|204 No Content|'+
+'205 Reset Content|206 Partial Content|207 Multi-Status|208 Already Reported|226 IM Used|'+
+'300 Multiple Choices|301 Moved Permanently|302 Found|303 See Other|304 Not Modified|'+
+'307 Temporary Redirect|308 Permanent Redirect|400 Bad Request|401 Unauthorized|'+
+'402 Payment Required|403 Forbidden|404 Not Found|405 Method Not Allowed|406 Not Acceptable|'+
+'407 Proxy Authentication Required|408 Request Timeout|409 Conflict|410 Gone|411 Length Required|'+
+'412 Precondition Failed|413 Content Too Large|414 URI Too Long|415 Unsupported Media Type|'+
+'416 Range Not Satisfiable|417 Expectation Failed|418 I\u2019m a teapot|421 Misdirected Request|'+
+'422 Unprocessable Content|423 Locked|424 Failed Dependency|425 Too Early|426 Upgrade Required|'+
+'428 Precondition Required|429 Too Many Requests|431 Request Header Fields Too Large|'+
+'451 Unavailable For Legal Reasons|500 Internal Server Error|501 Not Implemented|'+
+'502 Bad Gateway|503 Service Unavailable|504 Gateway Timeout|505 HTTP Version Not Supported|'+
+'507 Insufficient Storage|508 Loop Detected|510 Not Extended|511 Network Authentication Required')
+ .split('|').map(x=>({code:+x.slice(0,3),text:x.slice(4)}));
+const httpClass=c=>({1:'Informational',2:'Success',3:'Redirection',
+  4:'Client error',5:'Server error'})[Math.floor(c/100)]||'';
+function searchHttp(q){ q=String(q||'').trim().toLowerCase();
+  return HTTP_CODES.filter(x=>!q||String(x.code).startsWith(q)||
+    x.text.toLowerCase().includes(q)); }
+const MIME_TYPES=('html text/html|htm text/html|css text/css|js text/javascript|'+
+'mjs text/javascript|json application/json|xml application/xml|txt text/plain|'+
+'md text/markdown|csv text/csv|png image/png|jpg image/jpeg|jpeg image/jpeg|'+
+'gif image/gif|svg image/svg+xml|webp image/webp|avif image/avif|ico image/x-icon|'+
+'pdf application/pdf|zip application/zip|gz application/gzip|tar application/x-tar|'+
+'rar application/vnd.rar|7z application/x-7z-compressed|mp3 audio/mpeg|wav audio/wav|'+
+'ogg audio/ogg|flac audio/flac|mp4 video/mp4|webm video/webm|mov video/quicktime|'+
+'woff font/woff|woff2 font/woff2|ttf font/ttf|otf font/otf|doc application/msword|'+
+'docx application/vnd.openxmlformats-officedocument.wordprocessingml.document|'+
+'xls application/vnd.ms-excel|xlsx application/vnd.openxmlformats-officedocument.spreadsheetml.sheet|'+
+'ppt application/vnd.ms-powerpoint|pptx application/vnd.openxmlformats-officedocument.presentationml.presentation|'+
+'wasm application/wasm|bin application/octet-stream|exe application/octet-stream|'+
+'sh application/x-sh|php application/x-httpd-php|py text/x-python|rb text/x-ruby|'+
+'java text/x-java-source|c text/x-c|cpp text/x-c++src|go text/x-go|rs text/rust|'+
+'yaml application/yaml|yml application/yaml|toml application/toml|ini text/plain|'+
+'log text/plain|rtf application/rtf|epub application/epub+zip|ics text/calendar|'+
+'vcf text/vcard|apk application/vnd.android.package-archive|dmg application/x-apple-diskimage|'+
+'iso application/x-iso9660-image|mpg video/mpeg|mpeg video/mpeg|avi video/x-msvideo|'+
+'mkv video/x-matroska|aac audio/aac|opus audio/opus|mid audio/midi|bmp image/bmp|'+
+'tif image/tiff|tiff image/tiff')
+ .split('|').map(x=>{ const i=x.indexOf(' '); return {ext:x.slice(0,i),type:x.slice(i+1)}; });
+function searchMime(q){ q=String(q||'').trim().toLowerCase().replace(/^\./,'');
+  return MIME_TYPES.filter(x=>!q||x.ext===q||x.ext.startsWith(q)||x.type.includes(q)); }
+
+/* ---- converters ---- */
+function timestampInfo(seconds){
+  const d=new Date(seconds*1000);
+  if(isNaN(d)) throw new Error('Timestamp out of range');
+  return {seconds,ms:seconds*1000,iso:d.toISOString(),utc:d.toUTCString(),
+    local:d.toString(),relative:relativeTime(seconds)};
+}
+function relativeTime(seconds,now){
+  let diff=seconds-(now==null?Date.now()/1000:now);
+  const future=diff>0; diff=Math.abs(diff);
+  const units=[[31557600,'year'],[2592000,'month'],[604800,'week'],[86400,'day'],
+    [3600,'hour'],[60,'minute'],[1,'second']];
+  for(const [s,name] of units) if(diff>=s){ const n=Math.floor(diff/s);
+    return n+' '+name+(n>1?'s':'')+(future?' from now':' ago'); }
+  return 'just now';
+}
+function parseTimestamp(s,unit){
+  s=String(s).trim();
+  if(/^-?\d+(\.\d+)?$/.test(s)){ let v=parseFloat(s);
+    const u=unit&&unit!=='auto'?unit:(Math.abs(v)>=1e17?'ns':Math.abs(v)>=1e14?'us':
+      Math.abs(v)>=1e11?'ms':'s');
+    const sec=u==='ms'?v/1e3:u==='us'?v/1e6:u==='ns'?v/1e9:v;
+    return Object.assign(timestampInfo(sec),{detectedUnit:u}); }
+  const d=new Date(s);
+  if(isNaN(d)) throw new Error('Not a Unix timestamp or a date I can parse (try 1700000000 or 2023-11-14T22:13:20Z)');
+  return Object.assign(timestampInfo(d.getTime()/1000),{detectedUnit:'date'});
+}
+function baseConvert(value,from,to){
+  from=+from; to=+to;
+  if(!(from>=2&&from<=36&&to>=2&&to<=36)) throw new Error('Bases must be 2-36');
+  let s=String(value).trim().toLowerCase().replace(/^0x/,'').replace(/_/g,'');
+  const neg=s.startsWith('-'); if(neg||s.startsWith('+')) s=s.slice(1);
+  if(!s) throw new Error('Enter an integer to convert');
+  const digits='0123456789abcdefghijklmnopqrstuvwxyz';
+  let n=0n;
+  for(const c of s){ const d=digits.indexOf(c);
+    if(d<0||d>=from) throw new Error('Digit "'+c+'" is not valid in base '+from);
+    n=n*BigInt(from)+BigInt(d); }
+  return (neg&&n!==0n?'-':'')+n.toString(to);
+}
+const ROMAN_TABLE=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],
+  [50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];
+function toRoman(n){ n=+n;
+  if(!Number.isInteger(n)||n<1||n>3999)
+    throw new Error('Roman numerals here cover whole numbers 1-3999');
+  let out=''; for(const [v,s] of ROMAN_TABLE) while(n>=v){ out+=s; n-=v; } return out; }
+function fromRoman(s){ s=String(s).trim().toUpperCase();
+  if(!/^(M{0,3})(CM|CD|D?C{0,3})(XC|XL|L?X{0,3})(IX|IV|V?I{0,3})$/.test(s)||!s)
+    throw new Error('Not a standard Roman numeral (1-3999), e.g. MCMXCIV');
+  let n=0,i=0;
+  for(const [v,sym] of ROMAN_TABLE) while(s.startsWith(sym,i)){ n+=v; i+=sym.length; }
+  return n; }
+
+/* ---- color ---- */
+function parseColor(str){
+  str=String(str).trim().toLowerCase();
+  if(str.startsWith('#')) return hexToRgba(str);
+  let m=str.match(/^rgba?\(([^)]+)\)$/);
+  if(m){ const p=m[1].split(/[\s,/]+/).filter(Boolean);
+    if(p.length<3) throw new Error('rgb() needs three channels');
+    const ch=p.slice(0,3).map(x=>x.endsWith('%')?parseFloat(x)*2.55:parseFloat(x));
+    if(ch.some(isNaN)) throw new Error('Bad rgb() channel');
+    return {r:clamp(Math.round(ch[0]),0,255),g:clamp(Math.round(ch[1]),0,255),
+      b:clamp(Math.round(ch[2]),0,255),a:p[3]==null?1:parseFloat(p[3])}; }
+  m=str.match(/^hsla?\(([^)]+)\)$/);
+  if(m){ const p=m[1].split(/[\s,/]+/).filter(Boolean);
+    const h=((parseFloat(p[0])%360)+360)%360, s=parseFloat(p[1])/100, l=parseFloat(p[2])/100;
+    if([h,s,l].some(isNaN)) throw new Error('Bad hsl() value');
+    const c=(1-Math.abs(2*l-1))*s, x=c*(1-Math.abs((h/60)%2-1)), mm=l-c/2;
+    const rgb=h<60?[c,x,0]:h<120?[x,c,0]:h<180?[0,c,x]:h<240?[0,x,c]:h<300?[x,0,c]:[c,0,x];
+    return {r:Math.round((rgb[0]+mm)*255),g:Math.round((rgb[1]+mm)*255),
+      b:Math.round((rgb[2]+mm)*255),a:p[3]==null?1:parseFloat(p[3])}; }
+  throw new Error('Use #hex, rgb(r, g, b) or hsl(h, s%, l%)');
+}
+function colorFormats(c){
+  const {r,g,b}=c, a=c.a==null?1:c.a;
+  const mx=Math.max(r,g,b)/255, mn=Math.min(r,g,b)/255, d=mx-mn;
+  let h=0; if(d){ const R=r/255,G=g/255,B=b/255;
+    h=mx===R?60*(((G-B)/d)%6):mx===G?60*((B-R)/d+2):60*((R-G)/d+4); }
+  h=Math.round((h+360)%360);
+  const l=(mx+mn)/2, s=d?(l>0.5?d/(2-mx-mn):d/(mx+mn)):0;
+  const sv=mx?d/mx:0;
+  const k=1-mx, cmyk=k>=1?[0,0,0,100]:[(1-r/255-k)/(1-k),(1-g/255-k)/(1-k),(1-b/255-k)/(1-k),k]
+    .map(x=>Math.round(x*100));
+  const pct=x=>Math.round(x*100)+'%';
+  return {hex:rgbaToHex(r,g,b),hex8:rgbaToHex(r,g,b,a),
+    rgb:'rgb('+r+', '+g+', '+b+')',rgba:'rgba('+r+', '+g+', '+b+', '+a+')',
+    hsl:'hsl('+h+', '+pct(s)+', '+pct(l)+')',
+    hsv:'hsv('+h+', '+pct(sv)+', '+pct(mx)+')',
+    cmyk:'cmyk('+cmyk.join('%, ')+'%)'};
+}
+const relLuminance=c=>{ const f=v=>{ v/=255;
+    return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4); };
+  return 0.2126*f(c.r)+0.7152*f(c.g)+0.0722*f(c.b); };
+function contrastRatio(c1,c2){ const l1=relLuminance(c1), l2=relLuminance(c2);
+  return (Math.max(l1,l2)+0.05)/(Math.min(l1,l2)+0.05); }
+function contrastVerdict(ratio){
+  const y=(ok)=>ok?'pass':'fail';
+  return [['AA normal text (4.5:1)',y(ratio>=4.5)],['AA large text (3:1)',y(ratio>=3)],
+    ['AAA normal text (7:1)',y(ratio>=7)],['AAA large text (4.5:1)',y(ratio>=4.5)],
+    ['UI components / graphics (3:1)',y(ratio>=3)]];
+}
+
+/* ---- text encodings ---- */
+const NATO={a:'Alfa',b:'Bravo',c:'Charlie',d:'Delta',e:'Echo',f:'Foxtrot',g:'Golf',
+  h:'Hotel',i:'India',j:'Juliett',k:'Kilo',l:'Lima',m:'Mike',n:'November',o:'Oscar',
+  p:'Papa',q:'Quebec',r:'Romeo',s:'Sierra',t:'Tango',u:'Uniform',v:'Victor',
+  w:'Whiskey',x:'X-ray',y:'Yankee',z:'Zulu','0':'Zero','1':'One','2':'Two',
+  '3':'Three','4':'Four','5':'Five','6':'Six','7':'Seven','8':'Eight','9':'Niner'};
+function natoEncode(text){ return [...String(text)].map(c=>
+  NATO[c.toLowerCase()]||(c===' '?'/':c)).join(' '); }
+function natoDecode(text){
+  const rev={}; Object.entries(NATO).forEach(([k,v])=>rev[v.toLowerCase()]=k);
+  rev['alpha']='a'; rev['juliet']='j'; rev['xray']='x'; rev['nine']='9';
+  return String(text).trim().split(/[\s,]+/).filter(Boolean).map(w=>{
+    if(w==='/') return ' ';
+    const c=rev[w.toLowerCase()];
+    if(!c) throw new Error('Unknown NATO word: '+w);
+    return c; }).join(''); }
+function unicodeLines(text){
+  return [...String(text)].map(c=>{ const cp=c.codePointAt(0);
+    const hex=cp.toString(16).toUpperCase().padStart(4,'0');
+    const name=cp<32||cp===127?'control':c===' '?'space':'';
+    return c+'  U+'+hex+'  \\u{'+hex.toLowerCase()+'}  &#x'+hex.toLowerCase()+';  '+
+      'UTF-8: '+bytesToHex(utf8(c)).replace(/(..)/g,'$1 ').trim()+(name?'  ('+name+')':''); });
+}
+function decodeUnicodeEscapes(s){
+  return String(s)
+    .replace(/\\u\{([0-9a-f]+)\}/gi,(_,h)=>String.fromCodePoint(parseInt(h,16)))
+    .replace(/\\u([0-9a-f]{4})/gi,(_,h)=>String.fromCharCode(parseInt(h,16)))
+    .replace(/\\x([0-9a-f]{2})/gi,(_,h)=>String.fromCharCode(parseInt(h,16)))
+    .replace(/&#x([0-9a-f]+);/gi,(_,h)=>String.fromCodePoint(parseInt(h,16)))
+    .replace(/&#(\d+);/g,(_,d)=>String.fromCodePoint(+d));
+}
+const basicAuthHeader=(user,pass)=>'Authorization: Basic '+b64encode(user+':'+pass);
+function decodeBasicAuth(s){
+  const m=String(s).trim().replace(/^authorization:\s*/i,'').replace(/^basic\s+/i,'');
+  const raw=b64decode(m), i=raw.indexOf(':');
+  if(i<0) throw new Error('Decoded value has no user:password colon');
+  return {user:raw.slice(0,i),password:raw.slice(i+1)}; }
+function parseUrlParts(s){
+  s=String(s).trim(); if(!s) throw new Error('Enter a URL');
+  let assumed=false;
+  if(!/^[a-z][a-z0-9+.-]*:/i.test(s)){ s='https://'+s; assumed=true; }
+  let u; try{ u=new URL(s); }catch(e){ throw new Error('That does not parse as a URL: '+e.message); }
+  const query=[]; u.searchParams.forEach((v,k)=>query.push([k,v]));
+  return {href:u.href,protocol:u.protocol,host:u.host,hostname:u.hostname,
+    port:u.port||'(default)',pathname:u.pathname,search:u.search,hash:u.hash,
+    origin:u.origin,username:u.username,password:u.password?'•••':'',query,assumed};
+}
+
+/* ---- base32 / base58 / hexdump ---- */
+const B32_ALPHA='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+function base32Encode(bytes){
+  if(typeof bytes==='string') bytes=utf8(bytes);
+  let out='',bits=0,val=0;
+  for(const b of bytes){ val=(val<<8)|b; bits+=8;
+    while(bits>=5){ out+=B32_ALPHA[(val>>>(bits-5))&31]; bits-=5; } }
+  if(bits>0) out+=B32_ALPHA[(val<<(5-bits))&31];
+  while(out.length%8) out+='=';
+  return out; }
+function base32Decode(str){
+  const s=String(str).toUpperCase().replace(/[\s-]/g,'').replace(/=+$/,'');
+  if(/[^A-Z2-7]/.test(s)) throw new Error('Base32 uses A-Z and 2-7 (padding =)');
+  const out=[]; let bits=0,val=0;
+  for(const c of s){ val=(val<<5)|B32_ALPHA.indexOf(c); bits+=5;
+    if(bits>=8){ out.push((val>>>(bits-8))&255); bits-=8; } }
+  return new Uint8Array(out); }
+const B58_ALPHA='123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
+function base58Encode(bytes){
+  if(typeof bytes==='string') bytes=utf8(bytes);
+  let zeros=0; while(zeros<bytes.length&&bytes[zeros]===0) zeros++;
+  if(zeros===bytes.length) return '1'.repeat(zeros);
+  let n=0n; for(const b of bytes) n=n*256n+BigInt(b);
+  let out=''; while(n>0n){ out=B58_ALPHA[Number(n%58n)]+out; n/=58n; }
+  return '1'.repeat(zeros)+out; }
+function base58Decode(str){
+  const s=String(str).trim();
+  if(!s) throw new Error('Enter a Base58 string');
+  let zeros=0; while(zeros<s.length&&s[zeros]==='1') zeros++;
+  let n=0n;
+  for(const c of s){ const d=B58_ALPHA.indexOf(c);
+    if(d<0) throw new Error('Character "'+c+'" is not in the Bitcoin Base58 alphabet (no 0, O, I, l)');
+    n=n*58n+BigInt(d); }
+  const bytes=[]; while(n>0n){ bytes.unshift(Number(n%256n)); n/=256n; }
+  return new Uint8Array([...new Array(zeros).fill(0),...bytes]); }
+function hexdump(bytes,width){
+  if(typeof bytes==='string') bytes=utf8(bytes);
+  width=width||16; const lines=[];
+  for(let off=0;off<bytes.length;off+=width){
+    const chunk=bytes.subarray(off,off+width);
+    const hex=[...chunk].map(b=>b.toString(16).padStart(2,'0')).join(' ');
+    const ascii=[...chunk].map(b=>b>=32&&b<127?String.fromCharCode(b):'.').join('');
+    lines.push(off.toString(16).padStart(8,'0')+'  '+hex.padEnd(width*3-1)+'  |'+ascii+'|'); }
+  return lines.join('\n')||'(empty input)';
+}
+
+/* ---- extraction / compare ---- */
+function extractIps(text){
+  const s=String(text), out=[], seen=new Set();
+  const push=v=>{ if(!seen.has(v)){ seen.add(v); out.push(v); } };
+  for(const m of s.matchAll(/\b(?:\d{1,3}\.){3}\d{1,3}\b/g))
+    if(m[0].split('.').every(x=>+x<=255&&!(x.length>1&&x[0]==='0'))) push(m[0]);
+  for(const m of s.matchAll(/(?<![0-9a-fA-F:])(?:[0-9a-fA-F]{0,4}:){2,7}[0-9a-fA-F]{0,4}(?![0-9a-fA-F:])/g)){
+    const v=m[0];
+    if(v.includes('::')?v.split('::').length===2&&v.split(':').filter(Boolean).length<=7
+      :v.split(':').length===8) push(v.toLowerCase()); }
+  return out; }
+function extractDomains(text){
+  const out=[], seen=new Set();
+  const re=/\b(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+(?:[a-z]{2,24})\b/gi;
+  for(const m of String(text).matchAll(re)){ const d=m[0].toLowerCase();
+    if(!seen.has(d)){ seen.add(d); out.push(d); } }
+  return out; }
+function levenshtein(a,b){
+  a=[...String(a)]; b=[...String(b)];
+  let prev=Array.from({length:b.length+1},(_,i)=>i);
+  for(let i=1;i<=a.length;i++){ const cur=[i];
+    for(let j=1;j<=b.length;j++)
+      cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));
+    prev=cur; }
+  return prev[b.length]; }
+function similarity(a,b){ const max=Math.max([...String(a)].length,[...String(b)].length);
+  return max===0?1:1-levenshtein(a,b)/max; }
+
+/* ---- wifi / bytes / hidden / meta ---- */
+function wifiPayload(o){
+  const esc=s=>String(s).replace(/([\\;,:"])/g,'\\$1');
+  if(!o.ssid) throw new Error('SSID (network name) is required');
+  const type=o.type||'WPA';
+  let p='WIFI:T:'+type+';S:'+esc(o.ssid)+';';
+  if(type!=='nopass'){ if(!o.password) throw new Error('Password is required for '+type);
+    p+='P:'+esc(o.password)+';'; }
+  if(o.hidden) p+='H:true;';
+  return p+';'; }
+const BYTE_UNITS=[['bit',1/8],['B',1],['KB',1e3],['MB',1e6],['GB',1e9],['TB',1e12],
+  ['PB',1e15],['KiB',1024],['MiB',1024**2],['GiB',1024**3],['TiB',1024**4],['PiB',1024**5]];
+function byteConvert(value,unit){
+  const u=BYTE_UNITS.find(x=>x[0]===unit);
+  if(!u) throw new Error('Unknown unit: '+unit);
+  if(!(value>=0)||!isFinite(value)) throw new Error('Enter a non-negative number');
+  const bytes=value*u[1];
+  const fmt=n=>n===0?'0':Math.abs(n)>=0.001&&Math.abs(n)<1e15?
+    String(Math.round(n*1e6)/1e6):n.toExponential(6);
+  return BYTE_UNITS.map(([name,f])=>[name,fmt(bytes/f)]);
+}
+const HIDDEN_CHARS={'\u200b':'zero-width space','\u200c':'zero-width non-joiner',
+  '\u200d':'zero-width joiner','\ufeff':'byte order mark / zero-width no-break space',
+  '\u2060':'word joiner','\u00ad':'soft hyphen','\u00a0':'non-breaking space',
+  '\u202a':'left-to-right embedding','\u202b':'right-to-left embedding',
+  '\u202c':'pop directional formatting','\u202d':'left-to-right override',
+  '\u202e':'right-to-left override','\u2066':'left-to-right isolate',
+  '\u2067':'right-to-left isolate','\u2068':'first strong isolate',
+  '\u2069':'pop directional isolate','\u180e':'Mongolian vowel separator',
+  '\u034f':'combining grapheme joiner','\u061c':'Arabic letter mark',
+  '\u200e':'left-to-right mark','\u200f':'right-to-left mark'};
+function hiddenChars(text){
+  const out=[]; let i=0;
+  for(const c of String(text)){ const cp=c.codePointAt(0);
+    let name=HIDDEN_CHARS[c];
+    if(!name&&cp>=0xfe00&&cp<=0xfe0f) name='variation selector';
+    if(!name&&cp>=0xe0100&&cp<=0xe01ef) name='variation selector (supplement)';
+    if(!name&&cp>=0xe0000&&cp<=0xe007f) name='tag character (invisible)';
+    if(name) out.push({index:i,char:c,code:'U+'+cp.toString(16).toUpperCase().padStart(4,'0'),name});
+    i+=c.length; }
+  return out; }
+const cleanHidden=text=>{ let out='';
+  for(const c of String(text)){ const cp=c.codePointAt(0);
+    if(c==='\u00a0'){ out+=' '; continue; }
+    if(HIDDEN_CHARS[c]||(cp>=0xfe00&&cp<=0xfe0f)||
+       (cp>=0xe0100&&cp<=0xe01ef)||(cp>=0xe0000&&cp<=0xe007f)) continue;
+    out+=c; } return out; };
+function metaTags(o){
+  const e=escHtml, lines=[];
+  if(o.title) lines.push('<title>'+e(o.title)+'</title>');
+  if(o.description) lines.push('<meta name="description" content="'+e(o.description)+'">');
+  lines.push('<meta name="viewport" content="width=device-width, initial-scale=1">');
+  if(o.url) lines.push('<link rel="canonical" href="'+e(o.url)+'">');
+  if(o.keywords) lines.push('<meta name="keywords" content="'+e(o.keywords)+'">');
+  if(o.author) lines.push('<meta name="author" content="'+e(o.author)+'">');
+  if(o.robots) lines.push('<meta name="robots" content="'+e(o.robots)+'">');
+  lines.push('','<!-- Open Graph -->',
+    '<meta property="og:type" content="'+e(o.type||'website')+'">');
+  if(o.title) lines.push('<meta property="og:title" content="'+e(o.title)+'">');
+  if(o.description) lines.push('<meta property="og:description" content="'+e(o.description)+'">');
+  if(o.url) lines.push('<meta property="og:url" content="'+e(o.url)+'">');
+  if(o.image) lines.push('<meta property="og:image" content="'+e(o.image)+'">');
+  if(o.siteName) lines.push('<meta property="og:site_name" content="'+e(o.siteName)+'">');
+  lines.push('','<!-- Twitter / X -->',
+    '<meta name="twitter:card" content="'+(o.image?'summary_large_image':'summary')+'">');
+  if(o.title) lines.push('<meta name="twitter:title" content="'+e(o.title)+'">');
+  if(o.description) lines.push('<meta name="twitter:description" content="'+e(o.description)+'">');
+  if(o.image) lines.push('<meta name="twitter:image" content="'+e(o.image)+'">');
+  if(o.twitter) lines.push('<meta name="twitter:site" content="'+
+    e(o.twitter.startsWith('@')?o.twitter:'@'+o.twitter)+'">');
+  if(o.themeColor) lines.push('','<meta name="theme-color" content="'+e(o.themeColor)+'">');
+  return lines.join('\n'); }
+function qrSvg(qr,fg,bg){
+  const quiet=4, dim=qr.size+quiet*2; let d='';
+  for(let y=0;y<qr.size;y++){ let x=0;
+    while(x<qr.size){ if(!qr.modules[y][x]){ x++; continue; }
+      let w=1; while(x+w<qr.size&&qr.modules[y][x+w]) w++;
+      d+='M'+(x+quiet)+' '+(y+quiet)+'h'+w+'v1h-'+w+'z'; x+=w; } }
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+dim+' '+dim+
+    '" shape-rendering="crispEdges"><rect width="'+dim+'" height="'+dim+
+    '" fill="'+(bg||'#ffffff')+'"/><path d="'+d+'" fill="'+(fg||'#000000')+'"/></svg>'; }
+function keyInfo(e){
+  return [['key',e.key],['code',e.code],['keyCode (legacy)',e.keyCode],
+    ['which (legacy)',e.which],['location',['standard','left','right','numpad'][e.location]||e.location],
+    ['altKey',!!e.altKey],['ctrlKey',!!e.ctrlKey],['metaKey',!!e.metaKey],
+    ['shiftKey',!!e.shiftKey],['repeat',!!e.repeat]];
+}
+function deviceInfoLines(env){
+  return Object.entries(env).filter(([,v])=>v!==''&&v!=null)
+    .map(([k,v])=>k+': '+(Array.isArray(v)?v.join(', '):v)); }
+
+/* ---- crypto: HMAC / TOTP / AES / gzip / file hash ---- */
+async function hmacDigest(algo,keyBytes,msgBytes){
+  if(!globalThis.crypto||!crypto.subtle)
+    throw new Error('WebCrypto is not available in this browser/context');
+  const key=await crypto.subtle.importKey('raw',keyBytes,{name:'HMAC',hash:algo},false,['sign']);
+  return new Uint8Array(await crypto.subtle.sign('HMAC',key,msgBytes)); }
+async function hmacHex(algo,key,msg,keyEncoding){
+  const kb=keyEncoding==='hex'?hexToBytes(key):
+    keyEncoding==='base64'?b64ToBytes(key):utf8(key);
+  if(!kb.length) throw new Error('Key is empty');
+  return bytesToHex(await hmacDigest(algo,kb,utf8(msg))); }
+async function hotp(secretBytes,counter,digits,algo){
+  const msg=new Uint8Array(8); let c=BigInt(counter);
+  for(let i=7;i>=0;i--){ msg[i]=Number(c&0xffn); c>>=8n; }
+  const mac=await hmacDigest(algo||'SHA-1',secretBytes,msg);
+  const off=mac[mac.length-1]&0x0f;
+  const code=((mac[off]&0x7f)<<24)|((mac[off+1]&0xff)<<16)|
+    ((mac[off+2]&0xff)<<8)|(mac[off+3]&0xff);
+  return String(code%(10**(digits||6))).padStart(digits||6,'0'); }
+async function totp(secretBase32,opts){
+  opts=opts||{}; const period=opts.period||30, digits=opts.digits||6;
+  const time=opts.time==null?Date.now()/1000:opts.time;
+  const counter=Math.floor(time/period);
+  const code=await hotp(base32Decode(secretBase32),counter,digits,opts.algo);
+  return {code,counter,secondsLeft:period-Math.floor(time%period)}; }
+function parseOtpauth(uri){
+  let u; try{ u=new URL(String(uri).trim()); }catch(e){
+    throw new Error('Not a valid otpauth:// URI'); }
+  if(u.protocol!=='otpauth:') throw new Error('URI must start with otpauth://');
+  const secret=u.searchParams.get('secret');
+  if(!secret) throw new Error('otpauth URI has no secret parameter');
+  return {type:u.hostname,label:decodeURIComponent(u.pathname.replace(/^\//,'')),
+    secret,issuer:u.searchParams.get('issuer')||'',
+    digits:+(u.searchParams.get('digits')||6),
+    period:+(u.searchParams.get('period')||30),
+    algo:(u.searchParams.get('algorithm')||'SHA1').replace('SHA','SHA-'),
+    counter:u.searchParams.get('counter')}; }
+/* Format: "aesgcm1:" + base64url(salt[16] || iv[12] || AES-256-GCM ciphertext).
+   Key = PBKDF2-HMAC-SHA256(password, salt, 210000 iterations, 256 bits). */
+const AES_PREFIX='aesgcm1:', AES_ITERATIONS=210000;
+async function aesKey(password,salt){
+  if(!globalThis.crypto||!crypto.subtle)
+    throw new Error('WebCrypto is not available in this browser/context');
+  if(!password) throw new Error('Password is required');
+  const base=await crypto.subtle.importKey('raw',utf8(password),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:AES_ITERATIONS,hash:'SHA-256'},
+    base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']); }
+async function aesEncrypt(text,password){
+  const salt=randBytes(16), iv=randBytes(12);
+  const key=await aesKey(password,salt);
+  const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,utf8(text)));
+  const blob=new Uint8Array(28+ct.length);
+  blob.set(salt); blob.set(iv,16); blob.set(ct,28);
+  return AES_PREFIX+b64urlEncodeBytes(blob); }
+async function aesDecrypt(payload,password){
+  const s=String(payload).trim();
+  if(!s.startsWith(AES_PREFIX))
+    throw new Error('Expected a payload starting with '+AES_PREFIX+' (this tool\u2019s documented format)');
+  let blob; try{ blob=b64urlDecodeBytes(s.slice(AES_PREFIX.length)); }
+  catch(e){ throw new Error('Payload is not valid base64url'); }
+  if(blob.length<29) throw new Error('Payload is too short (salt + IV + ciphertext expected)');
+  const key=await aesKey(password,blob.subarray(0,16));
+  try{ const pt=await crypto.subtle.decrypt(
+      {name:'AES-GCM',iv:blob.subarray(16,28)},key,blob.subarray(28));
+    return dec.decode(pt); }
+  catch(e){ throw new Error('Decryption failed — wrong password or corrupted/tampered payload'); } }
+async function streamThrough(bytes,stream){
+  const out=await new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer();
+  return new Uint8Array(out); }
+async function gzipCompress(text){
+  if(typeof CompressionStream==='undefined')
+    throw new Error('CompressionStream is not supported in this browser');
+  const raw=utf8(text);
+  const gz=await streamThrough(raw,new CompressionStream('gzip'));
+  return {base64:b64FromBytes(gz),rawBytes:raw.length,gzipBytes:gz.length}; }
+async function gzipDecompress(base64){
+  if(typeof DecompressionStream==='undefined')
+    throw new Error('DecompressionStream is not supported in this browser');
+  let bytes; try{ bytes=b64ToBytes(base64); }
+  catch(e){ throw new Error('Input is not valid Base64'); }
+  try{ return dec.decode(await streamThrough(bytes,new DecompressionStream('gzip'))); }
+  catch(e){ throw new Error('Could not gunzip — input is not gzip data (or is corrupted)'); } }
+async function hashBytesAll(bytes){
+  const subtle=async algo=>bytesToHex(new Uint8Array(
+    await crypto.subtle.digest(algo,bytes)));
+  return [['MD5',bytesToHex(md5Bytes(bytes))],['SHA-1',await subtle('SHA-1')],
+    ['SHA-224',sha256Core(bytes,[0xc1059ed8,0x367cd507,0x3070dd17,0xf70e5939,0xffc00b31,0x68581511,0x64f98fa7,0xbefa4fa4]).slice(0,7).map(v=>v.toString(16).padStart(8,'0')).join('')],
+    ['SHA-256',await subtle('SHA-256')],['SHA-384',await subtle('SHA-384')],
+    ['SHA-512',await subtle('SHA-512')],['SHA3-256',sha3(bytes,256)],
+    ['CRC32',crc32(bytes)]]; }
+async function hashTextAll(text){ return hashBytesAll(utf8(text)); }
+
+
 /* ================= UI engines (browser only) ================= */
 const chkVal = w => w.querySelector('input[type=checkbox]').checked;
 function sortKeysDeep(v){ if(Array.isArray(v)) return v.map(sortKeysDeep);
@@ -982,6 +1677,55 @@ function engineTransform(root, cfg){
     'js-minify':{sample:'// greet\nfunction greet(name) {\n  const msg = "hi " + name;\n  return msg;\n}\nconsole.log(greet("Ada"));',modes:[
       ['Minify JavaScript',s=>minifyCode(s,'js')]],
       note:'Conservative minifier: strips comments/whitespace only, no renaming or dead-code removal. Strings, templates and regex literals are preserved; keep semicolons in your source (no ASI guessing).'},
+    'sql-format':{sample:'select id, name, email from users left join orders on orders.user_id = users.id where users.active = 1 and orders.total > 100 order by name limit 10',modes:[
+      ['Format SQL',s=>formatSQL(s)]],
+      note:'Keyword-based layout: strings, quoted identifiers and comments are preserved verbatim. It does not parse or execute SQL, and exotic syntax may indent imperfectly.'},
+    'xml-format':{sample:'<catalog><book id="1"><title>Emma</title><author>Jane Austen</author><price>9.99</price></book><book id="2"><title>Dune</title><author>Frank Herbert</author></book></catalog>',modes:[
+      ['Format XML',s=>formatXML(s)]],
+      note:'Indents elements, keeps text-only elements on one line, and reports mismatched or unclosed tags. Attributes are left exactly as written.'},
+    'json-minify':{sample:'{\n  "name": "Ada",\n  "skills": ["math", "code"],\n  "active": true\n}',modes:[
+      ['Minify JSON',s=>JSON.stringify(parseJsonStrict(s))]],
+      note:'Parses strictly first, so invalid JSON errors instead of being mangled. Duplicate keys collapse to the last value.'},
+    'sort-json-keys':{sample:'{"zebra":1,"apple":{"y":2,"b":3},"mango":[3,2,1]}',modes:[
+      ['Sort keys (pretty)',s=>JSON.stringify(sortKeysDeep(parseJsonStrict(s)),null,2)],
+      ['Sort keys (minified)',s=>JSON.stringify(sortKeysDeep(parseJsonStrict(s)))]],
+      note:'Sorts object keys A-Z at every nesting level. Arrays keep their order — array order is data, key order is not.'},
+    'base32':{sample:'Hello, world!',modes:[
+      ['Encode',s=>base32Encode(s)],
+      ['Decode',s=>dec.decode(base32Decode(s))]],
+      note:'RFC 4648 Base32 (A-Z, 2-7, = padding) — the alphabet TOTP secrets use. Decoding ignores spaces and hyphens.'},
+    'base58':{sample:'Hello, world!',modes:[
+      ['Encode',s=>base58Encode(s)],
+      ['Decode',s=>dec.decode(base58Decode(s))]],
+      note:'Bitcoin alphabet: no 0, O, I or l, so nothing looks like anything else. Leading zero bytes become leading 1s.'},
+    'nato':{sample:'Mayday 123',modes:[
+      ['Encode',s=>natoEncode(s)],
+      ['Decode',s=>natoDecode(s)]],
+      note:'ICAO/NATO phonetic alphabet (Alfa and Juliett with those spellings, on purpose). Digits use aviation forms like Niner; / marks a space when decoding.'},
+    'unicode':{sample:'héllo ✓ 😀',modes:[
+      ['Inspect characters',s=>unicodeLines(s).join('\n')],
+      ['Encode as \\u{...} escapes',s=>[...s].map(c=>'\\u{'+c.codePointAt(0).toString(16)+'}').join('')],
+      ['Decode escapes',s=>decodeUnicodeEscapes(s)]],
+      note:'Inspect shows code point, JS escape, HTML entity and UTF-8 bytes per character. Decode understands \\uXXXX, \\u{...}, \\xXX and &#...; entities.'},
+    'extract-ip':{sample:'Server 192.168.1.10 talked to 8.8.8.8 and 999.1.1.1; IPv6 peer 2001:db8::1, again 8.8.8.8.',modes:[
+      ['Extract IP addresses',s=>{ const l=extractIps(s);
+        return l.length?l.join('\n'):'No valid IP addresses found.'; }]],
+      note:'IPv4 octets are range-checked (999.1.1.1 is rejected); IPv6 full and ::-compressed forms are matched. Duplicates are removed, order kept.'},
+    'extract-domains':{sample:'Mail ada@example.com, see https://docs.example.co.uk/guide and www.wikipedia.org — twice: example.com.',modes:[
+      ['Extract domains',s=>{ const l=extractDomains(s);
+        return l.length?l.join('\n'):'No domains found.'; }]],
+      note:'Pulls hostnames out of URLs, emails and plain text, lowercases and dedupes them. It does not check that a domain exists or resolves.'},
+    'hidden-chars':{sample:'This text looks normal\u200b but hides a zero-width space\u202e and a bidi override.',modes:[
+      ['Detect hidden characters',s=>{ const found=hiddenChars(s);
+        return found.length?found.length+' hidden character(s) found:\n'+found.map(f=>
+          'index '+f.index+'  '+f.code+'  '+f.name).join('\n'):
+          'No hidden characters found. (Ordinary spaces, tabs and newlines are not flagged.)'; }],
+      ['Clean (remove them)',s=>cleanHidden(s)]],
+      note:'Flags zero-width characters, bidi controls (the Trojan Source trick), soft hyphens, tag characters and variation selectors. Non-breaking spaces become regular spaces when cleaning.'},
+    'hexdump':{sample:'Hello, hexdump!\nSecond line here.',modes:[
+      ['Hexdump text',s=>hexdump(s)],
+      ['Hexdump hex input',s=>hexdump(hexToBytes(s))]],
+      note:'Classic offset / hex / ASCII layout, 16 bytes per line. Non-printable bytes show as dots in the ASCII gutter.'},
   };
   const def=defs[cfg.kind];
   if(!def){ root.append(TB.note('Unknown transform: '+cfg.kind)); return; }
@@ -1504,6 +2248,39 @@ function engineColor(root,cfg){
       swatches.textContent=''; swatches.append(swatch(TB,hex));
       out.set(hex+'\nrgba('+r.get()+', '+g.get()+', '+b.get()+', '+a.get()+')'); });
   }
+  else if(kind==='converter'){
+    const text=ctlText(TB,'Color (#hex, rgb() or hsl())','#6c5ce7');
+    const picker=ctlColor(TB,'Or pick','#6c5ce7');
+    root.append(text.wrap,picker.wrap,TB.field('Preview (click to copy HEX)',swatches),
+      TB.field('Formats',out.root));
+    picker.input.addEventListener('input',()=>{ text.input.value=picker.get(); });
+    TB.onInput([text.input,picker.input],()=>{
+      try{ const f=colorFormats(parseColor(text.get()));
+        swatches.textContent=''; swatches.append(swatch(TB,f.hex));
+        out.set(pairsText([['HEX',f.hex],['HEX + alpha',f.hex8],['RGB',f.rgb],
+          ['RGBA',f.rgba],['HSL',f.hsl],['HSV/HSB',f.hsv],['CMYK',f.cmyk]]));
+      }catch(e){ out.set('Error: '+e.message); } });
+  }
+  else if(kind==='contrast'){
+    const fgT=ctlText(TB,'Text color','#333333'), bgT=ctlText(TB,'Background color','#ffffff');
+    const fgP=ctlColor(TB,'Pick text','#333333'), bgP=ctlColor(TB,'Pick background','#ffffff');
+    const preview=TB.el('div',{style:'border:1px solid #8884;border-radius:12px;padding:22px'});
+    preview.append(TB.el('div',{text:'Large heading text',style:'font-size:26px;font-weight:700'}),
+      TB.el('div',{text:'Normal body text — the quick brown fox jumps over the lazy dog.'}));
+    root.append(fgT.wrap,fgP.wrap,bgT.wrap,bgP.wrap,
+      TB.field('Preview',preview),TB.field('Contrast ratio & WCAG',out.root),
+      TB.note('WCAG 2.x relative-luminance ratio. AA needs 4.5:1 for normal text, 3:1 for large text (18pt+, or 14pt+ bold) and UI components.'));
+    fgP.input.addEventListener('input',()=>{ fgT.input.value=fgP.get(); });
+    bgP.input.addEventListener('input',()=>{ bgT.input.value=bgP.get(); });
+    TB.onInput([fgT.input,bgT.input,fgP.input,bgP.input],()=>{
+      try{ const fg=parseColor(fgT.get()), bg=parseColor(bgT.get());
+        const ratio=contrastRatio(fg,bg);
+        preview.style.background=colorFormats(bg).hex;
+        preview.style.color=colorFormats(fg).hex;
+        out.set('Contrast ratio: '+ratio.toFixed(2)+':1\n\n'+
+          contrastVerdict(ratio).map(v=>(v[1]==='pass'?'✓ ':'✗ ')+v[0]+' — '+v[1]).join('\n'));
+      }catch(e){ out.set('Error: '+e.message); } });
+  }
 }
 
 /* ---- QR / barcode ---- */
@@ -1516,23 +2293,37 @@ function drawQrCanvas(canvas,qr,scale,fg,bg){
   for(let y=0;y<qr.size;y++) for(let x=0;x<qr.size;x++)
     if(qr.modules[y][x]) ctx.fillRect((x+quiet)*scale,(y+quiet)*scale,scale,scale);
 }
-function engineQr(root){
-  const TB=window.TB;
+function engineQr(root,cfg){
+  const TB=window.TB, wifi=cfg&&cfg.kind==='wifi';
   const input=TB.textarea('Text or URL to encode',4); input.value='tools.palv.org';
+  const ssid=ctlText(TB,'Network name (SSID)','MyWiFi');
+  const pass=TB.input('text','Wi-Fi password'); pass.value='correct horse battery';
+  const secType=ctlSelect(TB,'Security',[['WPA','WPA/WPA2/WPA3'],['WEP','WEP'],['nopass','Open (no password)']]);
+  const hidden=ctlCheck(TB,'Hidden network',false);
   const scale=ctlRange(TB,'Module size (px)',4,24,10);
   const fg=ctlColor(TB,'Foreground','#000000'), bg=ctlColor(TB,'Background','#ffffff');
   const canvas=TB.el('canvas',{style:'max-width:100%;height:auto;image-rendering:pixelated'});
-  const info=TB.note('');
-  const run=()=>{ try{ const qr=qrEncode(input.value);
+  const info=TB.note(''); const payloadOut=TB.output();
+  let current=null;
+  const content=()=>wifi?wifiPayload({ssid:ssid.get(),password:pass.value,
+    type:secType.get(),hidden:hidden.get()}):input.value;
+  const run=()=>{ try{ const text=content(); const qr=qrEncode(text); current=qr;
       drawQrCanvas(canvas,qr,scale.get(),fg.get(),bg.get());
-      info.textContent='Version '+qr.version+' · '+qr.size+'×'+qr.size+' modules · byte mode · error correction M · '+
-        utf8(input.value).length+' bytes';
-    }catch(e){ info.textContent='Error: '+e.message; } };
-  root.append(TB.field('Content',input),scale.wrap,fg.wrap,bg.wrap,
-    TB.field('QR code',canvas),info,
-    TB.button('Download PNG',()=>canvas.toBlob(b=>TB.download('qr-code.png',b,'image/png')),true),
-    TB.note('Generated locally (pure JS encoder, versions 1–10, up to 213 bytes). Keep a light background and the quiet zone for reliable scanning.'));
-  TB.onInput([input,scale.input,fg.input,bg.input],run);
+      if(wifi) payloadOut.set(text);
+      info.textContent='Version '+qr.version+' \u00b7 '+qr.size+'\u00d7'+qr.size+
+        ' modules \u00b7 byte mode \u00b7 error correction M \u00b7 '+
+        utf8(text).length+' bytes';
+    }catch(e){ current=null; info.textContent='Error: '+e.message; } };
+  if(wifi) root.append(ssid.wrap,TB.field('Password',pass),secType.wrap,hidden.wrap);
+  else root.append(TB.field('Content',input));
+  root.append(scale.wrap,fg.wrap,bg.wrap,TB.field('QR code',canvas),info,
+    TB.row(TB.button('Download PNG',()=>canvas.toBlob(b=>TB.download('qr-code.png',b,'image/png')),true),
+      TB.button('Download SVG',()=>{ if(current)
+        TB.download('qr-code.svg',qrSvg(current,fg.get(),bg.get()),'image/svg+xml'); })));
+  if(wifi) root.append(TB.field('Encoded payload (what scanners read)',payloadOut.root),
+    TB.note('Guests scan and join without typing the password. Anyone who can see the code can read the password from it — treat a printed code like the password itself.'));
+  else root.append(TB.note('Generated locally (pure JS encoder, versions 1\u201310, up to 213 bytes). SVG scales cleanly for print; keep a light background and the quiet zone for reliable scanning.'));
+  TB.onInput([input,ssid.input,pass,secType.input,hidden.input,scale.input,fg.input,bg.input],run);
 }
 function engineBulkQr(root){
   const TB=window.TB;
@@ -1589,7 +2380,7 @@ function engineBarcode(root){
 
 /* ---- security ---- */
 function engineHash(root,cfg){
-  const TB=window.TB, algo=cfg.algo;
+  const TB=window.TB, algo=cfg.algo||'all';
   const input=TB.textarea('Text to hash',5); input.value='hello world';
   const out=TB.output();
   const verify=TB.input('text','Optional: paste an expected hash to compare');
@@ -1597,15 +2388,26 @@ function engineHash(root,cfg){
   let bitsCtl=null;
   if(algo==='sha3'){ bitsCtl=ctlSelect(TB,'Variant',[['224','SHA3-224'],['256','SHA3-256'],
     ['384','SHA3-384'],['512','SHA3-512']],'256'); root.append(bitsCtl.wrap); }
-  let current='';
-  const run=async()=>{ try{ current=await hashText(algo,input.value,
+  let current=''; const linesBox=TB.el('div');
+  const run=async()=>{ try{
+      if(algo==='all'){ const pairs=await hashTextAll(input.value);
+        current=pairs.map(p=>p[1]).join('\n');
+        out.set(pairsText(pairs));
+        linesBox.textContent='';
+        linesBox.append(TB.field('Click a hash to copy',
+          copyLinesBox(TB,pairs.map(p=>p[1]))));
+        const want=verify.value.trim().toLowerCase();
+        verdict.textContent=want?(pairs.some(p=>p[1].toLowerCase()===want)?
+          '✓ Match — the input produces this hash.':'✗ No match with any hash above.'):'';
+        return; }
+      current=await hashText(algo,input.value,
         {bits:bitsCtl?+bitsCtl.get():256});
       out.set(current);
       verdict.textContent=verify.value.trim()?
         (verify.value.trim().toLowerCase()===current.toLowerCase()?
           '✓ Match — the input produces this hash.':'✗ No match.'):'';
     }catch(e){ out.set('Error: '+e.message); } };
-  root.append(TB.field('Input',input),TB.field('Hash',out.root),
+  root.append(TB.field('Input',input),TB.field('Hash',out.root),linesBox,
     TB.field('Verify against',verify),verdict,
     TB.note('Hashes are one-way: there is no decryption. This tool hashes your input and can verify it against a hash you paste. Everything runs locally.'));
   TB.onInput([input,verify,...(bitsCtl?[bitsCtl.input]:[])],run);
@@ -1797,12 +2599,371 @@ function engineSorting(root){
   shuffle();
 }
 
+
+/* ---- dev additions UI ---- */
+const MONO='font-family:ui-monospace,monospace;font-size:14px';
+function copyLinesBox(TB,lines){
+  const box=TB.el('div');
+  lines.forEach(l=>{ const d=TB.el('div',{text:l,title:'Click to copy',
+    style:MONO+';padding:7px 10px;border:1px solid #8884;border-radius:8px;'+
+      'margin:4px 0;cursor:pointer;word-break:break-all'});
+    d.addEventListener('click',()=>TB.copy(l,d)); box.append(d); });
+  return box; }
+function formTool(root,fields,run,opts){
+  const TB=window.TB; opts=opts||{};
+  const controls={}, wraps=[];
+  fields.forEach(f=>{ let c;
+    if(f.type==='select') c=TB.select(f.options.map(o=>({value:o[0],label:o[1]})));
+    else if(f.type==='textarea'){ c=TB.textarea(f.placeholder||'',f.rows||6); }
+    else if(f.type==='check'){ c=TB.checkbox(f.label,!!f.value);
+      controls[f.id]=c; wraps.push(c); return; }
+    else { c=TB.input(f.type||'text',f.placeholder||'');
+      if(f.type==='color'){ c.style.width='64px'; c.style.height='38px'; c.style.padding='2px'; } }
+    if(f.value!=null) c.value=f.value;
+    if(f.min!=null)c.min=f.min; if(f.max!=null)c.max=f.max; if(f.step!=null)c.step=f.step;
+    controls[f.id]=c; wraps.push(TB.field(f.label,c)); });
+  const out=TB.output(); const linesBox=TB.el('div'); const dynNote=TB.note('');
+  const values=()=>{ const v={};
+    fields.forEach(f=>{ v[f.id]=f.type==='check'?chkVal(controls[f.id]):
+      f.type==='number'?parseFloat(controls[f.id].value):controls[f.id].value; });
+    return v; };
+  let timer=null, seq=0;
+  const exec=async()=>{ const my=++seq;
+    try{ const r=await run(values(),controls);
+      if(my!==seq) return;
+      const res=typeof r==='string'?{text:r}:r||{};
+      out.set(res.text||'');
+      linesBox.textContent='';
+      if(res.lines&&res.lines.length)
+        linesBox.append(TB.field('Click a result to copy',copyLinesBox(TB,res.lines)));
+      dynNote.textContent=res.note||'';
+    }catch(e){ if(my===seq){ out.set('Error: '+e.message); linesBox.textContent=''; } } };
+  const debounced=()=>{ clearTimeout(timer); timer=setTimeout(exec,opts.debounce==null?120:opts.debounce); };
+  wraps.forEach(w=>root.append(w));
+  const btns=[];
+  if(opts.button) btns.push(TB.button(opts.button,exec,true));
+  (opts.extraButtons||[]).forEach(b=>btns.push(TB.button(b[0],()=>b[1](controls,exec))));
+  if(btns.length) root.append(TB.row(...btns));
+  root.append(TB.field(opts.outputLabel||'Result',out.root),linesBox,dynNote);
+  if(opts.note) root.append(TB.note(opts.note));
+  const inputs=fields.map(f=>controls[f.id]);
+  TB.onInput(inputs,debounced);
+  exec();
+  return {controls,exec,values};
+}
+const pairsText=pairs=>pairs.map(p=>p[0]+': '+p[1]).join('\n');
+
+function engineDevTool(root,cfg){
+  const TB=window.TB, kind=cfg.kind;
+  if(kind==='uuid') return formTool(root,[
+    {id:'version',label:'Version',type:'select',options:[['4','v4 — random'],['7','v7 — time-ordered (sortable)']]},
+    {id:'count',label:'How many',type:'number',value:5,min:1,max:100},
+    {id:'upper',label:'Uppercase',type:'check'},{id:'braces',label:'Wrap in {braces}',type:'check'}],
+    v=>{ const n=clamp(Math.floor(v.count)||1,1,100);
+      const list=Array.from({length:n},()=>v.version==='7'?uuidV7():uuidV4())
+        .map(u=>(v.braces?'{'+u+'}':u)).map(u=>v.upper?u.toUpperCase():u);
+      return {text:list.join('\n'),lines:list,
+        note:v.version==='7'?'v7 embeds a millisecond timestamp first, so IDs sort by creation time.':
+          'v4 is 122 bits of randomness (crypto.getRandomValues).'}; },
+    {button:'Generate new',note:'Generated locally with crypto.getRandomValues.'});
+  if(kind==='ulid') return formTool(root,[
+    {id:'count',label:'How many',type:'number',value:5,min:1,max:100},
+    {id:'decode',label:'Or decode a ULID (shows its timestamp)',placeholder:'01ARZ3NDEKTSV4RRFFQ69G5FAV'}],
+    v=>{ if(v.decode.trim()){ const t=ulidTimestamp(v.decode);
+        return 'Timestamp: '+new Date(t).toISOString()+'\nUnix ms: '+t+
+          '\n('+relativeTime(t/1000)+')'; }
+      const list=Array.from({length:clamp(Math.floor(v.count)||1,1,100)},()=>ulid());
+      return {text:list.join('\n'),lines:list}; },
+    {button:'Generate new',
+     note:'26 Crockford Base32 characters: 48-bit millisecond time + 80 bits of randomness. Sorts lexicographically by creation time.'});
+  if(kind==='token') return formTool(root,[
+    {id:'length',label:'Length (characters)',type:'number',value:32,min:1,max:512},
+    {id:'set',label:'Character set',type:'select',options:Object.keys(TOKEN_SETS)
+      .map(k=>[k,k+' ('+TOKEN_SETS[k].length+' chars)'])},
+    {id:'count',label:'How many',type:'number',value:5,min:1,max:50}],
+    v=>{ const list=Array.from({length:clamp(Math.floor(v.count)||1,1,50)},
+        ()=>generateToken(clamp(Math.floor(v.length)||32,1,512),v.set));
+      const bits=Math.round(v.length*Math.log2(TOKEN_SETS[v.set].length));
+      return {text:list.join('\n'),lines:list,note:'~'+bits+' bits of entropy each.'}; },
+    {button:'Generate new',note:'crypto.getRandomValues with rejection sampling (no modulo bias).'});
+  if(kind==='cron') return formTool(root,[
+    {id:'expr',label:'Cron expression (minute hour day month weekday)',value:'30 9 * * 1-5'}],
+    v=>{ const runs=nextCronRuns(v.expr,Date.now(),5);
+      return describeCron(v.expr)+'\n\nNext 5 runs (your local time):\n'+
+        runs.map(d=>d.toLocaleString()+'  ·  '+d.toISOString()).join('\n'); },
+    {note:'Supports *, lists, ranges, steps (*/15), JAN-DEC / SUN-SAT names and @daily/@hourly style aliases. When both day-of-month and weekday are restricted, classic cron runs when either matches.'});
+  if(kind==='subnet') return formTool(root,[
+    {id:'input',label:'IP address with CIDR prefix',value:'192.168.1.10/24'},
+    {id:'mask',label:'Or netmask / prefix (if not in the address)',placeholder:'255.255.255.0'}],
+    v=>{ const s=subnetCalc(v.input,v.mask);
+      return pairsText([['CIDR block',s.cidr],['Network address',s.network],
+        ['Broadcast address',s.broadcast],['First usable host',s.firstHost],
+        ['Last usable host',s.lastHost],['Usable hosts',s.usableHosts.toLocaleString()],
+        ['Total addresses',s.totalAddresses.toLocaleString()],
+        ['Netmask',s.netmask],['Wildcard mask',s.wildcard],
+        ['Private / loopback range',s.isPrivate?'yes':'no'],
+        ['Address in binary',s.binary]]); },
+    {note:'IPv4 only. /31 and /32 are treated as point-to-point / single-host blocks (no network/broadcast reservation).'});
+  if(kind==='chmod'){
+    const input=TB.input('text','755 or rwxr-xr-x'); input.value='755';
+    const out=TB.output(); const grid=TB.el('div');
+    const boxes=[];
+    ['Owner','Group','Others'].forEach((who,g)=>{
+      const rowBoxes=['Read','Write','Execute'].map((what,i)=>{
+        const c=TB.checkbox(what,false); boxes.push({c,bit:1<<(8-(g*3+i))});
+        c.querySelector('input').addEventListener('change',()=>{
+          let mode=0; try{ mode=parseInt(chmodParse(input.value).octal,8); }catch(e){}
+          boxes.forEach(b=>{ if(chkVal(b.c)) mode|=b.bit; else mode&=~b.bit; });
+          input.value=mode.toString(8).padStart(3,'0'); run(); });
+        return c; });
+      grid.append(TB.field(who,TB.row(...rowBoxes))); });
+    const run=()=>{ try{ const r=chmodParse(input.value);
+        boxes.forEach(b=>b.c.querySelector('input').checked=
+          !!(parseInt(r.octal,8)&b.bit));
+        out.set(pairsText([['Octal',r.octal],['Symbolic',r.symbolic],
+          ['Command','chmod '+r.octal+' file'],
+          ['Special bits',r.special.join(', ')||'none'],...r.perms.map(p=>{
+            const i=p.indexOf(':'); return [p.slice(0,i),p.slice(i+2)]; })]));
+      }catch(e){ out.set('Error: '+e.message); } };
+    root.append(TB.field('Permissions (octal or symbolic)',input),grid,
+      TB.field('Result',out.root),
+      TB.note('Ticking boxes rewrites the octal value (special bits like setuid/sticky are kept). Symbolic input accepts s/S/t/T.'));
+    TB.onInput([input],run); return; }
+  if(kind==='http') return formTool(root,[
+    {id:'q',label:'Search by code or keyword',placeholder:'404, redirect, teapot…'}],
+    v=>{ const list=searchHttp(v.q);
+      if(!list.length) return 'No status code matches "'+v.q+'".';
+      const lines=list.map(x=>x.code+' '+x.text+'  ('+httpClass(x.code)+')');
+      return {text:lines.join('\n'),lines}; },
+    {note:'The registered IANA status codes. 418 is in there — officially reserved, practically beloved.'});
+  if(kind==='mime') return formTool(root,[
+    {id:'q',label:'Search by extension or type',placeholder:'png, .json, image/…'}],
+    v=>{ const list=searchMime(v.q);
+      if(!list.length) return 'No common MIME type matches "'+v.q+'".';
+      const lines=list.map(x=>'.'+x.ext+'  →  '+x.type);
+      return {text:lines.join('\n'),lines}; },
+    {note:'Common extension ↔ MIME type pairs for Content-Type headers and file inputs.'});
+  if(kind==='keycode'){
+    const pad=TB.el('div',{tabindex:'0',text:'Click here, then press any key…',
+      style:'border:2px dashed #8886;border-radius:12px;padding:34px;text-align:center;'+
+        'font-size:18px;cursor:pointer;outline:none'});
+    const out=TB.output();
+    pad.addEventListener('keydown',e=>{ e.preventDefault();
+      pad.textContent=e.key===' '?'Space':e.key;
+      out.set(pairsText(keyInfo(e))+
+        '\n\nJavaScript: event.key === '+JSON.stringify(e.key)+
+        '\nJavaScript: event.code === '+JSON.stringify(e.code)); });
+    root.append(pad,TB.field('Key event',out.root),
+      TB.note('key is layout-dependent (what the key means); code is the physical position. keyCode/which are legacy — prefer key/code in new code. Some browser/OS shortcuts never reach the page.'));
+    return; }
+  if(kind==='device'){
+    const out=TB.output();
+    const gather=async()=>{ const n=navigator, s=screen;
+      const env={'User agent':n.userAgent,'Platform (legacy)':n.platform||'',
+        'Languages':n.languages,'Online':n.onLine?'yes':'no',
+        'CPU cores (hardwareConcurrency)':n.hardwareConcurrency,
+        'Device memory (GB, approx.)':n.deviceMemory||'not exposed',
+        'Touch points':n.maxTouchPoints,
+        'Screen':s.width+'×'+s.height+' @ '+(window.devicePixelRatio||1)+'x',
+        'Available screen':s.availWidth+'×'+s.availHeight,
+        'Viewport':window.innerWidth+'×'+window.innerHeight,
+        'Color depth':s.colorDepth+'-bit',
+        'Timezone':Intl.DateTimeFormat().resolvedOptions().timeZone,
+        'Local time':new Date().toString(),
+        'Cookies enabled':n.cookieEnabled?'yes':'no',
+        'Do Not Track':n.doNotTrack||'unspecified'};
+      if(n.connection) env['Connection']=n.connection.effectiveType+
+        ' (~'+n.connection.downlink+' Mbps, RTT ~'+n.connection.rtt+' ms)';
+      if(n.userAgentData){ env['UA brands']=n.userAgentData.brands
+          .map(b=>b.brand+' '+b.version).join(', ');
+        env['Mobile']=n.userAgentData.mobile?'yes':'no'; }
+      out.set(deviceInfoLines(env).join('\n'));
+      try{ if(n.getBattery){ const b=await n.getBattery();
+        out.set(out.get()+'\nBattery: '+Math.round(b.level*100)+'%'+
+          (b.charging?' (charging)':'')); } }catch(e){}
+      try{ if(n.storage&&n.storage.estimate){ const est=await n.storage.estimate();
+        if(est.quota) out.set(out.get()+'\nStorage quota: ~'+
+          (est.quota/1073741824).toFixed(1)+' GB'); } }catch(e){} };
+    root.append(TB.button('Refresh',gather,true),
+      TB.field('This browser / device',out.root),
+      TB.note('Read locally from navigator/screen — nothing is sent anywhere. Some values (memory, connection) are intentionally coarse or missing in some browsers.'));
+    gather(); return; }
+  if(kind==='unix') return formTool(root,[
+    {id:'input',label:'Unix timestamp or date',value:'1700000000'},
+    {id:'unit',label:'Unit (for numbers)',type:'select',options:[['auto','Auto-detect'],
+      ['s','Seconds'],['ms','Milliseconds'],['us','Microseconds'],['ns','Nanoseconds']]}],
+    v=>{ const t=parseTimestamp(v.input,v.unit);
+      return pairsText([['Unix seconds',t.seconds],['Unix milliseconds',t.ms],
+        ['ISO 8601 (UTC)',t.iso],['UTC',t.utc],['Your local time',t.local],
+        ['Relative',t.relative],['Interpreted as',t.detectedUnit]]); },
+    {extraButtons:[['Use current time',c=>{ c.input.value=
+        String(Math.floor(Date.now()/1000)); c.unit.value='s';
+        c.input.dispatchEvent(new Event('input')); }]],
+     note:'Auto-detect guesses seconds/milliseconds/micro/nanoseconds from the number of digits — pick the unit explicitly when it matters.'});
+  if(kind==='base') return formTool(root,[
+    {id:'value',label:'Integer',value:'255'},
+    {id:'from',label:'From base',type:'number',value:10,min:2,max:36},
+    {id:'to',label:'To base',type:'number',value:16,min:2,max:36}],
+    v=>{ const main=baseConvert(v.value,v.from,v.to);
+      const lines=[2,8,10,16].map(b=>'Base '+b+': '+baseConvert(v.value,v.from,b));
+      return {text:'Base '+v.to+': '+main+'\n\n'+lines.join('\n'),
+        lines:[main,...lines]}; },
+    {note:'Integers only, arbitrary size (BigInt) — no precision loss on long values. Negative numbers keep their sign.'});
+  if(kind==='roman') return formTool(root,[
+    {id:'value',label:'Number (1-3999) or Roman numeral',value:'1994'}],
+    v=>{ const s=v.value.trim();
+      if(/^\d+$/.test(s)) return {text:toRoman(+s),lines:[toRoman(+s)]};
+      const n=fromRoman(s); return {text:String(n),lines:[String(n)],
+        note:s.toUpperCase()+' = '+n}; },
+    {note:'Standard subtractive notation (IV, IX, XL, XC, CD, CM). No zero and nothing past 3999 without vinculum overlines.'});
+  if(kind==='basic-auth') return formTool(root,[
+    {id:'user',label:'Username',value:'ada'},
+    {id:'pass',label:'Password',type:'password',value:'s3cret'},
+    {id:'decode',label:'Or decode a header / Base64 value',placeholder:'Basic YWRhOnMzY3JldA=='}],
+    v=>{ if(v.decode.trim()){ const d=decodeBasicAuth(v.decode);
+        return pairsText([['Username',d.user],['Password',d.password]]); }
+      const h=basicAuthHeader(v.user,v.pass);
+      return {text:h+'\n\ncurl -u '+JSON.stringify(v.user+':'+v.pass)+' https://example.com/',
+        lines:[h]}; },
+    {note:'Basic auth is Base64, not encryption — only send it over HTTPS. The username cannot contain a colon.'});
+  if(kind==='url-parser') return formTool(root,[
+    {id:'url',label:'URL',value:'https://user@example.com:8080/path/page?q=hello+world&lang=en#section'}],
+    v=>{ const u=parseUrlParts(v.url);
+      const lines=[['Full URL',u.href],['Protocol',u.protocol],['Host',u.host],
+        ['Hostname',u.hostname],['Port',u.port],['Path',u.pathname],
+        ['Query string',u.search||'(none)'],['Fragment',u.hash||'(none)'],
+        ['Origin',u.origin]];
+      if(u.username) lines.push(['Username',u.username],['Password',u.password]);
+      let text=pairsText(lines);
+      if(u.query.length) text+='\n\nQuery parameters:\n'+
+        u.query.map(q=>'  '+q[0]+' = '+q[1]).join('\n');
+      return {text,note:u.assumed?'No scheme given, so https:// was assumed.':''}; },
+    {note:'Parsed with the browser URL parser — the same rules your address bar uses, including percent-encoding normalization.'});
+  if(kind==='hmac') return formTool(root,[
+    {id:'algo',label:'Algorithm',type:'select',options:[['SHA-256','HMAC-SHA-256'],
+      ['SHA-1','HMAC-SHA-1'],['SHA-384','HMAC-SHA-384'],['SHA-512','HMAC-SHA-512']]},
+    {id:'key',label:'Key / secret',value:'key'},
+    {id:'keyEnc',label:'Key encoding',type:'select',options:[['text','Plain text (UTF-8)'],
+      ['hex','Hex'],['base64','Base64']]},
+    {id:'msg',label:'Message',type:'textarea',rows:4,value:'The quick brown fox jumps over the lazy dog'}],
+    async v=>{ const hex=await hmacHex(v.algo,v.key,v.msg,v.keyEnc);
+      return {text:hex+'\n\nBase64: '+b64FromBytes(hexToBytes(hex)),lines:[hex]}; },
+    {note:'WebCrypto locally; the key never leaves your browser. Known check: HMAC-SHA-256 with key "key" over the sample message starts f7bc83f4…'});
+  if(kind==='aes') return formTool(root,[
+    {id:'mode',label:'Mode',type:'select',options:[['encrypt','Encrypt'],['decrypt','Decrypt']]},
+    {id:'pass',label:'Password',type:'password',value:''},
+    {id:'text',label:'Text (or aesgcm1: payload to decrypt)',type:'textarea',rows:6,
+      value:'Meet me at the old lighthouse at dawn.'}],
+    async v=>{ if(!v.pass) throw new Error('Enter a password first');
+      const r=v.mode==='encrypt'?await aesEncrypt(v.text,v.pass):
+        await aesDecrypt(v.text,v.pass);
+      return {text:r,lines:v.mode==='encrypt'?[r]:[]}; },
+    {debounce:350,note:'Format: aesgcm1: + base64url(salt[16] ‖ iv[12] ‖ ciphertext). Key = PBKDF2-HMAC-SHA256, 210,000 iterations, AES-256-GCM. Fresh salt+IV every encryption, so the same text never encrypts twice to the same payload. Lose the password and the data is gone — there is no recovery.'});
+  if(kind==='totp'){
+    const tool=formTool(root,[
+      {id:'secret',label:'Base32 secret or otpauth:// URI',value:'JBSWY3DPEHPK3PXP'},
+      {id:'digits',label:'Digits',type:'select',options:[['6','6'],['7','7'],['8','8']]},
+      {id:'period',label:'Period (seconds)',type:'number',value:30,min:5,max:300},
+      {id:'algo',label:'Algorithm',type:'select',options:[['SHA-1','SHA-1'],
+        ['SHA-256','SHA-256'],['SHA-512','SHA-512']]}],
+      async v=>{ let secret=v.secret.trim(),digits=+v.digits,period=v.period,algo=v.algo,extra='';
+        if(secret.startsWith('otpauth://')){ const p=parseOtpauth(secret);
+          secret=p.secret; digits=p.digits; period=p.period; algo=p.algo;
+          extra='\nLabel: '+p.label+(p.issuer?'\nIssuer: '+p.issuer:''); }
+        const now=Date.now()/1000;
+        const cur=await totp(secret,{digits,period,algo,time:now});
+        const next=await totp(secret,{digits,period,algo,time:now+period});
+        return {text:'Current code: '+cur.code+'\nNext code:    '+next.code+
+          '\nRefreshes in: '+cur.secondsLeft+'s'+extra,lines:[cur.code]}; },
+      {debounce:200,note:'RFC 6238 TOTP (HMAC-based, same as authenticator apps). The sample secret is the classic "Hello!\xde\xad\xbe\xef" demo — never use it for a real account. Codes refresh automatically.'});
+    const timer=setInterval(()=>{ if(!document.contains(root)){ clearInterval(timer); return; }
+      tool.exec(); },1000);
+    return; }
+  if(kind==='gzip') return formTool(root,[
+    {id:'mode',label:'Mode',type:'select',options:[['compress','Compress text → Base64 gzip'],
+      ['decompress','Decompress Base64 gzip → text']]},
+    {id:'text',label:'Input',type:'textarea',rows:8,
+      value:'Gzip loves repetition. Gzip loves repetition. Gzip loves repetition.'}],
+    async v=>{ if(v.mode==='compress'){ const r=await gzipCompress(v.text);
+        return {text:r.base64,lines:[r.base64],
+          note:r.rawBytes+' bytes → '+r.gzipBytes+' bytes gzipped ('+
+            Math.round((1-r.gzipBytes/r.rawBytes)*100)+'% smaller, before Base64).'}; }
+      return gzipDecompress(v.text); },
+    {note:'Uses the browser CompressionStream (real gzip). Output is Base64 so it survives copy-paste; the gzip bytes themselves are standard.'});
+  if(kind==='levenshtein') return formTool(root,[
+    {id:'a',label:'Text A',type:'textarea',rows:4,value:'kitten'},
+    {id:'b',label:'Text B',type:'textarea',rows:4,value:'sitting'}],
+    v=>{ const d=levenshtein(v.a,v.b);
+      return pairsText([['Edit distance',d],
+        ['Similarity',Math.round(similarity(v.a,v.b)*1000)/10+'%'],
+        ['Length A',[...v.a].length],['Length B',[...v.b].length]])+
+        '\n\nMinimum single-character insertions, deletions or substitutions to turn A into B.'; },
+    {note:'Counts Unicode code points, so emoji and accented letters each count as one character. Transpositions (swapped neighbours) cost 2 here — that is Damerau\u2019s variant, not this one.'});
+  if(kind==='byte') return formTool(root,[
+    {id:'value',label:'Value',type:'number',value:1.5,step:'any'},
+    {id:'unit',label:'Unit',type:'select',options:BYTE_UNITS.map(u=>[u[0],u[0]]),value:'GB'}],
+    v=>{ const rows=byteConvert(v.value,v.unit);
+      return {text:pairsText(rows),lines:rows.map(r=>r[1]+' '+r[0])}; },
+    {note:'KB/MB/GB are decimal (1000-based, how drive makers count); KiB/MiB/GiB are binary (1024-based, how operating systems often report). That gap is why a "500 GB" disk shows ~465 GiB.'});
+  if(kind==='meta') return formTool(root,[
+    {id:'title',label:'Page title',value:'My Page — a short, honest title'},
+    {id:'description',label:'Description (aim 150-160 chars)',type:'textarea',rows:3,
+      value:'What this page is about, in one or two plain sentences a human would click.'},
+    {id:'url',label:'Canonical URL',value:'https://example.com/my-page'},
+    {id:'image',label:'Social image URL (og:image)',value:'https://example.com/og.png'},
+    {id:'siteName',label:'Site name',value:'Example'},
+    {id:'type',label:'og:type',type:'select',options:[['website','website'],
+      ['article','article'],['product','product'],['profile','profile']]},
+    {id:'twitter',label:'Twitter/X handle (optional)',placeholder:'@example'},
+    {id:'author',label:'Author (optional)'},
+    {id:'keywords',label:'Keywords (optional, mostly ignored today)'},
+    {id:'robots',label:'Robots (optional)',placeholder:'index, follow'},
+    {id:'themeColor',label:'Theme color (optional)',placeholder:'#6c5ce7'}],
+    v=>metaTags(v),
+    {outputLabel:'Meta tags (paste into <head>)',
+     note:'Title + description + Open Graph + Twitter card cover nearly everything that matters. Values are HTML-escaped. og:image should be an absolute URL, ideally 1200×630.'});
+  if(kind==='file-hash'){
+    const file=TB.input('file');
+    const drop=TB.el('div',{text:'Drop a file here, or pick one below',
+      style:'border:2px dashed #8886;border-radius:12px;padding:30px;text-align:center'});
+    const out=TB.output(); const linesBox=TB.el('div');
+    const verify=TB.input('text','Optional: paste an expected hash to compare');
+    const verdict=TB.note(''); let lastPairs=[];
+    const check=()=>{ const want=verify.value.trim().toLowerCase();
+      verdict.textContent=!want||!lastPairs.length?'':
+        lastPairs.some(p=>p[1].toLowerCase()===want)?
+          '✓ Match — the file produces this hash.':'✗ No match with any hash above.'; };
+    const run=async f=>{ if(!f) return;
+      out.set('Hashing '+f.name+' ('+f.size.toLocaleString()+' bytes)…');
+      try{ const bytes=new Uint8Array(await f.arrayBuffer());
+        lastPairs=await hashBytesAll(bytes);
+        out.set('File: '+f.name+'\nSize: '+f.size.toLocaleString()+' bytes\n\n'+
+          pairsText(lastPairs));
+        linesBox.textContent='';
+        linesBox.append(TB.field('Click a hash to copy',
+          copyLinesBox(TB,lastPairs.map(p=>p[1]))));
+        check();
+      }catch(e){ out.set('Error: '+e.message); } };
+    file.addEventListener('change',()=>run(file.files[0]));
+    ['dragover','dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{
+      e.preventDefault();
+      drop.style.borderColor=ev==='dragover'?'#6c5ce7':'';
+      if(ev==='drop') run(e.dataTransfer.files[0]); }));
+    verify.addEventListener('input',check);
+    root.append(drop,TB.field('File',file),TB.field('Hashes',out.root),linesBox,
+      TB.field('Verify against',verify),verdict,
+      TB.note('The file is read and hashed locally — it is never uploaded. Very large files are loaded into memory, so multi-GB files may be slow or fail.'));
+    return; }
+  root.append(TB.note('Unknown tool: '+kind));
+}
+
+
 /* ---- dispatcher ---- */
 const ENGINES={transform:engineTransform,jsonDiff:engineJsonDiff,jsonTree:engineJsonTree,
   mdTable:engineMdTable,editor:engineEditor,diffMerge:engineDiffMerge,cssGen:engineCssGen,
   color:engineColor,qr:engineQr,bulkQr:engineBulkQr,barcode:engineBarcode,hash:engineHash,
   hashId:engineHashId,jwt:engineJwt,password:enginePassword,har:engineHar,
-  codeImage:engineCodeImage,sorting:engineSorting};
+  codeImage:engineCodeImage,sorting:engineSorting,devTool:engineDevTool};
 if(typeof window!=='undefined'){
   window.ToolFamilies=window.ToolFamilies||{};
   window.ToolFamilies.dev={mount(root,tool){
@@ -1819,6 +2980,15 @@ if(typeof module!=='undefined'&&module.exports){
     md5,ntlm,sha224,sha256Pure,sha3,crc32,identifyHash,generatePassword,hashText,
     jwtDecode,jwtSignHS256,jwtVerifyHS256,qrEncode,qrDataCodewords,qrInterleaved,
     rsDivisor,rsRemainder,code128Bits,ean13Bits,CODE128_PATTERNS,sanitizeHAR,harEntries,
-    sortingSteps};
+    sortingSteps,uuidV4,uuidV7,ulid,ulidTimestamp,generateToken,parseCron,
+    nextCronRuns,describeCron,subnetCalc,chmodParse,searchHttp,searchMime,HTTP_CODES,
+    MIME_TYPES,parseTimestamp,timestampInfo,relativeTime,baseConvert,toRoman,fromRoman,
+    parseColor,colorFormats,contrastRatio,contrastVerdict,natoEncode,natoDecode,
+    unicodeLines,decodeUnicodeEscapes,basicAuthHeader,decodeBasicAuth,parseUrlParts,
+    base32Encode,base32Decode,base58Encode,base58Decode,hexdump,extractIps,
+    extractDomains,levenshtein,similarity,wifiPayload,byteConvert,hiddenChars,
+    cleanHidden,metaTags,qrSvg,keyInfo,deviceInfoLines,hmacHex,hotp,totp,parseOtpauth,
+    aesEncrypt,aesDecrypt,gzipCompress,gzipDecompress,hashBytesAll,hashTextAll,
+    formatXML,hexToBytes,b64ToBytes,b64FromBytes,sortKeysDeep};
 }
 })();

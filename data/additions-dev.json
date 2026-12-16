@@ -1,0 +1,392 @@
+[
+ {
+  "name": "UUID Generator",
+  "slug": "uuid-generator",
+  "category": "Coding",
+  "family": "dev",
+  "engine": "devTool",
+  "config": {
+   "kind": "uuid"
+  }
+ },
+ {
+  "name": "ULID Generator",
+  "slug": "ulid-generator",
+  "category": "Coding",
+  "family": "dev",
+  "engine": "devTool",
+  "config": {
+   "kind": "ulid"
+  }
+ },
+ {
+  "name": "Token Generator",
+  "slug": "token-generator",
+  "category": "Security",
+  "family": "dev",
+  "engine": "devTool",
+  "config": {
+   "kind": "token"
+  }
+ },
+ {
+  "name": "Cron Expression Generator",
+  "slug": "cron-expression-generator",
+  "category": "Coding",
+  "family": "dev",
+  "engine": "devTool",
+  "config": {
+   "kind": "cron"
+  }
+ },
+ {
+  "name": "Subnet Calculator",
+  "slug": "subnet-calculator",
+  "category": "Coding",
+  "family": "dev",
+  "engine": "devTool",
+  "config": {
+   "kind": "subnet"
+  }
+ },
+ {
+  "name": "Chmod Calculator",
+  "slug": "chmod-calculator",
+  "category": "Coding",
+  "family": "dev",
+  "engine": "devTool",
+  "config": {
+   "kind": "chmod"
+  }
+ },
+ {
+  "name": "HTTP Status Codes",
+  "slug": "http-status-codes",
+  "category": "Coding",
+  "family": "dev",
+  "engine": "devTool",
+  "config": {
+   "kind": "http"
+  }
+ },
+ {
+  "name": "MIME Types",
+  "slug": "mime-types",
+  "category": "Coding",
+  "family": "dev",
+  "engine": "devTool",
+  "config": {
+   "kind": "mime"
+  }
+ },
+ {
+  "name": "Keycode Info",
+  "slug": "keycode-info",
+  "category": "Coding",
+  "family": "dev",
+  "engine": "devTool",
+  "config": {
+   "kind": "keycode"
+  }
+ },
+ {
+  "name": "Device Information",
+  "slug": "device-information",
+  "category": "Coding",
+  "family": "dev",
+  "engine": "devTool",
+  "config": {
+   "kind": "device"
+  }
+ },
+ {
+  "name": "Unix Timestamp Converter",
+  "slug": "unix-timestamp-converter",
+  "category": "Convert",
+  "family": "dev",
+  "engine": "devTool",
+  "config": {
+   "kind": "unix"
+  }
+ },
+ {
+  "name": "Number Base Converter",
+  "slug": "number-base-converter",
+  "category": "Convert",
+  "family": "dev",
+  "engine": "devTool",
+  "config": {
+   "kind": "base"
+  }
+ },
+ {
+  "name": "Roman Numeral Converter",
+  "slug": "roman-numeral-converter",
+  "category": "Convert",
+  "family": "dev",
+  "engine": "devTool",
+  "config": {
+   "kind": "roman"
+  }
+ },
+ {
+  "name": "Color Converter",
+  "slug": "color-converter",
+  "category": "Color",
+  "family": "dev",
+  "engine": "color",
+  "config": {
+   "kind": "converter"
+  }
+ },
+ {
+  "name": "Contrast Checker",
+  "slug": "contrast-checker",
+  "category": "Color",
+  "family": "dev",
+  "engine": "color",
+  "config": {
+   "kind": "contrast"
+  }
+ },
+ {
+  "name": "NATO Alphabet Converter",
+  "slug": "nato-alphabet-converter",
+  "category": "Text Transform",
+  "family": "dev",
+  "engine": "transform",
+  "config": {
+   "kind": "nato"
+  }
+ },
+ {
+  "name": "Text to Unicode",
+  "slug": "text-to-unicode",
+  "category": "Encode & Decode",
+  "family": "dev",
+  "engine": "transform",
+  "config": {
+   "kind": "unicode"
+  }
+ },
+ {
+  "name": "Basic Auth Generator",
+  "slug": "basic-auth-generator",
+  "category": "Coding",
+  "family": "dev",
+  "engine": "devTool",
+  "config": {
+   "kind": "basic-auth"
+  }
+ },
+ {
+  "name": "URL Parser",
+  "slug": "url-parser",
+  "category": "Coding",
+  "family": "dev",
+  "engine": "devTool",
+  "config": {
+   "kind": "url-parser"
+  }
+ },
+ {
+  "name": "SQL Formatter",
+  "slug": "sql-formatter",
+  "category": "Coding",
+  "family": "dev",
+  "engine": "transform",
+  "config": {
+   "kind": "sql-format"
+  }
+ },
+ {
+  "name": "XML Formatter",
+  "slug": "xml-formatter",
+  "category": "Coding",
+  "family": "dev",
+  "engine": "transform",
+  "config": {
+   "kind": "xml-format"
+  }
+ },
+ {
+  "name": "JSON Minifier",
+  "slug": "json-minifier",
+  "category": "Coding",
+  "family": "dev",
+  "engine": "transform",
+  "config": {
+   "kind": "json-minify"
+  }
+ },
+ {
+  "name": "Sort JSON Keys",
+  "slug": "sort-json-keys",
+  "category": "Coding",
+  "family": "dev",
+  "engine": "transform",
+  "config": {
+   "kind": "sort-json-keys"
+  }
+ },
+ {
+  "name": "HMAC Generator",
+  "slug": "hmac-generator",
+  "category": "Security",
+  "family": "dev",
+  "engine": "devTool",
+  "config": {
+   "kind": "hmac"
+  }
+ },
+ {
+  "name": "Hash Generator",
+  "slug": "hash-generator",
+  "category": "Security",
+  "family": "dev",
+  "engine": "hash",
+  "config": {
+   "algo": "all"
+  }
+ },
+ {
+  "name": "File Hash Calculator",
+  "slug": "file-hash-calculator",
+  "category": "Security",
+  "family": "dev",
+  "engine": "devTool",
+  "config": {
+   "kind": "file-hash"
+  }
+ },
+ {
+  "name": "AES Encrypt/Decrypt",
+  "slug": "aes-encrypt-decrypt",
+  "category": "Security",
+  "family": "dev",
+  "engine": "devTool",
+  "config": {
+   "kind": "aes"
+  }
+ },
+ {
+  "name": "TOTP Generator",
+  "slug": "totp-generator",
+  "category": "Security",
+  "family": "dev",
+  "engine": "devTool",
+  "config": {
+   "kind": "totp"
+  }
+ },
+ {
+  "name": "Base32 Encode/Decode",
+  "slug": "base32-encode-decode",
+  "category": "Encode & Decode",
+  "family": "dev",
+  "engine": "transform",
+  "config": {
+   "kind": "base32"
+  }
+ },
+ {
+  "name": "Base58 Encode/Decode",
+  "slug": "base58-encode-decode",
+  "category": "Encode & Decode",
+  "family": "dev",
+  "engine": "transform",
+  "config": {
+   "kind": "base58"
+  }
+ },
+ {
+  "name": "Hexdump Viewer",
+  "slug": "hexdump-viewer",
+  "category": "Coding",
+  "family": "dev",
+  "engine": "transform",
+  "config": {
+   "kind": "hexdump"
+  }
+ },
+ {
+  "name": "Gzip Compress/Decompress",
+  "slug": "gzip-compress-decompress",
+  "category": "Coding",
+  "family": "dev",
+  "engine": "devTool",
+  "config": {
+   "kind": "gzip"
+  }
+ },
+ {
+  "name": "Extract IP Addresses",
+  "slug": "extract-ip-addresses",
+  "category": "Analyze & Extract",
+  "family": "dev",
+  "engine": "transform",
+  "config": {
+   "kind": "extract-ip"
+  }
+ },
+ {
+  "name": "Extract Domains",
+  "slug": "extract-domains",
+  "category": "Analyze & Extract",
+  "family": "dev",
+  "engine": "transform",
+  "config": {
+   "kind": "extract-domains"
+  }
+ },
+ {
+  "name": "Levenshtein Distance",
+  "slug": "levenshtein-distance",
+  "category": "Compare & Analyze",
+  "family": "dev",
+  "engine": "devTool",
+  "config": {
+   "kind": "levenshtein"
+  }
+ },
+ {
+  "name": "Wi-Fi QR Code Generator",
+  "slug": "wifi-qr-code-generator",
+  "category": "QR & Barcode",
+  "family": "dev",
+  "engine": "qr",
+  "config": {
+   "kind": "wifi"
+  }
+ },
+ {
+  "name": "Byte Converter",
+  "slug": "byte-converter",
+  "category": "Convert",
+  "family": "dev",
+  "engine": "devTool",
+  "config": {
+   "kind": "byte"
+  }
+ },
+ {
+  "name": "Hidden Character Detector",
+  "slug": "hidden-character-detector",
+  "category": "Security",
+  "family": "dev",
+  "engine": "transform",
+  "config": {
+   "kind": "hidden-chars"
+  }
+ },
+ {
+  "name": "Meta Tag Generator",
+  "slug": "meta-tag-generator",
+  "category": "Coding",
+  "family": "dev",
+  "engine": "devTool",
+  "config": {
+   "kind": "meta"
+  }
+ }
+]
