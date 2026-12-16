@@ -35,7 +35,35 @@ var slugCat = map[string]string{} // slug -> category name
 
 const lastmod = "2026-12-16"
 const githubURL = "https://github.com/P-A-1111/tools.palv.org"
-const assetV = "20261216c"
+const assetV = "20261216d"
+
+// Assets (CSS/JS/libs/Pagefind index) are served from R2 via
+// static.palv.org under a versioned path when ASSET_BASE is set,
+// e.g. ASSET_BASE=https://static.palv.org/tools/20261216d
+// Empty means same-origin /static (local dev and fallback).
+var assetBase = strings.TrimSuffix(os.Getenv("ASSET_BASE"), "/")
+
+func asset(path string) string {
+	if assetBase != "" {
+		return assetBase + "/" + path
+	}
+	return "/static/" + path
+}
+
+// Speculation Rules: prerender likely internal pages on hover/touch
+// (moderate eagerness). Downloaders and anything with side effects
+// are excluded. Browsers without support get quicklink prefetch.
+const speculationRules = `<script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*-downloader"}},{"not":{"href_matches":"/category/downloaders"}},{"not":{"href_matches":"/*\\?*"}}]},"eagerness":"moderate"}]}</script>`
+
+func prefetchScripts() string {
+	return speculationRules +
+		fmt.Sprintf(`<script>window.TOOLS_ASSET_BASE=%q</script>`, asset("")) +
+		`<script src="` + asset("vendor/quicklink.umd.js") + `?v=` + assetV + `" defer></script>` +
+		`<script defer>window.addEventListener('load',function(){` +
+		`if(window.HTMLScriptElement&&HTMLScriptElement.supports&&HTMLScriptElement.supports('speculationrules'))return;` +
+		`var c=navigator.connection||{};if(c.saveData||/2g/.test(c.effectiveType||''))return;` +
+		`if(window.quicklink)quicklink.listen({throttle:3,timeout:2000,ignores:[/-downloader/,/saved=/,/llms/,/sitemap/]});});</script>`
+}
 
 // AdSense stays fully off until a real publisher ID is configured.
 var adsenseID = os.Getenv("ADSENSE_PUBLISHER_ID")
@@ -53,7 +81,7 @@ func consentScript() string {
 	if adsenseID == "" {
 		return ""
 	}
-	return `<div id="consent" class="consent glass" role="dialog" aria-label="Cookie consent" hidden>` +
+	return `<div id="consent" class="consent" role="dialog" aria-label="Cookie consent" hidden>` +
 		`<p>We use cookies to show ads and measure traffic. Tools themselves run locally and never upload your data. <a href="/cookies">Cookie policy</a></p>` +
 		`<div class="row"><button class="btn btn-p" id="consent-yes" type="button">Accept</button>` +
 		`<button class="btn" id="consent-no" type="button">Decline</button></div></div>` +
@@ -100,24 +128,24 @@ func slugify(s string) string {
 func esc(s string) string { return html.EscapeString(s) }
 
 func footerHTML() string {
-	popular := []string{"fancy-text-generator", "case-converter", "word-counter", "json-formatter",
-		"base64-encode-decode", "qr-code-generator", "password-generator", "uuid-generator"}
+	popular := []string{"tiktok-downloader", "instagram-downloader", "fancy-text-generator", "case-converter",
+		"word-counter", "json-formatter", "qr-code-generator", "images-to-pdf"}
 	var pop strings.Builder
 	for _, slug := range popular {
 		if t, ok := bySlug[slug]; ok {
 			pop.WriteString(`<a href="/` + slug + `">` + esc(t.Name) + `</a>`)
 		}
 	}
-	topCats := []string{"Text", "Lines & Lists", "Image", "PDF", "Coding", "Encode & Decode", "Audio & Music", "Games & Random"}
+	topCats := []string{"Downloaders", "Text", "Image", "PDF", "Coding", "Encode & Decode", "Audio & Music", "Games & Random"}
 	var cats strings.Builder
 	for _, c := range topCats {
 		if slug, ok := catSlug[c]; ok {
 			cats.WriteString(`<a href="/category/` + slug + `">` + esc(c) + `</a>`)
 		}
 	}
-	return `<footer><div class="foot-grid">` +
-		`<div class="foot-brand"><a class="brand" href="/"><img src="/static/p.svg" alt="">tools<em>.palv.org</em></a>` +
-		`<p>` + fmt.Sprint(len(tools)) + ` free tools that run entirely in your browser. No uploads, no sign-up — your text and files never leave your device.</p>` +
+	return `<footer data-pagefind-ignore><div class="foot-grid">` +
+		`<div class="foot-brand"><a class="brand" href="/"><img src="` + asset("p.svg") + `" alt="">tools<em>.palv.org</em></a>` +
+		`<p>` + fmt.Sprint(len(tools)) + ` free tools. Most run entirely in your browser; downloaders fetch public media through our resolver. No sign-up.</p>` +
 		`<p class="foot-note">Open source on <a href="` + githubURL + `" rel="noopener">GitHub</a>.</p></div>` +
 		`<nav class="foot-col" aria-label="Popular tools"><h2>Popular tools</h2>` + pop.String() + `</nav>` +
 		`<nav class="foot-col" aria-label="Categories"><h2>Categories</h2>` + cats.String() +
@@ -126,7 +154,7 @@ func footerHTML() string {
 		`<a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a>` +
 		`<a href="/terms">Terms</a><a href="/cookies">Cookies</a><a href="/credits">Credits</a><a href="` + githubURL + `" rel="noopener">GitHub</a></nav>` +
 		`</div><div class="foot-bar"><span>© ` + fmt.Sprint(time.Now().Year()) + ` tools.palv.org</span>` +
-		`<span>Runs in your browser · nothing uploaded</span>` +
+		`<span>Most tools run in your browser · downloaders use our resolver</span>` +
 		`<button class="foot-top" id="to-top" type="button">Back to top ↑</button></div></footer>`
 }
 
@@ -144,18 +172,19 @@ func page(title, desc, canonical, bodyAttrs, headExtra, body string) string {
 		`<meta name="twitter:card" content="summary">` +
 		`<meta name="twitter:title" content="` + esc(title) + `">` +
 		`<meta name="twitter:description" content="` + esc(desc) + `">` +
-		`<link rel="icon" href="/static/p.svg" type="image/svg+xml">` +
+		`<link rel="icon" href="` + asset("p.svg") + `" type="image/svg+xml">` +
 		`<link rel="manifest" href="/manifest.webmanifest">` +
-		`<link rel="stylesheet" href="/static/style.css?v=` + assetV + `">` + headExtra + `</head>` +
+		`<link rel="stylesheet" href="` + asset("style.css") + `?v=` + assetV + `">` + headExtra + `</head>` +
 		`<body ` + bodyAttrs + `>` +
 		`<a class="skip" href="#main">Skip to content</a>` +
-		`<header class="top"><a class="brand" href="/"><img src="/static/p.svg" alt="">tools<em>.palv.org</em></a>` +
+		`<header class="top" data-pagefind-ignore><a class="brand" href="/"><img src="` + asset("p.svg") + `" alt="">tools<em>.palv.org</em></a>` +
 		`<form class="top-search" action="/" method="get" role="search">` +
 		`<input id="top-q" type="search" name="q" aria-label="Search tools" placeholder="Search tools…  ( / )" autocomplete="off"></form>` +
 		`<nav class="top-nav" aria-label="Main"><a href="/categories">Categories</a><a href="/?saved=1">Saved</a></nav></header>` +
-		`<main id="main">` + body + `</main>` +
+		`<main id="main" data-pagefind-body>` + body + `</main>` +
 		footerHTML() + consentScript() +
-		`<script src="/static/site.js?v=` + assetV + `" defer></script>` +
+		prefetchScripts() +
+		`<script src="` + asset("site.js") + `?v=` + assetV + `" defer></script>` +
 		`</body></html>`
 }
 
@@ -171,13 +200,38 @@ func hub(w http.ResponseWriter, r *http.Request) {
 		catLinks = append(catLinks, fmt.Sprintf(`<a class="card" href="/category/%s"><b>%s</b><span>%d tools</span></a>`, catSlug[c], esc(c), n))
 	}
 	ld := `<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"tools.palv.org","url":"https://tools.palv.org/","description":"Free browser tools that run entirely on your device."}</script>`
+	featured := []struct{ slug, label, cls string }{
+		{"tiktok-downloader", "Downloader", "label-important"},
+		{"instagram-downloader", "Downloader", "label-important"},
+		{"twitter-downloader", "Downloader", "label-important"},
+		{"facebook-downloader", "Downloader", "label-important"},
+		{"twitch-clip-downloader", "Downloader", "label-important"},
+		{"vimeo-downloader", "Downloader", "label-important"},
+		{"fancy-text-generator", "Popular", "label-info"},
+		{"case-converter", "Popular", "label-info"},
+		{"word-counter", "Popular", "label-info"},
+		{"json-formatter", "Popular", "label-info"},
+		{"qr-code-generator", "Popular", "label-info"},
+		{"password-generator", "Popular", "label-info"},
+		{"image-resizer", "Popular", "label-info"},
+		{"jpg-to-png-converter", "Popular", "label-info"},
+		{"images-to-pdf", "Popular", "label-info"},
+	}
+	var featCards []string
+	for _, f := range featured {
+		if t, ok := bySlug[f.slug]; ok {
+			featCards = append(featCards, `<a class="card" href="/`+f.slug+`"><span class="label `+f.cls+`">`+f.label+`</span><b>`+esc(t.Name)+`</b><span>`+esc(t.Category)+`</span></a>`)
+		}
+	}
+	featuredHTML := `<section class="sec" id="featured"><h2>Featured tools</h2><div class="grid">` + strings.Join(featCards, "") + `</div>` +
+		`<p class="note" style="margin-top:12px">Downloaders save public media you own or have the right to keep — <a href="/category/downloaders">see all downloaders</a>.</p></section>`
 	body := fmt.Sprintf(`<section class="hero"><h1>Free online tools</h1>`+
-		`<p>%d tools, picked to be worth using. Type to search, tap a result, copy. Everything runs in your browser — nothing is uploaded.</p>`+
-		`<div class="search glass"><input id="q" type="search" aria-label="Search tools" placeholder="Search %d tools…" autocomplete="off" autofocus></div>`+
+		`<p>%d tools, picked to be worth using. Downloaders for the platforms you actually use, plus text, image, code and PDF tools that run in your browser. No sign-up.</p>`+
+		`<div class="search"><input id="q" type="search" aria-label="Search tools" placeholder="Search %d tools…" autocomplete="off" autofocus></div>`+
 		`<div class="chips" id="chips"></div><p class="note" id="count" style="margin-top:16px"></p></section>`+
-		adSlot()+`<div id="results"></div>`+
+		adSlot()+featuredHTML+`<div id="results"></div>`+
 		`<section class="sec"><h2>Browse by category</h2><div class="grid">`+strings.Join(catLinks, "")+`</div></section>`+
-		`<script src="/static/hub.js?v=`+assetV+`" defer></script>`, len(tools), len(tools))
+		`<script src="`+asset("hub.js")+`?v=`+assetV+`" defer></script>`, len(tools), len(tools))
 	writeHTML(w, page("tools.palv.org — free browser tools",
 		fmt.Sprintf("%d free online tools that run in your browser: text, image, code, color, games and more. Nothing is uploaded.", len(tools)),
 		"https://tools.palv.org/", "", ld, body))
@@ -270,17 +324,18 @@ func toolPage(w http.ResponseWriter, r *http.Request, t *Tool) {
 		`<h1>` + esc(t.Name) + `</h1><p>` + esc(desc) + `</p>` +
 		`<div class="row"><button class="btn" id="fav" type="button">☆ Save</button>` +
 		`<button class="btn" id="share" type="button">Copy link</button></div></div>` +
-		`<div class="panel glass" id="app"></div>` +
+		`<div class="panel" id="app"></div>` +
 		adSlot() + aboutHTML + rel +
 		`<script>window.TOOL=` + string(toolJSON) + `</script>` +
-		`<script src="/static/base.js?v=` + assetV + `"></script>` +
-		`<script src="/static/families/` + t.Family + `.js?v=` + assetV + `"></script>` +
+		`<script src="` + asset("base.js") + `?v=` + assetV + `"></script>` +
+		`<script src="` + asset("families/"+t.Family+".js") + `?v=` + assetV + `"></script>` +
 		`<script>ToolFamilies[` + fmt.Sprintf("%q", t.Family) + `].mount(document.getElementById('app'),window.TOOL)</script>`
 	writeHTML(w, page(t.Name+" — Free Online Tool | tools.palv.org", desc, "https://tools.palv.org/"+t.Slug,
 		`data-slug="`+t.Slug+`"`, ld, body))
 }
 
 var catText = map[string]string{
+	"Downloaders":               "Save public media you own or have the right to keep: TikTok, Instagram, X, Facebook, Pinterest, SoundCloud and more, one page per platform. Paste a public link, get the file. No sign-up, no watermark added by us, and nothing private — if a post needs a login to view, these tools cannot see it either.",
 	"Text":                      "Style, reshape and clean up text: fancy Unicode fonts you can copy anywhere, case conversion, reversing, repeating and wrapping. Paste, tap a result, copy — it all happens in your browser.",
 	"Clean & Extract":           "Pull the useful parts out of messy text and strip the rest: emails, URLs, duplicates, accents, extra spaces and markup. Nothing you paste is uploaded.",
 	"Color & CSS":               "Colors and CSS you can see before you copy: converters, contrast checks, gradients, shadows and generators with live previews and ready-to-paste code.",
@@ -393,6 +448,20 @@ func gzipWrap(next http.Handler) http.Handler {
 }
 
 var toolKeywords = map[string]string{
+	"tiktok-downloader":         "tiktok download video mp4 no watermark audio",
+	"instagram-downloader":      "instagram reel download video photo carousel",
+	"twitter-downloader":        "twitter x video download gif mp4",
+	"facebook-downloader":       "facebook video reel download mp4",
+	"vimeo-downloader":          "vimeo video download mp4",
+	"dailymotion-downloader":    "dailymotion video download mp4",
+	"bluesky-downloader":        "bluesky bsky video download post",
+	"tumblr-downloader":         "tumblr video gif photo download",
+	"twitch-clip-downloader":    "twitch clip download mp4",
+	"snapchat-downloader":       "snapchat spotlight video download",
+	"vk-downloader":             "vk video download mp4 vkontakte",
+	"rutube-downloader":         "rutube video download mp4",
+	"ok-ru-downloader":          "ok.ru odnoklassniki video download mp4",
+	"streamable-downloader":     "streamable video download mp4",
 	"fancy-text-generator":      "instagram fonts fancy text unicode copy paste bio",
 	"uuid-generator":            "guid random id unique identifier",
 	"cron-expression-generator": "crontab schedule cron job",
@@ -520,7 +589,7 @@ func main() {
 		"about": {"About — tools.palv.org", "What tools.palv.org is: hundreds of free tools that run entirely in your browser, with no uploads and no sign-up.",
 			`<div class="tool-head"><nav class="crumb" aria-label="Breadcrumb"><a href="/">tools</a> / <span aria-current="page">About</span></nav><h1>About</h1></div><section class="sec desc">` +
 				`<p>tools.palv.org is a collection of free everyday tools — text, image, code, color, calculators, games and more — built to be fast, private and usable without an account.</p>` +
-				`<p>Every tool runs entirely in your browser. When you type text or open a file here, it is processed on your own device and never uploaded to a server. That makes the tools safe for drafts, documents and data you would not paste into a random website, and it keeps them quick even on slow connections.</p>` +
+				`<p>Almost every tool runs entirely in your browser: text you type and files you open are processed on your own device and never uploaded. The exception is the downloader pages, where the public link you paste is sent to our resolver so it can fetch the media file for you.</p>` +
 				`<p>The site is open source. You can read how each tool works, report a bug or suggest a new tool on <a href="` + githubURL + `" rel="noopener">GitHub</a>.</p></section>`},
 		"credits": {"Credits — tools.palv.org", "Open source credits for tools.palv.org: the projects that inspired this toolbox and their licenses.",
 			`<div class="tool-head"><nav class="crumb" aria-label="Breadcrumb"><a href="/">tools</a> / <span aria-current="page">Credits</span></nav><h1>Credits</h1></div><section class="sec desc">` +
@@ -529,7 +598,11 @@ func main() {
 				`<li><a href="https://github.com/iib0011/omni-tools" rel="noopener">OmniTools</a> (MIT) — reference for everyday image, PDF, audio and data tools.</li>` +
 				`<li><a href="https://github.com/gchq/CyberChef" rel="noopener">CyberChef</a> by GCHQ (Apache-2.0) — reference for encoding, hashing and data operations.</li>` +
 				`<li><a href="https://github.com/Stirling-Tools/Stirling-PDF" rel="noopener">Stirling-PDF</a> (open-core; core MIT) — reference for which PDF tools people actually need. No proprietary code used.</li>` +
-				`<li><a href="https://github.com/1612elphi/delphitools" rel="noopener">delphitools</a> (0BSD) — reference for creative, local-only browser tools.</li></ul>` +
+				`<li><a href="https://github.com/1612elphi/delphitools" rel="noopener">delphitools</a> (0BSD) — reference for creative, local-only browser tools.</li>` +
+				`<li><a href="https://github.com/twbs/bootstrap" rel="noopener">Bootstrap 2.3.2</a> (Apache-2.0) — the classic design language this site recreates in its own small stylesheet. No framework files shipped.</li>` +
+				`<li><a href="https://github.com/GoogleChromeLabs/quicklink" rel="noopener">quicklink</a> (Apache-2.0) — prefetches visible links in idle time on browsers without Speculation Rules, respecting data saver and slow connections. Navigation itself uses the native Speculation Rules API (prerender on hover, downloaders excluded).</li>` +
+				`<li><a href="https://github.com/Pagefind/pagefind" rel="noopener">Pagefind</a> (MIT) — the static search index behind the search box. The index is built from the published pages and served from this site; queries never leave your browser.</li>` +
+				`<li><a href="https://github.com/imputnet/cobalt" rel="noopener">Cobalt</a> (AGPL-3.0) — the open source media resolver behind the downloader pages, self-hosted at resolver.invalid.</li></ul>` +
 				`<p>Where an implementation follows a standard algorithm (QR codes, hashes, ciphers), it was written from the specification for this site. This site's own source is MIT licensed on <a href="` + githubURL + `" rel="noopener">GitHub</a>.</p></section>`},
 		"contact": {"Contact — tools.palv.org", "How to contact tools.palv.org: email for questions, bug reports and tool requests.",
 			`<div class="tool-head"><nav class="crumb" aria-label="Breadcrumb"><a href="/">tools</a> / <span aria-current="page">Contact</span></nav><h1>Contact</h1></div><section class="sec desc">` +
@@ -539,7 +612,7 @@ func main() {
 		"privacy": {"Privacy Policy — tools.palv.org", "Privacy policy for tools.palv.org: tools run locally in your browser, what is stored, cookies and advertising.",
 			`<div class="tool-head"><nav class="crumb" aria-label="Breadcrumb"><a href="/">tools</a> / <span aria-current="page">Privacy Policy</span></nav><h1>Privacy Policy</h1></div><section class="sec desc">` +
 				`<p>Last updated: ` + lastmod + `.</p><h3>Your data stays on your device</h3>` +
-				`<p>All tools on this site run in your browser. Text you type and files you open are processed locally and are not uploaded, stored or seen by us. Closing the tab discards them.</p>` +
+				`<p>Almost all tools on this site run in your browser. Text you type and files you open are processed locally and are not uploaded, stored or seen by us. The exception is the downloader pages: the public link you paste is sent to our resolver (resolver.invalid), which fetches the media and returns a temporary download link. Pasted links are not stored by us beyond standard server logs.</p>` +
 				`<h3>What is stored in your browser</h3><p>Favorites and recently used tools are saved in your browser's local storage so the hub can show them back to you. This data never leaves your device and you can clear it any time in your browser settings. If advertising is enabled and you accept cookies, your consent choice is also stored locally.</p>` +
 				`<h3>Cookies and advertising</h3><p>When advertising is active, Google AdSense may set cookies to serve and measure ads, including personalized ads where allowed. You can decline in the consent banner, manage choices in your <a href="https://adssettings.google.com" rel="noopener">Google Ads settings</a>, and read how Google uses data at <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">policies.google.com/technologies/partner-sites</a>. See also our <a href="/cookies">Cookie Policy</a>.</p>` +
 				`<h3>Server logs</h3><p>Like most websites, our hosting and CDN (Cloudflare) keep standard technical logs such as IP address, browser type and requested page, used for security, abuse prevention and reliability. Logs are not used to profile tool contents, which we never receive.</p>` +
@@ -547,7 +620,7 @@ func main() {
 		"terms": {"Terms of Use — tools.palv.org", "Terms of use for tools.palv.org: free browser tools provided as-is, acceptable use and liability.",
 			`<div class="tool-head"><nav class="crumb" aria-label="Breadcrumb"><a href="/">tools</a> / <span aria-current="page">Terms of Use</span></nav><h1>Terms of Use</h1></div><section class="sec desc">` +
 				`<p>Last updated: ` + lastmod + `.</p>` +
-				`<p>tools.palv.org provides free tools that run in your browser, provided "as is" without warranties of any kind. Results — calculations, conversions, generated files — should be checked before you rely on them for legal, medical, financial or safety-critical decisions; estimators on this site are not official measurements.</p>` +
+				`<p>tools.palv.org provides free tools, most running in your browser and downloaders fetching public media through our resolver, provided "as is". Only download content that is yours or that you have the right to save; you are responsible for how you use downloaded files. The tools are provided "as is" without warranties of any kind. Results — calculations, conversions, generated files — should be checked before you rely on them for legal, medical, financial or safety-critical decisions; estimators on this site are not official measurements.</p>` +
 				`<p>You may use the tools for personal and commercial work and use their output freely. You agree not to use the site to break the law, infringe others' rights, impersonate real people, or attack, scrape abusively or disrupt the service.</p>` +
 				`<p>To the maximum extent permitted by law, we are not liable for damages arising from use of the tools or their output. The source code is available under the MIT license on <a href="` + githubURL + `" rel="noopener">GitHub</a>.</p>` +
 				`<p>Questions about these terms: <a href="mailto:contact@palv.org">contact@palv.org</a>.</p></section>`},
@@ -574,7 +647,64 @@ func main() {
 	})
 	mux.HandleFunc("/manifest.webmanifest", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/manifest+json")
-		fmt.Fprint(w, `{"name":"tools.palv.org","short_name":"tools","start_url":"/","display":"standalone","background_color":"#09090b","theme_color":"#09090b","icons":[{"src":"/static/p.svg","sizes":"any","type":"image/svg+xml"}]}`)
+		fmt.Fprint(w, `{"name":"tools.palv.org","short_name":"tools","start_url":"/","display":"standalone","background_color":"#f5f5f5","theme_color":"#1b1b1b","icons":[{"src":"/static/p.svg","sizes":"any","type":"image/svg+xml"}]}`)
+	})
+	llms := func(full bool) string {
+		var b strings.Builder
+		b.WriteString("# tools.palv.org\n\n")
+		b.WriteString(fmt.Sprintf("> %d free online tools. Most run entirely in the visitor's browser (text, image, code, color, PDF, calculators, games); downloader pages fetch public media through a self-hosted resolver. No sign-up.\n\n", len(tools)))
+		b.WriteString("## Featured\n\n")
+		for _, slug := range []string{"tiktok-downloader", "instagram-downloader", "twitter-downloader", "facebook-downloader", "twitch-clip-downloader", "vimeo-downloader", "fancy-text-generator", "case-converter", "word-counter", "json-formatter", "qr-code-generator", "images-to-pdf"} {
+			if t, ok := bySlug[slug]; ok {
+				d := ""
+				if desc := descriptions[slug]; desc != nil {
+					d = desc.Meta
+				}
+				b.WriteString(fmt.Sprintf("- [%s](https://tools.palv.org/%s): %s\n", t.Name, slug, d))
+			}
+		}
+		b.WriteString("\n## Categories\n\n")
+		for _, c := range categories {
+			n := 0
+			for _, t := range tools {
+				if t.Category == c {
+					n++
+				}
+			}
+			b.WriteString(fmt.Sprintf("- [%s tools](https://tools.palv.org/category/%s): %d tools\n", c, catSlug[c], n))
+		}
+		if full {
+			b.WriteString("\n## All tools\n\n")
+			for _, c := range categories {
+				b.WriteString("### " + c + "\n\n")
+				for _, t := range tools {
+					if t.Category != c {
+						continue
+					}
+					d := ""
+					if desc := descriptions[t.Slug]; desc != nil {
+						d = desc.Meta
+					}
+					b.WriteString(fmt.Sprintf("- [%s](https://tools.palv.org/%s): %s\n", t.Name, t.Slug, d))
+				}
+				b.WriteString("\n")
+			}
+		}
+		b.WriteString("\n## Site\n\n")
+		b.WriteString("- [About](https://tools.palv.org/about)\n- [Contact](https://tools.palv.org/contact)\n- [Privacy](https://tools.palv.org/privacy)\n- [Terms](https://tools.palv.org/terms)\n- [Credits](https://tools.palv.org/credits)\n")
+		b.WriteString("- [Sitemap](https://tools.palv.org/sitemap.xml)\n- [Full tool list for LLMs](https://tools.palv.org/llms-full.txt)\n")
+		b.WriteString("- [Source code](https://github.com/P-A-1111/tools.palv.org): MIT licensed\n")
+		return b.String()
+	}
+	mux.HandleFunc("/llms.txt", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
+		w.Header().Set("Cache-Control", "public, max-age=3600")
+		fmt.Fprint(w, llms(false))
+	})
+	mux.HandleFunc("/llms-full.txt", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
+		w.Header().Set("Cache-Control", "public, max-age=3600")
+		fmt.Fprint(w, llms(true))
 	})
 	mux.HandleFunc("/index.json", func(w http.ResponseWriter, r *http.Request) {
 		type item struct {
