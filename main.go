@@ -141,7 +141,7 @@ func hub(w http.ResponseWriter, r *http.Request) {
 		`<p>%d free tools that run entirely in your browser. No uploads, no sign-up, nothing leaves your device.</p>`+
 		`<div class="search glass"><input id="q" type="search" aria-label="Search tools" placeholder="Search %d tools…" autocomplete="off" autofocus></div>`+
 		`<div class="chips" id="chips"></div><p class="note" id="count" style="margin-top:16px"></p></section>`+
-		`+adSlot()+`<div id="results"></div>`+
+		adSlot()+`<div id="results"></div>`+
 		`<section class="sec"><h2>Browse by category</h2><div class="grid">`+strings.Join(catLinks, "")+`</div></section>`+
 		`<script src="/static/hub.js" defer></script>`, len(tools), len(tools))
 	writeHTML(w, page("tools.palv.org — free browser tools",
@@ -380,13 +380,38 @@ func main() {
 		w.Header().Set("Content-Type", "application/xml")
 		w.Header().Set("Cache-Control", "public, max-age=3600")
 		var b strings.Builder
-		b.WriteString(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`)
-		b.WriteString(`<url><loc>https://tools.palv.org/</loc><lastmod>` + lastmod + `</lastmod></url>`)
+		b.WriteString(`<?xml version="1.0" encoding="UTF-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`)
+		b.WriteString(`<sitemap><loc>https://tools.palv.org/sitemaps/pages.xml</loc><lastmod>` + lastmod + `</lastmod></sitemap>`)
 		for _, c := range categories {
-			b.WriteString(`<url><loc>https://tools.palv.org/category/` + catSlug[c] + `</loc><lastmod>` + lastmod + `</lastmod></url>`)
+			b.WriteString(`<sitemap><loc>https://tools.palv.org/sitemaps/` + catSlug[c] + `.xml</loc><lastmod>` + lastmod + `</lastmod></sitemap>`)
 		}
-		for _, t := range tools {
-			b.WriteString(`<url><loc>https://tools.palv.org/` + t.Slug + `</loc><lastmod>` + lastmod + `</lastmod></url>`)
+		b.WriteString(`</sitemapindex>`)
+		fmt.Fprint(w, b.String())
+	})
+	mux.HandleFunc("/sitemaps/", func(w http.ResponseWriter, r *http.Request) {
+		name := strings.TrimSuffix(strings.TrimPrefix(r.URL.Path, "/sitemaps/"), ".xml")
+		var urls []string
+		if name == "pages" {
+			urls = []string{"/", "/about", "/contact", "/privacy", "/terms", "/cookies"}
+			for _, c := range categories {
+				urls = append(urls, "/category/"+catSlug[c])
+			}
+		} else if cat, ok := slugCat[name]; ok {
+			for _, t := range tools {
+				if t.Category == cat {
+					urls = append(urls, "/"+t.Slug)
+				}
+			}
+		} else {
+			http.NotFound(w, r)
+			return
+		}
+		w.Header().Set("Content-Type", "application/xml")
+		w.Header().Set("Cache-Control", "public, max-age=3600")
+		var b strings.Builder
+		b.WriteString(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`)
+		for _, u := range urls {
+			b.WriteString(`<url><loc>https://tools.palv.org` + u + `</loc><lastmod>` + lastmod + `</lastmod></url>`)
 		}
 		b.WriteString(`</urlset>`)
 		fmt.Fprint(w, b.String())
