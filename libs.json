@@ -1,0 +1,21 @@
+{
+  "pagefind": {
+    "version": "1.6.0",
+    "repo": "Pagefind/pagefind",
+    "license": "MIT",
+    "where": "static/pagefind (index) + build CLI"
+  },
+  "quicklink": {
+    "version": "3.0.2",
+    "repo": "GoogleChromeLabs/quicklink",
+    "license": "Apache-2.0",
+    "where": "static/vendor/quicklink.umd.js"
+  },
+  "bootstrap-design": {
+    "version": "2.3.2",
+    "repo": "twbs/bootstrap",
+    "license": "Apache-2.0",
+    "where": "visual language recreated in static/style.css, no framework files; intentionally the 2.x classic look, not tracking 5.x",
+    "frozen": true
+  }
+}
