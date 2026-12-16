@@ -775,6 +775,131 @@ def("glitchText", [["intensity", "Marks per character", "number", 8]],
 ? (c === c.toUpperCase()? c.toLowerCase(): c.toUpperCase()): c).join(""), o.intensity, rng));
 def("unzalgo", [], t => t.replace(/[\u0300-\u036f\u0483-\u0489\u1ab0-\u1aff\u1dc0-\u1dff\u20d0-\u20ff\ufe20-\ufe2f]/g, ""));
 
+/* ----- list set operations / ANSI / ciphers ----- */
+function parseList(text, opts) {
+  const o = opts || {};
+  const seen = new Map();
+  for (const raw of L(text == null ? "" : text)) {
+    const line = o.trim === false ? raw : raw.trim();
+    if (line === "") continue;
+    const key = o.caseInsensitive ? line.toLowerCase() : line;
+    if (!seen.has(key)) seen.set(key, line);
+  }
+  return seen;
+}
+function listOp(aText, bText, op, opts) {
+  const o = opts || {};
+  const A = parseList(aText, o), B = parseList(bText, o);
+  const out = [];
+  if (op === "intersection") {
+    for (const [k, v] of A) if (B.has(k)) out.push(v);
+  } else if (op === "union") {
+    for (const v of A.values()) out.push(v);
+    for (const [k, v] of B) if (!A.has(k)) out.push(v);
+  } else if (op === "difference") {
+    const first = o.direction === "bMinusA" ? B : A;
+    const second = o.direction === "bMinusA" ? A : B;
+    for (const [k, v] of first) if (!second.has(k)) out.push(v);
+  } else throw new Error("Unknown list operation: " + op);
+  return out;
+}
+const LIST_OPTS = [["other", "Second list (one item per line)", "textarea", ""],
+  ["caseInsensitive", "Ignore case", "checkbox", false],
+  ["trim", "Trim spaces around items", "checkbox", true]];
+def("listIntersection", LIST_OPTS, (t, o) => J(listOp(t, o.other, "intersection", o)));
+def("listUnion", LIST_OPTS, (t, o) => J(listOp(t, o.other, "union", o)));
+def("listDifference", [...LIST_OPTS,
+  ["direction", "Keep items in", "select", "aMinusB",
+    [["aMinusB", "First list only"], ["bMinusA", "Second list only"]]]],
+  (t, o) => J(listOp(t, o.other, "difference", o)));
+
+function removeAnsiCodes(text) {
+  let s = String(text);
+  /* Logs often arrive with the escape written out literally. */
+  s = s.replace(/\\(?:x1b|u001b|033|e)\[/gi, "\u001b[")
+       .replace(/\\(?:x1b|u001b|033|e)\]/gi, "\u001b]");
+  return s
+    .replace(/\u001b\][^\u0007\u001b]*(?:\u0007|\u001b\\)/g, "")   /* OSC: titles, hyperlinks */
+    .replace(/\u001b[PX^_][\s\S]*?\u001b\\/g, "")                  /* DCS / SOS / PM / APC */
+    .replace(/\u001b\[[0-?]*[ -/]*[@-~]/g, "")                     /* CSI: colours, cursor */
+    .replace(/\u001b[@-Z\\-_]/g, "")                               /* two-character sequences */
+    .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, "");
+}
+def("removeAnsiCodes", [], t => removeAnsiCodes(t));
+
+function caesarShift(text, shift) {
+  const s = ((Math.round(num(shift, 0)) % 26) + 26) % 26;
+  return chars(text).map(c => {
+    const i = az.indexOf(c); if (i > -1) return az[(i + s) % 26];
+    const j = AZ.indexOf(c); if (j > -1) return AZ[(j + s) % 26];
+    return c;
+  }).join("");
+}
+function caesarCipher(text, shift, mode) {
+  if (mode === "all") {
+    const lines = [];
+    for (let n = 1; n < 26; n++) lines.push("Shift " + n + ": " + caesarShift(text, -n));
+    return J(lines);
+  }
+  return caesarShift(text, mode === "decode" ? -num(shift, 0) : num(shift, 0));
+}
+def("caesarCipher", [["mode", "Mode", "select", "encode",
+    [["encode", "Encode"], ["decode", "Decode"], ["all", "Try all shifts (decode)"]]],
+  ["shift", "Shift (1-25)", "number", 3]],
+  (t, o) => caesarCipher(t, o.shift, o.mode));
+
+function vigenereCipher(text, key, mode) {
+  const k = chars(String(key || "").toLowerCase()).filter(c => az.includes(c));
+  if (!k.length) throw new Error("Enter a key with at least one letter A-Z.");
+  const dir = mode === "decode" ? -1 : 1;
+  let ki = 0;
+  return chars(text).map(c => {
+    const lower = az.indexOf(c), upper = AZ.indexOf(c);
+    if (lower < 0 && upper < 0) return c;
+    const shift = az.indexOf(k[ki++ % k.length]) * dir;
+    return lower > -1 ? az[((lower + shift) % 26 + 26) % 26]
+                      : AZ[((upper + shift) % 26 + 26) % 26];
+  }).join("");
+}
+def("vigenereCipher", [["mode", "Mode", "select", "encode",
+    [["encode", "Encode"], ["decode", "Decode"]]],
+  ["key", "Key (letters only)", "text", "lemon"]],
+  (t, o) => vigenereCipher(t, o.key, o.mode));
+
+function xorBytes(bytes, keyBytes) {
+  return bytes.map((b, i) => b ^ keyBytes[i % keyBytes.length]);
+}
+function xorCipher(text, key, mode, format) {
+  const keyBytes = utf8Bytes(String(key || ""));
+  if (!keyBytes.length) throw new Error("Enter a key first.");
+  if (mode === "decode") {
+    let bytes;
+    if (format === "base64") {
+      const clean = String(text).replace(/\s+/g, "");
+      if (!clean) return "";
+      bytes = [...atob(clean)].map(c => c.charCodeAt(0));
+    } else {
+      const clean = String(text).replace(/0x/gi, "").replace(/[^0-9a-fA-F]/g, "");
+      if (clean.length % 2) throw new Error("Hex input must have an even number of digits.");
+      bytes = [];
+      for (let i = 0; i < clean.length; i += 2) bytes.push(parseInt(clean.slice(i, i + 2), 16));
+    }
+    return fromUtf8(xorBytes(bytes, keyBytes));
+  }
+  const out = xorBytes(utf8Bytes(text), keyBytes);
+  if (format === "base64") {
+    let s = "";
+    for (let i = 0; i < out.length; i += 8192) s += String.fromCharCode(...out.slice(i, i + 8192));
+    return btoa(s);
+  }
+  return out.map(b => b.toString(16).padStart(2, "0")).join("");
+}
+def("xorCipher", [["mode", "Mode", "select", "encode",
+    [["encode", "Encode"], ["decode", "Decode"]]],
+  ["key", "Key", "text", "key"],
+  ["format", "Encoded form", "select", "hex", [["hex", "Hex"], ["base64", "Base64"]]]],
+  (t, o) => xorCipher(t, o.key, o.mode, o.format));
+
 /* ----- highlight / find ----- */
 def("highlightWords", [["words", "Words to highlight (comma separated)", "text", ""],
 ["open", "Marker before", "text", "\u3010"], ["close", "Marker after", "text", "\u3011"]],
@@ -1069,26 +1194,27 @@ if (A.length * B.length > 4000000) { /* set-based fallback for huge inputs */
 const setB = new Map(), setA = new Map();
 B.forEach(x => setB.set(x, (setB.get(x) || 0) + 1));
 A.forEach(x => setA.set(x, (setA.get(x) || 0) + 1));
-const out = []; let added = 0, removed = 0, common = 0;
-for (const x of A) { if ((setB.get(x) || 0) > 0) { setB.set(x, setB.get(x) - 1); common++; out.push(" " + x);}
-else { removed++; out.push("- " + x);}}
-for (const x of B) { if ((setA.get(x) || 0) > 0) setA.set(x, setA.get(x) - 1);
-else { added++; out.push("+ " + x);}}
-return { output: J(out), added, removed, common};
+const out = [], rows = []; let added = 0, removed = 0, common = 0;
+A.forEach((x, ai) => { if ((setB.get(x) || 0) > 0) { setB.set(x, setB.get(x) - 1); common++;
+out.push(" " + x); rows.push({ type: " ", text: x, aLine: ai + 1, bLine: null }); }
+else { removed++; out.push("- " + x); rows.push({ type: "-", text: x, aLine: ai + 1, bLine: null }); }});
+B.forEach((x, bi) => { if ((setA.get(x) || 0) > 0) setA.set(x, setA.get(x) - 1);
+else { added++; out.push("+ " + x); rows.push({ type: "+", text: x, aLine: null, bLine: bi + 1 }); }});
+return { output: J(out), added, removed, common, rows };
 }
 const m = A.length, n = B.length;
 const dp = Array.from({ length: m + 1}, () => new Uint32Array(n + 1));
 for (let i = m - 1; i >= 0; i--) for (let j = n - 1; j >= 0; j--)
 dp[i][j] = A[i] === B[j]? dp[i + 1][j + 1] + 1: Math.max(dp[i + 1][j], dp[i][j + 1]);
-const out = []; let i = 0, j = 0, added = 0, removed = 0, common = 0;
+const out = [], rows = []; let i = 0, j = 0, added = 0, removed = 0, common = 0;
 while (i < m && j < n) {
-if (A[i] === B[j]) { out.push(" " + A[i]); common++; i++; j++;}
-else if (dp[i + 1][j] >= dp[i][j + 1]) { out.push("- " + A[i]); removed++; i++;}
-else { out.push("+ " + B[j]); added++; j++;}
+if (A[i] === B[j]) { out.push(" " + A[i]); rows.push({ type: " ", text: A[i], aLine: i + 1, bLine: j + 1 }); common++; i++; j++;}
+else if (dp[i + 1][j] >= dp[i][j + 1]) { out.push("- " + A[i]); rows.push({ type: "-", text: A[i], aLine: i + 1, bLine: null }); removed++; i++;}
+else { out.push("+ " + B[j]); rows.push({ type: "+", text: B[j], aLine: null, bLine: j + 1 }); added++; j++;}
 }
-while (i < m) { out.push("- " + A[i]); removed++; i++;}
-while (j < n) { out.push("+ " + B[j]); added++; j++;}
-return { output: J(out), added, removed, common};
+while (i < m) { out.push("- " + A[i]); rows.push({ type: "-", text: A[i], aLine: i + 1, bLine: null }); removed++; i++;}
+while (j < n) { out.push("+ " + B[j]); rows.push({ type: "+", text: B[j], aLine: null, bLine: j + 1 }); added++; j++;}
+return { output: J(out), added, removed, common, rows };
 }
 function csvDiff(a, b) {
 const rowsA = L(a).filter(x => x.trim()), rowsB = L(b).filter(x => x.trim());
@@ -1100,18 +1226,33 @@ for (const [r, n] of cb) { const d = n - (ca.get(r) || 0);
 if (d > 0) for (let k = 0; k < d; k++) onlyB.push(r);}
 const output = ["Rows only in A (" + onlyA.length + "):",...onlyA, "",
 "Rows only in B (" + onlyB.length + "):",...onlyB].join("\n");
-return { output, added: onlyB.length, removed: onlyA.length, common};
+const rows = [...onlyA.map(text => ({ type: "-", text, aLine: null, bLine: null })),
+...onlyB.map(text => ({ type: "+", text, aLine: null, bLine: null }))];
+return { output, added: onlyB.length, removed: onlyA.length, common, rows };
 }
 function regexRun(pattern, flags, text, mode) {
 const re = makeRe(pattern, flags);
-const matches = [...String(text).matchAll(re)];
-const list = matches.map(m => m[0]);
+const src = String(text);
+const found = [...src.matchAll(re)];
+const list = found.map(m => m[0]);
+const details = found.map(m => ({ match: m[0], index: m.index,
+groups: m.slice(1).map(g => g === undefined ? null : g),
+named: m.groups ? Object.assign({}, m.groups) : {} }));
 let output;
 if (mode === "extract") output = J(list);
-else if (mode === "highlight") output = String(text).replace(re, m => "\u3010" + m + "\u3011");
-else output = (matches.length? "Match found: yes": "Match found: no") +
-"\nMatches: " + matches.length + (list.length? "\n" + J(list): "");
-return { count: matches.length, matches: list, output};
+else if (mode === "highlight") output = src.replace(re, m => "\u3010" + m + "\u3011");
+else {
+output = (found.length ? "Match found: yes" : "Match found: no") +
+"\nMatches: " + found.length;
+details.forEach((d, i) => {
+output += "\n" + (i + 1) + ". " + JSON.stringify(d.match) + " at index " + d.index;
+d.groups.forEach((g, gi) => { output += "\n   $" + (gi + 1) + ": " +
+(g === null ? "(no match)" : JSON.stringify(g)); });
+for (const name of Object.keys(d.named))
+output += "\n   <" + name + ">: " + JSON.stringify(d.named[name]);
+});
+}
+return { count: found.length, matches: list, details, output };
 }
 const readerWords = t => String(t).split(/\s+/).filter(Boolean);
 const calcWpm = (words, seconds) => seconds > 0? Math.round(words / (seconds / 60)): 0;
@@ -1164,6 +1305,90 @@ function buildControls(TB, opts, preset) {
   } };
 }
 function clearEl(el) { while (el && el.firstChild) el.removeChild(el.firstChild); }
+
+const DIFF_BG = { "+": "rgba(46,160,67,.16)", "-": "rgba(248,81,73,.16)", " ": "transparent" };
+const DIFF_BG_STRONG = { "+": "rgba(46,160,67,.45)", "-": "rgba(248,81,73,.45)" };
+function diffSegments(text, other) {
+  const a = chars(text), b = chars(other);
+  let pre = 0;
+  while (pre < a.length && pre < b.length && a[pre] === b[pre]) pre++;
+  let suf = 0;
+  while (suf < a.length - pre && suf < b.length - pre &&
+         a[a.length - 1 - suf] === b[b.length - 1 - suf]) suf++;
+  return [a.slice(0, pre).join(""), a.slice(pre, a.length - suf).join(""),
+          suf ? a.slice(a.length - suf).join("") : ""];
+}
+function renderDiff(TB, wrap, rows) {
+  clearEl(wrap);
+  const box = TB.el("div", { class: "tb-diff",
+    style: "font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em;" +
+      "border:1px solid rgba(128,128,128,.4);border-radius:8px;overflow:auto;" +
+      "max-height:60vh;margin:8px 0" }, []);
+  const shown = rows.slice(0, 2000);
+  shown.forEach((row, i) => {
+    const pair = row.type === "-" && shown[i + 1] && shown[i + 1].type === "+" ? shown[i + 1].text
+      : row.type === "+" && shown[i - 1] && shown[i - 1].type === "-" ? shown[i - 1].text : null;
+    const nums = (row.aLine == null ? "" : row.aLine) + " " + (row.bLine == null ? "" : row.bLine);
+    const kids = [TB.el("span", { text: row.type + " ",
+      style: "opacity:.75;user-select:none" }, []),
+      TB.el("span", { text: nums.padStart(7) + "  ",
+        style: "opacity:.55;user-select:none;font-size:.85em" }, [])];
+    if (pair !== null && row.text !== pair) {
+      const [pre, mid, suf] = diffSegments(row.text, pair);
+      if (pre) kids.push(TB.el("span", { text: pre }, []));
+      if (mid) kids.push(TB.el("span", { text: mid,
+        style: "background:" + DIFF_BG_STRONG[row.type] + ";border-radius:3px" }, []));
+      if (suf) kids.push(TB.el("span", { text: suf }, []));
+      if (!pre && !mid && !suf) kids.push(TB.el("span", { text: " " }, []));
+    } else {
+      kids.push(TB.el("span", { text: row.text || " " }, []));
+    }
+    box.appendChild(TB.el("div", {
+      style: "background:" + DIFF_BG[row.type] + ";padding:1px 8px;white-space:pre-wrap;" +
+        "word-break:break-word" }, kids));
+  });
+  if (!rows.length) box.appendChild(TB.el("div",
+    { text: "No lines to compare.", style: "padding:8px;opacity:.7" }, []));
+  wrap.appendChild(box);
+  if (rows.length > shown.length)
+    wrap.appendChild(TB.note("Showing the first " + shown.length + " of " +
+      rows.length + " diff lines; the full text result is below."));
+}
+const GROUP_COLORS = ["rgba(255,193,7,.55)", "rgba(33,150,243,.4)", "rgba(156,39,176,.35)",
+  "rgba(0,150,136,.4)", "rgba(255,87,34,.4)", "rgba(63,81,181,.4)"];
+function renderRegex(TB, wrap, text, details) {
+  clearEl(wrap);
+  const box = TB.el("div", { class: "tb-regex-preview",
+    style: "white-space:pre-wrap;word-break:break-word;border:1px solid rgba(128,128,128,.4);" +
+      "border-radius:8px;padding:10px;margin:8px 0;line-height:1.6" }, []);
+  let pos = 0;
+  details.slice(0, 500).forEach((d, i) => {
+    if (d.index > pos) box.appendChild(TB.el("span", { text: text.slice(pos, d.index) }, []));
+    box.appendChild(TB.el("mark", { text: d.match || "∅",
+      title: "Match " + (i + 1) + " at index " + d.index,
+      style: "background:" + GROUP_COLORS[i % 2 ? 1 : 0] + ";color:inherit;" +
+        "border-radius:3px;padding:0 1px" }, []));
+    pos = d.index + d.match.length;
+  });
+  if (pos < text.length) box.appendChild(TB.el("span", { text: text.slice(pos) }, []));
+  if (!text) box.appendChild(TB.el("span", { text: "Type some text to test against.",
+    style: "opacity:.7" }, []));
+  wrap.appendChild(box);
+  details.slice(0, 100).forEach((d, i) => {
+    if (!d.groups.length && !Object.keys(d.named).length) return;
+    const kids = [TB.el("span", { text: "#" + (i + 1) + " " }, [])];
+    d.groups.forEach((g, gi) => kids.push(TB.el("span", {
+      text: "$" + (gi + 1) + ": " + (g === null ? "(no match)" : g),
+      style: "background:" + GROUP_COLORS[(gi + 2) % GROUP_COLORS.length] +
+        ";border-radius:4px;padding:1px 6px;margin-right:6px" }, [])));
+    for (const name of Object.keys(d.named)) kids.push(TB.el("span", {
+      text: "<" + name + ">: " + d.named[name],
+      style: "background:" + GROUP_COLORS[3] + ";border-radius:4px;padding:1px 6px;margin-right:6px" }, []));
+    wrap.appendChild(TB.el("div", { style: "margin:4px 0;word-break:break-word" }, kids));
+  });
+  if (details.length > 500)
+    wrap.appendChild(TB.note("Highlighting the first 500 of " + details.length + " matches."));
+}
 
 function mount(root, tool) {
   const TB = window.TB;
@@ -1220,6 +1445,7 @@ function mount(root, tool) {
     setControlValue(ta, "text", cfg.exampleA || "apple\nbanana\ncherry");
     setControlValue(tb, "text", cfg.exampleB || "apple\nblueberry\ncherry\ndate");
     const statsWrap = add(TB.el("div", {}, []));
+    const preview = add(TB.el("div", {}, []));
     const out = TB.output(); add(out.root);
     const update = () => {
       const r = cfg.mode === "csv"
@@ -1227,6 +1453,7 @@ function mount(root, tool) {
         : diffLines(controlValue(ta, "text"), controlValue(tb, "text"));
       clearEl(statsWrap);
       statsWrap.appendChild(TB.stats([["Added", r.added], ["Removed", r.removed], ["Common", r.common]]));
+      renderDiff(TB, preview, r.rows || []);
       out.set(r.output);
     };
     TB.onInput([ta, tb], update);
@@ -1244,15 +1471,18 @@ function mount(root, tool) {
     setControlValue(flags, "text", cfg.flags || "gi");
     setControlValue(ta, "text", example);
     const statsWrap = add(TB.el("div", {}, []));
+    const preview = add(TB.el("div", {}, []));
     const out = TB.output(); add(out.root);
     const update = () => {
       try {
+        const text = controlValue(ta, "text");
         const r = regexRun(controlValue(pat, "text"), controlValue(flags, "text"),
-          controlValue(ta, "text"), cfg.mode || "test");
+          text, cfg.mode || "test");
         clearEl(statsWrap);
         statsWrap.appendChild(TB.stats([["Matches", r.count]]));
+        renderRegex(TB, preview, text, r.details || []);
         out.set(r.output);
-      } catch (e) { out.set("Error: " + e.message); }
+      } catch (e) { clearEl(preview); out.set("Error: " + e.message); }
     };
     TB.onInput([pat, flags, ta], update);
     return;
@@ -1347,7 +1577,8 @@ function mount(root, tool) {
 }
 
 const api = { TRANSFORMS, runTransform, ANALYZERS, runAnalyzer, GENERATORS, runGenerator,
-  STYLES, applyStyle, diffLines, csvDiff, regexRun, readerWords, calcWpm, mount };
+  STYLES, applyStyle, diffLines, csvDiff, regexRun, readerWords, calcWpm, mount,
+  listOp, removeAnsiCodes, caesarCipher, vigenereCipher, xorCipher };
 if (typeof window !== "undefined") {
   window.ToolFamilies = window.ToolFamilies || {};
   window.ToolFamilies.text = { mount };

@@ -237,6 +237,115 @@ t("fmtTime", () => {
   assert.strictEqual(P.fmtTime(3661), "01:01:01");
 });
 
+
+/* everyday calculators */
+t("percentage calculator", () => {
+  const r = P.percentageCalc(15, 80);
+  assert.strictEqual(r.percentOf, 12);
+  assert.strictEqual(r.asPercent, 18.75);
+  assert.ok(Math.abs(P.percentageCalc(80, 100).change - 25) < 1e-9);
+  assert.ok(Math.abs(P.percentageCalc(50, 10).increased - 55) < 1e-9);
+  assert.ok(Math.abs(P.percentageCalc(50, 10).decreased - 45) < 1e-9);
+  assert.strictEqual(P.percentageCalc(5, 0).asPercent, null);
+});
+t("date difference", () => {
+  const r = P.dateDiffCalc("2024-02-28", "2025-03-01");
+  assert.strictEqual(r.days, 367); // 2024 is a leap year
+  assert.deepStrictEqual([r.years, r.months, r.calDays], [1, 0, 1]);
+  assert.strictEqual(P.dateDiffCalc("2025-03-01", "2024-02-28").days, -367);
+  const week = P.dateDiffCalc("2026-12-14", "2026-12-21"); // Mon to Mon
+  assert.strictEqual(week.days, 7);
+  assert.strictEqual(week.weekdays, 5);
+  assert.throws(() => P.dateDiffCalc("2026-02-30", "2026-03-01"));
+});
+t("random numbers: range, uniqueness, validation", () => {
+  const rng = P.mulberry32(11);
+  const draw = (min, max) => min + Math.floor(rng() * (max - min + 1));
+  const unique = P.randomNumbers(1, 10, 10, true, draw);
+  assert.deepStrictEqual(unique.slice().sort((a, b) => a - b),
+    [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+  P.randomNumbers(5, 6, 200, false, draw).forEach(n => assert.ok(n === 5 || n === 6));
+  assert.throws(() => P.randomNumbers(1, 3, 4, true, draw));
+  assert.throws(() => P.randomNumbers(10, 1, 1, false, draw));
+  // crypto path: in range and unique without an injected rng
+  const cryptoDraw = P.randomNumbers(1, 1000000, 50, true);
+  assert.strictEqual(new Set(cryptoDraw).size, 50);
+  cryptoDraw.forEach(n => assert.ok(n >= 1 && n <= 1000000));
+});
+t("statistics calculator", () => {
+  const r = P.statisticsCalc([4, 8, 15, 16, 23, 42]);
+  assert.strictEqual(r.count, 6);
+  assert.strictEqual(r.sum, 108);
+  assert.strictEqual(r.mean, 18);
+  assert.strictEqual(r.median, 15.5);
+  assert.deepStrictEqual(r.modes, []);
+  assert.strictEqual(r.range, 38);
+  assert.strictEqual(r.q1, 9.75);
+  assert.strictEqual(r.q3, 21.25);
+  assert.ok(Math.abs(r.varianceSample - 182) < 1e-9);
+  const m = P.statisticsCalc([2, 2, 3, 3, 4]);
+  assert.deepStrictEqual(m.modes, [2, 3]);
+  assert.strictEqual(P.statisticsCalc([7]).sdSample, null);
+  assert.throws(() => P.statisticsCalc([]));
+});
+t("number to words", () => {
+  assert.strictEqual(P.numberToWords(0), "zero");
+  assert.strictEqual(P.numberToWords(1234), "one thousand two hundred thirty-four");
+  assert.strictEqual(P.numberToWords("1000000"), "one million");
+  assert.strictEqual(P.numberToWords(-12.5), "minus twelve point five");
+  assert.strictEqual(P.numberToWords(21, true), "twenty-first");
+  assert.strictEqual(P.numberToWords(100, true), "one hundredth");
+  assert.throws(() => P.numberToWords("abc"));
+  assert.throws(() => P.numberToWords(1e15));
+});
+t("temperature converter", () => {
+  assert.strictEqual(P.convertTemperature(100, "c", "f"), 212);
+  assert.strictEqual(P.convertTemperature(32, "f", "c"), 0);
+  assert.strictEqual(P.convertTemperature(0, "c", "k"), 273.15);
+  assert.ok(Math.abs(P.convertTemperature(-40, "c", "f") + 40) < 1e-9);
+  assert.ok(Math.abs(P.convertTemperature(491.67, "r", "c")) < 1e-9);
+});
+t("unit converter", () => {
+  assert.ok(Math.abs(P.convertUnit(10, "length", "km", "mi") - 6.213711922) < 1e-9);
+  assert.ok(Math.abs(P.convertUnit(1, "mass", "lb", "kg") - 0.45359237) < 1e-12);
+  assert.ok(Math.abs(P.convertUnit(1, "volume", "gal", "l") - 3.785411784) < 1e-12);
+  assert.ok(Math.abs(P.convertUnit(100, "speed", "kmh", "mph") - 62.13711922) < 1e-8);
+  assert.ok(Math.abs(P.convertUnit(1, "area", "acre", "m2") - 4046.8564224) < 1e-9);
+  assert.throws(() => P.convertUnit(1, "length", "km", "kg"));
+});
+t("age calculator", () => {
+  const r = P.ageCalc("2000-01-15", "2026-12-16");
+  assert.deepStrictEqual([r.years, r.months, r.days], [26, 11, 1]);
+  assert.strictEqual(r.nextBirthday, "2027-01-15");
+  assert.strictEqual(r.daysToBirthday, 30);
+  assert.strictEqual(r.turning, 27);
+  assert.strictEqual(P.ageCalc("2026-12-16", "2026-12-16").totalDays, 0);
+  assert.throws(() => P.ageCalc("2027-01-01", "2026-01-01"));
+});
+t("bmi, tip and loan calculators", () => {
+  const bmi = P.bmiCalc(70, 1.75);
+  assert.ok(Math.abs(bmi.bmi - 22.857142857) < 1e-9);
+  assert.strictEqual(bmi.category, "Healthy weight");
+  assert.strictEqual(P.bmiCalc(50, 1.75).category, "Underweight");
+  assert.throws(() => P.bmiCalc(70, 0));
+  const tip = P.tipCalc(60, 18, 3);
+  assert.ok(Math.abs(tip.tip - 10.8) < 1e-9);
+  assert.ok(Math.abs(tip.totalPerPerson - 23.6) < 1e-9);
+  const loan = P.loanCalc(20000, 6.5, 60);
+  assert.ok(Math.abs(loan.payment - 391.32) < 0.01, loan.payment);
+  assert.ok(Math.abs(loan.interest - 3479.38) < 0.01);
+  assert.strictEqual(P.loanCalc(1200, 0, 12).payment, 100);
+  assert.throws(() => P.loanCalc(0, 5, 12));
+});
+t("stopwatch format and engine registered", () => {
+  assert.strictEqual(P.fmtStopwatch(65.432), "01:05.43");
+  assert.strictEqual(P.fmtStopwatch(3661.5), "1:01:01.50");
+  assert.strictEqual(typeof P.ENGINES.timer, "function");
+  ["percentage", "dateDiff", "randomNumber", "statistics", "numberWords",
+   "temperature", "unitConverter", "ageCalc", "bmi", "tip", "loan"]
+    .forEach(e => assert.strictEqual(typeof P.ENGINES[e], "function", e));
+});
+
 /* mapping integrity */
 t("mapping only references implemented engines and input slugs", () => {
   const mapping = JSON.parse(fs.readFileSync(

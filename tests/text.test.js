@@ -314,6 +314,55 @@ assert.throws(() => m.regexRun("(", "g", "x", "test")); passed++;
 eq(m.readerWords(" one two\nthree "), ["one", "two", "three"], "readerWords");
 eq(m.calcWpm(300, 60), 300, "calcWpm");
 
+
+/* ---- list set operations / ANSI / ciphers ---- */
+eq(T("listIntersection", "apple\nbanana\ncherry", { other: "banana\ndate\napple" }),
+  "apple\nbanana", "listIntersection order follows first list");
+eq(T("listIntersection", "Apple\nbanana", { other: "apple\nBANANA", caseInsensitive: true }),
+  "Apple\nbanana", "listIntersection ignore case keeps first spelling");
+eq(T("listUnion", "a\nb\nb", { other: "b\nc\na" }), "a\nb\nc", "listUnion dedupes");
+eq(T("listUnion", " a \n\nb", { other: "c" }), "a\nb\nc", "listUnion trims and drops blanks");
+eq(T("listDifference", "a\nb\nc", { other: "b" }), "a\nc", "listDifference A minus B");
+eq(T("listDifference", "a\nb\nc", { other: "b\nd", direction: "bMinusA" }), "d",
+  "listDifference B minus A");
+eq(m.listOp("", "x", "intersection"), [], "listOp empty intersection");
+eq(m.removeAnsiCodes("\u001b[31mred\u001b[0m plain"), "red plain", "ANSI colours stripped");
+eq(m.removeAnsiCodes("\u001b]8;;https://example.com\u0007link\u001b]8;;\u0007"),
+  "link", "ANSI hyperlink OSC stripped");
+eq(m.removeAnsiCodes("\\x1b[1mbold\\x1b[0m"), "bold", "literal \\x1b sequences stripped");
+eq(m.removeAnsiCodes("no codes here"), "no codes here", "ANSI strip leaves plain text");
+eq(m.caesarCipher("Hello, World!", 3, "encode"), "Khoor, Zruog!", "caesar encode");
+eq(m.caesarCipher("Khoor, Zruog!", 3, "decode"), "Hello, World!", "caesar decode");
+eq(m.caesarCipher("abc", 29, "encode"), "def", "caesar shift wraps past 26");
+ok(m.caesarCipher("Khoor", 0, "all").includes("Shift 3: Hello"), "caesar try-all finds shift 3");
+eq(m.caesarCipher("Khoor", 0, "all").split("\n").length, 25, "caesar try-all lists 25 shifts");
+eq(m.vigenereCipher("attackatdawn", "lemon", "encode"), "lxfopvefrnhr", "vigenere classic vector");
+eq(m.vigenereCipher("lxfopvefrnhr", "lemon", "decode"), "attackatdawn", "vigenere decode");
+eq(m.vigenereCipher("Attack at dawn!", "lemon", "encode"), "Lxfopv ef rnhr!",
+  "vigenere keeps case, key skips non-letters");
+assert.throws(() => m.vigenereCipher("abc", "123", "encode")); passed++;
+eq(m.xorCipher("hello", "key", "encode", "hex"), "030015070a", "xor hex encode");
+eq(m.xorCipher("030015070a", "key", "decode", "hex"), "hello", "xor hex decode");
+eq(m.xorCipher(m.xorCipher("héllo ✓", "s3cret", "encode", "base64"),
+  "s3cret", "decode", "base64"), "héllo ✓", "xor base64 round-trip with UTF-8");
+assert.throws(() => m.xorCipher("abc", "", "encode", "hex")); passed++;
+assert.throws(() => m.xorCipher("abc", "k", "decode", "hex")); passed++;
+
+/* ---- regex groups / diff rows ---- */
+const rx = m.regexRun("(\\w+)@(\\w+\\.\\w+)", "g", "mail ana@example.com or bob@test.org", "test");
+eq(rx.count, 2, "regex groups count");
+eq(rx.details[0].groups, ["ana", "example.com"], "regex capture groups");
+eq(rx.details[1].index, 24, "regex match index");
+ok(rx.output.includes("$1: \"ana\""), "regex output lists groups");
+eq(m.regexRun("(?<user>\\w+)@(?<host>\\w+)", "g", "ana@example", "test").details[0].named,
+  { user: "ana", host: "example" }, "regex named groups");
+eq(m.regexRun("(a)|(b)", "g", "b", "test").details[0].groups, [null, "b"],
+  "regex unmatched group is null");
+const dr = m.diffLines("a\nb\nc", "a\nx\nc");
+eq(dr.rows.map(r => r.type), [" ", "-", "+", " "], "diff rows types");
+eq([dr.rows[1].aLine, dr.rows[2].bLine], [2, 2], "diff rows line numbers");
+eq(m.diffLines("", "").rows, [], "diff empty rows");
+
 /* ---- mapping integrity: every mapped slug is real and runs ---- */
 const input = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "mappings", "input-text.json"), "utf8"));
 const mapping = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "mappings", "text.json"), "utf8"));

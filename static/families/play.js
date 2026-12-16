@@ -167,6 +167,217 @@ function scrambleCube(rng){var moves=["U","D","L","R","F","B"],suf=["","'","2"],
   for(var i=0;i<20;i++){var m;do{m=pickOne(moves,rng);}while(m===last);last=m;out.push(m+pickOne(suf,rng));}
   return out.join(" ");}
 
+/* ---------- everyday calculators (pure) ---------- */
+function pr2(x){return Math.round(x*100)/100;}
+function cryptoRandomInt(min,max){
+  var range=max-min+1;
+  if(range<=0)throw new Error("Empty range");
+  var limit=Math.floor(4294967296/range)*range,buf=new Uint32Array(1),x;
+  do{
+    if(typeof crypto!=="undefined"&&crypto.getRandomValues)crypto.getRandomValues(buf);
+    else buf[0]=Math.floor(Math.random()*4294967296);
+    x=buf[0];
+  }while(x>=limit);
+  return min+(x%range);
+}
+function randomNumbers(min,max,count,unique,randInt){
+  min=Math.ceil(min);max=Math.floor(max);count=Math.floor(count);
+  if(!isFinite(min)||!isFinite(max)||max<min)throw new Error("Check the range: max must be at least min.");
+  if(count<1||count>10000)throw new Error("Count must be between 1 and 10000.");
+  if(unique&&count>max-min+1)throw new Error("Cannot pick "+count+" different numbers from a range of "+(max-min+1)+".");
+  var draw=randInt||cryptoRandomInt,out=[],seen={};
+  while(out.length<count){
+    var n=draw(min,max);
+    if(unique){if(seen[n])continue;seen[n]=true;}
+    out.push(n);
+  }
+  return out;
+}
+function percentageCalc(a,b){
+  return{
+    percentOf:a/100*b,
+    asPercent:b===0?null:a/b*100,
+    change:a===0?null:(b-a)/Math.abs(a)*100,
+    increased:a*(1+b/100),
+    decreased:a*(1-b/100)
+  };
+}
+function parseISODate(s){
+  var m=String(s||"").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if(!m)return null;
+  var d=new Date(Date.UTC(+m[1],+m[2]-1,+m[3]));
+  return d.getUTCFullYear()===+m[1]&&d.getUTCMonth()===+m[2]-1&&d.getUTCDate()===+m[3]?d:null;
+}
+function calendarBreakdown(from,to){ /* from <= to, both UTC dates */
+  var y=to.getUTCFullYear()-from.getUTCFullYear();
+  var mo=to.getUTCMonth()-from.getUTCMonth();
+  var d=to.getUTCDate()-from.getUTCDate();
+  if(d<0){mo--;d+=new Date(Date.UTC(to.getUTCFullYear(),to.getUTCMonth(),0)).getUTCDate();}
+  if(mo<0){y--;mo+=12;}
+  return{years:y,months:mo,days:d};
+}
+function dateDiffCalc(startStr,endStr){
+  var a=parseISODate(startStr),b=parseISODate(endStr);
+  if(!a||!b)throw new Error("Pick two valid dates.");
+  var sign=b>=a?1:-1,from=sign>0?a:b,to=sign>0?b:a;
+  var days=Math.round((to-from)/864e5);
+  var weekdays=0,fullWeeks=Math.floor(days/7);
+  weekdays=fullWeeks*5;
+  for(var i=fullWeeks*7+1;i<=days;i++){
+    var dow=new Date(from.getTime()+i*864e5).getUTCDay();
+    if(dow>0&&dow<6)weekdays++;
+  }
+  var cal=calendarBreakdown(from,to);
+  return{days:sign*days,absDays:days,weeks:Math.floor(days/7),weekRemainder:days%7,
+    years:cal.years,months:cal.months,calDays:cal.days,weekdays:weekdays,
+    weekendDays:days-weekdays};
+}
+function ageCalc(birthStr,asOfStr){
+  var birth=parseISODate(birthStr),asOf=parseISODate(asOfStr);
+  if(!birth||!asOf)throw new Error("Pick valid dates.");
+  if(asOf<birth)throw new Error("The 'as of' date is before the birth date.");
+  var cal=calendarBreakdown(birth,asOf);
+  var next=new Date(Date.UTC(asOf.getUTCFullYear(),birth.getUTCMonth(),birth.getUTCDate()));
+  if(next<asOf)next=new Date(Date.UTC(asOf.getUTCFullYear()+1,birth.getUTCMonth(),birth.getUTCDate()));
+  var turning=next.getUTCFullYear()-birth.getUTCFullYear();
+  return{years:cal.years,months:cal.months,days:cal.days,
+    totalDays:Math.round((asOf-birth)/864e5),
+    totalMonths:cal.years*12+cal.months,
+    bornWeekday:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][birth.getUTCDay()],
+    nextBirthday:next.toISOString().slice(0,10),
+    daysToBirthday:Math.round((next-asOf)/864e5),turning:turning};
+}
+function statisticsCalc(nums){
+  var a=nums.filter(function(x){return isFinite(x);}).slice().sort(function(x,y){return x-y;});
+  if(!a.length)throw new Error("Enter at least one number.");
+  var n=a.length,sum=a.reduce(function(s,x){return s+x;},0),mean=sum/n;
+  function quantile(q){
+    var pos=(n-1)*q,base=Math.floor(pos),rest=pos-base;
+    return a[base+1]!==undefined?a[base]+rest*(a[base+1]-a[base]):a[base];
+  }
+  var counts={},best=0;
+  a.forEach(function(x){counts[x]=(counts[x]||0)+1;if(counts[x]>best)best=counts[x];});
+  var modes=best>1?Object.keys(counts).filter(function(k){return counts[k]===best;}).map(Number):[];
+  var sq=a.reduce(function(s,x){return s+(x-mean)*(x-mean);},0);
+  var varPop=sq/n,varSample=n>1?sq/(n-1):null;
+  var q1=quantile(0.25),q3=quantile(0.75);
+  return{count:n,sum:sum,mean:mean,median:quantile(0.5),modes:modes,modeCount:best,
+    min:a[0],max:a[n-1],range:a[n-1]-a[0],q1:q1,q3:q3,iqr:q3-q1,
+    variancePopulation:varPop,varianceSample:varSample,
+    sdPopulation:Math.sqrt(varPop),sdSample:varSample===null?null:Math.sqrt(varSample)};
+}
+var WORD_ONES="zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(" ");
+var WORD_TENS=["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];
+function intWords(n){
+  if(n===0)return "zero";
+  var parts=[],scales=[[1e12,"trillion"],[1e9,"billion"],[1e6,"million"],[1e3,"thousand"]];
+  scales.forEach(function(sc){
+    if(n>=sc[0]){parts.push(intWords(Math.floor(n/sc[0])),sc[1]);n%=sc[0];}
+  });
+  if(n>=100){parts.push(WORD_ONES[Math.floor(n/100)],"hundred");n%=100;}
+  if(n>=20)parts.push(WORD_TENS[Math.floor(n/10)]+(n%10?"-"+WORD_ONES[n%10]:""));
+  else if(n>0)parts.push(WORD_ONES[n]);
+  return parts.join(" ");
+}
+function ordinalWords(words){
+  var irr={one:"first",two:"second",three:"third",five:"fifth",eight:"eighth",
+    nine:"ninth",twelve:"twelfth"};
+  var parts=words.split(" "),last=parts[parts.length-1];
+  if(last.indexOf("-")>-1){
+    var hp=last.split("-");
+    hp[1]=irr[hp[1]]||hp[1]+"th";
+    parts[parts.length-1]=hp.join("-");
+  }else if(irr[last])parts[parts.length-1]=irr[last];
+  else if(/y$/.test(last))parts[parts.length-1]=last.slice(0,-1)+"ieth";
+  else parts[parts.length-1]=last+"th";
+  return parts.join(" ");
+}
+function numberToWords(input,ordinal){
+  var s=String(input).trim().replace(/,/g,"");
+  if(!/^-?\d+(\.\d+)?$/.test(s))throw new Error("Enter a number like 1234 or -12.5.");
+  var neg=s[0]==="-";if(neg)s=s.slice(1);
+  var bits=s.split("."),intPart=parseInt(bits[0],10);
+  if(intPart>=1e15)throw new Error("That is too large: this tool goes up to 999 trillion.");
+  var words=intWords(intPart);
+  if(bits[1]){
+    if(ordinal)throw new Error("Ordinals only work for whole numbers.");
+    words+=" point "+bits[1].split("").map(function(d){return WORD_ONES[+d];}).join(" ");
+  }
+  if(ordinal)words=ordinalWords(words);
+  return (neg?"minus ":"")+words;
+}
+function tempToCelsius(v,unit){
+  if(unit==="f")return (v-32)*5/9;
+  if(unit==="k")return v-273.15;
+  if(unit==="r")return v*5/9-273.15;
+  return v;
+}
+function tempFromCelsius(c,unit){
+  if(unit==="f")return c*9/5+32;
+  if(unit==="k")return c+273.15;
+  if(unit==="r")return (c+273.15)*9/5;
+  return c;
+}
+function convertTemperature(v,from,to){return tempFromCelsius(tempToCelsius(v,from),to);}
+var UNIT_CATEGORIES={
+  length:{label:"Length",units:{
+    mm:["Millimetres (mm)",0.001],cm:["Centimetres (cm)",0.01],m:["Metres (m)",1],
+    km:["Kilometres (km)",1000],in:["Inches (in)",0.0254],ft:["Feet (ft)",0.3048],
+    yd:["Yards (yd)",0.9144],mi:["Miles (mi)",1609.344],nmi:["Nautical miles",1852]}},
+  mass:{label:"Weight / mass",units:{
+    g:["Grams (g)",0.001],kg:["Kilograms (kg)",1],t:["Tonnes (t)",1000],
+    oz:["Ounces (oz)",0.028349523125],lb:["Pounds (lb)",0.45359237],
+    st:["Stone (st)",6.35029318]}},
+  volume:{label:"Volume",units:{
+    ml:["Millilitres (ml)",0.001],l:["Litres (L)",1],m3:["Cubic metres (m³)",1000],
+    tsp:["Teaspoons (US)",0.00492892159375],tbsp:["Tablespoons (US)",0.01478676478125],
+    floz:["Fluid ounces (US)",0.0295735295625],cup:["Cups (US)",0.2365882365],
+    pt:["Pints (US)",0.473176473],qt:["Quarts (US)",0.946352946],
+    gal:["Gallons (US)",3.785411784]}},
+  speed:{label:"Speed",units:{
+    ms:["Metres/second (m/s)",1],kmh:["Kilometres/hour (km/h)",1/3.6],
+    mph:["Miles/hour (mph)",0.44704],kn:["Knots (kn)",1852/3600],
+    fts:["Feet/second (ft/s)",0.3048]}},
+  area:{label:"Area",units:{
+    cm2:["Square centimetres (cm²)",0.0001],m2:["Square metres (m²)",1],
+    ha:["Hectares (ha)",10000],km2:["Square kilometres (km²)",1e6],
+    in2:["Square inches (in²)",0.00064516],ft2:["Square feet (ft²)",0.09290304],
+    acre:["Acres",4046.8564224],mi2:["Square miles (mi²)",2589988.110336]}}
+};
+function convertUnit(v,category,from,to){
+  var cat=UNIT_CATEGORIES[category];
+  if(!cat||!cat.units[from]||!cat.units[to])throw new Error("Unknown unit.");
+  return v*cat.units[from][1]/cat.units[to][1];
+}
+function bmiCalc(weightKg,heightM){
+  if(!(weightKg>0)||!(heightM>0))throw new Error("Enter a weight and height above zero.");
+  var bmi=weightKg/(heightM*heightM);
+  var cat=bmi<18.5?"Underweight":bmi<25?"Healthy weight":bmi<30?"Overweight":"Obese";
+  return{bmi:bmi,category:cat,
+    healthyMinKg:18.5*heightM*heightM,healthyMaxKg:24.9*heightM*heightM};
+}
+function tipCalc(bill,tipPct,people){
+  people=Math.max(1,Math.floor(people)||1);
+  var tip=bill*tipPct/100,total=bill+tip;
+  return{tip:tip,total:total,tipPerPerson:tip/people,totalPerPerson:total/people,people:people};
+}
+function loanCalc(principal,annualRatePct,months){
+  months=Math.floor(months);
+  if(!(principal>0)||!(months>0)||annualRatePct<0)
+    throw new Error("Enter a loan amount, a rate of 0 or more, and a term.");
+  var r=annualRatePct/100/12;
+  var payment=r===0?principal/months:principal*r/(1-Math.pow(1+r,-months));
+  var total=payment*months;
+  return{payment:payment,total:total,interest:total-principal,months:months};
+}
+function fmtStopwatch(sec){
+  sec=Math.max(0,sec);
+  var h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=Math.floor(sec%60);
+  var cs=Math.floor((sec-Math.floor(sec))*100);
+  function p(n){return String(n).padStart(2,"0");}
+  return (h?h+":":"")+p(m)+":"+p(s)+"."+p(cs);
+}
+
 /* ---------- UI helpers ---------- */
 function E(tag,attrs,children){return TB.el(tag,attrs||{},children||[]);}
 function note(t){return TB.note(t);}
@@ -691,6 +902,7 @@ ENGINES.cube=function(root,tool){ /* 2D net simulator, real sticker permutations
 ENGINES.timer=function(root,tool){var c=tool.config||{};var mode=c.mode||"countdown";
   var mins=numInput(c.minutes||5),secs=numInput(c.seconds||0);
   var display=bigText("00:00",64);display.style.fontVariantNumeric="tabular-nums";
+  if(mode==="stopwatch")display.textContent="00:00.00";
   var left=0,running=false,last=0,elapsed=0,laps=[];
   var lapOut=E("div"),phaseOut=note("");
   if(mode!=="stopwatch"&&mode!=="cube"&&mode!=="race")root.appendChild(TB.row(field("Minutes",mins),field("Seconds",secs)));
@@ -716,10 +928,10 @@ ENGINES.timer=function(root,tool){var c=tool.config||{};var mode=c.mode||"countd
   }
   root.appendChild(display);
   function total(){return Math.floor(val(mins))*60+Math.floor(val(secs));}
-  function show(){display.textContent=mode==="stopwatch"||mode==="cube"||mode==="race"?fmtClock(elapsed):fmtClock(left);}
+  function show(){display.textContent=mode==="stopwatch"?fmtStopwatch(elapsed):mode==="cube"||mode==="race"?fmtClock(elapsed):fmtClock(left);}
   if(mode!=="stopwatch"&&mode!=="cube"&&mode!=="race"){left=total();show();
     TB.onInput([mins,secs],function(){if(!running){left=total();show();}});}
-  every(100,function(){var now=performance.now();
+  every(mode==="stopwatch"?31:100,function(){var now=performance.now();
     if(running){var dt=(now-last)/1000;
       if(mode==="stopwatch"||mode==="cube"||mode==="race")elapsed+=dt;
       else{left-=dt;if(left<=0){left=0;running=false;beep(880,600);
@@ -731,7 +943,7 @@ ENGINES.timer=function(root,tool){var c=tool.config||{};var mode=c.mode||"countd
   if(mode==="stopwatch"||mode==="race")controls.push(btn("Lap / split",function(){
     laps.push(elapsed);
     lapOut.textContent="";lapOut.appendChild(table(["#","Split","Lap"],laps.map(function(t,i){
-      return[i+1,fmtClock(t),fmtClock(t-(laps[i-1]||0))];})));}));
+      var f=mode==="stopwatch"?fmtStopwatch:fmtClock;return[i+1,f(t),f(t-(laps[i-1]||0))];})));}));
   if(mode==="cube")controls.push(btn("New scramble",function(){
     phaseOut.textContent="Scramble: "+scrambleCube();elapsed=0;show();}));
   if(mode==="classroom"||mode==="boardgame"){
@@ -2577,6 +2789,283 @@ ENGINES.gacha=function(root,tool){var ta=TB.textarea("Prize | weight (probabilit
         return x.name+" "+r2(x.w/total*100)+"%";}).join(", ");}
 };
 
+/* ---------- engines: everyday calculators ---------- */
+function selOf(options,value){
+  var s=TB.select(options.map(function(o){return{value:o[0],label:o[1]};}));
+  if(value!==undefined)s.value=value;
+  return s;
+}
+function checkVal(wrap){var i=wrap.querySelector("input");return !!(i&&i.checked);}
+function money(x){return (x<0?"-$":"$")+Math.abs(x).toFixed(2);}
+function trimNum(x){
+  if(x===null||x===undefined||!isFinite(x))return "—";
+  var r=Math.round(x*1e6)/1e6;
+  return String(r);
+}
+ENGINES.percentage=function(root){
+  var a=numInput(15,0.1),b=numInput(80,0.1),out=E("div");
+  root.appendChild(TB.row(field("First number (A)",a),field("Second number (B)",b)));
+  root.appendChild(out);
+  function run(){
+    var A=val(a),B=val(b),r=percentageCalc(A,B);
+    out.textContent="";
+    out.appendChild(table(["Question","Answer"],[
+      [trimNum(A)+"% of "+trimNum(B),trimNum(r.percentOf)],
+      [trimNum(A)+" as a percentage of "+trimNum(B),
+        r.asPercent===null?"— (B is zero)":trimNum(pr2(r.asPercent))+"%"],
+      ["Percentage change from "+trimNum(A)+" to "+trimNum(B),
+        r.change===null?"— (A is zero)":(r.change>0?"+":"")+trimNum(pr2(r.change))+"%"],
+      [trimNum(A)+" increased by "+trimNum(B)+"%",trimNum(r.increased)],
+      [trimNum(A)+" decreased by "+trimNum(B)+"%",trimNum(r.decreased)]
+    ]));
+  }
+  TB.onInput([a,b],run);run();
+};
+ENGINES.dateDiff=function(root){
+  var start=TB.input("date",""),end=TB.input("date","");
+  var today=new Date();
+  start.value=today.toISOString().slice(0,10);
+  end.value=new Date(today.getTime()+30*864e5).toISOString().slice(0,10);
+  var out=E("div");
+  root.appendChild(TB.row(field("Start date",start),field("End date",end)));
+  root.appendChild(out);
+  function run(){
+    out.textContent="";
+    try{
+      var r=dateDiffCalc(start.value,end.value);
+      out.appendChild(bigText(r.absDays+(r.absDays===1?" day":" days"),36));
+      out.appendChild(table(["Measure","Value"],[
+        ["Calendar breakdown",r.years+" years, "+r.months+" months, "+r.calDays+" days"],
+        ["In weeks",r.weeks+" weeks and "+r.weekRemainder+" days"],
+        ["Weekdays (Mon–Fri, after start up to end)",r.weekdays],
+        ["Weekend days in that span",r.weekendDays],
+        ["Direction",r.days>=0?"End date is after the start date":"End date is before the start date"]
+      ]));
+      out.appendChild(note("Dates are counted at midnight UTC, so daylight-saving changes do not add or remove a day. Public holidays are not subtracted."));
+    }catch(e){out.appendChild(note(e.message));}
+  }
+  TB.onInput([start,end],run);run();
+};
+ENGINES.randomNumber=function(root){
+  var min=numInput(1),max=numInput(100),count=numInput(1);
+  var unique=TB.checkbox("No repeats",false),sorted=TB.checkbox("Sort the results",false);
+  var out=TB.output(),err=note("");
+  root.appendChild(TB.row(field("Minimum",min),field("Maximum",max),field("How many",count)));
+  root.appendChild(TB.row(unique,sorted));
+  function gen(){
+    err.textContent="";
+    try{
+      var nums=randomNumbers(val(min),val(max),val(count),checkVal(unique));
+      if(checkVal(sorted))nums=nums.slice().sort(function(x,y){return x-y;});
+      out.set(nums.join("\n"));
+    }catch(e){err.textContent=e.message;out.set("");}
+  }
+  root.appendChild(TB.row(btn("Generate",gen,true)));
+  root.appendChild(err);root.appendChild(out.root);
+  root.appendChild(note("Drawn with your browser's cryptographic random source (crypto.getRandomValues), with rejection sampling so every value in the range is equally likely."));
+  gen();
+};
+ENGINES.statistics=function(root){
+  var ta=TB.textarea("Numbers separated by spaces, commas or lines",6);
+  ta.value="4 8 15 16 23 42";
+  var out=E("div");
+  root.appendChild(field("Your numbers",ta));
+  root.appendChild(out);
+  function run(){
+    out.textContent="";
+    var nums=ta.value.split(/[\s,;]+/).filter(Boolean).map(Number);
+    if(nums.some(function(x){return !isFinite(x);})){
+      out.appendChild(note("One of those entries is not a number. Remove it and the results will come back."));
+      return;
+    }
+    try{
+      var r=statisticsCalc(nums);
+      out.appendChild(table(["Statistic","Value"],[
+        ["Count",r.count],["Sum",trimNum(r.sum)],["Mean (average)",trimNum(pr2(r.mean))],
+        ["Median",trimNum(r.median)],
+        ["Mode",r.modes.length?r.modes.join(", ")+" (×"+r.modeCount+")":"None — every value is unique"],
+        ["Minimum / maximum",trimNum(r.min)+" / "+trimNum(r.max)],
+        ["Range",trimNum(r.range)],
+        ["First quartile (Q1)",trimNum(r.q1)],["Third quartile (Q3)",trimNum(r.q3)],
+        ["Interquartile range",trimNum(r.iqr)],
+        ["Standard deviation (population)",trimNum(pr2(r.sdPopulation))],
+        ["Standard deviation (sample)",r.sdSample===null?"— (needs 2+ values)":trimNum(pr2(r.sdSample))],
+        ["Variance (population)",trimNum(pr2(r.variancePopulation))],
+        ["Variance (sample)",r.varianceSample===null?"—":trimNum(pr2(r.varianceSample))]
+      ]));
+      out.appendChild(note("Quartiles use linear interpolation (the common spreadsheet method). Use the sample figures when your numbers are a sample of a bigger group, population when they are the whole group."));
+    }catch(e){out.appendChild(note(e.message));}
+  }
+  TB.onInput([ta],run);run();
+};
+ENGINES.numberWords=function(root){
+  var input=TB.input("text","e.g. 1234 or 3.14");input.value="1234";
+  var ordinal=TB.checkbox("Ordinal (first, second, third…)",false);
+  var out=bigText("",30),err=note("");
+  root.appendChild(field("Number",input));
+  root.appendChild(ordinal);root.appendChild(out);root.appendChild(err);
+  function run(){
+    err.textContent="";
+    try{out.textContent=numberToWords(input.value,checkVal(ordinal));}
+    catch(e){out.textContent="";err.textContent=e.message;}
+  }
+  TB.onInput([input,ordinal],run);run();
+  root.appendChild(note("English words, no 'and' after hundred (one hundred twenty-three). Decimals are read digit by digit after 'point'."));
+};
+ENGINES.temperature=function(root){
+  var value=numInput(100,0.1);
+  var unit=selOf([["c","Celsius (°C)"],["f","Fahrenheit (°F)"],["k","Kelvin (K)"],["r","Rankine (°R)"]],"c");
+  var out=E("div");
+  root.appendChild(TB.row(field("Temperature",value),field("Unit",unit)));
+  root.appendChild(out);
+  function run(){
+    var c=tempToCelsius(val(value),unit.value);
+    out.textContent="";
+    out.appendChild(table(["Scale","Value"],[
+      ["Celsius",trimNum(pr2(c))+" °C"],
+      ["Fahrenheit",trimNum(pr2(tempFromCelsius(c,"f")))+" °F"],
+      ["Kelvin",trimNum(pr2(tempFromCelsius(c,"k")))+" K"],
+      ["Rankine",trimNum(pr2(tempFromCelsius(c,"r")))+" °R"]
+    ]));
+    if(c<-273.15)out.appendChild(note("That is below absolute zero (−273.15 °C), so it cannot occur in the real world — check the input."));
+  }
+  TB.onInput([value,unit],run);run();
+};
+ENGINES.unitConverter=function(root){
+  var catKeys=Object.keys(UNIT_CATEGORIES);
+  var cat=selOf(catKeys.map(function(k){return[k,UNIT_CATEGORIES[k].label];}),"length");
+  var value=numInput(1,0.1);
+  var from=TB.select([]),to=TB.select([]);
+  var out=bigText("",30),swap=btn("Swap units",function(){
+    var t=from.value;from.value=to.value;to.value=t;run();
+  });
+  function fillUnits(){
+    var units=UNIT_CATEGORIES[cat.value].units,keys=Object.keys(units);
+    [from,to].forEach(function(sel){
+      sel.textContent="";
+      keys.forEach(function(k){
+        var o=E("option",{value:k,text:units[k][0]});sel.appendChild(o);
+      });
+    });
+    from.value=keys[0];to.value=keys[Math.min(2,keys.length-1)];
+  }
+  function run(){
+    try{
+      var r=convertUnit(val(value),cat.value,from.value,to.value);
+      var units=UNIT_CATEGORIES[cat.value].units;
+      out.textContent=trimNum(val(value))+" "+units[from.value][0].split(" (")[0].toLowerCase()+
+        " = "+trimNum(r)+" "+units[to.value][0].split(" (")[0].toLowerCase();
+    }catch(e){out.textContent=e.message;}
+  }
+  root.appendChild(TB.row(field("Category",cat),field("Value",value)));
+  root.appendChild(TB.row(field("From",from),field("To",to),swap));
+  root.appendChild(out);
+  root.appendChild(note("US customary units where they differ (gallons, cups, fluid ounces). Temperature has its own converter because it is not a simple multiplier."));
+  cat.addEventListener("change",function(){fillUnits();run();});
+  TB.onInput([value,from,to],run);
+  fillUnits();from.value="km";to.value="mi";value.value=10;run();
+};
+ENGINES.ageCalc=function(root){
+  var birth=TB.input("date",""),asOf=TB.input("date","");
+  birth.value="2000-01-15";
+  asOf.value=new Date().toISOString().slice(0,10);
+  var out=E("div");
+  root.appendChild(TB.row(field("Date of birth",birth),field("Age on",asOf)));
+  root.appendChild(out);
+  function run(){
+    out.textContent="";
+    try{
+      var r=ageCalc(birth.value,asOf.value);
+      out.appendChild(bigText(r.years+" years, "+r.months+" months, "+r.days+" days",32));
+      out.appendChild(table(["Detail","Value"],[
+        ["Total days lived",r.totalDays.toLocaleString("en-US")],
+        ["Total months",r.totalMonths],
+        ["Born on a",r.bornWeekday],
+        ["Next birthday",r.nextBirthday+" (turning "+r.turning+")"],
+        ["Days until that birthday",r.daysToBirthday]
+      ]));
+      out.appendChild(note("Leap-day birthdays: in a year without 29 February the next birthday is shown as 1 March."));
+    }catch(e){out.appendChild(note(e.message));}
+  }
+  TB.onInput([birth,asOf],run);run();
+};
+ENGINES.bmi=function(root){
+  var system=selOf([["metric","Metric (kg, cm)"],["imperial","Imperial (lb, ft/in)"]],"metric");
+  var weight=numInput(70,0.1),height=numInput(175,0.1),feet=numInput(5),inches=numInput(9,0.1);
+  var wField=field("Weight (kg)",weight),hField=field("Height (cm)",height);
+  var ftField=field("Height (feet)",feet),inField=field("Height (inches)",inches);
+  var out=E("div");
+  root.appendChild(field("Units",system));
+  root.appendChild(TB.row(wField,hField,ftField,inField));
+  root.appendChild(out);
+  function run(){
+    var imperial=system.value==="imperial";
+    wField.querySelector("span").textContent=imperial?"Weight (lb)":"Weight (kg)";
+    hField.style.display=imperial?"none":"";
+    ftField.style.display=imperial?"":"none";
+    inField.style.display=imperial?"":"none";
+    out.textContent="";
+    try{
+      var kg=imperial?val(weight)*0.45359237:val(weight);
+      var m=imperial?(val(feet)*12+val(inches))*0.0254:val(height)/100;
+      var r=bmiCalc(kg,m);
+      out.appendChild(bigText("BMI "+pr2(r.bmi).toFixed(1)+" — "+r.category,32));
+      var lo=imperial?r.healthyMinKg/0.45359237:r.healthyMinKg;
+      var hi=imperial?r.healthyMaxKg/0.45359237:r.healthyMaxKg;
+      out.appendChild(note("For this height, the usual 'healthy weight' BMI band (18.5–24.9) is about "+
+        pr2(lo)+"–"+pr2(hi)+(imperial?" lb.":" kg.")));
+      out.appendChild(note("BMI is a rough screening number. It cannot tell muscle from fat, so athletes and older adults are often misclassified. It is not a diagnosis."));
+    }catch(e){out.appendChild(note(e.message));}
+  }
+  TB.onInput([system,weight,height,feet,inches],run);run();
+};
+ENGINES.tip=function(root){
+  var bill=numInput(60,0.01),pct=numInput(18,0.5),people=numInput(3);
+  var roundUp=TB.checkbox("Round each person's share up to a whole dollar",false);
+  var out=E("div");
+  root.appendChild(TB.row(field("Bill amount ($)",bill),field("Tip (%)",pct),
+    field("People splitting",people)));
+  root.appendChild(roundUp);root.appendChild(out);
+  function run(){
+    var r=tipCalc(val(bill),val(pct),val(people));
+    var per=checkVal(roundUp)?Math.ceil(r.totalPerPerson):r.totalPerPerson;
+    out.textContent="";
+    out.appendChild(table(["","Amount"],[
+      ["Tip",money(r.tip)],
+      ["Total with tip",money(r.total)],
+      ["Tip per person",money(r.tipPerPerson)],
+      ["Each person pays",money(per)+(checkVal(roundUp)?" (rounded up)":"")]
+    ]));
+    if(checkVal(roundUp))out.appendChild(note("Rounding up collects "+money(per*r.people)+
+      " in total, a little more than the "+money(r.total)+" bill plus tip."));
+  }
+  TB.onInput([bill,pct,people,roundUp],run);run();
+};
+ENGINES.loan=function(root){
+  var amount=numInput(20000,100),rate=numInput(6.5,0.1),years=numInput(5,0.5);
+  var out=E("div");
+  root.appendChild(TB.row(field("Loan amount ($)",amount),
+    field("Annual interest rate (%)",rate),field("Term (years)",years)));
+  root.appendChild(out);
+  function run(){
+    out.textContent="";
+    try{
+      var months=Math.round(val(years)*12);
+      var r=loanCalc(val(amount),val(rate),months);
+      out.appendChild(bigText(money(r.payment)+" / month",36));
+      out.appendChild(table(["Detail","Value"],[
+        ["Payments",r.months+" monthly"],
+        ["Total interest",money(r.interest)],
+        ["Total repaid",money(r.total)],
+        ["Interest as a share of the loan",
+          trimNum(pr2(r.interest/val(amount)*100))+"%"]
+      ]));
+      out.appendChild(note("Fixed-rate, fully amortising loan with monthly payments. Fees, insurance, taxes and any deposit are not included, so a real offer will differ."));
+    }catch(e){out.appendChild(note(e.message));}
+  }
+  TB.onInput([amount,rate,years],run);run();
+};
+
 /* ---------- mount ---------- */
 function mount(root,tool){
   var engine=ENGINES[tool.engine];
@@ -2603,6 +3092,11 @@ if(typeof module!=="undefined"&&module.exports){
     lunarAge:lunarAge,julianDay:julianDay,dtg:dtg,rosaryMystery:rosaryMystery,
     tennisPoint:tennisPoint,tennisLabel:tennisLabel,armyBodyFat:armyBodyFat,
     fmtTime:fmtTime,savings52:savings52,envelopeTotal:envelopeTotal,
+    cryptoRandomInt:cryptoRandomInt,randomNumbers:randomNumbers,percentageCalc:percentageCalc,
+    dateDiffCalc:dateDiffCalc,ageCalc:ageCalc,statisticsCalc:statisticsCalc,
+    numberToWords:numberToWords,convertTemperature:convertTemperature,convertUnit:convertUnit,
+    UNIT_CATEGORIES:UNIT_CATEGORIES,bmiCalc:bmiCalc,tipCalc:tipCalc,loanCalc:loanCalc,
+    fmtStopwatch:fmtStopwatch,
     printCost:printCost,scrambleCube:scrambleCube,zetaApprox:zetaApprox,
     ENGINES:ENGINES};
 }
