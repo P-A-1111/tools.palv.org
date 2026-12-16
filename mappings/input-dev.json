@@ -1,0 +1,883 @@
+[
+ {
+  "name": "CSS Background Pattern Generator",
+  "slug": "css-background-pattern-generator",
+  "category": "CSS",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/css-background-pattern-generator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "CSS Border Radius Generator",
+  "slug": "css-border-radius-generator",
+  "category": "CSS",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/css-border-radius-generator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "CSS Box Shadow Generator",
+  "slug": "css-box-shadow-generator",
+  "category": "CSS",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/css-box-shadow-generator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "CSS Checkbox Generator",
+  "slug": "css-checkbox-generator",
+  "category": "CSS",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/css-checkbox-generator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "CSS Clip Path Generator",
+  "slug": "css-clip-path-generator",
+  "category": "CSS",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/css-clip-path-generator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "CSS Cubic Bezier Generator",
+  "slug": "css-cubic-bezier-generator",
+  "category": "CSS",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/css-cubic-bezier-generator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "CSS Glassmorphism Generator",
+  "slug": "css-glassmorphism-generator",
+  "category": "CSS",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/css-glassmorphism-generator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "CSS Gradient Generator",
+  "slug": "css-gradient-generator",
+  "category": "CSS",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/css-gradient-generator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "CSS Loader Generator",
+  "slug": "css-loader-generator",
+  "category": "CSS",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/css-loader-generator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "CSS Switch Generator",
+  "slug": "css-switch-generator",
+  "category": "CSS",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/css-switch-generator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "CSS Text Glitch Effect Generator",
+  "slug": "css-text-glitch-effect-generator",
+  "category": "CSS",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/css-text-glitch-effect-generator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "CSS Triangle Generator",
+  "slug": "css-triangle-generator",
+  "category": "CSS",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/css-triangle-generator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Base64 Encode/Decode",
+  "slug": "base64-encode-decode",
+  "category": "Coding",
+  "sites": [
+   "10015.io",
+   "texttools.com"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/base64-encoder-decoder",
+   "https://texttools.com/base64/"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Code to Image Converter",
+  "slug": "code-to-image-converter",
+  "category": "Coding",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/code-to-image-converter"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "CSS Formatter",
+  "slug": "css-formatter",
+  "category": "Coding",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/css-formatter"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "CSS Minifier",
+  "slug": "css-minifier",
+  "category": "Coding",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/css-minifier"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "HAR Sanitizer",
+  "slug": "har-sanitizer",
+  "category": "Coding",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/har-sanitizer"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "HAR Viewer",
+  "slug": "har-viewer",
+  "category": "Coding",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/har-viewer"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "HTML Formatter",
+  "slug": "html-formatter",
+  "category": "Coding",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/html-formatter"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "HTML Minifier",
+  "slug": "html-minifier",
+  "category": "Coding",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/html-minifier"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "JavaScript Formatter",
+  "slug": "javascript-formatter",
+  "category": "Coding",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/javascript-formatter"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "JavaScript Minifier",
+  "slug": "javascript-minifier",
+  "category": "Coding",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/javascript-minifier"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "JSON Diff",
+  "slug": "json-diff",
+  "category": "Coding",
+  "sites": [
+   "10015.io",
+   "texttools.com"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/json-diff",
+   "https://texttools.com/json-diff/"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "JSON Formatter",
+  "slug": "json-formatter",
+  "category": "Coding",
+  "sites": [
+   "10015.io",
+   "texttools.com",
+   "i2text.com"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/json-formatter",
+   "https://texttools.com/json-formatter/",
+   "https://www.i2text.com/json-formatter"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "JSON Tree Viewer",
+  "slug": "json-tree-viewer",
+  "category": "Coding",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/json-tree-viewer"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "JSON Validator",
+  "slug": "json-validator",
+  "category": "Coding",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/json-validator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "React Native Shadow Generator",
+  "slug": "react-native-shadow-generator",
+  "category": "Coding",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/react-native-shadow-generator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Slug Generator",
+  "slug": "slug-generator",
+  "category": "Coding",
+  "sites": [
+   "10015.io",
+   "texttools.com"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/url-slug-generator",
+   "https://texttools.com/slug-generator/"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Sorting Algorithm Visualizer",
+  "slug": "sorting-algorithm-visualizer",
+  "category": "Coding",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/sorting-algorithm-visualizer"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "URL Encode/Decode",
+  "slug": "url-encode-decode",
+  "category": "Coding",
+  "sites": [
+   "10015.io",
+   "texttools.com"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/url-encoder-decoder",
+   "https://texttools.com/url-encode/"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Color Mixer",
+  "slug": "color-mixer",
+  "category": "Color",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/color-mixer"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Color Shades Generator",
+  "slug": "color-shades-generator",
+  "category": "Color",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/color-shades-generator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "HEX to RGBA Converter",
+  "slug": "hex-to-rgba-converter",
+  "category": "Color",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/hex-to-rgba-converter"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "RGBA to HEX Converter",
+  "slug": "rgba-to-hex-converter",
+  "category": "Color",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/rgba-to-hex-converter"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "CSV to JSON",
+  "slug": "csv-to-json",
+  "category": "Convert",
+  "sites": [
+   "texttools.com"
+  ],
+  "source_urls": [
+   "https://texttools.com/csv-to-json/"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "HTML to Markdown",
+  "slug": "html-to-markdown",
+  "category": "Convert",
+  "sites": [
+   "texttools.com"
+  ],
+  "source_urls": [
+   "https://texttools.com/html-to-markdown/"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "JSON to CSV",
+  "slug": "json-to-csv",
+  "category": "Convert",
+  "sites": [
+   "texttools.com"
+  ],
+  "source_urls": [
+   "https://texttools.com/json-to-csv/"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "JSON to YAML",
+  "slug": "json-to-yaml",
+  "category": "Convert",
+  "sites": [
+   "texttools.com"
+  ],
+  "source_urls": [
+   "https://texttools.com/json-to-yaml/"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Markdown Table Generator",
+  "slug": "markdown-table-generator",
+  "category": "Convert",
+  "sites": [
+   "texttools.com"
+  ],
+  "source_urls": [
+   "https://texttools.com/markdown-table-generator/"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Markdown to HTML",
+  "slug": "markdown-to-html",
+  "category": "Convert",
+  "sites": [
+   "texttools.com"
+  ],
+  "source_urls": [
+   "https://texttools.com/markdown-to-html/"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "YAML to JSON",
+  "slug": "yaml-to-json",
+  "category": "Convert",
+  "sites": [
+   "texttools.com"
+  ],
+  "source_urls": [
+   "https://texttools.com/yaml-to-json/"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Code Editor",
+  "slug": "code-editor",
+  "category": "Editors",
+  "sites": [
+   "texttools.com"
+  ],
+  "source_urls": [],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "CSV Editor",
+  "slug": "csv-editor",
+  "category": "Editors",
+  "sites": [
+   "texttools.com"
+  ],
+  "source_urls": [],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Diff & Merge Editor",
+  "slug": "diff-merge-editor",
+  "category": "Editors",
+  "sites": [
+   "texttools.com"
+  ],
+  "source_urls": [],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "HTML Editor",
+  "slug": "html-editor",
+  "category": "Editors",
+  "sites": [
+   "texttools.com"
+  ],
+  "source_urls": [],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "JSON Editor",
+  "slug": "json-editor",
+  "category": "Editors",
+  "sites": [
+   "texttools.com"
+  ],
+  "source_urls": [],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Markdown Editor",
+  "slug": "markdown-editor",
+  "category": "Editors",
+  "sites": [
+   "texttools.com"
+  ],
+  "source_urls": [],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "SQL Editor",
+  "slug": "sql-editor",
+  "category": "Editors",
+  "sites": [
+   "texttools.com"
+  ],
+  "source_urls": [],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Text Editor",
+  "slug": "text-editor",
+  "category": "Editors",
+  "sites": [
+   "texttools.com",
+   "i2text.com"
+  ],
+  "source_urls": [
+   "https://www.i2text.com/notepad-text-editor"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "XML Editor",
+  "slug": "xml-editor",
+  "category": "Editors",
+  "sites": [
+   "texttools.com"
+  ],
+  "source_urls": [],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "YAML Editor",
+  "slug": "yaml-editor",
+  "category": "Editors",
+  "sites": [
+   "texttools.com"
+  ],
+  "source_urls": [],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Barcode Generator",
+  "slug": "barcode-generator",
+  "category": "QR & Barcode",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/barcode-generator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Bulk QR Code Generator",
+  "slug": "bulk-qr-code-generator",
+  "category": "QR & Barcode",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/bulk-qr-code-generator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "QR Code Checker",
+  "slug": "qr-code-checker",
+  "category": "QR & Barcode",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/qr-code-checker"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "QR Code Generator",
+  "slug": "qr-code-generator",
+  "category": "QR & Barcode",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/qr-code-generator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Bcrypt Generator & Checker",
+  "slug": "bcrypt-generator-checker",
+  "category": "Security",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/bcrypt-generator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "CRC32 Calculator",
+  "slug": "crc32-calculator",
+  "category": "Security",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/crc32-calculator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Hash Identifier",
+  "slug": "hash-identifier",
+  "category": "Security",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/hash-identifier"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "JWT Encoder/Decoder",
+  "slug": "jwt-encoder-decoder",
+  "category": "Security",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/jwt-encoder-decoder"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "MD5 Encrypt/Decrypt",
+  "slug": "md5-encrypt-decrypt",
+  "category": "Security",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/md5-encrypt-decrypt"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "NTLM Hash Generator",
+  "slug": "ntlm-hash-generator",
+  "category": "Security",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/ntlm-hash-generator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Password Generator",
+  "slug": "password-generator",
+  "category": "Security",
+  "sites": [
+   "10015.io",
+   "texttools.com"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/strong-random-password-generator",
+   "https://texttools.com/password-generator/"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "SHA1 Encrypt/Decrypt",
+  "slug": "sha1-encrypt-decrypt",
+  "category": "Security",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/sha1-encrypt-decrypt"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "SHA224 Encrypt/Decrypt",
+  "slug": "sha224-encrypt-decrypt",
+  "category": "Security",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/sha224-encrypt-decrypt"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "SHA256 Encrypt/Decrypt",
+  "slug": "sha256-encrypt-decrypt",
+  "category": "Security",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/sha256-encrypt-decrypt"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "SHA3 Hash Generator",
+  "slug": "sha3-hash-generator",
+  "category": "Security",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/sha3-generator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "SHA384 Encrypt/Decrypt",
+  "slug": "sha384-encrypt-decrypt",
+  "category": "Security",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/sha384-encrypt-decrypt"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "SHA512 Encrypt/Decrypt",
+  "slug": "sha512-encrypt-decrypt",
+  "category": "Security",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/sha512-encrypt-decrypt"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ }
+]

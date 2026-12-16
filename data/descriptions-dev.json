@@ -1,0 +1,2007 @@
+{
+ "barcode-generator": {
+  "meta": "Create Code 128 or EAN-13 barcodes as PNG images with adjustable bar width, height and label, including automatic EAN-13 check digit.",
+  "about": [
+   "Barcodes still run retail, warehousing and asset tracking. This generator produces the two most common symbologies: Code 128 subset B for arbitrary printable ASCII text like SKUs and serial numbers, with its checksum computed for you, and EAN-13 for retail products, where you can enter 12 digits and have the check digit calculated, or enter all 13 and have it verified. Bar width and height are adjustable, the human-readable label can be shown or hidden, and a proper quiet zone surrounds the bars so scanners can lock on.",
+   "The result downloads as a PNG sized for labels and documents, rendered without any server round trip."
+  ],
+  "how": [
+   "Choose Code 128 for text and SKUs, or EAN-13 for retail product numbers.",
+   "Enter the content; for EAN-13, 12 digits gets its check digit added automatically.",
+   "Set bar width and height for your label size, and toggle the printed label.",
+   "Download the PNG and test-scan it before printing a batch."
+  ],
+  "example": {
+   "input": "EAN-13 content 590123412345",
+   "output": "Barcode PNG labeled 5901234123457, with check digit 7 added"
+  },
+  "notes": [
+   "Code 128 here is subset B only, covering printable ASCII; accented characters and control codes are rejected, and denser subset C numeric packing is not used.",
+   "Other symbologies such as UPC-A, Code 39 and ITF are not offered, and an EAN-13 number still needs to be legitimately assigned to your product."
+  ],
+  "faq": [
+   [
+    "What is the EAN-13 check digit for?",
+    "It is computed from the other twelve digits and lets scanners detect a misread. Entering 12 digits adds it; entering 13 with a wrong final digit produces an error naming the expected one."
+   ],
+   [
+    "How wide should the bars be for printing?",
+    "Wider bars scan more reliably at distance and on cheap printers. Keep the quiet zone intact and avoid scaling the PNG non-uniformly, which distorts bar ratios."
+   ]
+  ]
+ },
+ "base64-encode-decode": {
+  "meta": "Encode text to Base64 or decode Base64 back to text with full UTF-8 support for accents and emoji, instantly and without uploading anything.",
+  "about": [
+   "Base64 turns arbitrary bytes into printable ASCII so they can travel through JSON, URLs, email headers and config files that only accept text. This converter encodes and decodes in both directions and is UTF-8 safe, meaning accented characters, CJK text and emoji survive the round trip instead of breaking the way the raw browser `btoa` function does on non-Latin input. Decoding ignores whitespace and line breaks, so wrapped Base64 pasted from an email or certificate still parses.",
+   "Use it to inspect tokens and payloads, embed small text in data URIs, or check what a Base64 blob from an API actually contains. The conversion happens entirely on your device, so pasted credentials are not sent anywhere."
+  ],
+  "how": [
+   "Paste or type your text, or paste a Base64 string to inspect it.",
+   "Click Encode to produce Base64, or Decode to recover the original text.",
+   "Copy the result; decoding tolerates spaces and newlines inside the input."
+  ],
+  "example": {
+   "input": "Hello, world!",
+   "output": "SGVsbG8sIHdvcmxkIQ=="
+  },
+  "notes": [
+   "Base64 is encoding, not encryption: anyone can decode it, so never treat it as protection for secrets.",
+   "This is the standard alphabet with + and / and = padding; URL-safe Base64 using - and _ must be converted first, and binary files are not supported, only text."
+  ],
+  "faq": [
+   [
+    "Why does the output end with = signs?",
+    "Padding rounds the encoded length up to a multiple of four characters. One or two equals signs appear depending on how the input byte length divides by three."
+   ],
+   [
+    "Why is the encoded text longer than my input?",
+    "Base64 represents three bytes with four characters, so output grows by about a third. That overhead is the price of text-safe transport."
+   ]
+  ]
+ },
+ "bulk-qr-code-generator": {
+  "meta": "Generate up to 50 QR codes at once, one per line of text or URL, each one labeled underneath and downloadable as its own PNG with a click.",
+  "about": [
+   "Printing table tents, asset labels or event badges means many QR codes, not one. This tool takes one text or URL per line, up to 50 lines, and renders a labeled grid of codes, each with the same byte-mode, medium-error-correction encoding as the single generator and a 213-byte limit per line. Blank lines are ignored, lines that are too long report an error in place without blocking the rest, and clicking any code downloads its PNG individually, named by position.",
+   "Paste a column from a spreadsheet of product URLs or seat links and you have the full set in seconds, generated without uploading your list anywhere."
+  ],
+  "how": [
+   "Paste one URL or text per line, up to 50 lines.",
+   "Check the grid; each code is labeled with its content underneath.",
+   "Click a code to download its PNG, repeating for the ones you need."
+  ],
+  "example": {
+   "input": "example.com/a\nexample.com/b\nHello from bulk QR",
+   "output": "3 QR codes in a labeled grid; clicking downloads qr-1.png, qr-2.png or qr-3.png"
+  },
+  "notes": [
+   "Codes are fixed black on white at a standard size; for custom colors or larger modules, use the single QR generator.",
+   "Downloads are one PNG per click, with no ZIP archive, so very large batches mean many clicks."
+  ],
+  "faq": [
+   [
+    "What happens past 50 lines?",
+    "Only the first 50 non-empty lines are rendered. Split longer lists into batches of 50 and generate them in rounds."
+   ],
+   [
+    "Can each code point to a different kind of content?",
+    "Yes. Lines are independent, so URLs, plain text and credential strings can mix in one batch, each encoded exactly as written."
+   ]
+  ]
+ },
+ "code-editor": {
+  "meta": "A distraction-free code scratchpad with line, character, word and byte counts, copy and download with your choice of file extension.",
+  "about": [
+   "Sometimes you need somewhere to draft, trim or inspect a snippet without opening a full IDE or creating a project. This editor is a plain monospace textarea with live statistics (lines, characters, words and UTF-8 bytes) and one-click copy, download and clear. The extension selector covers JavaScript, TypeScript, Python, Go, Rust, Java, C, C++, CSS, HTML, JSON, shell and plain text, and it sets the downloaded filename so the file opens with the right associations and highlighting in your real editor.",
+   "There is deliberately no syntax highlighting, autocomplete or execution: it is a scratchpad for shaping text, checking sizes and moving code between places, and your draft never leaves the tab."
+  ],
+  "how": [
+   "Paste or write the snippet.",
+   "Watch the counts if you are trimming to a size limit.",
+   "Choose the file extension that matches the language.",
+   "Copy the code, or download it as a file with that extension."
+  ],
+  "example": {
+   "input": "function hello() {\n  return \"world\";\n}",
+   "output": "Lines: 3 · Characters: 36 · Words: 6 · Bytes: 36; downloads as document.js"
+  },
+  "notes": [
+   "No highlighting, linting or running of code; paste into your IDE to execute or debug.",
+   "Nothing is saved between visits, so download or copy anything you want to keep before closing the tab."
+  ],
+  "faq": [
+   [
+    "Why are byte and character counts different for some text?",
+    "Characters count Unicode code points in the text, while bytes count UTF-8 encoding, where accents and emoji take two to four bytes each. Byte count is what file size and payload limits use."
+   ],
+   [
+    "Does the extension selector change how code is treated?",
+    "Only the downloaded filename. The editor itself is language-agnostic plain text, so any language works regardless of the selector."
+   ]
+  ]
+ },
+ "code-to-image-converter": {
+  "meta": "Turn code snippets into polished PNG images with a window frame, traffic-light dots, themes, line numbers and padding, rendered on canvas.",
+  "about": [
+   "Screenshots of code from an editor come with uneven cropping, cursor artifacts and whatever theme you happen to use. This converter renders your snippet onto a canvas as a clean window card: rounded frame, traffic-light dots, a centered title like a filename, optional line numbers in a muted gutter, and generous padding around the card for social posts and slides. Four themes cover dark, midnight blue, sunset purple and light, and font size and padding are adjustable so the image fits where it will be posted.",
+   "Text is drawn plain, without syntax highlighting, keeping every character exact. The PNG downloads at full canvas resolution."
+  ],
+  "how": [
+   "Paste the code snippet; tabs are converted to two spaces for alignment.",
+   "Pick a theme, set the window title to your filename, and toggle line numbers.",
+   "Adjust font size and padding for the destination, larger for slides, tighter for docs.",
+   "Download the PNG and drop it into your post, deck or README."
+  ],
+  "example": {
+   "input": "function greet(name) {\n  return \"Hello, \" + name + \"!\";\n}",
+   "output": "PNG image of the snippet in a dark window card titled snippet.js, with line numbers and padding"
+  },
+  "notes": [
+   "There is no syntax highlighting, by design; if colored tokens matter more than exact fidelity, a dedicated screenshot tool will serve you better.",
+   "Very long lines widen the whole canvas instead of wrapping, so trim or break long lines before rendering for narrow placements."
+  ],
+  "faq": [
+   [
+    "Why does the image get wider with long lines?",
+    "The canvas sizes to the longest line so nothing is cut off or wrapped mid-token. Shortening that line, or reducing font size, narrows the image."
+   ],
+   [
+    "What resolution is the downloaded PNG?",
+    "It matches the canvas pixel size, which grows with font size, padding and line count. Larger font settings produce a crisper image for retina displays and slides."
+   ]
+  ]
+ },
+ "color-mixer": {
+  "meta": "Mix two colors at any ratio to find the in-between shade, with swatches for both inputs and the result in HEX and RGB, click to copy.",
+  "about": [
+   "Finding the midpoint between two brand colors, or a hover state that sits between a base and its accent, is guesswork by eye. This mixer interpolates the red, green and blue channels of two picked colors at a ratio you control: 0% is purely the first color, 100% purely the second, and 50% the exact average. Swatches show both inputs and the blend side by side, the result is reported in HEX and RGB, and clicking any swatch copies its hex value.",
+   "Designers use it for gradient midpoints, disabled states and harmonizing a palette, where a mathematically even blend is the right starting point before manual tweaks."
+  ],
+  "how": [
+   "Pick the two colors to blend.",
+   "Drag the mix ratio; lower values stay closer to the first color.",
+   "Click the mixed swatch to copy its hex, or read the RGB values below."
+  ],
+  "example": {
+   "input": "Color 1 #e74c3c, color 2 #3498db, ratio 50%",
+   "output": "#8e728c\nrgb(142, 114, 140)"
+  },
+  "notes": [
+   "Mixing is linear in RGB, which can pass through grayish midpoints for complementary colors; perceptual spaces like OKLCH give more vivid blends.",
+   "Alpha is ignored and the result is always opaque, so translucent overlays need their opacity set separately."
+  ],
+  "faq": [
+   [
+    "Why does mixing red and green give a muddy brown?",
+    "RGB averaging of complementary hues cancels saturation. For a vivid path between such colors, blend in a perceptual color space or pick a midpoint hue manually."
+   ],
+   [
+    "How do I get a color 25% of the way to the second?",
+    "Set the ratio to 25%. The slider is the weight of the second color, so small values hug the first color."
+   ]
+  ]
+ },
+ "color-shades-generator": {
+  "meta": "Generate a tint and shade scale from any base color, from white through the color to black, with 3 to 21 steps you can click to copy.",
+  "about": [
+   "A usable palette needs more than one brand color: backgrounds want tints, text and borders want shades. This generator builds a scale from white through your base color to black, evenly spaced, with anywhere from 3 to 21 steps. With an odd count the exact base color sits in the middle; each swatch is labeled with its hex value, clicking copies it, and the full list is printed below for pasting into a design token file or CSS variables.",
+   "Eleven steps matches the familiar 50-to-950 scale convention, while fewer steps suit quick hover and active states."
+  ],
+  "how": [
+   "Pick the base color, ideally your primary brand color.",
+   "Set the number of shades; 11 gives a full design-system scale.",
+   "Click individual swatches to copy hex values, or copy the whole list."
+  ],
+  "example": {
+   "input": "Base color #6c5ce7, 5 shades",
+   "output": "#ffffff\n#b6aef3\n#6c5ce7\n#362e74\n#000000"
+  },
+  "notes": [
+   "Steps are even RGB blends toward white and black, so saturation shifts along the scale; hand-tuned palettes adjust hue per step for a richer result.",
+   "The lightest and darkest steps are pure white and black, which you will usually drop when building a real scale."
+  ],
+  "faq": [
+   [
+    "Why is my base color missing from the scale?",
+    "With an even number of steps, the midpoint falls between two swatches. Choose an odd count, like 9 or 11, to land exactly on the base color."
+   ],
+   [
+    "How do I turn this into CSS variables?",
+    "Copy the value list and assign names in order, for example --brand-100 for the lightest usable tint through --brand-900 for the darkest shade."
+   ]
+  ]
+ },
+ "crc32-calculator": {
+  "meta": "Calculate the CRC32 checksum of any text as 8 hex digits, the error-detection code used in ZIP, PNG and network protocols, and verify values.",
+  "about": [
+   "CRC32 is a checksum, not a cryptographic hash: a 32-bit value, shown as eight hex digits, designed to catch accidental corruption in storage and transmission. It is built into ZIP archives, PNG chunks, Ethernet frames and countless file formats, which is why you meet it when comparing a file against a manifest or debugging a protocol. This calculator computes the standard IEEE CRC32 over the UTF-8 bytes of your text and can verify the result against an expected value you paste.",
+   "It is extremely fast and detects burst errors well, but anyone can forge data with a chosen CRC, so it proves nothing against deliberate tampering."
+  ],
+  "how": [
+   "Type or paste the text to checksum.",
+   "Read the 8-digit hex CRC32 value.",
+   "Paste an expected checksum into the verify field to compare."
+  ],
+  "example": {
+   "input": "hello world",
+   "output": "0d4a1185"
+  },
+  "notes": [
+   "CRC32 offers no security: collisions are trivial to construct and the value can be patched to match modified data.",
+   "Several CRC variants exist with different polynomials and reflection; this is the common IEEE variant used by ZIP and PNG, not CRC32C (Castagnoli)."
+  ],
+  "faq": [
+   [
+    "What is CRC32 actually for?",
+    "Detecting accidental damage: a flipped bit in a download or on disk changes the checksum, so the receiver knows to ask again. It was never meant to resist an attacker."
+   ],
+   [
+    "Why is the output only 8 characters?",
+    "32 bits is four bytes, and each byte is two hex digits. That small size is why collisions are easy and why it suits error detection rather than identity."
+   ]
+  ]
+ },
+ "css-background-pattern-generator": {
+  "meta": "Generate tiling CSS background patterns (dots, grid, diagonal stripes, checkerboard, crosses) from gradients alone, with size, color and opacity controls.",
+  "about": [
+   "Repeating background patterns do not need an image file: layered CSS gradients with a fixed `background-size` tile seamlessly. This generator builds five of them, dots from a radial gradient, grid and crosses from paired linear gradients, diagonal stripes from a repeating gradient, and checkerboard from a conic gradient. You control the tile size, pattern color, background color and the pattern's opacity, which is baked into an rgba color so the motif can sit quietly behind text.",
+   "Because the pattern is pure CSS, it adds no network request, scales to any container, and recolors instantly. It is a good fit for hero sections, empty states, pricing cards and subtle page texture."
+  ],
+  "how": [
+   "Choose dots, grid, diagonal, checkerboard or crosses.",
+   "Set the tile size; smaller tiles feel like texture, larger ones become a design element.",
+   "Lower the opacity until body text over the pattern stays comfortable to read.",
+   "Copy the background declarations onto your section or card."
+  ],
+  "example": {
+   "input": "Dots, color #6c5ce7 at 0.35 opacity, background #ffffff, size 28",
+   "output": "background-color: #ffffff;\nbackground-image: radial-gradient(circle, rgba(108, 92, 231, 0.35) 4px, transparent 5px);\nbackground-size: 28px 28px;"
+  },
+  "notes": [
+   "The pattern tiles from the element's top-left corner; add background-position if you need it centered or offset.",
+   "Strong patterns behind long text hurt readability, so keep opacity low or fade the pattern out with a mask gradient."
+  ],
+  "faq": [
+   [
+    "Why use CSS gradients instead of a pattern image?",
+    "There is no file to load, no tiling seams from image compression, and changing color or density is a one-line edit. The trade-off is that only geometric motifs are practical."
+   ],
+   [
+    "How do I make the dots smaller without changing spacing?",
+    "Dot radius is derived from tile size here, so edit the two pixel stops in the radial-gradient after copying: the first is the dot radius, the second starts transparency."
+   ]
+  ]
+ },
+ "css-border-radius-generator": {
+  "meta": "Set each corner radius independently in px or percent, preview the shape live and copy a four-value border-radius declaration for cards, blobs and pills.",
+  "about": [
+   "Border radius looks simple until the four corners differ: a chat bubble with one sharp corner, a card rounded only at the top, or an organic blob all need separate values. This generator gives each corner its own slider, from 0 to 150, and a unit switch between pixels and percent. Percent is the interesting one, because the radius scales with the element, so 50% on a rectangle makes an ellipse and uneven percentages produce blob-like shapes that stay proportional at any size.",
+   "The output always lists all four corners in CSS order (top-left, top-right, bottom-right, bottom-left), even when some match, so what you paste is exactly what you previewed."
+  ],
+  "how": [
+   "Drag each corner slider, or set all four alike for a uniform radius.",
+   "Switch to percent if the shape must scale with the element instead of staying fixed.",
+   "Check the preview at the proportions of your real element, since percent radii depend on its width and height.",
+   "Copy the `border-radius:` line into your stylesheet."
+  ],
+  "example": {
+   "input": "Corners 24, 24, 4, 24 in px",
+   "output": "border-radius: 24px 24px 4px 24px;"
+  },
+  "notes": [
+   "Elliptical corners with separate horizontal and vertical radii (the slash syntax, like `border-radius: 40px / 20px`) are not generated; add them by hand if needed.",
+   "Very large pixel values on a small element are clamped by the browser, so the rendered shape may differ from the numbers."
+  ],
+  "faq": [
+   [
+    "When should I use percent instead of px?",
+    "Use percent for shapes that must keep their proportions when the element resizes, such as avatars, pills and blobs. Use px when the rounding is a fixed design token, like 12px cards at every size."
+   ],
+   [
+    "How do I round only the top corners of a card?",
+    "Set top-left and top-right to your radius and both bottom corners to 0. The copied declaration keeps that order, so it works as-is."
+   ]
+  ]
+ },
+ "css-box-shadow-generator": {
+  "meta": "Design a CSS box-shadow with offset, blur, spread, color, opacity and inset controls, preview it on a card and copy the exact box-shadow declaration.",
+  "about": [
+   "Box shadows are hard to write blind because five numbers interact: horizontal and vertical offset move the shadow, blur softens its edge, spread grows or shrinks it before blurring, and the color's opacity decides how heavy it feels. This tool exposes all five, plus an inset toggle that flips the shadow inside the element for pressed or recessed effects. The preview card sits on a background color you can change, because a shadow that looks elegant on light gray can vanish or turn muddy on a dark page.",
+   "Use it for cards, modals and buttons: small offsets, large blur and low opacity read as elevation; a hard offset with zero blur looks retro and printed."
+  ],
+  "how": [
+   "Set the X and Y offsets to place the shadow relative to the box.",
+   "Adjust blur for softness and spread if the shadow needs to grow or tighten.",
+   "Pick the shadow color and lower the opacity until it stops looking like a black outline.",
+   "Toggle Inset for an inner shadow, then copy the `box-shadow:` declaration."
+  ],
+  "example": {
+   "input": "Offset X 0, Y 10, blur 24, spread 0, black at 0.25 opacity, not inset",
+   "output": "box-shadow: 0px 10px 24px 0px rgba(0, 0, 0, 0.25);"
+  },
+  "notes": [
+   "One shadow layer is generated. For layered, realistic elevation, paste the declaration twice with different values separated by a comma.",
+   "The preview background and box colors are only for judging contrast; they are not part of the copied CSS."
+  ],
+  "faq": [
+   [
+    "Blur or spread: which one makes a shadow bigger?",
+    "Spread expands the shadow shape itself, so it gets visibly larger and darker. Blur only fades the edge over a wider area, which can make it look bigger but lighter."
+   ],
+   [
+    "Why does my shadow look dirty on a colored background?",
+    "Pure black grays out saturated colors. Pick a dark version of the background hue and keep opacity low."
+   ]
+  ]
+ },
+ "css-checkbox-generator": {
+  "meta": "Style a native checkbox with custom size, check color, border color and radius using appearance none, and copy the single-input HTML and CSS.",
+  "about": [
+   "Default checkboxes ignore your design system: size, border and check color come from the operating system. This generator restyles the native input itself with `appearance: none`, so the box, its border and the drawn checkmark (a rotated bordered pseudo-element) match your palette at any size from 16 to 56 pixels. The check scales with the box, and the transition makes the state change feel deliberate rather than abrupt.",
+   "Unlike switch-style hacks built from divs, this stays a real checkbox: it keeps keyboard support, form submission and screen-reader semantics, and needs only the one input element plus the CSS class."
+  ],
+  "how": [
+   "Set the box size; 24–28px is comfortable for touch targets in lists.",
+   "Choose the checked background color and the unchecked border color.",
+   "Round the corners to match your other inputs, or keep them square.",
+   "Copy the input HTML and CSS, and wrap it in a label with descriptive text."
+  ],
+  "example": {
+   "input": "Size 26, active #00b894, off border #b2bec3, radius 6",
+   "output": "<input type=\"checkbox\" class=\"checkbox\">"
+  },
+  "notes": [
+   "The indeterminate state is not styled; if you use it for \"select all\" parents, add a `:indeterminate` rule with a dash.",
+   "A visible focus style is not included, so add `:focus-visible` outline rules to keep keyboard navigation clear."
+  ],
+  "faq": [
+   [
+    "Why style the input instead of hiding it behind a label?",
+    "Keeping the input visible and styled preserves native behavior: spacebar toggling, form values and accessibility announcements all keep working without extra JavaScript."
+   ],
+   [
+    "How do I change the checkmark color?",
+    "The check is drawn with white borders in the `:checked:after` rule. Edit that border color in the copied CSS if your active background is light."
+   ]
+  ]
+ },
+ "css-clip-path-generator": {
+  "meta": "Clip elements into hexagons, stars, pentagons and more with CSS clip-path, or paste a custom polygon, and copy the declaration with a live preview.",
+  "about": [
+   "`clip-path` cuts an element's visible region to a shape, so images, gradients and cards can become hexagons, stars or diagonal banners without masking files. This generator ships ten presets (triangle, trapezoid, parallelogram, rhombus, pentagon, hexagon, star, circle, ellipse and a rounded inset) using percentage coordinates, so the shape scales with the element. If a preset is close but not exact, the custom field accepts your own `polygon()`, `circle()`, `ellipse()` or `inset()` value and overrides the preset.",
+   "Custom values are validated to numeric coordinates only, catching typos before they break rendering, and the gradient-filled preview shows the silhouette clearly."
+  ],
+  "how": [
+   "Pick a preset shape that matches your layout, such as hexagon for tiles or star for badges.",
+   "Or type a custom clip-path, for example `polygon(0 0, 100% 0, 85% 100%, 0 100%)`, to override it.",
+   "Change the preview color to approximate your image or background.",
+   "Copy the `clip-path:` declaration onto the element you want to cut."
+  ],
+  "example": {
+   "input": "Preset hexagon",
+   "output": "clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);"
+  },
+  "notes": [
+   "Clipped-away areas still occupy layout space and the element's box-shadow gets cut off, so use `filter: drop-shadow()` on a parent if you need a shadow that follows the shape.",
+   "Only basic shapes are supported here; `path()` and `url()` references to SVG clip paths must be written by hand."
+  ],
+  "faq": [
+   [
+    "Will clip-path work on an image?",
+    "Yes. Apply the declaration to the `img` itself and the photo is cut to the shape, while the element keeps its original dimensions in the layout."
+   ],
+   [
+    "Why did my custom value show an error?",
+    "The custom field accepts polygon, circle, ellipse and inset with numeric values only. Units like px inside polygon points or stray text are rejected so you notice the mistake here instead of in production."
+   ]
+  ]
+ },
+ "css-cubic-bezier-generator": {
+  "meta": "Shape a cubic-bezier easing curve with four control values, watch the curve and a moving ball, then copy transition and animation timing CSS.",
+  "about": [
+   "Every CSS transition follows a cubic-bezier curve defined by two control points: the first shapes how motion starts, the second how it ends, and y values outside 0 to 1 create overshoot past the target. This tool plots the curve, animates a ball with your exact timing, and lets you replay it, because easing is something you judge by eye, not by numbers.",
+   "The x values are limited to 0–1, as CSS requires, while y can range from -0.5 to 1.5 for bounce-like effects. The duration slider only drives the preview ball; the copied code is the timing function for both transitions and animations."
+  ],
+  "how": [
+   "Drag x1 and y1 to change how the motion leaves the start.",
+   "Drag x2 and y2 for the landing; y2 above 1 gives an overshoot-and-settle feel.",
+   "Set a duration close to your real transition and press Replay to judge it at speed.",
+   "Copy the timing function into your transition or animation declaration."
+  ],
+  "example": {
+   "input": "x1 0.25, y1 0.1, x2 0.25, y2 1",
+   "output": "transition-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1);"
+  },
+  "notes": [
+   "The duration is not included in the output, since it belongs to your transition shorthand; only the easing curve is copied.",
+   "Overshoot easings can look broken on opacity or color, where values clamp; reserve them for transform and position."
+  ],
+  "faq": [
+   [
+    "What do the four numbers mean?",
+    "They are the x,y coordinates of two control points between the fixed start (0,0) and end (1,1). Points pulled toward the top make motion start fast; points near the bottom make it start slowly."
+   ],
+   [
+    "How is this different from ease or ease-in-out?",
+    "Those keywords are preset beziers: ease is cubic-bezier(0.25, 0.1, 0.25, 1). A custom curve lets you get a snappier start or a soft overshoot that no keyword offers."
+   ]
+  ]
+ },
+ "css-formatter": {
+  "meta": "Pretty-print minified or messy CSS with consistent indentation, preserving strings and comments exactly while expanding rules onto separate lines.",
+  "about": [
+   "A minified stylesheet is one long line; a hand-edited one drifts into mixed indentation. This formatter tokenizes the CSS and re-emits it with each declaration on its own line, two-space indentation inside rule blocks, and closing braces on their own lines, including nested blocks such as media queries. Strings and comments are preserved verbatim, so content values, data URIs and license headers survive untouched, and no selector or value is rewritten, reordered or \"fixed\".",
+   "It is a light, conservative formatter for reading and diffing, the step you take before debugging someone else's stylesheet or reviewing a generated file."
+  ],
+  "how": [
+   "Paste the CSS, minified or messy.",
+   "Click Format CSS and read the expanded rules.",
+   "Copy the result back into your file or diff it against another version."
+  ],
+  "example": {
+   "input": "body{margin:0;color:#333}.card{display:flex;padding:16px}",
+   "output": "body {\n  margin:0;\n  color:#333\n}\n.card {\n  display:flex;\n  padding:16px\n}"
+  },
+  "notes": [
+   "It does not validate CSS or repair errors; invalid declarations pass through with better indentation, and spacing inside declarations is left as written.",
+   "It will not merge duplicate rules, sort properties or add missing semicolons, since it never rewrites tokens."
+  ],
+  "faq": [
+   [
+    "Will formatting change how my CSS behaves?",
+    "No. Only whitespace between tokens changes; selectors, values, strings and comments are emitted exactly as parsed, so the cascade is unaffected."
+   ],
+   [
+    "Does it handle media queries and nesting?",
+    "Braced blocks indent by depth, so rules inside @media nest correctly. Very exotic syntax may indent imperfectly but is never altered."
+   ]
+  ]
+ },
+ "css-glassmorphism-generator": {
+  "meta": "Create frosted-glass CSS with backdrop blur, saturation, translucency and a soft border, previewed over a gradient, and copy the ready .glass class.",
+  "about": [
+   "Glassmorphism is a translucent white layer over a colorful backdrop, blurred with `backdrop-filter` so what sits behind the card shows through as frosted haze. This generator controls blur, layer opacity, a saturation boost that keeps backdrop colors vivid, corner radius and border opacity for the lit rim. The preview sits over a changeable gradient, because glass on a flat background shows almost nothing.",
+   "The copied `.glass` class includes the `-webkit-` prefix Safari still needs, and works best over photos or gradients; text on top needs its own contrast since the backdrop varies."
+  ],
+  "how": [
+   "Set the backdrop colors to something close to where the card will actually sit.",
+   "Raise the blur until background detail melts but color still reads through.",
+   "Balance glass opacity and saturation so text stays readable without killing the effect.",
+   "Copy the `.glass` class and apply it to an element positioned over your background."
+  ],
+  "example": {
+   "input": "Blur 14, opacity 0.22, saturation 160%, radius 20, border opacity 0.35",
+   "output": ".glass {\n  background: rgba(255, 255, 255, 0.22);\n  backdrop-filter: blur(14px) saturate(160%);\n  -webkit-backdrop-filter: blur(14px) saturate(160%);\n  border: 1px solid rgba(255, 255, 255, 0.35);\n  border-radius: 20px;\n}"
+  },
+  "notes": [
+   "`backdrop-filter` blurs what is behind the element, so the card must overlap something colorful; on a plain page it will look like a faint white box.",
+   "Older browsers without backdrop-filter support show only the translucent background, so keep the opacity high enough that text survives without the blur."
+  ],
+  "faq": [
+   [
+    "Why is my glass card invisible on my page?",
+    "Usually nothing sits behind it to blur. Put the card over a gradient or image and check no ancestor covers it with a solid background."
+   ],
+   [
+    "Does the saturation slider change my background image?",
+    "No, it only affects how the backdrop is rendered through the glass layer. The image itself is untouched; saturation above 100% compensates for the washed-out look blur creates."
+   ]
+  ]
+ },
+ "css-gradient-generator": {
+  "meta": "Build linear, radial or conic CSS gradients with two or three color stops, set the angle and middle stop, preview live and copy the background declaration.",
+  "about": [
+   "This generator builds a single CSS `background` declaration for a linear, radial or conic gradient. Linear gradients take an angle in degrees, conic gradients use that same angle as their starting point, and radial gradients are drawn as a circle from the center. You always get a first and last color; ticking the third-color option inserts a middle stop whose position you can slide between 0% and 100%, which is how you make one color dominate or create a sharper transition.",
+   "It suits hero sections, buttons and cards where you want to eyeball the blend instead of guessing hex values, and the wide preview makes banding and contrast easy to judge."
+  ],
+  "how": [
+   "Pick Linear, Radial or Conic as the gradient type.",
+   "Choose the two end colors, then enable the third color if you want a middle stop.",
+   "Drag the angle and middle-stop sliders until the preview looks right.",
+   "Copy the `background:` line into your rule; add `background-clip: text` yourself for gradient text."
+  ],
+  "example": {
+   "input": "Linear, angle 135, colors #6c5ce7 to #00cec9, no third color",
+   "output": "background: linear-gradient(135deg, #6c5ce7 0%, #00cec9 100%);"
+  },
+  "notes": [
+   "Only the background declaration is generated, not a full class, so sizing, repeat and fallback background-color are up to you.",
+   "Stops are fixed at 0% and 100% for the end colors; for hard color bands at custom positions, edit the copied CSS by hand."
+  ],
+  "faq": [
+   [
+    "What is the difference between linear, radial and conic here?",
+    "Linear blends along a line at your angle, radial spreads in a circle from the center, and conic sweeps around a point like a pie chart."
+   ],
+   [
+    "Why does my gradient look banded on a large screen?",
+    "That is color banding from 8-bit rendering, not a fault in the CSS. Adding the third stop with a nearby shade, or overlaying a subtle noise image, usually hides the steps."
+   ]
+  ]
+ },
+ "css-loader-generator": {
+  "meta": "Generate pure-CSS loading spinners, bouncing dots, bars and pulse rings with size, color and speed controls, plus the HTML snippet they need.",
+  "about": [
+   "Loading indicators built from CSS animations need no image, no icon font and no JavaScript, and they stay sharp at any size. This generator offers four styles: a rotating spinner ring, three bouncing dots, four equalizer-style bars and an expanding pulse ring. Size, color and cycle speed are adjustable, and the dots and bars stagger their animation delays automatically so the wave motion looks right without hand-tuning each element.",
+   "The output includes both parts you need: a small HTML snippet (the dots and bars versions contain span elements the animation targets) and a style block with the keyframes. Paste them together and the loader runs."
+  ],
+  "how": [
+   "Choose spinner, dots, bars or pulse to match your interface's tone.",
+   "Set the size in pixels and pick a color with enough contrast on your background.",
+   "Adjust the speed; around one second per cycle feels responsive without looking frantic.",
+   "Copy the HTML where the loader belongs and the CSS into your stylesheet."
+  ],
+  "example": {
+   "input": "Spinner, size 48, color #6c5ce7, speed 1s",
+   "output": "<div class=\"loader\"></div>\n\n<style>\n.loader{width:48px;height:48px;border-radius:50%;border:6px solid rgba(108, 92, 231, 0.2);border-top-color:#6c5ce7;animation:spin 1s linear infinite}\n@keyframes spin{to{transform:rotate(360deg)}}\n</style>"
+  },
+  "notes": [
+   "A loader alone does not tell assistive technology that content is loading; add role=\"status\" and visually hidden text such as \"Loading\" in your markup.",
+   "Respect prefers-reduced-motion by slowing or pausing the animation for users who request it; that media query is not included in the snippet."
+  ],
+  "faq": [
+   [
+    "Which loader suits a button versus a full page?",
+    "A small spinner fits inside buttons and inline placeholders. Dots and bars read better centered on a page or card, and the pulse ring works for map pins and live indicators."
+   ],
+   [
+    "Why do the dots need span elements?",
+    "Each dot is a separate span animated with a different delay, which creates the wave. The snippet includes all three, so keep the markup and CSS together."
+   ]
+  ]
+ },
+ "css-minifier": {
+  "meta": "Minify CSS by removing comments and unneeded whitespace while preserving strings and calc() spacing, without renaming or merging your rules.",
+  "about": [
+   "Every kilobyte of CSS delays first paint, and comments plus indentation are pure overhead in production. This minifier strips comments, collapses whitespace to only the spaces CSS grammar requires, and drops the final semicolon before each closing brace. It is deliberately conservative: strings are preserved byte for byte, the spaces around `+` and `-` inside `calc()`, `min()`, `max()` and `clamp()` are kept because CSS requires them, and selectors, colors and values are never rewritten, shortened or merged.",
+   "That makes the output predictable enough to ship or to paste into an inline style block, a theme customizer or an email template where a build pipeline is overkill."
+  ],
+  "how": [
+   "Paste your stylesheet.",
+   "Click Minify CSS and compare the size against the original.",
+   "Copy the single-line result where it needs to go, keeping the readable source as your master copy."
+  ],
+  "example": {
+   "input": "body {\n  margin: 0;\n  color: #333333;\n}\n.card { display: flex; padding: 16px; }",
+   "output": "body{margin:0;color:#333333}.card{display:flex;padding:16px}"
+  },
+  "notes": [
+   "Colors are not shortened (#333333 stays), zero units are not stripped, and duplicate rules are not merged; a full optimizer squeezes further but risks changing behavior.",
+   "License comments are removed along with the rest, so keep attribution in a separate file if your license requires it."
+  ],
+  "faq": [
+   [
+    "Is minified CSS safe to use as my only copy?",
+    "Keep the formatted source. Minification here is reversible in spirit since nothing is renamed, but comments are gone for good once stripped."
+   ],
+   [
+    "Why does calc() keep its spaces?",
+    "CSS requires whitespace around + and - in calc expressions so they are not parsed as part of a number. Removing them would break the declaration, so the minifier preserves them."
+   ]
+  ]
+ },
+ "css-switch-generator": {
+  "meta": "Build an accessible CSS toggle switch from a real checkbox, with width, active and off colors and corner radius, and copy the HTML plus CSS.",
+  "about": [
+   "A toggle switch is a checkbox in disguise: the real input holds the state and form value, while CSS draws the track and sliding knob around it. This generator sizes the switch by width (the height and knob follow proportionally), colors the on and off states separately, and rounds the track from slightly soft to fully pill-shaped. The knob slides with a quarter-second transition, and clicking anywhere on the label toggles the input, so the hit area is the whole switch.",
+   "Because the state lives in a native checkbox, the switch works in forms, submits a value, and can be toggled with the keyboard once focused. The output is the label markup plus a style block, ready to drop in."
+  ],
+  "how": [
+   "Set the width; height and knob size are derived from it automatically.",
+   "Pick an active color that clearly reads as \"on\" against the off color.",
+   "Adjust the radius, using a large value for the classic pill shape.",
+   "Copy the label HTML and CSS, then add a name and value to the input for form use."
+  ],
+  "example": {
+   "input": "Width 56, active #00b894, off #b2bec3, radius 40",
+   "output": "<label class=\"switch\"><input type=\"checkbox\"><span></span></label>"
+  },
+  "notes": [
+   "The hidden input has no visible focus ring in the generated CSS, so add a `:focus-visible` style on the track for keyboard users.",
+   "The switch shows state by color and knob position only; pair it with a text label describing what it controls."
+  ],
+  "faq": [
+   [
+    "How do I read the switch state in JavaScript or a form?",
+    "It is a plain checkbox, so `input.checked` tells you the state and a checked switch submits its name/value pair with the form like any checkbox."
+   ],
+   [
+    "Can I make the switch start in the on position?",
+    "Yes, add the `checked` attribute to the input in the copied HTML. The preview starts checked so you can see the active color."
+   ]
+  ]
+ },
+ "css-text-glitch-effect-generator": {
+  "meta": "Create a CSS text glitch effect with offset red and cyan copies, sliced clip-path animation, custom text and size, and copy the HTML and CSS.",
+  "about": [
+   "The glitch effect layers two copies of your text, offset in opposite directions and tinted in contrasting colors, then slices each copy with animated `clip-path` bands so fragments of the offset layers flash through the main text. This generator lets you type the headline, set its size, pick both glitch colors and the base text color, and control how far the copies shift. The two layers animate on slightly different durations with stepped timing, which keeps the distortion irregular instead of metronomic.",
+   "The copies come from a `data-text` attribute, so the markup stays a single element. It suits hero headlines, game and music pages, and 404 screens where a broken-signal look is the point."
+  ],
+  "how": [
+   "Type your headline; short words glitch more legibly than sentences.",
+   "Set the font size and base color, then pick two clashing layer colors.",
+   "Raise the offset for a more violent split, or keep it at 2–3px for a subtle shimmer.",
+   "Copy the div and style block; keep data-text identical to the visible text."
+  ],
+  "example": {
+   "input": "Text GLITCH, size 64, colors #ff0055 and #00e5ff, base #222222, offset 3",
+   "output": "<div class=\"glitch\" data-text=\"GLITCH\">GLITCH</div>"
+  },
+  "notes": [
+   "If you edit the visible text later, update data-text to match or the offset layers will show the old word.",
+   "The animation runs constantly; add a prefers-reduced-motion rule to still it for users sensitive to flashing movement."
+  ],
+  "faq": [
+   [
+    "Will screen readers read the text three times?",
+    "No. The copies are pseudo-elements fed by the data-text attribute, so assistive technology sees the single text node in the div."
+   ],
+   [
+    "Why does the effect need position relative on the element?",
+    "The two copies are absolutely positioned over the original with inset 0. Without a positioned parent they would align to some ancestor instead of the text."
+   ]
+  ]
+ },
+ "css-triangle-generator": {
+  "meta": "Generate a pure-CSS triangle in any direction using the border trick, set width, height and color, and copy the .triangle class with no images or SVG.",
+  "about": [
+   "A CSS triangle is a zero-width, zero-height element whose borders meet at angles: two transparent borders form the sides and one colored border becomes the visible triangle. Working out which border gets the color for each direction is fiddly, so this generator does it for up, down, left and right, with independent width and height sliders from 10 to 240 pixels. The transparent borders are each half the base, which keeps the apex centered.",
+   "Triangles like this are still handy for dropdown carets, tooltip arrows, speech-bubble pointers and play buttons, where an inline SVG would be heavier than three border declarations. Because the shape is borders, it scales crisply and recolors with a single value."
+  ],
+  "how": [
+   "Choose the direction the apex should point.",
+   "Set width and height; for left and right triangles the width is the pointing depth.",
+   "Pick the fill color and check the preview proportions.",
+   "Copy the `.triangle` class and place the element where the arrow belongs."
+  ],
+  "example": {
+   "input": "Direction up, width 100, height 80, color #e17055",
+   "output": ".triangle {\n  width: 0;\n  height: 0;\n  border-left: 50px solid transparent;\n  border-right: 50px solid transparent;\n  border-bottom: 80px solid #e17055;\n}"
+  },
+  "notes": [
+   "The element has no real box, so it cannot hold text or a border outline; for an outlined or rounded triangle use SVG or clip-path instead.",
+   "Odd widths produce half-pixel borders, which some browsers render with a faint blur on the slanted edges."
+  ],
+  "faq": [
+   [
+    "How does the border trick actually form a triangle?",
+    "With width and height at zero, the four borders meet at a single point. Making the two side borders transparent leaves only the colored border visible, and its inner edge is the apex."
+   ],
+   [
+    "Can I rotate the triangle instead of regenerating it?",
+    "Yes, a transform rotate works, but generating the exact direction keeps layout predictable because the element's box dimensions match the shape."
+   ]
+  ]
+ },
+ "csv-editor": {
+  "meta": "Edit CSV as text with a live table preview of the first 200 rows, column-count validation, delimiter auto-detection and download as .csv.",
+  "about": [
+   "CSV is easy to break by hand: a missing comma shifts every column after it. This editor pairs the raw text with a rendered table preview that updates as you type, so misalignment is visible immediately. Delimiters are auto-detected among comma, semicolon and tab, quoted fields containing commas or newlines parse correctly, and the Validate button checks that every row has the same number of columns as the first, which is the error spreadsheets and importers choke on. Live line, character, word and byte counts sit under the editor.",
+   "It suits fixing an export before import, trimming columns from a dataset, or checking what a file actually contains without opening a spreadsheet."
+  ],
+  "how": [
+   "Paste the CSV data; the table preview renders below.",
+   "Edit the text and watch the preview for shifted or merged columns.",
+   "Click Validate to confirm every row matches the header's column count.",
+   "Download the corrected file as document.csv."
+  ],
+  "example": {
+   "input": "name,age\nAda,36\nAlan,41",
+   "output": "Table preview with header row name | age and two data rows; validation passes with 2 columns per row"
+  },
+  "notes": [
+   "The preview shows the first 200 rows; the full text is still validated and downloaded, but editing is text-based, not cell-by-cell grid editing.",
+   "Validation checks structure only, not whether values are sensible for their columns."
+  ],
+  "faq": [
+   [
+    "Why did my semicolon-separated file preview correctly?",
+    "The delimiter is detected from the first line by counting commas, semicolons and tabs, so European Excel exports work without configuration."
+   ],
+   [
+    "What does the validation error about column counts mean?",
+    "Some row has more or fewer fields than the first row, usually an unquoted comma inside a value. Quote that field or fix the stray delimiter."
+   ]
+  ]
+ },
+ "csv-to-json": {
+  "meta": "Convert CSV, TSV or semicolon data to a JSON array of objects, with header handling, type detection for numbers and booleans, and quoted-field support.",
+  "about": [
+   "Spreadsheets export CSV, but APIs and front-end code want JSON objects. This converter parses delimited text properly, honoring quoted fields that contain commas, quotes or even newlines, and auto-detects whether the delimiter is a comma, semicolon or tab from the first line, which covers European Excel exports. With the header option on, the first row becomes the keys; with type detection on, numeric cells become numbers, `true` and `false` become booleans, and empty cells become null instead of empty strings, so the output is ready to consume without a cleanup pass.",
+   "Turn type detection off when values like ZIP codes or IDs must stay strings, and turn the header off to get an array of arrays instead."
+  ],
+  "how": [
+   "Paste the CSV data, including its header row if it has one.",
+   "Confirm the header and type-detection toggles match your data, or pick a delimiter manually.",
+   "Copy the JSON array; each row is now an object keyed by the headers."
+  ],
+  "example": {
+   "input": "name,age,city\nAda,36,London\nAlan,41,Manchester",
+   "output": "[\n  {\n    \"name\": \"Ada\",\n    \"age\": 36,\n    \"city\": \"London\"\n  },\n  {\n    \"name\": \"Alan\",\n    \"age\": 41,\n    \"city\": \"Manchester\"\n  }\n]"
+  },
+  "notes": [
+   "Duplicate header names overwrite each other, and rows shorter than the header get null or empty values for the missing cells while extra cells are dropped.",
+   "Type detection converts anything that looks numeric, so codes like 007 become 7; disable it to preserve them."
+  ],
+  "faq": [
+   [
+    "Why did my semicolon file convert correctly without settings?",
+    "The delimiter is auto-detected from the first line by counting commas, semicolons and tabs, so Excel's semicolon variant works untouched. You can still force a delimiter in the selector."
+   ],
+   [
+    "How are dates handled?",
+    "Dates stay strings, since CSV has no date type and guessing formats is risky. Parse them in your code where the expected format is known."
+   ]
+  ]
+ },
+ "diff-merge-editor": {
+  "meta": "Compare two texts line by line, then merge by choosing original, changed or both for each differing block, with the merged result updating live.",
+  "about": [
+   "Reviewing two versions of a file usually ends with assembling a third version that keeps the best of both. This editor diffs an original (A) against a changed text (B) line by line using a longest-common-subsequence algorithm, highlights removals in red and additions in green, and groups consecutive changes into blocks. For each block you choose Use B, Use A, or Keep both, and the merged result below rebuilds instantly, defaulting to B so an untouched merge equals the changed text.",
+   "It suits reconciling config files, merging edited drafts, or picking through two log excerpts without a version-control system. The comparison runs on your machine."
+  ],
+  "how": [
+   "Paste the original text into A and the changed version into B.",
+   "Read the highlighted diff to see what moved, was added or was removed.",
+   "For each change block, choose A, B or both; the merged result updates live.",
+   "Copy the merged text when every block is decided."
+  ],
+  "example": {
+   "input": "A: line one / line two / line three / line four\nB: line one / line 2 / line three / line five",
+   "output": "Two change blocks; with default choices the merged result equals B"
+  },
+  "notes": [
+   "The diff is line-based, so a one-word edit marks the whole line as changed; there is no word-level highlighting.",
+   "Inputs are limited to roughly 2000 by 2000 lines, since the comparison table grows with the product of both lengths."
+  ],
+  "faq": [
+   [
+    "What does Keep both do?",
+    "It inserts the A lines followed by the B lines for that block, useful when both versions added content you want, after which you can tidy the result manually."
+   ],
+   [
+    "Why does the diff sometimes match lines oddly?",
+    "With repeated identical lines, several alignments are equally valid and the algorithm picks one. The merged output is still correct, but block boundaries may surprise you."
+   ]
+  ]
+ },
+ "har-sanitizer": {
+  "meta": "Strip Authorization, Cookie and API-key headers, all cookies and sensitive parameters from a HAR file before sharing it, with a count of what was removed.",
+  "about": [
+   "HAR files are the standard way to share a network problem with support, and they are also full of secrets: session cookies, bearer tokens, API keys and signed URLs. This sanitizer walks the entire HAR structure and removes sensitive headers (Authorization, Cookie, Set-Cookie, X-Api-Key, CSRF tokens and similar), empties every cookies array, and redacts query and post parameters whose names look sensitive, matching token, key, secret, password, auth, session or signature. It reports how many items were removed or redacted so you can see the cleaning actually did something.",
+   "The output is the full sanitized HAR as formatted JSON, ready to attach to a ticket."
+  ],
+  "how": [
+   "Paste the HAR JSON or load the .har file.",
+   "Read the count of removed and redacted items to confirm secrets were present and stripped.",
+   "Skim the output for anything personal the rules may have missed.",
+   "Copy the sanitized HAR and share that version instead of the original."
+  ],
+  "example": {
+   "input": "Request with headers Authorization: Bearer abc123 and Cookie: session=xyz, plus ?token=abc in queryString",
+   "output": "Authorization and Cookie headers removed, cookies emptied, token parameter value replaced with REDACTED"
+  },
+  "notes": [
+   "URLs themselves are not rewritten, so a token embedded in the request URL string, and secrets inside request or response bodies, can remain; review the output before sharing.",
+   "Header removal matches a known list of sensitive names; a custom header carrying a secret under an innocent name will survive."
+  ],
+  "faq": [
+   [
+    "What exactly gets removed?",
+    "Authorization, cookie and API-key style headers are deleted, cookies arrays are emptied, and sensitive-named query or form parameters are replaced with REDACTED. Everything else, including timings and statuses, is preserved."
+   ],
+   [
+    "Can support still debug with the sanitized file?",
+    "Yes, that is the point: methods, URLs, statuses, timings and most headers remain, so the failure is reproducible to analyze without handing over your session."
+   ]
+  ]
+ },
+ "har-viewer": {
+  "meta": "Open a HAR file to see every request with method, status, timing and size, plus totals and error counts, without uploading the capture anywhere.",
+  "about": [
+   "A HAR file is the network log exported from devtools, mostly unreadable as raw JSON. This viewer parses it into a table of method, status, duration and content size, highlighting 4xx and 5xx responses in red, with totals for requests, time, size and errors. A plain-text summary is generated alongside for bug reports, and slow or failed requests stand out without digging through nested JSON by hand.",
+   "Because HAR files routinely contain session cookies and tokens, the parsing happens on your machine, which makes it safe to inspect a capture from a logged-in session."
+  ],
+  "how": [
+   "Export a HAR from your browser's network panel, or copy its JSON.",
+   "Paste it in or load the .har file; the table and totals appear immediately.",
+   "Scan the red statuses for failures and the slowest rows for performance culprits.",
+   "Copy the text summary if you need to share the request list."
+  ],
+  "example": {
+   "input": "HAR with log.entries containing GET https://example.com/ (200, 120ms) and GET https://example.com/api (500, 340ms)",
+   "output": "Requests: 2 · Total time: 460 ms · Errors (4xx/5xx): 1\nGET 200 120ms https://example.com/\nGET 500 340ms https://example.com/api"
+  },
+  "notes": [
+   "The table shows the first 500 entries; the text summary and totals still cover the whole file.",
+   "Sizes are the response content size recorded in the HAR, not compressed transfer size, so totals differ from the network panel's transferred column."
+  ],
+  "faq": [
+   [
+    "Where do I get a HAR file?",
+    "In Chrome or Edge devtools, open the Network tab, reproduce the problem, then right-click the request list and choose Save all as HAR. Firefox has an equivalent export in its network monitor."
+   ],
+   [
+    "Is it safe to open a HAR from a logged-in session here?",
+    "The HAR itself contains cookies and tokens, so treat the file as a credential and run it through the HAR sanitizer before sharing it with anyone."
+   ]
+  ]
+ },
+ "hash-identifier": {
+  "meta": "Identify what kind of hash you are looking at from its length and format, covering MD5, SHA family, bcrypt, Argon2, crypt and JWT shapes.",
+  "about": [
+   "Pasted a hash from a database dump, a config file or a log and need to know what produced it? This identifier examines the string's shape: hex length maps to the usual suspects (32 characters suggests MD5 or NTLM, 40 SHA-1, 64 SHA-256 or SHA3-256, 128 SHA-512), and recognizable prefixes are called out directly, including bcrypt $2b$, Argon2, and the Unix crypt markers $1$, $5$ and $6$ for md5crypt, sha256crypt and sha512crypt. Salted MD5 in hash:salt form, base64-encoded SHA-1 and SHA-256, and three-part JWTs are also recognized.",
+   "It is a triage step: knowing the family tells you which tool, wordlist mode or migration path applies next."
+  ],
+  "how": [
+   "Paste the hash exactly as found, including any $ prefix sections.",
+   "Read the list of possible formats; length-based matches show every candidate.",
+   "Use context, such as where the hash came from, to narrow the list down."
+  ],
+  "example": {
+   "input": "5d41402abc4b2a76b9719d911017c592",
+   "output": "Possible formats (by shape only — this cannot prove which algorithm was used):\n• MD5\n• NTLM (if uppercase, from Windows)\n• MD4"
+  },
+  "notes": [
+   "Identification is by shape only: a 64-character hex string could be SHA-256, SHA3-256, BLAKE2s or random hex, and no tool can prove which from the string alone.",
+   "Truncated hashes and unusual encodings will report as unknown format with their length, rather than a guess."
+  ],
+  "faq": [
+   [
+    "Why are several algorithms listed for one hash?",
+    "Different algorithms produce same-length output. A 32-character hex value fits MD5, NTLM and MD4 equally, so the source system is the deciding clue."
+   ],
+   [
+    "What does an unknown format result mean?",
+    "The string matches no known pattern. The reported length and whether it is hex are starting points; it may be truncated, encoded, or a proprietary format."
+   ]
+  ]
+ },
+ "hex-to-rgba-converter": {
+  "meta": "Convert HEX colors, including shorthand and 8-digit alpha forms, to rgba() and modern rgb() syntax with an adjustable alpha slider.",
+  "about": [
+   "Design tools hand you hex, but overlays, shadows and translucent layers need rgba with an alpha channel. This converter accepts #RGB, #RGBA, #RRGGBB and #RRGGBBAA forms, or a color picked visually, and outputs the classic `rgba(r, g, b, a)` notation, the 8-digit hex with alpha appended, and the modern space-and-slash `rgb(r g b / a%)` syntax. The alpha slider sets opacity independently, so you can audition translucency against the preview swatch before committing a value.",
+   "It is the quick translation step between a palette and CSS that needs transparency, such as modal backdrops, glass layers and soft shadows."
+  ],
+  "how": [
+   "Type a hex value in any supported length, or use the color picker.",
+   "Drag the alpha slider to the opacity you need; 1 is fully opaque.",
+   "Copy the rgba, hex-with-alpha or modern rgb form your codebase prefers."
+  ],
+  "example": {
+   "input": "#6c5ce7 with alpha 0.5",
+   "output": "rgba(108, 92, 231, 0.5)\n#6c5ce780\nrgb(108 92 231 / 50%)"
+  },
+  "notes": [
+   "The alpha slider overrides any alpha already encoded in an 8-digit hex input, so set the slider to match if you paste one.",
+   "Alpha in 8-digit hex is quantized to 256 steps, so 0.5 becomes 80 in hex, which is 128/255 rather than exactly half."
+  ],
+  "faq": [
+   [
+    "What is the difference between #RGBA and #RRGGBBAA?",
+    "The 4-digit form doubles each digit, so #6c5c expands to #66cc55cc. Both encode alpha in the final digit or pair; the 8-digit form is more precise."
+   ],
+   [
+    "Which output format should I use?",
+    "rgba() has the widest support, including older browsers and email clients. The modern rgb() slash syntax is cleaner and safe in current browsers."
+   ]
+  ]
+ },
+ "html-editor": {
+  "meta": "Write HTML with a live sandboxed preview where scripts are blocked, plus one-click formatting, counts, copy and download as .html.",
+  "about": [
+   "Tweaking markup is faster with instant feedback. This editor renders your HTML in a preview frame as you type, so headings, lists, tables and inline styles appear immediately, and a Format button re-indents the source when it gets tangled. The preview iframe is sandboxed with scripts blocked, which means pasted markup cannot run JavaScript in the page, a real safety property when inspecting HTML from an untrusted source like an email or a scraped fragment.",
+   "Live counts track lines, characters, words and bytes, and the result downloads as a standalone .html file. It is a sketchpad for snippets, email fragments and teaching examples rather than a full site builder."
+  ],
+  "how": [
+   "Type or paste HTML; the preview updates on every keystroke.",
+   "Use Format to re-indent messy markup before reading or sharing it.",
+   "Check the preview at its rendered size, then copy or download the file."
+  ],
+  "example": {
+   "input": "<h1>Hello</h1>\n<p>Edit the HTML and watch the preview.</p>",
+   "output": "Preview shows a large Hello heading above the paragraph; downloads as document.html"
+  },
+  "notes": [
+   "Scripts in the preview are blocked by the sandbox, so interactive demos will look static; external images and styles referenced by URL may still load.",
+   "Formatting puts inline elements on separate lines, which can add visible spaces; review before using formatted output in production."
+  ],
+  "faq": [
+   [
+    "Why does my JavaScript not run in the preview?",
+    "The preview frame uses a sandbox attribute without script permission, deliberately. It renders markup and CSS only, so pasted code cannot execute in your browser session."
+   ],
+   [
+    "Can I use external CSS or images?",
+    "Yes, link and img tags pointing at URLs will load in the preview. Inline style blocks also work and are the safer choice for a self-contained file."
+   ]
+  ]
+ },
+ "html-formatter": {
+  "meta": "Indent tangled HTML into a readable tree with two-space nesting, leaving pre, textarea, script and style content exactly as written.",
+  "about": [
+   "View-source output and template fragments often arrive as a single line of nested tags. This formatter walks the markup and re-indents it by depth, two spaces per level, so parent and child relationships become visible at a glance. Void elements like `img`, `br` and `input` do not open a level, and the contents of `pre`, `textarea`, `script` and `style` are passed through untouched, since reformatting them would change what they render or execute. Text nodes are trimmed and placed on their own lines.",
+   "Use it to read generated markup, prepare a snippet for documentation, or make a diff between two versions reviewable."
+  ],
+  "how": [
+   "Paste the HTML fragment or full document.",
+   "Click Format HTML and inspect the nested structure.",
+   "Copy the indented result; check inline elements before using it in production markup."
+  ],
+  "example": {
+   "input": "<div class=\"card\"><h1>Title</h1><p>Hello <b>world</b></p></div>",
+   "output": "<div class=\"card\">\n  <h1>\n    Title\n  </h1>\n  <p>\n    Hello\n    <b>\n      world\n    </b>\n  </p>\n</div>"
+  },
+  "notes": [
+   "Inline elements are put on separate lines, and the added whitespace can change rendering between inline elements; this is a reading aid, not a production rewriter.",
+   "It does not validate nesting or fix unclosed tags; malformed HTML is indented as best it can be parsed."
+  ],
+  "faq": [
+   [
+    "Why is the content of my script tag unchanged?",
+    "Script, style, pre and textarea are raw-text elements where whitespace is meaningful. The formatter leaves them byte for byte and only indents the surrounding markup."
+   ],
+   [
+    "Does it format attributes or sort them?",
+    "No, attributes stay in their original order and quoting. Only the indentation between tags and text changes."
+   ]
+  ]
+ },
+ "html-minifier": {
+  "meta": "Minify HTML by removing comments and collapsing whitespace, while preserving pre, script, style and textarea content and leaving attributes alone.",
+  "about": [
+   "Whitespace and comments make HTML readable for humans and heavier for everyone else. This minifier removes HTML comments, collapses runs of whitespace in text and between attributes, and trims the space before closing brackets, producing a compact single block. Content inside `pre`, `textarea`, `script` and `style` is preserved exactly, because collapsing it would alter rendered text or code, and attribute values are never rewritten, reordered or unquoted.",
+   "It suits pasting markup into a CMS field, an email template or an embedded widget where every kilobyte counts and no build step exists."
+  ],
+  "how": [
+   "Paste the HTML you want to shrink.",
+   "Click Minify HTML and spot-check that text spacing still reads correctly.",
+   "Copy the result, keeping your formatted version as the editable source."
+  ],
+  "example": {
+   "input": "<div class=\"card\">\n  <h1>Title</h1>\n  <!-- note -->\n  <p>Hello   world</p>\n</div>",
+   "output": "<div class=\"card\"><h1>Title</h1><p>Hello world</p></div>"
+  },
+  "notes": [
+   "Conditional comments are removed like any other comment, so keep them out of markup you minify for legacy email clients.",
+   "Collapsing whitespace between inline elements can remove a rendered space; check sequences of links or spans after minifying."
+  ],
+  "faq": [
+   [
+    "How much smaller will my HTML get?",
+    "Typically 10–30% for indented, comment-heavy markup. Attribute values and text content dominate the rest, and this minifier does not touch them."
+   ],
+   [
+    "Is it safe for email HTML?",
+    "Mostly, since attributes and table structure are untouched. Test in your target clients, and remember comments, including Outlook conditionals, are stripped."
+   ]
+  ]
+ },
+ "html-to-markdown": {
+  "meta": "Convert HTML to readable Markdown, mapping headings, emphasis, links, images, lists, quotes and code, while dropping scripts and styles.",
+  "about": [
+   "Migrating content out of a CMS or an old web page usually means turning HTML back into Markdown that a static site generator or notes app can use. This converter maps the common tags: headings become hash prefixes, strong and emphasis become asterisks, links and images keep their targets, lists keep their numbering and nesting, blockquotes and preformatted code are preserved, and table rows become pipe-separated lines. Script and style elements are dropped entirely, unknown tags keep their text, and common HTML entities are decoded back to characters.",
+   "The result is a clean draft you can edit, rather than the tag soup a page source would give you."
+  ],
+  "how": [
+   "Paste the HTML fragment or a copied chunk of page source.",
+   "Click Convert to Markdown and scan for anything the source structured oddly.",
+   "Copy the Markdown into your generator, wiki or notes."
+  ],
+  "example": {
+   "input": "<h1>Hello</h1><p>This is <strong>bold</strong> and a <a href=\"/about\">link</a>.</p>",
+   "output": "# Hello\n\nThis is **bold** and a [link](/about)."
+  },
+  "notes": [
+   "Tables become pipe rows without the header separator line Markdown requires, so add the `| --- |` row by hand to make them render as tables.",
+   "Layout markup, classes and inline styles have no Markdown equivalent and are discarded; only the content structure survives."
+  ],
+  "faq": [
+   [
+    "What happens to images and links?",
+    "Images become `![alt](src)` and links become `[text](href)`, preserving alt text and targets. A link without an href degrades to its plain text."
+   ],
+   [
+    "Why is some text missing after conversion?",
+    "Script and style content is removed deliberately, and elements like iframes or forms have no Markdown form, so only their text, if any, remains."
+   ]
+  ]
+ },
+ "javascript-formatter": {
+  "meta": "Beautify minified or cramped JavaScript with brace-based indentation, preserving strings, template literals, comments and regex exactly.",
+  "about": [
+   "Reading a minified bundle or a one-line snippet is miserable. This formatter tokenizes the JavaScript and re-emits it with two-space indentation driven by brace depth, line breaks after statements, and sensible spacing around operators, so functions, conditionals and object literals regain their shape. Strings, template literals, comments and regular expression literals are preserved verbatim; a heuristic based on the previous token decides whether a slash starts a regex or means division, which is the classic trap in lightweight formatters.",
+   "It never rewrites tokens, changes quotes or inserts semicolons, so the formatted code means exactly what the original meant. That makes it safe for inspecting third-party snippets before you run them."
+  ],
+  "how": [
+   "Paste the JavaScript, minified or just badly indented.",
+   "Click Format JavaScript and read the structured result.",
+   "Copy it into your editor, or diff it against a known version."
+  ],
+  "example": {
+   "input": "function greet(name){if(!name){return \"hi\";}return \"hi \"+name;}",
+   "output": "function greet(name) {\n  if(!name) {\n    return \"hi\";\n  }\n  return \"hi \" + name;\n}"
+  },
+  "notes": [
+   "This is a light tokenizer, not a full parser: exotic syntax such as complex JSX or TypeScript types may indent imperfectly, though tokens are never changed.",
+   "It does not lint, rename variables or fix logic errors; it only makes the existing code readable."
+  ],
+  "faq": [
+   [
+    "Will formatting break my code?",
+    "Tokens are emitted unchanged, including strings and regex literals, so behavior is preserved. As with any reformatting, run your tests after pasting into a project."
+   ],
+   [
+    "Why does a regex sometimes confuse formatters?",
+    "A slash can start a regex or mean divide. This tool looks at the previous token, the same rule parsers use, to decide which one it is."
+   ]
+  ]
+ },
+ "javascript-minifier": {
+  "meta": "Minify JavaScript by stripping comments and whitespace only, with no variable renaming, so strings, templates and regex literals stay intact.",
+  "about": [
+   "For a small script, a bookmarklet or an inline snippet, full bundler minification is overkill, but comments and indentation still cost bytes. This minifier removes comments and collapses whitespace to the minimum the grammar needs, taking care to keep a space where two word-like tokens would merge and where `+ +` or `- -` could fuse into increment operators. Strings, template literals and regex literals pass through untouched, and identifiers are never renamed, so property names, globals and anything referenced from HTML keep working.",
+   "The result is smaller, still debuggable, and safe to paste where a mangling minifier would break external references."
+  ],
+  "how": [
+   "Paste your JavaScript source with its comments and formatting.",
+   "Click Minify JavaScript and check the compact output.",
+   "Copy it to its destination, and keep the readable source for future edits."
+  ],
+  "example": {
+   "input": "// greet\nfunction greet(name) {\n  const msg = \"hi \" + name;\n  return msg;\n}\nconsole.log(greet(\"Ada\"));",
+   "output": "function greet(name){const msg=\"hi \"+name;return msg;}console.log(greet(\"Ada\"));"
+  },
+  "notes": [
+   "Keep semicolons in your source: the minifier does not guess automatic semicolon insertion, so code relying on ASI can break when lines join.",
+   "No dead-code removal, renaming or compression tricks are applied, so a bundler will still produce smaller output for large apps."
+  ],
+  "faq": [
+   [
+    "Why not rename variables like Terser does?",
+    "Renaming is where minifiers break code that references globals or property names dynamically. Skipping it keeps this tool safe for snippets pasted into pages you do not fully control."
+   ],
+   [
+    "Are license comments preserved?",
+    "No, all comments are stripped. If a license requires attribution in distributed code, add it back as a separate comment after minifying."
+   ]
+  ]
+ },
+ "json-diff": {
+  "meta": "Compare two JSON documents structurally and list added, removed and changed values with their exact paths, ignoring key order and formatting.",
+  "about": [
+   "Text diffs of JSON drown you in noise: reordered keys and reindentation look like changes when nothing meaningful moved. This tool parses both documents and compares them as data, walking objects and arrays recursively and reporting each difference as added, removed or changed, with a JSON path like `$.address.city` or `$.items[2]` and the before and after values. Formatting and key order are irrelevant, so the output is only the semantic difference between the two payloads.",
+   "It is built for questions like what changed between two API responses, why a config deploy altered behavior, or which fields a webhook actually sent this time."
+  ],
+  "how": [
+   "Paste the first JSON document into JSON A.",
+   "Paste the second into JSON B; results update as you type.",
+   "Read the added, removed and changed paths, or the confirmation that both are identical."
+  ],
+  "example": {
+   "input": "A: {\"name\":\"Ada\",\"age\":36,\"skills\":[\"math\"]}\nB: {\"name\":\"Ada\",\"age\":37,\"city\":\"London\"}",
+   "output": "CHANGED $.age  from: 36  to: 37\nREMOVED $.skills  from: [\"math\"]\nADDED $.city  to: \"London\""
+  },
+  "notes": [
+   "Array items are compared by index, so inserting one element at the front reports every following item as changed rather than detecting a move.",
+   "A value that changes type, such as object to array, is reported as one changed entry at that path instead of a deep comparison."
+  ],
+  "faq": [
+   [
+    "Does key order count as a difference?",
+    "No. Objects are compared by key, so the same data with keys in another order reports no differences, which is the point of a structural diff."
+   ],
+   [
+    "What if one side is invalid JSON?",
+    "The parser error is shown and no comparison runs. Fix the syntax, or run it through the JSON validator to locate the problem."
+   ]
+  ]
+ },
+ "json-editor": {
+  "meta": "Edit JSON with format, minify and validate actions, live size counts and download, catching syntax errors before they reach your code or API.",
+  "about": [
+   "JSON breaks quietly: one trailing comma and a config file or request payload fails somewhere downstream with a cryptic error. This editor keeps the checks next to the text. Format pretty-prints with two-space indentation, Minify collapses to a single line for embedding, and Validate parses the document and reports the exact parser error if it is malformed. Line, character, word and byte counts update live, which helps when a payload has a size budget.",
+   "It is the place to fix a webhook payload, trim a fixture, or prepare a request body before sending it, without spinning up a project just to edit one document."
+  ],
+  "how": [
+   "Paste the JSON, however it is formatted.",
+   "Click Validate to confirm it parses, or Format to make it readable.",
+   "Minify if the destination wants a single line, then copy or download as .json."
+  ],
+  "example": {
+   "input": "{\"name\":\"Ada\",\"skills\":[\"math\",\"code\"]}",
+   "output": "{\n  \"name\": \"Ada\",\n  \"skills\": [\n    \"math\",\n    \"code\"\n  ]\n}"
+  },
+  "notes": [
+   "Validation is syntactic only; it cannot know your schema, so wrong field names or types pass unnoticed.",
+   "There is no tree view or folding here; for exploring a large nested payload, the JSON tree viewer is the better tool."
+  ],
+  "faq": [
+   [
+    "What is the difference between Format here and the JSON formatter tool?",
+    "This editor is for working on a document with validation and download at hand. The formatter tool adds key sorting and string escape modes for one-off transformations."
+   ],
+   [
+    "Why did my numbers change after formatting?",
+    "JSON numbers are parsed as JavaScript numbers, so very large integers and trailing zeros are normalized. Quote identifiers that must keep exact digits."
+   ]
+  ]
+ },
+ "json-formatter": {
+  "meta": "Format JSON with 2 or 4 space indentation, minify it, sort keys alphabetically at every level, or escape and unescape it as a JSON string.",
+  "about": [
+   "Minified JSON from an API is unreadable, and hand-edited JSON drifts out of shape. This formatter parses your input strictly, then re-emits it in the form you pick: pretty-printed with two or four spaces, minified to a single line for payloads and config values, or with object keys sorted alphabetically at every nesting level, which makes two documents diff cleanly and produces stable output for hashing or snapshots. Two extra modes handle the common annoyance of JSON inside JSON: escape wraps the whole input as a JSON string literal, and unescape unwraps one back to plain text.",
+   "Invalid input reports the parser's error instead of guessing, so a trailing comma or unquoted key is flagged rather than silently repaired."
+  ],
+  "how": [
+   "Paste the JSON, however cramped or messy it is.",
+   "Choose Format for readability, Minify for size, or Sort keys before comparing versions.",
+   "Use Escape or Unescape when the JSON is embedded as a string inside another document.",
+   "Copy the result; an error message means the input is not valid JSON yet."
+  ],
+  "example": {
+   "input": "{\"name\":\"Ada\",\"skills\":[\"math\",\"code\"],\"active\":true}",
+   "output": "{\n  \"name\": \"Ada\",\n  \"skills\": [\n    \"math\",\n    \"code\"\n  ],\n  \"active\": true\n}"
+  },
+  "notes": [
+   "Duplicate keys collapse to the last value during parsing, and very large integers lose precision, both standard JavaScript JSON behavior.",
+   "Comments and trailing commas are not JSON and will error; remove them before formatting."
+  ],
+  "faq": [
+   [
+    "Does sorting keys change the meaning of my JSON?",
+    "No. Object key order carries no meaning in JSON, so sorting is safe for data exchange and makes diffs and snapshot tests stable. Arrays keep their order."
+   ],
+   [
+    "When would I escape JSON as a string?",
+    "When embedding a JSON document inside another JSON field, a config value or a code string literal, where its quotes and newlines must be escaped to stay valid."
+   ]
+  ]
+ },
+ "json-to-csv": {
+  "meta": "Convert a JSON array of objects to CSV with a header row built from all keys, proper quoting, and nested values encoded inside their cells.",
+  "about": [
+   "Getting API data into a spreadsheet starts with CSV. This converter takes a JSON array of objects and builds the header row from the union of every key it finds, in the order keys first appear, so objects with differing fields still line up in one table and missing values become empty cells. Values containing commas, quotes or newlines are quoted and escaped following CSV rules, null becomes an empty cell, and nested objects or arrays are JSON-encoded inside their cell rather than crashing the conversion.",
+   "A single object is treated as a one-row table, and a flat array of scalars becomes a single column, which covers quick exports from logs and API responses."
+  ],
+  "how": [
+   "Paste a JSON array of objects, for example from an API response.",
+   "Click Convert to CSV and check the header row covers the fields you expect.",
+   "Copy the output into a .csv file or straight into a spreadsheet."
+  ],
+  "example": {
+   "input": "[{\"name\":\"Ada\",\"age\":36},{\"name\":\"Alan\",\"age\":41}]",
+   "output": "name,age\nAda,36\nAlan,41"
+  },
+  "notes": [
+   "Deeply nested data flattens badly: nested values land in cells as JSON text, so flatten the structure first if you need those fields as columns.",
+   "Column order follows first appearance of each key, not alphabetical order; reorder in your spreadsheet if that matters."
+  ],
+  "faq": [
+   [
+    "What happens if objects have different keys?",
+    "The header includes every key seen in any object. Rows missing a key get an empty cell in that column, so no data is lost."
+   ],
+   [
+    "Will Excel open the result correctly?",
+    "Yes, standard quoting is applied. If your Excel locale expects semicolons, use its text-import wizard and choose comma as the delimiter."
+   ]
+  ]
+ },
+ "json-to-yaml": {
+  "meta": "Convert JSON to clean, indented YAML for config files, with strings quoted only when YAML would otherwise misread their type or value.",
+  "about": [
+   "Many tools that accept JSON also read YAML, and YAML is far easier to hand-edit: no braces, no quotes around every key, comments allowed. This converter parses your JSON and emits indented YAML, nesting objects by indentation and listing arrays with dashes. Strings are quoted only when leaving them bare would change their meaning, for example values that look like numbers or booleans, contain a colon or hash, or start with a dash, so the output stays clean while remaining unambiguous to any YAML parser.",
+   "It is the fast path from an API example or a generated JSON config to a docker-compose, Kubernetes or CI file you intend to maintain by hand."
+  ],
+  "how": [
+   "Paste valid JSON; format or validate it first if it came from somewhere messy.",
+   "Click Convert to YAML and review the indentation structure.",
+   "Copy the YAML into your config file and add comments where they help."
+  ],
+  "example": {
+   "input": "{\"name\":\"Ada\",\"skills\":[\"math\",\"code\"],\"address\":{\"city\":\"London\"}}",
+   "output": "name: Ada\nskills:\n  - math\n  - code\naddress:\n  city: London"
+  },
+  "notes": [
+   "JSON has no comments, anchors or custom types, so none appear in the output; YAML-only features must be added by hand afterward.",
+   "Very long strings stay on one line rather than folding into block scalars, which is valid but can hurt readability."
+  ],
+  "faq": [
+   [
+    "Will the YAML parse back to the same data?",
+    "Yes. Quoting is applied exactly where a bare string could be misread as a number, boolean or null, so a round trip through a YAML parser returns the original values."
+   ],
+   [
+    "Why is a value like \"yes\" or \"0123\" quoted in the output?",
+    "Some YAML parsers read yes/no as booleans and leading-zero numbers as octal. Quoting forces them to stay strings, matching the JSON original."
+   ]
+  ]
+ },
+ "json-tree-viewer": {
+  "meta": "Explore JSON as a collapsible tree with key and item counts on every branch, expanding or collapsing all nodes to navigate large payloads.",
+  "about": [
+   "A wall of nested JSON hides its own structure. This viewer renders the document as an expandable tree: objects and arrays become branches labeled with their key or item count, scalars show their exact JSON value with strings quoted so types are unambiguous, and indentation with guide lines keeps parentage clear. Expand all and collapse all buttons let you zoom from the whole payload down to its top-level shape in one click, then open only the branches you care about.",
+   "It is the tool for answering \"what is actually in this response\" when an API returns deeply nested data and you need to find where a field lives."
+  ],
+  "how": [
+   "Paste the JSON payload.",
+   "Collapse all to see the top-level shape, then open branches of interest.",
+   "Read counts on each branch to judge where the bulk of the data sits."
+  ],
+  "example": {
+   "input": "{\"name\":\"Ada\",\"skills\":[\"math\",\"code\"],\"address\":{\"city\":\"London\",\"zip\":\"12345\"},\"active\":true}",
+   "output": "{4}\n  name: \"Ada\"\n  skills: [2]\n  address: {2}\n  active: true"
+  },
+  "notes": [
+   "There is no search, editing or copy-path feature; for finding a specific value in a huge document, a text search in the JSON formatter output may be faster.",
+   "Very large payloads create a DOM node per value, so multi-megabyte JSON can make the page sluggish."
+  ],
+  "faq": [
+   [
+    "How do I tell a string from a number in the tree?",
+    "Strings are shown with their JSON quotes and numbers without, so \"12345\" and 12345 are visibly different, as are true and \"true\"."
+   ],
+   [
+    "What does the number in braces mean?",
+    "It is the count of keys in that object, or items in that array, so you can gauge a branch's size before expanding it."
+   ]
+  ]
+ },
+ "json-validator": {
+  "meta": "Check whether JSON is valid and see its top-level type, key or item count, character length and minified size, with the parser error when it is not.",
+  "about": [
+   "This validator answers one question precisely: does this text parse as JSON? If it does, you get a small report, the top-level type (object with its key count, array with its item count, or a scalar type), the input length in characters and how small it becomes when minified, which is useful for judging payload size. If it does not parse, the underlying parser error is shown so you can hunt the offending comma, quote or bracket.",
+   "It is the quick check to run before pasting a payload into a request, a config file or a database JSON column, where a syntax error would surface later as a vaguer failure. Nothing you paste leaves the page."
+  ],
+  "how": [
+   "Paste the JSON you want to check.",
+   "Click Validate and read the verdict.",
+   "If invalid, fix the spot the error points to and validate again.",
+   "Use the minified size to estimate how much whitespace is costing you."
+  ],
+  "example": {
+   "input": "{\"ok\": true, \"items\": [1, 2, 3]}",
+   "output": "Valid JSON\nType: object (2 keys)\nCharacters: 30\nMinified size: 24 characters"
+  },
+  "notes": [
+   "This checks syntax only, not schema: a document can be valid JSON and still have the wrong fields or types for your API.",
+   "Error positions come from the browser's parser and wording varies between browsers, though the location is usually close."
+  ],
+  "faq": [
+   [
+    "My JSON looks right but fails validation. What is usually wrong?",
+    "The classic culprits are trailing commas, single quotes instead of double, unquoted keys, comments, and values like undefined or NaN, none of which JSON allows."
+   ],
+   [
+    "Is a bare number or string valid JSON?",
+    "Yes. JSON allows any value at the top level, so `42`, `\"text\"`, `true` and `null` are all valid documents, and the report will name that scalar type."
+   ]
+  ]
+ },
+ "jwt-encoder-decoder": {
+  "meta": "Decode a JWT's header and payload, verify its HS256 signature with your secret, or encode and sign a new HS256 token from a JSON payload.",
+  "about": [
+   "A JSON Web Token is three base64url segments, header, payload and signature, and the first two are readable by anyone. This tool decodes them into formatted JSON so you can inspect claims like subject, expiry and roles, and, if you enter the secret, verifies the HS256 signature using WebCrypto, telling you plainly whether it matches. In the other direction, it encodes a payload you write and signs it with your secret, or leaves the signature empty if no secret is given, which is useful for testing how your API handles unsigned tokens.",
+   "The secret stays in your browser, so verifying a production token here does not hand the key to a third party. Remember that decoding is not trusting: claims mean nothing until the signature checks out."
+  ],
+  "how": [
+   "Paste a token to see its decoded header, payload and signature.",
+   "Enter the HS256 secret to verify the signature, or leave it empty to only decode.",
+   "To create a token, edit the payload JSON and secret; the signed token updates live."
+  ],
+  "example": {
+   "input": "Payload {\"sub\":\"1234567890\",\"name\":\"Ada\",\"admin\":true} signed with secret \"secret\"",
+   "output": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkFkYSIsImFkbWluIjp0cnVlfQ.hJroWGw20bX07LQl94WVyhHX-WeQFA1SAX1hn6LVe2s"
+  },
+  "notes": [
+   "Only HS256 signing and verification are supported; RS256 and other asymmetric tokens decode here but cannot be verified without their public key tooling.",
+   "Expiry and other time claims are displayed, not enforced, and the header is fixed to alg HS256 and typ JWT when encoding."
+  ],
+  "faq": [
+   [
+    "Is the payload of a JWT encrypted?",
+    "No. It is base64url-encoded, which anyone can decode, as this tool shows. Never put secrets in a payload; the signature only proves it was not altered."
+   ],
+   [
+    "Why does decoding work without the secret?",
+    "Reading claims needs no key. The secret is only for verifying the signature, which is the step that makes the claims trustworthy."
+   ]
+  ]
+ },
+ "markdown-editor": {
+  "meta": "Write Markdown with a live rendered preview, tidy trailing whitespace and excess blank lines, and download the finished result as a .md file.",
+  "about": [
+   "Markdown source is readable, but whether a table aligned or a list nested correctly only shows in the render. This editor puts a live preview under your text using the same converter as the Markdown-to-HTML tool: headings, emphasis, links, images, lists, code blocks, blockquotes and tables render as you type. The Format button does light housekeeping only, trimming trailing spaces and collapsing runs of blank lines, without reflowing your paragraphs or renumbering lists behind your back.",
+   "Draft READMEs, documentation pages, release notes and blog posts here, check the render, then download a clean .md file. Your text stays in the tab while you work."
+  ],
+  "how": [
+   "Write Markdown in the editor and watch the preview below.",
+   "Click Format to strip trailing whitespace and excess blank lines.",
+   "Copy the source or download it as document.md."
+  ],
+  "example": {
+   "input": "# Title\n\nWrite **markdown** here.\n\n- item one\n- item two",
+   "output": "Preview renders a Title heading, a paragraph with bold markdown, and a two-item bullet list"
+  },
+  "notes": [
+   "The preview renderer covers common Markdown; footnotes, task lists and reference links will not render as they would on GitHub.",
+   "There is no autosave, so download drafts you care about before closing the tab."
+  ],
+  "faq": [
+   [
+    "Does Format rewrite my Markdown style?",
+    "No. It only removes trailing spaces and collapses three or more blank lines into one. Headings, list markers and line wrapping are left exactly as you wrote them."
+   ],
+   [
+    "Why does my table not render in the preview?",
+    "Tables need a header row, a separator row of dashes, and pipes on each row. A missing separator is the usual cause; the Markdown table generator builds valid ones from CSV."
+   ]
+  ]
+ },
+ "markdown-table-generator": {
+  "meta": "Turn CSV or TSV data into a Markdown pipe table with your choice of column alignment, escaping pipes in cells and previewing the rendered table.",
+  "about": [
+   "Writing Markdown tables by hand means aligning pipes and remembering the separator row, which is tedious past a few columns. This generator accepts the data you already have: paste CSV, semicolon or tab-separated rows with a header first, and it emits a proper pipe table with the separator row set to left, center or right alignment for all columns. Pipes inside cell text are escaped so they do not break the table, line breaks inside cells become spaces, and a live preview renders the table so you can verify it before copying.",
+   "It fits README feature matrices, pricing comparisons and documentation data copied from a spreadsheet."
+  ],
+  "how": [
+   "Paste rows with the header as the first line; commas, semicolons or tabs all work.",
+   "Choose the column alignment; center suits short values like checkmarks and numbers.",
+   "Check the preview, then copy the Markdown table."
+  ],
+  "example": {
+   "input": "Name,Role,Score\nAda,Engineer,98\nAlan,Scientist,95",
+   "output": "| Name | Role | Score |\n| --- | --- | --- |\n| Ada | Engineer | 98 |\n| Alan | Scientist | 95 |"
+  },
+  "notes": [
+   "One alignment applies to every column; for mixed alignment, edit the separator row after copying, adding colons where needed.",
+   "Rows are padded or trimmed to the header's column count, so ragged source data loses extra cells."
+  ],
+  "faq": [
+   [
+    "Can I paste directly from Excel or Google Sheets?",
+    "Yes. Copying cells produces tab-separated text, which is detected automatically, with the first row treated as the header."
+   ],
+   [
+    "Why does my cell text with a pipe still work?",
+    "Pipes inside cells are escaped as \\| in the output, which Markdown renders as a literal pipe instead of a column break."
+   ]
+  ]
+ },
+ "markdown-to-html": {
+  "meta": "Convert Markdown to clean HTML with headings, emphasis, links, images, lists, code blocks, blockquotes and tables, plus a live rendered preview.",
+  "about": [
+   "Markdown is how READMEs, docs and blog drafts get written, but browsers need HTML. This converter covers the Markdown people actually use: headings, bold, italic and strikethrough, inline code and fenced code blocks, links and images, ordered and unordered lists, blockquotes, horizontal rules and pipe tables with column alignment. A rendered preview sits next to the output so you can confirm the result looks right before copying the markup into a page, email template or CMS field.",
+   "Raw HTML typed into the input is escaped rather than passed through, and link targets are limited to safe schemes, so converting untrusted Markdown does not smuggle scripts into the output."
+  ],
+  "how": [
+   "Write or paste your Markdown.",
+   "Check the preview for structure, then read the generated HTML.",
+   "Copy the HTML into your page or template."
+  ],
+  "example": {
+   "input": "# Hello\n\nThis is **bold** and `code`.\n\n- one\n- two",
+   "output": "<h1>Hello</h1>\n<p>This is <strong>bold</strong> and <code>code</code>.</p>\n<ul><li>one</li><li>two</li></ul>"
+  },
+  "notes": [
+   "This is a subset: footnotes, task lists, reference-style links, setext headings and nested lists are not converted and will appear as plain text or flat lists.",
+   "Table cells get inline text-align styles rather than classes, so restyle them if your design system requires it."
+  ],
+  "faq": [
+   [
+    "Can I paste HTML inside my Markdown?",
+    "It will be escaped and shown as literal text, by design. If you need raw embeds, add them to the HTML after conversion."
+   ],
+   [
+    "Which link URLs are allowed?",
+    "http, https, mailto, root-relative, relative and fragment links become anchors. Other schemes render as plain text, which blocks javascript: URLs."
+   ]
+  ]
+ },
+ "md5-encrypt-decrypt": {
+  "meta": "Compute the MD5 hash of any text and verify it against an expected value; MD5 is one-way, so there is no decryption, only matching.",
+  "about": [
+   "Despite the name people search for, MD5 does not encrypt and cannot be decrypted: it is a one-way hash that maps text to a 128-bit fingerprint, shown as 32 hexadecimal characters. The same input always produces the same digest, and the slightest change, an extra space or a different line ending, produces a completely different one. This tool hashes your text as UTF-8 and includes a verify field where you can paste an expected hash to get an immediate match or no-match verdict, which is how MD5 is legitimately used today: checking that two copies of something agree.",
+   "MD5 collisions are practical to construct, so it must not be used for passwords, signatures or security decisions. For legacy checksums and deduplication fingerprints it remains fast and ubiquitous."
+  ],
+  "how": [
+   "Type or paste the text to hash; whitespace counts, so trim deliberately.",
+   "Read the 32-character hex digest in the output.",
+   "Optionally paste an expected MD5 into the verify field to compare."
+  ],
+  "example": {
+   "input": "hello world",
+   "output": "5eb63bbbe01eeed093cb22bb8f5acdc3"
+  },
+  "notes": [
+   "There is no decryption: reversing MD5 means guessing inputs and hashing them, which is why unsalted MD5 password databases fall quickly.",
+   "Collision attacks mean two different inputs can share an MD5, so do not rely on it where an attacker controls the input."
+  ],
+  "faq": [
+   [
+    "Can you decrypt an MD5 hash back to the original text?",
+    "No. Hashing discards information by design. Lookup tables of common inputs exist, which is a reason weak passwords are unsafe, but the function itself cannot be inverted."
+   ],
+   [
+    "Why does my hash differ from another tool's for the same text?",
+    "Usually the input differs invisibly: a trailing newline, different encoding, or uppercase hex display. This tool hashes exact UTF-8 bytes and shows lowercase hex."
+   ]
+  ]
+ },
+ "ntlm-hash-generator": {
+  "meta": "Generate the NTLM hash of a password, MD4 over UTF-16LE shown in uppercase hex, and verify it against an expected Windows hash value.",
+  "about": [
+   "NTLM hashing is how Windows has stored password equivalents for decades: the password is encoded as UTF-16LE and run through MD4, producing 16 bytes shown as 32 uppercase hex characters. This generator reproduces that exactly, so you can check whether a password you control matches an NTLM hash from an audit, a migration, or a lab environment, using the verify field for an instant comparison. The computation happens on your device, which matters when the input is a real credential.",
+   "NTLM is unsalted and extremely fast, so leaked hashes crack quickly and can be replayed in pass-the-hash attacks. Understanding the format is essential for defenders; relying on it for protection is not."
+  ],
+  "how": [
+   "Type the password exactly, including case, since NTLM is case-sensitive.",
+   "Read the uppercase 32-character hash.",
+   "Paste an expected NTLM hash into the verify field to test a match."
+  ],
+  "example": {
+   "input": "password",
+   "output": "8846F7EAEE8FB117AD06BDD830B7586C"
+  },
+  "notes": [
+   "The hash cannot be decrypted, but its speed and lack of salt make brute force and rainbow tables very effective against weak passwords.",
+   "This is the NTLM hash only, not Net-NTLMv1 or v2 challenge-response values, which involve a server challenge and look different."
+  ],
+  "faq": [
+   [
+    "Why does the same password always give the same NTLM hash?",
+    "There is no salt, so identical passwords produce identical hashes on every machine. That is what enables pass-the-hash and precomputed cracking tables."
+   ],
+   [
+    "How is this different from an MD5 of the password?",
+    "Different algorithm and encoding: MD4 over UTF-16LE bytes, versus MD5 over UTF-8 here. The digests share only their length."
+   ]
+  ]
+ },
+ "password-generator": {
+  "meta": "Generate strong random passwords of 6 to 64 characters with chosen character sets, ambiguous characters excluded, and an entropy estimate.",
+  "about": [
+   "A good password is long, random and unique, and humans are bad at inventing randomness. This generator uses a cryptographic random source with rejection sampling for unbiased characters, guaranteeing at least one from each enabled set: lowercase, uppercase, digits and symbols. Ambiguous characters that cause transcription errors, 0 and O, 1, l and I, are excluded from the pools entirely. Length runs from 6 to 64, you can generate up to 20 at once for provisioning several accounts, and each batch shows an entropy estimate in bits so you can judge strength numerically.",
+   "Passwords are created on your device; store them in a password manager rather than reusing or memorizing variations."
+  ],
+  "how": [
+   "Set the length; 16 or more characters is a sensible default.",
+   "Toggle character sets to match the site's rules, keeping as many as allowed.",
+   "Choose how many to generate, then click Generate new for a fresh batch.",
+   "Copy one into your password manager and the account's password field."
+  ],
+  "example": {
+   "input": "Length 20, lowercase, uppercase, digits and symbols enabled, 5 passwords",
+   "output": "Five different 20-character passwords, each containing all four character types, at roughly 125 bits of entropy"
+  },
+  "notes": [
+   "The entropy figure is an estimate from pool size and length; the guarantee of one character per set makes true entropy marginally lower.",
+   "There is no passphrase mode and no custom character exclusion, so sites banning specific symbols may need a regenerate or a manual edit."
+  ],
+  "faq": [
+   [
+    "How long should my password be?",
+    "Length beats complexity. Sixteen random characters from these pools exceed 95 bits of entropy, far beyond brute-force reach; go longer for master passwords and encryption keys."
+   ],
+   [
+    "Why are some characters missing from the pools?",
+    "Look-alikes such as 0/O and 1/l/I are removed so passwords survive being read aloud or typed from paper without errors. The pool stays large enough that strength is unaffected."
+   ]
+  ]
+ },
+ "qr-code-generator": {
+  "meta": "Generate a QR code PNG from any text or URL up to 213 bytes, with module size and foreground and background colors, encoded locally in your browser.",
+  "about": [
+   "A QR code turns a URL, Wi-Fi credential string or plain text into something a phone camera can read off a poster, menu or slide. This generator encodes your content in byte mode with medium error correction, automatically choosing the smallest QR version from 1 to 10 that fits, up to 213 bytes of UTF-8. You control the module size in pixels and the foreground and background colors, the standard four-module quiet zone is included, and the result downloads as a crisp PNG with pixel-perfect squares.",
+   "The encoder is written in plain JavaScript and runs on your device, which matters when the content is a private link or credential."
+  ],
+  "how": [
+   "Type or paste the URL or text to encode.",
+   "Set the module size for the print or screen size you need.",
+   "Keep strong contrast between foreground and background, ideally dark on light.",
+   "Download the PNG and test it with a phone camera before printing."
+  ],
+  "example": {
+   "input": "tools.palv.org",
+   "output": "QR PNG, version 1, 21×21 modules, byte mode, error correction M, 14 bytes"
+  },
+  "notes": [
+   "Content is capped at 213 bytes; longer URLs should be shortened first, since denser codes also scan less reliably at small sizes.",
+   "There are no templates for Wi-Fi, vCard or payment formats and no logo overlay; the input is encoded exactly as typed."
+  ],
+  "faq": [
+   [
+    "How much text fits in a QR code here?",
+    "Up to 213 bytes of UTF-8, which is 213 ASCII characters or fewer accented and emoji characters. The info line shows your byte count and chosen version."
+   ],
+   [
+    "Why will my colored QR code not scan?",
+    "Scanners need contrast and a light quiet zone. Dark modules on a light background scan best; inverted or low-contrast color pairs often fail."
+   ]
+  ]
+ },
+ "react-native-shadow-generator": {
+  "meta": "Generate React Native shadow styles with shadowColor, offset, opacity and radius for iOS plus Android elevation, previewed on a card.",
+  "about": [
+   "React Native shadows are split across platforms: iOS reads `shadowColor`, `shadowOffset`, `shadowOpacity` and `shadowRadius`, while Android ignores all four and uses the single `elevation` value to cast a system shadow. Getting a card to look consistent on both means tuning five numbers that interact differently, so this generator shows a live card preview and emits a style object containing both sets. Offset, opacity and radius sliders map directly to the iOS properties, and elevation is set separately for Android.",
+   "Paste the object into a StyleSheet or inline style. Remember the shadow renders only if the view has a background color, and on iOS a parent with overflow hidden will clip it."
+  ],
+  "how": [
+   "Set the offset, usually a small positive height for a light source above.",
+   "Adjust opacity and radius until the preview card lifts without a hard edge.",
+   "Choose an Android elevation that roughly matches; higher elevation means a larger, softer shadow.",
+   "Copy the style object into your component's styles."
+  ],
+  "example": {
+   "input": "Offset 0/4, opacity 0.3, radius 6, elevation 6, color #000000",
+   "output": "{\n  shadowColor: \"#000000\",\n  shadowOffset: { width: 0, height: 4 },\n  shadowOpacity: 0.3,\n  shadowRadius: 6,\n  elevation: 6 // Android\n}"
+  },
+  "notes": [
+   "The preview uses a web box-shadow approximation, so final rendering on a device will differ slightly, especially Android's elevation shadow.",
+   "React Native has no spread or inset shadow; for those effects you need a layered view or an image."
+  ],
+  "faq": [
+   [
+    "Why does my shadow show on iOS but not Android?",
+    "Android only honors elevation. Make sure the elevation value is present and the view has a backgroundColor, since transparent views cast no shadow on either platform."
+   ],
+   [
+    "What elevation matches a given iOS radius?",
+    "There is no exact conversion. As a starting point, elevation near the shadowRadius value looks similar, then compare on a real device and adjust."
+   ]
+  ]
+ },
+ "rgba-to-hex-converter": {
+  "meta": "Convert rgba() colors to HEX, including 8-digit hex when alpha is below 1, using channel sliders or by pasting an rgba() value directly.",
+  "about": [
+   "CSS written with rgba is awkward to carry into design tools, brand guidelines and places that expect hex. This converter takes red, green, blue and alpha from sliders, or parses a pasted `rgba()` or `rgb()` value in comma or space-and-slash syntax, including percentage alpha, and emits the hex equivalent. When alpha is below 1, the alpha byte is appended, producing the 8-digit form that preserves translucency; at full opacity you get the familiar 6-digit hex. A preview swatch confirms the color as you adjust.",
+   "Pasting a value syncs the sliders, so you can start from code and then fine-tune by eye."
+  ],
+  "how": [
+   "Paste an rgba() value, or set the channel sliders directly.",
+   "Adjust alpha; below 1 the output gains an alpha byte.",
+   "Copy the hex value, or click the swatch to copy it."
+  ],
+  "example": {
+   "input": "rgba(108, 92, 231, 0.5)",
+   "output": "#6c5ce780\nrgba(108, 92, 231, 0.5)"
+  },
+  "notes": [
+   "Named colors and hsl() values are not parsed; convert those to rgb first or use the sliders to match them.",
+   "Channel values are rounded and clamped to 0–255, and alpha is quantized to a byte in the hex output."
+  ],
+  "faq": [
+   [
+    "Why did my hex gain two extra digits?",
+    "That is the alpha channel. #RRGGBBAA stores opacity in the final pair, and it only appears when alpha is below 1, since opaque colors do not need it."
+   ],
+   [
+    "Does 8-digit hex work everywhere?",
+    "All modern browsers support it in CSS. Some design tools and older email clients do not, in which case keep the rgba() form for those targets."
+   ]
+  ]
+ },
+ "sha1-encrypt-decrypt": {
+  "meta": "Compute the SHA-1 hash of any text and verify it against an expected digest; SHA-1 is one-way and broken for collision resistance.",
+  "about": [
+   "SHA-1 produces a 160-bit digest, 40 hex characters, and for years it was the default fingerprint for files, certificates and version control; Git still names objects with it. This tool hashes your text using the browser's WebCrypto implementation and can verify the result against a hash you paste, which is the practical way to confirm a download or a copied value matches its published checksum. As with every hash, there is no decryption: the digest cannot be turned back into the input.",
+   "Since 2017, practical collision attacks have retired SHA-1 from security use, and browsers distrust it in certificates. Treat it as a legacy checksum, and prefer SHA-256 where integrity actually matters."
+  ],
+  "how": [
+   "Enter the text exactly as it should be hashed, including or excluding trailing spaces deliberately.",
+   "Copy the 40-character hex digest.",
+   "Paste an expected value into the verify field for an instant comparison."
+  ],
+  "example": {
+   "input": "hello world",
+   "output": "2aae6c35c94fcfb415dbe95f408b9ce91ee846ed"
+  },
+  "notes": [
+   "SHA-1 collisions can be manufactured, so it must not be used for signatures, certificates or password storage.",
+   "Hashing needs a secure context for WebCrypto in some browsers; if the digest errors, the page must be served over HTTPS or localhost."
+  ],
+  "faq": [
+   [
+    "Is SHA-1 still used anywhere legitimately?",
+    "Yes, as a non-security fingerprint: Git object names, some deduplication and legacy checksum files. The danger is only where an attacker benefits from a collision."
+   ],
+   [
+    "Can a SHA-1 hash be decrypted?",
+    "No. It is a one-way function. Weak inputs can be guessed and checked against the hash, which is why fast hashes are wrong for passwords."
+   ]
+  ]
+ },
+ "sha224-encrypt-decrypt": {
+  "meta": "Compute the SHA-224 hash of any text, the truncated SHA-2 variant with a 224-bit digest, and verify it against an expected digest value.",
+  "about": [
+   "SHA-224 is the lesser-known member of the SHA-2 family: it runs the SHA-256 compression function with different initial values and truncates the output to 224 bits, 56 hex characters. That construction means a SHA-224 digest is not simply the first part of the SHA-256 of the same text, a common misconception. Because WebCrypto does not offer SHA-224, this tool computes it with a pure JavaScript implementation, and like its siblings it includes a verify field for comparing against an expected digest.",
+   "You will meet SHA-224 in some government and embedded specifications that mandate it. For new designs SHA-256 is the usual choice, but when a spec says 224, this produces exactly that."
+  ],
+  "how": [
+   "Enter the text whose SHA-224 digest you need.",
+   "Copy the 56-character hex digest.",
+   "Paste an expected hash into the verify field to check a match."
+  ],
+  "example": {
+   "input": "hello world",
+   "output": "2f05477fc24bb4faefd86517156dafdecec45b8ad3cf2522a563582b"
+  },
+  "notes": [
+   "SHA-224 is a hash, not encryption; the input cannot be recovered from the digest.",
+   "It offers less collision resistance than SHA-256 by design of its shorter output, so prefer SHA-256 unless a specification requires 224."
+  ],
+  "faq": [
+   [
+    "Why is SHA-224 not just truncated SHA-256?",
+    "The initial hash values differ, so the whole computation diverges. Truncating a SHA-256 digest gives a different, non-standard value that will not match SHA-224."
+   ],
+   [
+    "Where is SHA-224 actually required?",
+    "Some FIPS-validated and embedded systems specify it, and it appears in certain certificate and protocol profiles. Outside those, SHA-256 dominates."
+   ]
+  ]
+ },
+ "sha256-encrypt-decrypt": {
+  "meta": "Compute the SHA-256 hash of any text and verify it against an expected digest; the standard one-way fingerprint for integrity checks.",
+  "about": [
+   "SHA-256 is the workhorse hash of modern computing: 256 bits, shown as 64 hex characters, used for file integrity, certificate fingerprints, blockchain proof-of-work and content addressing. This tool hashes your text with the browser's native WebCrypto implementation, so the digest matches what command-line tools like sha256sum produce for the same bytes, and the verify field compares it against an expected value with a clear match verdict. Input is hashed as exact UTF-8, so accents and emoji are handled consistently.",
+   "There is no decryption, by design. SHA-256 is for proving two things are identical or that data has not changed, not for hiding it, and not, without a slow salted scheme, for storing passwords."
+  ],
+  "how": [
+   "Enter the text to hash, being deliberate about trailing spaces and newlines.",
+   "Copy the 64-character hex digest.",
+   "Paste a published checksum into the verify field to confirm a match."
+  ],
+  "example": {
+   "input": "hello world",
+   "output": "b94d27b9934d3e08a52e52d7da7dabfac484efe37a5380ee9088f7ace2efcde9"
+  },
+  "notes": [
+   "SHA-256 is fast, which makes it unsuitable alone for password storage; use bcrypt, scrypt or Argon2 there.",
+   "A hash proves integrity only if the expected digest itself came from a trusted source."
+  ],
+  "faq": [
+   [
+    "Can SHA-256 be decrypted or reversed?",
+    "No practical method exists. The only attack is guessing inputs and hashing them, which is why the input's unpredictability is what protects it."
+   ],
+   [
+    "Why does echo in my terminal give a different hash?",
+    "echo usually appends a newline, and that extra byte changes the digest completely. Hash the exact bytes, or use printf without the newline, to match."
+   ]
+  ]
+ },
+ "sha3-hash-generator": {
+  "meta": "Generate SHA3-224, SHA3-256, SHA3-384 or SHA3-512 hashes of any text, the Keccak-based standard, and verify against an expected digest.",
+  "about": [
+   "SHA-3 is not an upgrade of SHA-2 but a different design entirely, built on the Keccak sponge construction that won NIST's public competition. Its internal structure differs enough that a flaw in SHA-2 would not automatically affect it, which is the point of having it. This generator offers all four standardized sizes, 224, 256, 384 and 512 bits, computed with a pure JavaScript Keccak implementation, and includes the same verify field as the other hash tools for checking an expected digest.",
+   "SHA3-256 is the common choice, appearing in Ethereum-adjacent tooling in its Keccak-256 form and in newer protocol designs. Note that original Keccak padding differs from standardized SHA-3, so digests are not interchangeable."
+  ],
+  "how": [
+   "Choose the variant: 224, 256, 384 or 512 bits.",
+   "Enter the text to run through the Keccak sponge.",
+   "Copy the hex digest, or paste an expected value into the verify field."
+  ],
+  "example": {
+   "input": "hello world (SHA3-256)",
+   "output": "644bcc7e564373040999aac89e7622f3ca71fba1d972fd94a31c3bfbf24e3938"
+  },
+  "notes": [
+   "This is standardized SHA-3, not the original Keccak-256 used by Ethereum; the padding differs and so do the digests.",
+   "SHAKE extendable-output functions are not offered, only the four fixed-size SHA3 variants."
+  ],
+  "faq": [
+   [
+    "Is SHA-3 more secure than SHA-256?",
+    "Both are considered secure; SHA-3's value is diversity of design. SHA-256 remains the default recommendation unless a protocol specifies SHA-3."
+   ],
+   [
+    "Why does my Ethereum hash not match SHA3-256 here?",
+    "Ethereum uses pre-standardization Keccak-256 padding. Same permutation, different padding byte, different digest."
+   ]
+  ]
+ },
+ "sha384-encrypt-decrypt": {
+  "meta": "Compute the SHA-384 hash of any text, the 384-bit SHA-2 variant used in TLS and subresource integrity, and verify expected digests.",
+  "about": [
+   "SHA-384 belongs to the SHA-512 family: it runs the 64-bit SHA-512 compression function with its own initial values and truncates the result to 384 bits, 96 hex characters. That makes it a good fit on 64-bit systems, where it can outrun SHA-256 while offering a larger security margin. You will encounter it in TLS cipher suites and in subresource integrity attributes, where a page pins the expected hash of a CDN script. This tool computes the digest with WebCrypto and verifies it against a value you paste.",
+   "As a hash it is strictly one-way; its job is fingerprinting and integrity, not concealment."
+  ],
+  "how": [
+   "Enter the text to fingerprint with SHA-384.",
+   "Copy the 96-character hex digest.",
+   "Paste an expected SHA-384 into the verify field to compare."
+  ],
+  "example": {
+   "input": "hello world",
+   "output": "fdbd8e75a67f29f701a4e040385e2e23986303ea10239211af907fcbb83578b3e417cb71ce646efd0819dd8c088de1bd"
+  },
+  "notes": [
+   "For subresource integrity, browsers expect the digest in base64 with a sha384- prefix, not hex; convert before pasting into an integrity attribute.",
+   "Like all fast hashes, SHA-384 alone is not a password storage scheme."
+  ],
+  "faq": [
+   [
+    "SHA-384 or SHA-256: which should I pick?",
+    "Either is sound for integrity. SHA-384 offers more margin and speed on 64-bit hardware; SHA-256 has wider tooling support. Follow your protocol or platform convention."
+   ],
+   [
+    "Is SHA-384 just a shortened SHA-512?",
+    "It shares the SHA-512 core but uses different initial values, so its digest is not a prefix of the SHA-512 of the same input."
+   ]
+  ]
+ },
+ "sha512-encrypt-decrypt": {
+  "meta": "Compute the SHA-512 hash of any text, a 512-bit digest shown as 128 hexadecimal characters, and verify it against an expected digest value.",
+  "about": [
+   "SHA-512 produces the largest digest in the SHA-2 family, 512 bits or 128 hex characters, computed with 64-bit words that make it fast on modern servers and desktops. It underpins SHA-512-based password hashing schemes in Unix crypt, appears in some signature and integrity standards, and gives a generous margin against collision attacks. This tool hashes text through WebCrypto and provides a verify field, so checking a published checksum takes seconds.",
+   "The length is the main cost: digests are unwieldy in URLs and logs. And as with every hash here, there is no decryption; the function only fingerprints."
+  ],
+  "how": [
+   "Enter the text to hash exactly as intended, whitespace included.",
+   "Copy the 128-character hex digest.",
+   "Paste an expected value into the verify field for an immediate verdict."
+  ],
+  "example": {
+   "input": "hello world",
+   "output": "309ecc489c12d6eb4cc40f50c902f2b4d0ed77ee511a7c7a9bcd3ca86d4cd86f989dd35bc5ff499670da34255b45b0cfd830e81f605dcf7dc5542e93ae9cd76f"
+  },
+  "notes": [
+   "Raw SHA-512 is too fast for password storage; the Unix sha512crypt scheme adds salt and many rounds for that purpose.",
+   "Truncating the digest for display is fine, but truncating it for security comparisons weakens collision resistance."
+  ],
+  "faq": [
+   [
+    "Why is SHA-512 sometimes faster than SHA-256?",
+    "It processes 64-bit words and larger blocks, which suits 64-bit CPUs. On such hardware the bigger hash can finish sooner per byte than SHA-256."
+   ],
+   [
+    "Can the original text be recovered from a SHA-512 hash?",
+    "No. Recovery means guessing candidate inputs and hashing them, feasible only for weak, predictable inputs."
+   ]
+  ]
+ },
+ "slug-generator": {
+  "meta": "Turn titles into clean URL slugs, one per line, stripping accents, lowercasing everything and replacing spaces and punctuation with hyphens.",
+  "about": [
+   "A slug is the readable part of a URL, and good ones are lowercase, hyphen-separated and free of accents or punctuation that would need encoding. This generator converts each line of input into its own slug: it decomposes accented characters and drops the accent marks, so \"São Paulo\" becomes \"sao-paulo\", lowercases everything, replaces any run of non-alphanumeric characters with a single hyphen, and trims hyphens from both ends. Numbers are kept, which suits titles with years or version numbers.",
+   "Paste a list of article titles, product names or headings and get a matching list of slugs in one pass, ready for a CMS, static site generator or route table."
+  ],
+  "how": [
+   "Paste one title per line, or a single title on its own.",
+   "Read the generated slugs in the output, one per line in the same order.",
+   "Copy them into your CMS or routing config."
+  ],
+  "example": {
+   "input": "My Awesome Blog Post! 2026",
+   "output": "my-awesome-blog-post-2026"
+  },
+  "notes": [
+   "Characters outside the Latin alphabet, such as Chinese or Cyrillic, are removed rather than transliterated, so a title written entirely in those scripts produces an empty slug.",
+   "Uniqueness is not checked; two similar titles can generate the same slug, so deduplicate before using them as identifiers."
+  ],
+  "faq": [
+   [
+    "Why strip accents instead of keeping UTF-8 in the URL?",
+    "Accented URLs work but get percent-encoded when shared, producing unreadable links. ASCII slugs copy, type and rank more predictably."
+   ],
+   [
+    "Does it remove stop words like \"the\" or \"a\"?",
+    "No, every word is kept. Shortening a slug for SEO is an editorial choice, so delete filler words from the title before converting if you want them gone."
+   ]
+  ]
+ },
+ "sorting-algorithm-visualizer": {
+  "meta": "Watch bubble, selection and insertion sort rearrange bars step by step, with play, pause, single-step, array size and speed controls.",
+  "about": [
+   "Sorting algorithms are easier to understand when you see the comparisons happen. This visualizer draws a shuffled array as bars and animates bubble sort swapping neighbors, selection sort hunting for the minimum, or insertion sort sliding each element into place, highlighting the pair being compared at every step. You control the array size from 6 to 60 bars and the playback speed, and you can pause and single-step through the exact sequence, with a step counter showing how far the algorithm has progressed.",
+   "Running the same shuffled array through all three makes their characters obvious: bubble sort's many small swaps, selection sort's few exchanges after long scans, and insertion sort's efficient handling of nearly sorted data."
+  ],
+  "how": [
+   "Pick bubble, selection or insertion sort.",
+   "Set the array size; smaller arrays make each comparison easy to follow.",
+   "Press Play, or use Step to advance one comparison at a time.",
+   "Shuffle for a new array, or switch algorithm on the same data to compare behavior."
+  ],
+  "example": {
+   "input": "Insertion sort, array size 28, speed 30 steps/sec",
+   "output": "Bars animate into ascending order with the compared pair highlighted, ending at the final step count"
+  },
+  "notes": [
+   "Only the three quadratic teaching algorithms are included; quicksort, mergesort and heap sort are not visualized.",
+   "Arrays are randomly generated values between 5 and 99; you cannot type a custom array or see comparison and swap tallies."
+  ],
+  "faq": [
+   [
+    "Which algorithm finishes in the fewest steps here?",
+    "It depends on the shuffle. Insertion sort usually wins on nearly sorted data, selection sort makes the fewest swaps but many comparisons, and bubble sort is rarely the fastest of the three."
+   ],
+   [
+    "Why does step count grow so fast with array size?",
+    "All three algorithms are O(n²), so doubling the bars roughly quadruples the comparisons. That growth is exactly what the visualizer makes tangible."
+   ]
+  ]
+ },
+ "sql-editor": {
+  "meta": "Draft SQL with a keyword-based formatter that puts SELECT, FROM, WHERE and JOIN clauses on their own lines, plus counts and .sql download.",
+  "about": [
+   "A query pasted from a log or an ORM is usually one long line. This editor's Format button breaks it into readable clauses: SELECT, FROM, WHERE, GROUP BY, ORDER BY, JOIN variants, UNION, INSERT, UPDATE and DELETE each start a new line, keywords are uppercased, commas in the select list get their own lines, and a terminating semicolon is added if missing. Live counts track the size of the statement while you trim or extend it.",
+   "Nothing is executed and no database is contacted; it is purely a drafting and reading surface for queries you will run elsewhere, which also makes it safe for pasting production SQL to inspect."
+  ],
+  "how": [
+   "Paste the query, however it is formatted.",
+   "Click Format to split it into clauses with uppercase keywords.",
+   "Review the result, then copy it or download as document.sql."
+  ],
+  "example": {
+   "input": "select id, name from users where active = 1 order by name limit 10",
+   "output": "SELECT id,\n  name\nFROM users\nWHERE active = 1\nORDER BY name\nLIMIT 10;"
+  },
+  "notes": [
+   "Formatting is keyword-based, not a full SQL parser: keywords or commas inside string literals can be reformatted too, so review queries with complex literals.",
+   "There is no syntax validation or execution; a formatted query can still be invalid for your dialect."
+  ],
+  "faq": [
+   [
+    "Which SQL dialects does the formatter understand?",
+    "It recognizes common clauses across MySQL, PostgreSQL, SQLite and standard SQL. Dialect-specific constructs pass through, possibly with imperfect line breaks."
+   ],
+   [
+    "Will formatting change my query's meaning?",
+    "Whitespace and keyword casing do not affect SQL, but because the formatter is text-based, check string literals containing words like \"from\" or commas after formatting."
+   ]
+  ]
+ },
+ "text-editor": {
+  "meta": "A plain-text scratchpad with live line, character, word and byte counts, uppercase and lowercase conversion, copy and .txt download.",
+  "about": [
+   "Plain text still needs a home: drafting a message, stripping formatting from copied content, counting words against a limit, or normalizing case. This editor is a clean writing surface that counts lines, characters, words and bytes as you type, plus one-click UPPERCASE and lowercase for the whole document. Because it holds raw text only, anything pasted here loses fonts, colors and hidden markup, which is often exactly the point before pasting into a form or a code comment.",
+   "Copy the result or download it as a .txt file. Nothing is uploaded or saved, so it doubles as a private scratch space for sensitive drafts."
+  ],
+  "how": [
+   "Paste or type your text; counts update as you go.",
+   "Use UPPERCASE or lowercase to normalize the whole document if needed.",
+   "Copy the text, or download it as document.txt."
+  ],
+  "example": {
+   "input": "Start writing…",
+   "output": "Lines: 1 · Characters: 14 · Words: 2 · Bytes: 16"
+  },
+  "notes": [
+   "Case conversion applies to the entire document; there is no title-case or sentence-case mode, and no find-and-replace.",
+   "There is no autosave or version history, so download anything you would regret losing."
+  ],
+  "faq": [
+   [
+    "How are words counted?",
+    "A word is any run of non-whitespace characters, so hyphenated compounds count once and numbers count as words. That matches most word-limit checks closely enough."
+   ],
+   [
+    "Why do bytes exceed characters in my text?",
+    "UTF-8 encodes accents in two bytes and most emoji in four, while the character count treats each as one. Byte count is what file and message size limits measure."
+   ]
+  ]
+ },
+ "url-encode-decode": {
+  "meta": "Percent-encode URL components or full URLs, and decode percent-encoded strings back to readable text, with the right mode for query values.",
+  "about": [
+   "URLs may only contain a limited character set, so spaces, accents, ampersands and other reserved characters must be percent-encoded before they can sit safely in a query string. This tool offers the two encodings people confuse: Encode component escapes everything that could break a single parameter value, including `/`, `?` and `&`, while Encode full URL leaves the structural characters of a complete address intact and only escapes what is illegal anywhere. Decode reverses either form and also turns `+` back into a space, matching how form submissions encode query values.",
+   "Reach for it when building API requests by hand, debugging a redirect URL, or reading an encoded callback parameter from a log."
+  ],
+  "how": [
+   "Paste the text or URL you are working with.",
+   "Use Encode component for a single query value, or Encode full URL for a whole address.",
+   "Use Decode to read an encoded string, then copy the result."
+  ],
+  "example": {
+   "input": "example.com/search?q=hello world&lang=en (Encode component)",
+   "output": "example.com%2Fsearch%3Fq%3Dhello%20world%26lang%3Den"
+  },
+  "notes": [
+   "Decoding converts + to a space, so a literal plus sign in the original value will not survive a round trip unless it was encoded as %2B.",
+   "Percent-encoding does not make a URL safe to trust; a decoded redirect target can still point somewhere malicious."
+  ],
+  "faq": [
+   [
+    "Component or full URL: which one do I need?",
+    "If the value will sit after `?q=` or inside a path segment, use component encoding. If you have a complete address with its own slashes and question mark, full URL encoding preserves its structure."
+   ],
+   [
+    "Why is a space %20 here but + in some URLs?",
+    "Both appear in the wild: %20 is the general percent-encoding, while + for space comes from HTML form encoding in query strings. This decoder accepts both."
+   ]
+  ]
+ },
+ "xml-editor": {
+  "meta": "Edit XML with indentation formatting, well-formedness validation using the browser parser, live size counts, copy and download as .xml.",
+  "about": [
+   "XML fails hard on small mistakes: an unclosed tag or a raw ampersand and every parser downstream rejects the document. This editor formats markup into an indented tree so nesting is visible, and its Validate button runs the browser's XML parser to confirm the document is well-formed, reporting an error when it is not. Live line, character, word and byte counts help when a feed or config has size expectations.",
+   "Use it to inspect an RSS feed, a sitemap, an SVG file or a config fragment before shipping it, and download the cleaned result as .xml."
+  ],
+  "how": [
+   "Paste the XML document or fragment.",
+   "Click Format to indent it, then Validate to check well-formedness.",
+   "Fix any reported problem, then copy or download the file."
+  ],
+  "example": {
+   "input": "<note><to>Ada</to><body>Hello</body></note>",
+   "output": "<note>\n  <to>\n    Ada\n  </to>\n  <body>\n    Hello\n  </body>\n</note>"
+  },
+  "notes": [
+   "Validation checks well-formedness only, not conformance to a schema, DTD or the vocabulary your consumer expects.",
+   "Formatting is a light indenter shared with HTML; mixed content where text and tags interleave may be laid out awkwardly."
+  ],
+  "faq": [
+   [
+    "What does well-formed mean, exactly?",
+    "Tags are properly nested and closed, attributes are quoted, and special characters are escaped. It says nothing about whether element names or structure match a specification."
+   ],
+   [
+    "Why does a raw & break my XML?",
+    "Ampersand starts an entity reference in XML, so a literal one must be written as &amp;. The validator flags it because parsers are required to reject it."
+   ]
+  ]
+ },
+ "yaml-editor": {
+  "meta": "Edit YAML with subset-aware validation and one-click conversion to JSON, live size counts, copy and .yaml download for your config files.",
+  "about": [
+   "YAML's indentation-based structure is pleasant to read and easy to break with one misaligned space. This editor validates your document against the supported subset, maps, lists, lists of maps, inline flow values, quoted and plain scalars and block scalars, and reports problems like tab indentation or anchors with a clear message. The To JSON button converts the document in place, which is handy when a tool wants the same config as JSON, and live counts track the document size while you edit.",
+   "It fits the daily work of adjusting compose files, CI pipelines and application config before committing them."
+  ],
+  "how": [
+   "Paste or write the YAML config.",
+   "Click Validate to check structure within the supported subset.",
+   "Use To JSON if you need the equivalent JSON, or download as document.yaml."
+  ],
+  "example": {
+   "input": "name: Ada\nskills:\n  - math\n  - code",
+   "output": "Valid YAML; To JSON produces {\"name\": \"Ada\", \"skills\": [\"math\", \"code\"]}"
+  },
+  "notes": [
+   "To JSON replaces the editor content, so copy your YAML first if you still need it.",
+   "Anchors, aliases, tags and multi-document files are reported as errors rather than validated, since they sit outside the supported subset."
+  ],
+  "faq": [
+   [
+    "Why does validation reject tabs?",
+    "YAML forbids tabs for indentation because their width is ambiguous. Replace leading tabs with spaces, typically two per level, and validation will pass."
+   ],
+   [
+    "Is valid here the same as valid everywhere?",
+    "Valid in this editor means valid within the common subset. A full YAML parser accepts more, notably anchors, so an error here does not always mean your file is wrong."
+   ]
+  ]
+ },
+ "yaml-to-json": {
+  "meta": "Convert YAML to JSON with support for maps, lists, inline flow values and block scalars, and clear errors for anchors, tags and multi-document files.",
+  "about": [
+   "Config files live in YAML, but code consumes JSON, so moving between them is routine when debugging a deployment or feeding a config into an API. This converter handles the YAML subset real configs use: indentation-based maps and lists, lists of maps, inline flow values like `[1, 2]` and `{a: b}`, single and double quoted strings, numbers, booleans, null, comments, and block scalars with `|` and `>` for multi-line text. The result is pretty-printed JSON with two-space indentation.",
+   "Constructs outside that subset, anchors, aliases, tags and multi-document files, produce a clear error naming the problem instead of a silently wrong conversion. Tabs in indentation are also reported, since YAML forbids them."
+  ],
+  "how": [
+   "Paste the YAML document, for example from a compose or CI file.",
+   "Click Convert to JSON; fix any line the error message names.",
+   "Copy the JSON into your code, request or test fixture."
+  ],
+  "example": {
+   "input": "name: Ada\nskills:\n  - math\n  - code\naddress:\n  city: London",
+   "output": "{\n  \"name\": \"Ada\",\n  \"skills\": [\n    \"math\",\n    \"code\"\n  ],\n  \"address\": {\n    \"city\": \"London\"\n  }\n}"
+  },
+  "notes": [
+   "Anchors, aliases, merge keys, custom tags and multiple documents are not supported and raise an error rather than expanding.",
+   "Only true/false become booleans; yes, no, on and off stay strings, and dates stay strings too, matching the YAML 1.2 core schema."
+  ],
+  "faq": [
+   [
+    "Why did my file with &anchor and *alias fail?",
+    "Anchors and aliases are outside the supported subset. Expand them manually, or convert with a full YAML parser, then paste the expanded document."
+   ],
+   [
+    "What happens to comments in my YAML?",
+    "They are dropped, because JSON has no comment syntax. Keep the YAML as the source of truth if the comments matter."
+   ]
+  ]
+ }
+}

@@ -1,0 +1,2865 @@
+[
+ {
+  "name": "3D Print Cost Calculator",
+  "slug": "3d-print-cost-calculator",
+  "category": "3D Printing",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/3d-print-cost-calculator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Controller Tester",
+  "slug": "controller-tester",
+  "category": "Device Tests",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/controller-tester"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "CPS Test",
+  "slug": "cps-test",
+  "category": "Device Tests",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/cps-test"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Dead Pixel Test",
+  "slug": "dead-pixel-test",
+  "category": "Device Tests",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/dead-pixel-test"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "F1 Reaction Test",
+  "slug": "f1-reaction-test",
+  "category": "Device Tests",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/f1-reaction-test"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "FPS Test",
+  "slug": "fps-test",
+  "category": "Device Tests",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/fps-test"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Input Lag Test",
+  "slug": "input-lag-test",
+  "category": "Device Tests",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/input-lag-test"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Keyboard Tester",
+  "slug": "keyboard-tester",
+  "category": "Device Tests",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/keyboard-tester"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Mouse Tester",
+  "slug": "mouse-tester",
+  "category": "Device Tests",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/mouse-tester"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Reaction Time Test",
+  "slug": "reaction-time-test",
+  "category": "Device Tests",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/reaction-time-test"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Refresh Rate Test",
+  "slug": "refresh-rate-test",
+  "category": "Device Tests",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/refresh-rate-test"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Sound Test",
+  "slug": "sound-test",
+  "category": "Device Tests",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/sound-test"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Stick Drift Test",
+  "slug": "stick-drift-test",
+  "category": "Device Tests",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/stick-drift-test"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "UFO Test",
+  "slug": "ufo-test",
+  "category": "Device Tests",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/ufo-test"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Bible Timeline",
+  "slug": "bible-timeline",
+  "category": "Faith",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/bible-timeline"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Bible Timeline Chart",
+  "slug": "bible-timeline-chart",
+  "category": "Faith",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/bible-timeline-chart"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Bible Trivia",
+  "slug": "bible-trivia",
+  "category": "Faith",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/bible-trivia"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Books of the Bible Game",
+  "slug": "books-of-the-bible-game",
+  "category": "Faith",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/books-of-the-bible-game"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Books of the Bible Quiz",
+  "slug": "books-of-the-bible-quiz",
+  "category": "Faith",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/books-of-the-bible-quiz"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Breathing Timer",
+  "slug": "breathing-timer",
+  "category": "Faith",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/breathing-timer"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Centering Prayer Timer",
+  "slug": "centering-prayer-timer",
+  "category": "Faith",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/centering-prayer-timer"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Hour of Prayer Timer",
+  "slug": "hour-of-prayer-timer",
+  "category": "Faith",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/hour-of-prayer-timer"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Kings of Israel and Judah Timeline",
+  "slug": "kings-of-israel-and-judah-timeline",
+  "category": "Faith",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/kings-of-israel-and-judah-timeline"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Lectio Divina Timer",
+  "slug": "lectio-divina-timer",
+  "category": "Faith",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/lectio-divina-timer"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Meditation Timer",
+  "slug": "meditation-timer",
+  "category": "Faith",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/meditation-timer"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Online Rosary",
+  "slug": "rosary",
+  "category": "Faith",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/online-rosary"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Prayer Timer",
+  "slug": "prayer-timer",
+  "category": "Faith",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/prayer-timer"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Rosary Mysteries Today",
+  "slug": "rosary-mysteries-today",
+  "category": "Faith",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/rosary-mysteries-today"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Big Brother Simulator",
+  "slug": "big-brother-simulator",
+  "category": "Games & Randomizers",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/big-brother-simulator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Bingo Card Generator",
+  "slug": "bingo-card-generator",
+  "category": "Games & Randomizers",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/bingo-card-generator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Board Game Timer",
+  "slug": "board-game-timer",
+  "category": "Games & Randomizers",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/board-game-timer"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Bracket Maker",
+  "slug": "bracket-maker",
+  "category": "Games & Randomizers",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/bracket-maker"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Charades Generator",
+  "slug": "charades-generator",
+  "category": "Games & Randomizers",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/charades-generator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Charades Online",
+  "slug": "charades",
+  "category": "Games & Randomizers",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/charades-online"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Chess Clock",
+  "slug": "chess-clock",
+  "category": "Games & Randomizers",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/chess-clock"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Christmas Bingo Card Generator",
+  "slug": "christmas-bingo-card-generator",
+  "category": "Games & Randomizers",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/christmas-bingo-card-generator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Claw Machine Name Picker",
+  "slug": "claw-machine-name-picker",
+  "category": "Games & Randomizers",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/claw-machine-name-picker"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Country Marble Race",
+  "slug": "country-marble-race",
+  "category": "Games & Randomizers",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/country-marble-race"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "D&D Dice Roller",
+  "slug": "d-d-dice-roller",
+  "category": "Games & Randomizers",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/dnd-dice-roller"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Dice Roller",
+  "slug": "dice-roller",
+  "category": "Games & Randomizers",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/dice-roller"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Drag Race Simulator",
+  "slug": "drag-race-simulator",
+  "category": "Games & Randomizers",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/drag-race-simulator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Duck Race Simulator",
+  "slug": "duck-race-simulator",
+  "category": "Games & Randomizers",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/duck-race-simulator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "EuroMillions Simulator",
+  "slug": "euromillions-simulator",
+  "category": "Games & Randomizers",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/euromillions-simulator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Goals Bingo Card Maker",
+  "slug": "goals-bingo-card-maker",
+  "category": "Games & Randomizers",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/goals-bingo-card-maker"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Hacker Typer",
+  "slug": "hacker-typer",
+  "category": "Games & Randomizers",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/hacker-typer"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Horse Race Simulator",
+  "slug": "horse-race-simulator",
+  "category": "Games & Randomizers",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/horse-race-simulator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Hunger Games Simulator",
+  "slug": "hunger-games-simulator",
+  "category": "Games & Randomizers",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/hunger-games-simulator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Imposter Game",
+  "slug": "imposter-game",
+  "category": "Games & Randomizers",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/imposter-game"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Jeopardy-Style Game Maker",
+  "slug": "jeopardy-style-game-maker",
+  "category": "Games & Randomizers",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/jeopardy-game-maker"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "List Randomizer",
+  "slug": "list-randomizer",
+  "category": "Games & Randomizers",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/list-randomizer"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Lottery Number Generator",
+  "slug": "lottery-number-generator",
+  "category": "Games & Randomizers",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/lottery-number-generator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Lottery Simulator",
+  "slug": "lottery-simulator",
+  "category": "Games & Randomizers",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/lottery-simulator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Love Island Simulator",
+  "slug": "love-island-simulator",
+  "category": "Games & Randomizers",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/love-island-simulator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "macOS Simulator Online",
+  "slug": "macos-simulator",
+  "category": "Games & Randomizers",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/macos-simulator-online"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Marble Race Generator",
+  "slug": "marble-race-generator",
+  "category": "Games & Randomizers",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/marble-race-generator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Maze Generator",
+  "slug": "maze-generator",
+  "category": "Games & Randomizers",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/maze-generator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Mega Millions Simulator",
+  "slug": "mega-millions-simulator",
+  "category": "Games & Randomizers",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/mega-millions-simulator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Powerball Simulator",
+  "slug": "powerball-simulator",
+  "category": "Games & Randomizers",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/powerball-simulator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Random Group Generator",
+  "slug": "random-group-generator",
+  "category": "Games & Randomizers",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/random-group-generator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Reindeer Race Simulator",
+  "slug": "reindeer-race-simulator",
+  "category": "Games & Randomizers",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/reindeer-race-simulator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Roll a D20",
+  "slug": "roll-a-d20",
+  "category": "Games & Randomizers",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/roll-a-d20"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Rubik's Cube Simulator",
+  "slug": "rubik-s-cube-simulator",
+  "category": "Games & Randomizers",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/rubiks-cube-simulator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Rubik's Cube Timer",
+  "slug": "rubik-s-cube-timer",
+  "category": "Games & Randomizers",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/rubiks-cube-timer"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Secret Santa Generator",
+  "slug": "secret-santa-generator",
+  "category": "Games & Randomizers",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/secret-santa-generator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Spin the Wheel",
+  "slug": "spin-the-wheel",
+  "category": "Games & Randomizers",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/spin-the-wheel"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Squid Game Simulator",
+  "slug": "squid-game-simulator",
+  "category": "Games & Randomizers",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/squid-game-simulator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Survivor Simulator",
+  "slug": "survivor-simulator",
+  "category": "Games & Randomizers",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/survivor-simulator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Tier List Maker",
+  "slug": "tier-list-maker",
+  "category": "Games & Randomizers",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/tier-list-maker"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Traitors Simulator",
+  "slug": "traitors-simulator",
+  "category": "Games & Randomizers",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/traitors-simulator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "White Elephant Game",
+  "slug": "white-elephant-game",
+  "category": "Games & Randomizers",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/white-elephant-game"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Windows 11 Simulator",
+  "slug": "windows-11-simulator",
+  "category": "Games & Randomizers",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/windows-11-simulator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Windows 95 Simulator",
+  "slug": "windows-95-simulator",
+  "category": "Games & Randomizers",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/windows-95-simulator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Windows XP Simulator",
+  "slug": "windows-xp-simulator",
+  "category": "Games & Randomizers",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/windows-xp-simulator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Word Groups Maker",
+  "slug": "word-groups-maker",
+  "category": "Games & Randomizers",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/word-groups-maker"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Word Guess Maker",
+  "slug": "word-guess-maker",
+  "category": "Games & Randomizers",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/word-guess-maker"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Word Search Generator",
+  "slug": "word-search-generator",
+  "category": "Games & Randomizers",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/word-search-generator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "AFT Calculator",
+  "slug": "aft-calculator",
+  "category": "Military",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/aft-calculator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Air Force PT Calculator",
+  "slug": "air-force-pt-calculator",
+  "category": "Military",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/air-force-pt-calculator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Army Body Fat Calculator",
+  "slug": "army-body-fat-calculator",
+  "category": "Military",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/army-body-fat-calculator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "DTG Converter",
+  "slug": "dtg-converter",
+  "category": "Military",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/dtg-converter"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Julian Date Converter",
+  "slug": "julian-date-converter",
+  "category": "Military",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/julian-date-converter"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Marine PFT Calculator",
+  "slug": "marine-pft-calculator",
+  "category": "Military",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/marine-pft-calculator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Military Time Converter",
+  "slug": "military-time-converter",
+  "category": "Military",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/military-time-converter"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Navy PRT Calculator",
+  "slug": "navy-prt-calculator",
+  "category": "Military",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/navy-prt-calculator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Zulu Time Converter",
+  "slug": "zulu-time-converter",
+  "category": "Military",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/zulu-time-converter"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "100 Envelope Challenge",
+  "slug": "100-envelope-challenge",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/100-envelope-challenge"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "52 Week Savings Challenge",
+  "slug": "52-week-savings-challenge",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/52-week-savings-challenge"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Birdsmouth Cut Calculator",
+  "slug": "birdsmouth-cut-calculator",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/birdsmouth-cut-calculator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Blank Family Tree",
+  "slug": "blank-family-tree",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/blank-family-tree"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Capacitor Code Calculator",
+  "slug": "capacitor-code-calculator",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/capacitor-code"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Carat To MM Converter",
+  "slug": "carat-to-mm-converter",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/carat-to-mm-converter"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Character Height Comparison",
+  "slug": "character-height-comparison",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/character-height-comparison"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Chinese Zodiac 2027",
+  "slug": "chinese-zodiac-2027",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/chinese-zodiac-2027"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Chinese Zodiac Calculator",
+  "slug": "chinese-zodiac-calculator",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/chinese-zodiac-calculator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Chinese Zodiac Chart",
+  "slug": "chinese-zodiac-chart",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/chinese-zodiac-chart"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Chinese Zodiac Compatibility",
+  "slug": "chinese-zodiac-compatibility",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/chinese-zodiac-compatibility"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Chinese Zodiac Element Calculator",
+  "slug": "chinese-zodiac-element-calculator",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/chinese-zodiac-element-calculator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Class Schedule Maker",
+  "slug": "class-schedule-maker",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/class-schedule-maker"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Classroom Screen",
+  "slug": "classroom-screen",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/classroom-screen"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Classroom Timer",
+  "slug": "classroom-timer",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/classroom-timer"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Countdown Timer OBS",
+  "slug": "countdown-timer-obs",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/countdown-timer-obs"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Cousin Calculator",
+  "slug": "cousin-calculator",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/cousin-calculator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Cousin Chart",
+  "slug": "cousin-chart",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/cousin-chart"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Cut List Optimizer",
+  "slug": "cut-list-optimizer",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/cut-list-optimizer"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Diamond Size Chart",
+  "slug": "diamond-size-chart",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/diamond-size-chart"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Diamond Size On Finger",
+  "slug": "diamond-size-on-finger",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/diamond-size-on-finger"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Dog Clicker Sound",
+  "slug": "dog-clicker-sound",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/dog-clicker-sound"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Dog Whistle Sound",
+  "slug": "dog-whistle-sound",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/dog-whistle-sound"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Drill Bit Size Chart",
+  "slug": "drill-bit-size-chart",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/drill-bit-size-chart"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Family Relationship Calculator",
+  "slug": "family-relationship-calculator",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/family-relationship-calculator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Family Tree Maker",
+  "slug": "family-tree-maker",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/family-tree-maker"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Family Tree With Photos",
+  "slug": "family-tree-with-photos",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/family-tree-with-photos"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Feet And Inches Calculator",
+  "slug": "feet-and-inches-calculator",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/feet-and-inches-calculator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Fence Calculator",
+  "slug": "fence-calculator",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/fence-calculator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Fence Picket Calculator",
+  "slug": "fence-picket-calculator",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/fence-picket-calculator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Games for Cats",
+  "slug": "games-for-cats",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/games-for-cats"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Genogram Maker",
+  "slug": "genogram-maker",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/genogram-maker"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Heel Lock Lacing",
+  "slug": "heel-lock-lacing",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/heel-lock-lacing"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Height Comparison",
+  "slug": "height-comparison",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/height-comparison"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "How Many Days Until New Year",
+  "slug": "how-many-days-until-new-year",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/how-many-days-until-new-year"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "How To Lace Shoes",
+  "slug": "how-to-lace-shoes",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/how-to-lace-shoes"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Inch Fraction Calculator",
+  "slug": "inch-fraction-calculator",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/inch-fraction-calculator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Jutsu Hand Signs",
+  "slug": "jutsu-hand-signs",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/jutsu-hand-signs"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Letter from Santa",
+  "slug": "letter-from-santa",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/letter-from-santa"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Letter to Santa",
+  "slug": "letter-to-santa",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/letter-to-santa"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Life in Weeks Calendar",
+  "slug": "life-in-weeks-calendar",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/life-in-weeks-calendar"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Lug To Lug Calculator",
+  "slug": "lug-to-lug-calculator",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/lug-to-lug-calculator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Lunar Age Calculator",
+  "slug": "lunar-age-calculator",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/lunar-age-calculator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "MM To Carat",
+  "slug": "mm-to-carat",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/mm-to-carat"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Naruto Hand Signs",
+  "slug": "naruto-hand-signs",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/naruto-hand-signs"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "New Year Countdown",
+  "slug": "new-year-countdown",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/new-year-countdown"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Nutrition Facts Label Maker",
+  "slug": "nutrition-facts-label-maker",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/nutrition-facts-label-maker"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Paver Base Calculator",
+  "slug": "paver-base-calculator",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/paver-base-calculator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Paver Calculator",
+  "slug": "paver-calculator",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/paver-calculator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Printable Calendar Generator",
+  "slug": "printable-calendar-generator",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/printable-calendar-generator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Pupillary Distance Measure",
+  "slug": "pupillary-distance-measure",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/pupillary-distance-measure"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Rafter Calculator",
+  "slug": "rafter-calculator",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/rafter-calculator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Raised Bed Garden Planner",
+  "slug": "raised-bed-garden-planner",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/raised-bed-garden-planner"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Resistor Color Code Calculator",
+  "slug": "resistor-color-code-calculator",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/resistor-color-code"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Retaining Wall Calculator",
+  "slug": "retaining-wall-calculator",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/retaining-wall-calculator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Ring Size Calculator",
+  "slug": "ring-size-calculator",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/ring-size-calculator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Ring Size Chart",
+  "slug": "ring-size-chart",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/ring-size-chart"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Ring Size Converter",
+  "slug": "ring-size-converter",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/ring-size-converter"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Ring Sizer",
+  "slug": "ring-sizer",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/ring-sizer"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Ring Sizer Printable",
+  "slug": "ring-sizer-printable",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/ring-sizer-printable"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Roof Pitch Calculator",
+  "slug": "roof-pitch-calculator",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/roof-pitch-calculator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Roof Pitch To Degrees",
+  "slug": "roof-pitch-to-degrees",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/roof-pitch-to-degrees"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Savings Challenge",
+  "slug": "savings-challenge",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/savings-challenge"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Screw Size Chart",
+  "slug": "screw-size-chart",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/screw-size-chart"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Seating Chart Maker",
+  "slug": "seating-chart-maker",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/seating-chart-maker"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Shoe Lacing Styles",
+  "slug": "shoe-lacing-styles",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/shoe-lacing-styles"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Shoelace Length Calculator",
+  "slug": "shoelace-length-calculator",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/shoelace-length-calculator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Shoelace Length Chart",
+  "slug": "shoelace-length-chart",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/shoelace-length-chart"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "SMD Resistor Code Calculator",
+  "slug": "smd-resistor-code-calculator",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/smd-resistor-code"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Stair Calculator",
+  "slug": "stair-calculator",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/stair-calculator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Stair Stringer Calculator",
+  "slug": "stair-stringer-calculator",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/stair-stringer-calculator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Tap Drill Chart",
+  "slug": "tap-drill-chart",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/tap-drill-chart"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Timetable Maker",
+  "slug": "timetable-maker",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/timetable-maker"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Tire Size Comparison",
+  "slug": "tire-size-comparison",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/tire-size-comparison"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Vegetable Garden Planner",
+  "slug": "vegetable-garden-planner",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/vegetable-garden-planner"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Wallpaper Calculator",
+  "slug": "wallpaper-calculator",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/wallpaper-calculator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Watch Size Calculator",
+  "slug": "watch-size-calculator",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/watch-size-calculator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Watch Size For Wrist",
+  "slug": "watch-size-for-wrist",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/watch-size-for-wrist"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Wheel Offset Calculator",
+  "slug": "wheel-offset-calculator",
+  "category": "Miscellaneous",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/wheel-offset-calculator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Double Pendulum Simulator",
+  "slug": "double-pendulum-simulator",
+  "category": "Science & Math Simulators",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/double-pendulum-simulator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Falling Sand Simulator",
+  "slug": "falling-sand-simulator",
+  "category": "Science & Math Simulators",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/falling-sand-simulator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Galton Board Simulator",
+  "slug": "galton-board-simulator",
+  "category": "Science & Math Simulators",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/galton-board-simulator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Game of Life Simulator",
+  "slug": "game-of-life-simulator",
+  "category": "Science & Math Simulators",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/game-of-life-simulator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Gravity Simulator",
+  "slug": "gravity-simulator",
+  "category": "Science & Math Simulators",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/gravity-simulator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Harmonograph",
+  "slug": "harmonograph",
+  "category": "Science & Math Simulators",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/harmonograph"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Mandelbrot Zoom",
+  "slug": "mandelbrot-zoom",
+  "category": "Science & Math Simulators",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/mandelbrot-zoom"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Newton's Cradle Simulator",
+  "slug": "newton-s-cradle-simulator",
+  "category": "Science & Math Simulators",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/newtons-cradle-simulator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Particle Life Simulator",
+  "slug": "particle-life-simulator",
+  "category": "Science & Math Simulators",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/particle-life-simulator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Pendulum Simulator",
+  "slug": "pendulum-simulator",
+  "category": "Science & Math Simulators",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/pendulum-simulator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Prime Spiral",
+  "slug": "prime-spiral",
+  "category": "Science & Math Simulators",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/prime-spiral"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Projectile Motion Simulator",
+  "slug": "projectile-motion-simulator",
+  "category": "Science & Math Simulators",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/projectile-motion-simulator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Riemann Hypothesis Visualizer",
+  "slug": "riemann-hypothesis-visualizer",
+  "category": "Science & Math Simulators",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/riemann-hypothesis-visualizer"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Sieve of Eratosthenes",
+  "slug": "sieve-of-eratosthenes",
+  "category": "Science & Math Simulators",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/sieve-of-eratosthenes"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Solar System Simulator",
+  "slug": "solar-system-simulator",
+  "category": "Science & Math Simulators",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/solar-system-simulator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Spirograph",
+  "slug": "spirograph",
+  "category": "Science & Math Simulators",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/spirograph"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Baseball Bat Size Calculator",
+  "slug": "baseball-bat-size-calculator",
+  "category": "Sports",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/baseball-bat-size-calculator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Baseball Bat Size Chart",
+  "slug": "baseball-bat-size-chart",
+  "category": "Sports",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/baseball-bat-size-chart"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Basketball Jersey Maker",
+  "slug": "basketball-jersey-maker",
+  "category": "Sports",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/basketball-jersey-maker"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Basketball Score Sheet",
+  "slug": "basketball-score-sheet",
+  "category": "Sports",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/basketball-score-sheet"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Basketball Scoreboard",
+  "slug": "basketball-scoreboard",
+  "category": "Sports",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/basketball-scoreboard"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Basketball Shot Chart",
+  "slug": "basketball-shot-chart",
+  "category": "Sports",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/basketball-shot-chart"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Basketball Shot Clock",
+  "slug": "basketball-shot-clock",
+  "category": "Sports",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/basketball-shot-clock"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Basketball Stat Tracker",
+  "slug": "basketball-stat-tracker",
+  "category": "Sports",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/basketball-stat-tracker"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Basketball Timer",
+  "slug": "basketball-timer",
+  "category": "Sports",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/basketball-timer"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Bat Drop Calculator",
+  "slug": "bat-drop-calculator",
+  "category": "Sports",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/bat-drop-calculator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Champions League Draw Simulator",
+  "slug": "champions-league-draw-simulator",
+  "category": "Sports",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/champions-league-draw-simulator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Course Handicap Calculator",
+  "slug": "course-handicap-calculator",
+  "category": "Sports",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/course-handicap-calculator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Cricket Darts Scorer",
+  "slug": "cricket-darts-scorer",
+  "category": "Sports",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/cricket-darts-scorer"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Darts Checkout Chart",
+  "slug": "darts-checkout-chart",
+  "category": "Sports",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/darts-checkout-chart"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Darts Scorer",
+  "slug": "darts-scorer",
+  "category": "Sports",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/darts-scorer"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Draw Simulator",
+  "slug": "draw-simulator",
+  "category": "Sports",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/draw-simulator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Fastpitch Bat Size Chart",
+  "slug": "fastpitch-bat-size-chart",
+  "category": "Sports",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/fastpitch-bat-size-chart"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Football Kit Creator",
+  "slug": "football-kit-creator",
+  "category": "Sports",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/football-kit-creator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Football Lineup Builder",
+  "slug": "football-lineup-builder",
+  "category": "Sports",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/football-lineup-builder"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Football Player Card Maker",
+  "slug": "football-player-card-maker",
+  "category": "Sports",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/football-player-card-maker"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Football Shirt Font Generator",
+  "slug": "football-shirt-font-generator",
+  "category": "Sports",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/football-shirt-font-generator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Football Tactics Board",
+  "slug": "football-tactics-board",
+  "category": "Sports",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/football-tactics-board"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Golf Shot Tracer",
+  "slug": "golf-shot-tracer",
+  "category": "Sports",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/golf-shot-tracer"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Jersey Font Generator",
+  "slug": "jersey-font-generator",
+  "category": "Sports",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/jersey-font-generator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Jersey Maker",
+  "slug": "jersey-maker",
+  "category": "Sports",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/jersey-maker"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Online Scoreboard",
+  "slug": "scoreboard",
+  "category": "Sports",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/online-scoreboard"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Padel Scoreboard",
+  "slug": "padel-scoreboard",
+  "category": "Sports",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/padel-scoreboard"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Pickleball Score Keeper",
+  "slug": "pickleball-score-keeper",
+  "category": "Sports",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/pickleball-score-keeper"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Pickleball Scoreboard",
+  "slug": "pickleball-scoreboard",
+  "category": "Sports",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/pickleball-scoreboard"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Race Timer",
+  "slug": "race-timer",
+  "category": "Sports",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/race-timer"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Stableford Calculator",
+  "slug": "stableford-calculator",
+  "category": "Sports",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/stableford-calculator"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Tennis Scoreboard",
+  "slug": "tennis-scoreboard",
+  "category": "Sports",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/tennis-scoreboard"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Youth Baseball Bat Size Chart",
+  "slug": "youth-baseball-bat-size-chart",
+  "category": "Sports",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/youth-baseball-bat-size-chart"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "1 Minute Typing Test",
+  "slug": "1-minute-typing-test",
+  "category": "Typing",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/typing-test-1-minute"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "5 Minute Typing Test",
+  "slug": "5-minute-typing-test",
+  "category": "Typing",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/typing-test-5-minutes"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Code Typing Test",
+  "slug": "code-typing-test",
+  "category": "Typing",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/code-typing-test"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Typing Certificate",
+  "slug": "typing-certificate",
+  "category": "Typing",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/typing-certificate"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Typing Games",
+  "slug": "typing-games",
+  "category": "Typing",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/typing-games"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "Typing Practice",
+  "slug": "typing-practice",
+  "category": "Typing",
+  "sites": [
+   "10015.io"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/typing-practice"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ },
+ {
+  "name": "WPM Test",
+  "slug": "typing-test",
+  "category": "Typing",
+  "sites": [
+   "10015.io",
+   "i2text.com"
+  ],
+  "source_urls": [
+   "https://10015.io/tools/typing-test",
+   "https://10015.io/tools/wpm-test",
+   "https://www.i2text.com/typing-speed-test"
+  ],
+  "classification": "cliente-leve",
+  "kind": "base"
+ }
+]

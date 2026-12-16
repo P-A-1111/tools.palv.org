@@ -1,0 +1,428 @@
+{
+ "css-background-pattern-generator": {
+  "family": "dev",
+  "engine": "cssGen",
+  "config": {
+   "kind": "background-pattern"
+  }
+ },
+ "css-border-radius-generator": {
+  "family": "dev",
+  "engine": "cssGen",
+  "config": {
+   "kind": "border-radius"
+  }
+ },
+ "css-box-shadow-generator": {
+  "family": "dev",
+  "engine": "cssGen",
+  "config": {
+   "kind": "box-shadow"
+  }
+ },
+ "css-checkbox-generator": {
+  "family": "dev",
+  "engine": "cssGen",
+  "config": {
+   "kind": "checkbox"
+  }
+ },
+ "css-clip-path-generator": {
+  "family": "dev",
+  "engine": "cssGen",
+  "config": {
+   "kind": "clip-path"
+  }
+ },
+ "css-cubic-bezier-generator": {
+  "family": "dev",
+  "engine": "cssGen",
+  "config": {
+   "kind": "cubic-bezier"
+  }
+ },
+ "css-glassmorphism-generator": {
+  "family": "dev",
+  "engine": "cssGen",
+  "config": {
+   "kind": "glassmorphism"
+  }
+ },
+ "css-gradient-generator": {
+  "family": "dev",
+  "engine": "cssGen",
+  "config": {
+   "kind": "gradient"
+  }
+ },
+ "css-loader-generator": {
+  "family": "dev",
+  "engine": "cssGen",
+  "config": {
+   "kind": "loader"
+  }
+ },
+ "css-switch-generator": {
+  "family": "dev",
+  "engine": "cssGen",
+  "config": {
+   "kind": "switch"
+  }
+ },
+ "css-text-glitch-effect-generator": {
+  "family": "dev",
+  "engine": "cssGen",
+  "config": {
+   "kind": "text-glitch"
+  }
+ },
+ "css-triangle-generator": {
+  "family": "dev",
+  "engine": "cssGen",
+  "config": {
+   "kind": "triangle"
+  }
+ },
+ "base64-encode-decode": {
+  "family": "dev",
+  "engine": "transform",
+  "config": {
+   "kind": "base64"
+  }
+ },
+ "code-to-image-converter": {
+  "family": "dev",
+  "engine": "codeImage"
+ },
+ "css-formatter": {
+  "family": "dev",
+  "engine": "transform",
+  "config": {
+   "kind": "css-format"
+  }
+ },
+ "css-minifier": {
+  "family": "dev",
+  "engine": "transform",
+  "config": {
+   "kind": "css-minify"
+  }
+ },
+ "har-sanitizer": {
+  "family": "dev",
+  "engine": "har",
+  "config": {
+   "mode": "sanitize"
+  }
+ },
+ "har-viewer": {
+  "family": "dev",
+  "engine": "har",
+  "config": {
+   "mode": "viewer"
+  }
+ },
+ "html-formatter": {
+  "family": "dev",
+  "engine": "transform",
+  "config": {
+   "kind": "html-format"
+  }
+ },
+ "html-minifier": {
+  "family": "dev",
+  "engine": "transform",
+  "config": {
+   "kind": "html-minify"
+  }
+ },
+ "javascript-formatter": {
+  "family": "dev",
+  "engine": "transform",
+  "config": {
+   "kind": "js-format"
+  }
+ },
+ "javascript-minifier": {
+  "family": "dev",
+  "engine": "transform",
+  "config": {
+   "kind": "js-minify"
+  }
+ },
+ "json-diff": {
+  "family": "dev",
+  "engine": "jsonDiff"
+ },
+ "json-formatter": {
+  "family": "dev",
+  "engine": "transform",
+  "config": {
+   "kind": "json-format"
+  }
+ },
+ "json-tree-viewer": {
+  "family": "dev",
+  "engine": "jsonTree"
+ },
+ "json-validator": {
+  "family": "dev",
+  "engine": "transform",
+  "config": {
+   "kind": "json-validate"
+  }
+ },
+ "react-native-shadow-generator": {
+  "family": "dev",
+  "engine": "cssGen",
+  "config": {
+   "kind": "rn-shadow"
+  }
+ },
+ "slug-generator": {
+  "family": "dev",
+  "engine": "transform",
+  "config": {
+   "kind": "slug"
+  }
+ },
+ "sorting-algorithm-visualizer": {
+  "family": "dev",
+  "engine": "sorting"
+ },
+ "url-encode-decode": {
+  "family": "dev",
+  "engine": "transform",
+  "config": {
+   "kind": "url"
+  }
+ },
+ "color-mixer": {
+  "family": "dev",
+  "engine": "color",
+  "config": {
+   "kind": "mixer"
+  }
+ },
+ "color-shades-generator": {
+  "family": "dev",
+  "engine": "color",
+  "config": {
+   "kind": "shades"
+  }
+ },
+ "hex-to-rgba-converter": {
+  "family": "dev",
+  "engine": "color",
+  "config": {
+   "kind": "hex-rgba"
+  }
+ },
+ "rgba-to-hex-converter": {
+  "family": "dev",
+  "engine": "color",
+  "config": {
+   "kind": "rgba-hex"
+  }
+ },
+ "csv-to-json": {
+  "family": "dev",
+  "engine": "transform",
+  "config": {
+   "kind": "csv-json"
+  }
+ },
+ "html-to-markdown": {
+  "family": "dev",
+  "engine": "transform",
+  "config": {
+   "kind": "html-md"
+  }
+ },
+ "json-to-csv": {
+  "family": "dev",
+  "engine": "transform",
+  "config": {
+   "kind": "json-csv"
+  }
+ },
+ "json-to-yaml": {
+  "family": "dev",
+  "engine": "transform",
+  "config": {
+   "kind": "json-yaml"
+  }
+ },
+ "markdown-table-generator": {
+  "family": "dev",
+  "engine": "mdTable"
+ },
+ "markdown-to-html": {
+  "family": "dev",
+  "engine": "transform",
+  "config": {
+   "kind": "md-html"
+  }
+ },
+ "yaml-to-json": {
+  "family": "dev",
+  "engine": "transform",
+  "config": {
+   "kind": "yaml-json"
+  }
+ },
+ "code-editor": {
+  "family": "dev",
+  "engine": "editor",
+  "config": {
+   "lang": "code"
+  }
+ },
+ "csv-editor": {
+  "family": "dev",
+  "engine": "editor",
+  "config": {
+   "lang": "csv"
+  }
+ },
+ "diff-merge-editor": {
+  "family": "dev",
+  "engine": "diffMerge"
+ },
+ "html-editor": {
+  "family": "dev",
+  "engine": "editor",
+  "config": {
+   "lang": "html"
+  }
+ },
+ "json-editor": {
+  "family": "dev",
+  "engine": "editor",
+  "config": {
+   "lang": "json"
+  }
+ },
+ "markdown-editor": {
+  "family": "dev",
+  "engine": "editor",
+  "config": {
+   "lang": "markdown"
+  }
+ },
+ "sql-editor": {
+  "family": "dev",
+  "engine": "editor",
+  "config": {
+   "lang": "sql"
+  }
+ },
+ "text-editor": {
+  "family": "dev",
+  "engine": "editor",
+  "config": {
+   "lang": "text"
+  }
+ },
+ "xml-editor": {
+  "family": "dev",
+  "engine": "editor",
+  "config": {
+   "lang": "xml"
+  }
+ },
+ "yaml-editor": {
+  "family": "dev",
+  "engine": "editor",
+  "config": {
+   "lang": "yaml"
+  }
+ },
+ "barcode-generator": {
+  "family": "dev",
+  "engine": "barcode"
+ },
+ "bulk-qr-code-generator": {
+  "family": "dev",
+  "engine": "bulkQr"
+ },
+ "qr-code-generator": {
+  "family": "dev",
+  "engine": "qr"
+ },
+ "crc32-calculator": {
+  "family": "dev",
+  "engine": "hash",
+  "config": {
+   "algo": "crc32"
+  }
+ },
+ "hash-identifier": {
+  "family": "dev",
+  "engine": "hashId"
+ },
+ "jwt-encoder-decoder": {
+  "family": "dev",
+  "engine": "jwt"
+ },
+ "md5-encrypt-decrypt": {
+  "family": "dev",
+  "engine": "hash",
+  "config": {
+   "algo": "md5"
+  }
+ },
+ "ntlm-hash-generator": {
+  "family": "dev",
+  "engine": "hash",
+  "config": {
+   "algo": "ntlm"
+  }
+ },
+ "password-generator": {
+  "family": "dev",
+  "engine": "password"
+ },
+ "sha1-encrypt-decrypt": {
+  "family": "dev",
+  "engine": "hash",
+  "config": {
+   "algo": "sha1"
+  }
+ },
+ "sha224-encrypt-decrypt": {
+  "family": "dev",
+  "engine": "hash",
+  "config": {
+   "algo": "sha224"
+  }
+ },
+ "sha256-encrypt-decrypt": {
+  "family": "dev",
+  "engine": "hash",
+  "config": {
+   "algo": "sha256"
+  }
+ },
+ "sha3-hash-generator": {
+  "family": "dev",
+  "engine": "hash",
+  "config": {
+   "algo": "sha3"
+  }
+ },
+ "sha384-encrypt-decrypt": {
+  "family": "dev",
+  "engine": "hash",
+  "config": {
+   "algo": "sha384"
+  }
+ },
+ "sha512-encrypt-decrypt": {
+  "family": "dev",
+  "engine": "hash",
+  "config": {
+   "algo": "sha512"
+  }
+ }
+}

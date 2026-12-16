@@ -1,0 +1,2125 @@
+{
+ "calculate-text-complexity": {
+  "family": "text",
+  "engine": "analyzer",
+  "config": {
+   "fn": "complexity"
+  }
+ },
+ "calculate-text-entropy": {
+  "family": "text",
+  "engine": "analyzer",
+  "config": {
+   "fn": "entropy"
+  }
+ },
+ "count-text-lines": {
+  "family": "text",
+  "engine": "analyzer",
+  "config": {
+   "fn": "lineCount",
+   "example": "banana\napple\ncherry\napple\n\ndate"
+  }
+ },
+ "count-words-in-text": {
+  "family": "text",
+  "engine": "analyzer",
+  "config": {
+   "fn": "wordCount"
+  }
+ },
+ "extract-a-text-fragment": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "extractFragment",
+   "preset": {
+    "mode": "range",
+    "start": "4",
+    "end": "20"
+   }
+  }
+ },
+ "extract-column-from-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "extractColumn",
+   "preset": {
+    "index": 2
+   },
+   "example": "name,age,city\nAna,30,Lisbon\nBob,25,Porto"
+  }
+ },
+ "extract-regexp-matches-from-text": {
+  "family": "text",
+  "engine": "regex",
+  "config": {
+   "mode": "extract",
+   "pattern": "[\\w.+-]+@[\\w-]+\\.[\\w.]+",
+   "flags": "gi",
+   "example": "Mail ana@example.com or bob@test.org today."
+  }
+ },
+ "extract-text-from-bbcode": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "extractFromBbcode",
+   "example": "[b]Hello[/b] [url=https://example.com]world[/url]"
+  }
+ },
+ "extract-text-from-json": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "extractFromJson",
+   "example": "{\n  \"name\": \"Ana\",\n  \"city\": \"Lisbon\",\n  \"tags\": [\"music\", \"code\"]\n}"
+  }
+ },
+ "extract-text-from-xml": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "xmlToText",
+   "example": "<note><to>Ana</to><from>Bob</from><body>Hello there</body></note>"
+  }
+ },
+ "generate-text-of-certain-length": {
+  "family": "text",
+  "engine": "generator",
+  "config": {
+   "fn": "certainLength"
+  }
+ },
+ "highlight-patterns-in-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "highlightPattern"
+  }
+ },
+ "html-to-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "htmlToText",
+   "example": "<h1>Hello</h1><p>This is <b>bold</b> &amp; bright.</p><p>Second paragraph.</p>"
+  }
+ },
+ "character-counter": {
+  "family": "text",
+  "engine": "analyzer",
+  "config": {
+   "fn": "charCount"
+  }
+ },
+ "word-frequency-counter": {
+  "family": "text",
+  "engine": "analyzer",
+  "config": {
+   "fn": "wordFrequency"
+  }
+ },
+ "case-converter": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "caseMode"
+  }
+ },
+ "convert-text-to-lowercase": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "caseMode",
+   "preset": {
+    "mode": "lower"
+   },
+   "example": "the quick BROWN fox jumps over the lazy dog"
+  }
+ },
+ "convert-text-to-proper-case": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "caseMode",
+   "preset": {
+    "mode": "proper"
+   },
+   "example": "the quick BROWN fox jumps over the lazy dog"
+  }
+ },
+ "convert-text-to-title-case": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "caseMode",
+   "preset": {
+    "mode": "title"
+   },
+   "example": "the quick BROWN fox jumps over the lazy dog"
+  }
+ },
+ "convert-text-to-uppercase": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "caseMode",
+   "preset": {
+    "mode": "upper"
+   },
+   "example": "the quick BROWN fox jumps over the lazy dog"
+  }
+ },
+ "invert-text-case": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "caseMode",
+   "preset": {
+    "mode": "invert"
+   },
+   "example": "the quick BROWN fox jumps over the lazy dog"
+  }
+ },
+ "convert-commas-to-spaces": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "commasToSpaces",
+   "example": "apple,banana,cherry"
+  }
+ },
+ "convert-spaces-to-commas": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "spacesToCommas",
+   "example": "apple banana cherry"
+  }
+ },
+ "convert-spaces-to-tabs": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "spacesToTabs",
+   "example": "    indented line\n        deeper line"
+  }
+ },
+ "convert-tabs-to-spaces": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "tabsToSpaces",
+   "example": "\tindented line\n\t\tdeeper line"
+  }
+ },
+ "find-and-replace": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "findReplace",
+   "preset": {
+    "find": "fox",
+    "with": "wolf"
+   }
+  }
+ },
+ "json-stringify-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "jsonStringify",
+   "example": "He said \"hello\"\nthen left."
+  }
+ },
+ "json-to-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "jsonToText",
+   "example": "{\n  \"name\": \"Ana\",\n  \"city\": \"Lisbon\",\n  \"tags\": [\"music\", \"code\"]\n}"
+  }
+ },
+ "json-unstringify-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "jsonUnstringify",
+   "example": "\"Hello\\nworld\""
+  }
+ },
+ "remove-all-punctuation": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "removePunctuation",
+   "example": "Hello, world! How are you?"
+  }
+ },
+ "remove-all-whitespace": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "removeWhitespace"
+  }
+ },
+ "remove-consonants-from-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "removeConsonants"
+  }
+ },
+ "remove-emojis-from-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "removeEmojis",
+   "example": "Hello 😀 world 🎉 nice day ☀️"
+  }
+ },
+ "remove-letters-from-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "removeLetters",
+   "example": "abc123 def456 ghi789"
+  }
+ },
+ "remove-quotes-from-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "removeQuotes",
+   "example": "\"Hello\" and 'world'"
+  }
+ },
+ "remove-quotes-from-words": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "removeQuotesFromWords",
+   "example": "'hello' \"world\" plain"
+  }
+ },
+ "remove-sentences-from-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "removeSentences",
+   "preset": {
+    "mode": "containing",
+    "query": "dog"
+   }
+  }
+ },
+ "remove-symbols-from-around-words": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "removeSymbolsAroundWords",
+   "example": "***hello*** !!!world!!! plain"
+  }
+ },
+ "remove-unwanted-characters": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "removeUnwantedChars",
+   "example": "Hello! @world# $nice% day"
+  }
+ },
+ "remove-vowels-from-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "removeVowels"
+  }
+ },
+ "remove-words-from-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "removeWordsList",
+   "preset": {
+    "words": "the, a, an"
+   }
+  }
+ },
+ "replace-commas-in-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "replaceCommas",
+   "example": "apple, banana, cherry"
+  }
+ },
+ "replace-consonants-in-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "replaceConsonants"
+  }
+ },
+ "replace-digits-with-words": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "digitsToWords",
+   "example": "I have 42 apples and 3.5 kilos of rice."
+  }
+ },
+ "replace-letters-in-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "replaceLetters",
+   "preset": {
+    "find": "a",
+    "with": "@"
+   }
+  }
+ },
+ "replace-smart-quotes": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "replaceSmartQuotes",
+   "example": "“Hello,” she said. ‘It’s fine…’"
+  }
+ },
+ "replace-spaces-in-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "replaceSpaces"
+  }
+ },
+ "replace-vowels-in-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "replaceVowels"
+  }
+ },
+ "replace-words-in-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "replaceWord",
+   "preset": {
+    "find": "fox",
+    "with": "wolf"
+   }
+  }
+ },
+ "replace-words-with-digits": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "wordsToDigits",
+   "example": "I have forty-two apples and three dogs."
+  }
+ },
+ "trim-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "trimText",
+   "example": "   hello world   "
+  }
+ },
+ "whitespace-cleaner": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "whitespaceCleaner",
+   "example": "Hello    world.  \n\n\n\n  Too   many   spaces.  "
+  }
+ },
+ "xml-to-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "xmlToText",
+   "example": "<note><to>Ana</to><from>Bob</from><body>Hello there</body></note>"
+  }
+ },
+ "extract-emails": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "extractEmails",
+   "example": "Contact ana@example.com, bob@test.org or ana@example.com again."
+  }
+ },
+ "extract-urls": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "extractUrls",
+   "example": "See https://example.com/page and www.example.org today."
+  }
+ },
+ "csv-diff": {
+  "family": "text",
+  "engine": "diff",
+  "config": {
+   "mode": "csv",
+   "exampleA": "name,age\nAna,30\nBob,25\nCid,40",
+   "exampleB": "name,age\nAna,30\nBob,26\nDana,22"
+  }
+ },
+ "regex-tester": {
+  "family": "text",
+  "engine": "regex",
+  "config": {
+   "mode": "test",
+   "pattern": "\\b\\w+@\\w+\\.\\w+\\b",
+   "flags": "gi",
+   "example": "Mail ana@example.com or visit the office."
+  }
+ },
+ "word-counter": {
+  "family": "text",
+  "engine": "analyzer",
+  "config": {
+   "fn": "wordCount"
+  }
+ },
+ "base64-decode": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "base64Decode",
+   "example": "SGVsbG8sIHdvcmxkIQ=="
+  }
+ },
+ "base64-encode": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "base64Encode",
+   "example": "Hello, world!"
+  }
+ },
+ "convert-binary-to-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "binaryDecode",
+   "example": "01001000 01101001"
+  }
+ },
+ "convert-decimal-to-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "decimalDecode",
+   "example": "72 101 108 108 111"
+  }
+ },
+ "convert-hex-to-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "hexDecode",
+   "example": "48 65 6c 6c 6f"
+  }
+ },
+ "convert-morse-code-to-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "morseDecode",
+   "example": ".... . .-.. .-.. --- / .-- --- .-. .-.. -.."
+  }
+ },
+ "convert-octal-to-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "octalDecode",
+   "example": "110 145 154 154 157"
+  }
+ },
+ "convert-text-to-binary": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "binaryEncode",
+   "example": "Hi"
+  }
+ },
+ "convert-text-to-decimal": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "decimalEncode",
+   "example": "Hello"
+  }
+ },
+ "convert-text-to-hex": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "hexEncode",
+   "example": "Hello"
+  }
+ },
+ "convert-text-to-morse-code": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "morseEncode",
+   "example": "Hello world"
+  }
+ },
+ "convert-text-to-octal": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "octalEncode",
+   "example": "Hello"
+  }
+ },
+ "html-encode-decode": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "htmlEncodeDecode",
+   "example": "<a href=\"x\">Tom & Jerry</a>"
+  }
+ },
+ "json-escape-unescape": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "jsonEscapeUnescape",
+   "example": "He said \"hi\"\nthen left."
+  }
+ },
+ "rot13-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "rot13",
+   "example": "Uryyb, jbeyq!"
+  }
+ },
+ "rot47-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "rot47",
+   "example": "Hello, world!"
+  }
+ },
+ "slash-escape-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "slashEscape",
+   "example": "Path \"quoted\"\nnext line"
+  }
+ },
+ "slash-unescape-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "slashUnescape",
+   "example": "Hello\\nworld\\t!"
+  }
+ },
+ "url-decode": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "urlDecode",
+   "example": "hello%20world%21%20caf%C3%A9"
+  }
+ },
+ "url-encode": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "urlEncode",
+   "example": "hello world! café"
+  }
+ },
+ "add-random-letters-to-words": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "addRandomLetters",
+   "random": true
+  }
+ },
+ "add-random-words-to-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "addRandomWords",
+   "random": true
+  }
+ },
+ "convert-text-to-url-slug": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "slugify",
+   "example": "My Café Title: Hello, World!"
+  }
+ },
+ "generate-fake-text": {
+  "family": "text",
+  "engine": "generator",
+  "config": {
+   "fn": "fakeText"
+  }
+ },
+ "generate-glitch-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "glitchText",
+   "example": "glitch in the system",
+   "random": true
+  }
+ },
+ "generate-scrolling-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "marqueeFrames",
+   "preset": {
+    "width": 30
+   },
+   "example": "Scrolling text demo"
+  }
+ },
+ "generate-text-bigrams": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "ngrams",
+   "preset": {
+    "n": 2
+   }
+  }
+ },
+ "generate-text-n-grams": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "ngrams",
+   "preset": {
+    "n": 3
+   }
+  }
+ },
+ "generate-text-skip-grams": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "skipGrams"
+  }
+ },
+ "generate-text-unigrams": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "ngrams",
+   "preset": {
+    "n": 1
+   }
+  }
+ },
+ "generate-tiny-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "styleTransform",
+   "preset": {
+    "style": "small-caps"
+   },
+   "example": "tiny text"
+  }
+ },
+ "randomize-letters-in-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "scrambleWords",
+   "random": true
+  }
+ },
+ "randomize-line-breaks-in-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "randomLineBreaks",
+   "random": true
+  }
+ },
+ "randomize-text-case": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "randomCase",
+   "random": true
+  }
+ },
+ "randomize-text-lines": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "shuffleLines",
+   "example": "apple\nbanana\ncherry\ndate\nelderberry\nfig\ngrape\nhoneydew",
+   "random": true
+  }
+ },
+ "randomize-text-paragraphs": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "shuffleParagraphs",
+   "example": "First paragraph about apples and orchards.\n\nSecond paragraph about rivers and bridges.\n\nThird paragraph about mountains and snow.",
+   "random": true
+  }
+ },
+ "randomize-text-sentences": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "shuffleSentences",
+   "random": true
+  }
+ },
+ "randomize-text-spacing": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "randomSpacing",
+   "random": true
+  }
+ },
+ "randomize-words-in-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "shuffleWords",
+   "random": true
+  }
+ },
+ "remove-random-letters-from-words": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "removeRandomLetters",
+   "random": true
+  }
+ },
+ "remove-random-symbols-from-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "removeRandomSymbols",
+   "example": "Hello! @world# $nice% ^day& *today",
+   "random": true
+  }
+ },
+ "fancy-text-generator": {
+  "family": "text",
+  "engine": "styles",
+  "config": {
+   "all": true
+  }
+ },
+ "add-a-prefix-to-words": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "prefixWords",
+   "preset": {
+    "prefix": "#"
+   }
+  }
+ },
+ "add-a-suffix-to-words": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "suffixWords",
+   "preset": {
+    "suffix": "!"
+   }
+  }
+ },
+ "add-an-underline-to-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "addUnderline"
+  }
+ },
+ "add-line-breaks": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "addLineBreaks",
+   "preset": {
+    "mode": "chars",
+    "n": 40
+   }
+  }
+ },
+ "add-line-breaks-to-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "addLineBreaks",
+   "preset": {
+    "mode": "sentence"
+   }
+  }
+ },
+ "enumerate-lines": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "enumerateLines",
+   "example": "apple\nbanana\ncherry\ndate\nelderberry\nfig\ngrape\nhoneydew"
+  }
+ },
+ "add-prefix-suffix": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "prefixSuffixLines",
+   "preset": {
+    "prefix": "[",
+    "suffix": "]"
+   },
+   "example": "apple\nbanana\ncherry\ndate\nelderberry\nfig\ngrape\nhoneydew"
+  }
+ },
+ "add-prefix-and-suffix": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "prefixSuffixLines",
+   "preset": {
+    "prefix": "\"",
+    "suffix": "\""
+   },
+   "example": "apple\nbanana\ncherry\ndate\nelderberry\nfig\ngrape\nhoneydew"
+  }
+ },
+ "add-quotes-to-lines": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "quoteLines",
+   "example": "apple\nbanana\ncherry\ndate\nelderberry\nfig\ngrape\nhoneydew"
+  }
+ },
+ "conditional-text-line-removal": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "removeLinesMatching",
+   "preset": {
+    "mode": "contains",
+    "query": "apple"
+   },
+   "example": "banana\napple\ncherry\napple\n\ndate"
+  }
+ },
+ "convert-column-to-comma": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "joinLines",
+   "preset": {
+    "sep": ", "
+   },
+   "example": "apple\nbanana\ncherry\ndate\nelderberry\nfig\ngrape\nhoneydew"
+  }
+ },
+ "convert-comma-to-column": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "commaToColumn",
+   "example": "apple, banana, cherry, date"
+  }
+ },
+ "convert-comma-to-newline": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "commaToColumn",
+   "example": "apple, banana, cherry, date"
+  }
+ },
+ "convert-newline-to-comma": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "joinLines",
+   "preset": {
+    "sep": ", "
+   },
+   "example": "apple\nbanana\ncherry\ndate\nelderberry\nfig\ngrape\nhoneydew"
+  }
+ },
+ "convert-newlines-to-spaces": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "newlinesToSpaces",
+   "example": "apple\nbanana\ncherry\ndate\nelderberry\nfig\ngrape\nhoneydew"
+  }
+ },
+ "convert-nice-columns-to-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "columnsToText",
+   "example": "apple     date      grape\nbanana    elderberry honeydew\ncherry    fig"
+  }
+ },
+ "convert-spaces-to-newlines": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "spacesToNewlines",
+   "example": "apple banana cherry date"
+  }
+ },
+ "convert-text-to-nice-columns": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "textToColumns",
+   "preset": {
+    "columns": 3
+   },
+   "example": "apple\nbanana\ncherry\ndate\nelderberry\nfig\ngrape\nhoneydew"
+  }
+ },
+ "duplicate-consonants-in-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "duplicateConsonants"
+  }
+ },
+ "duplicate-letters-in-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "duplicateLetters"
+  }
+ },
+ "duplicate-sentences-in-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "duplicateSentences"
+  }
+ },
+ "duplicate-vowels-in-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "duplicateVowels"
+  }
+ },
+ "duplicate-words-in-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "duplicateWords"
+  }
+ },
+ "fancify-line-breaks-in-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "fancifyLineBreaks",
+   "example": "First paragraph about apples and orchards.\n\nSecond paragraph about rivers and bridges.\n\nThird paragraph about mountains and snow."
+  }
+ },
+ "filter-text-lines": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "filterLines",
+   "preset": {
+    "mode": "contains",
+    "query": "a"
+   },
+   "example": "apple\nbanana\ncherry\ndate\nelderberry\nfig\ngrape\nhoneydew"
+  }
+ },
+ "filter-text-paragraphs": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "filterParagraphs",
+   "preset": {
+    "mode": "contains",
+    "query": "rivers"
+   },
+   "example": "First paragraph about apples and orchards.\n\nSecond paragraph about rivers and bridges.\n\nThird paragraph about mountains and snow."
+  }
+ },
+ "find-duplicate-letters-in-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "duplicateLettersReport"
+  }
+ },
+ "find-duplicate-words-in-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "duplicateWordsReport",
+   "example": "the cat and the dog and the bird"
+  }
+ },
+ "fix-distance-between-paragraphs-and-lines": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "fixParagraphDistance",
+   "example": "First paragraph.\nStill first.\n\n\n\nSecond paragraph."
+  }
+ },
+ "indent-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "indentText",
+   "example": "apple\nbanana\ncherry\ndate\nelderberry\nfig\ngrape\nhoneydew"
+  }
+ },
+ "join-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "joinLines",
+   "preset": {
+    "sep": " "
+   },
+   "example": "apple\nbanana\ncherry\ndate\nelderberry\nfig\ngrape\nhoneydew"
+  }
+ },
+ "justify-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "alignText",
+   "preset": {
+    "mode": "justify",
+    "width": 40
+   },
+   "example": "Justified text stretches each line so that both the left and right edges line up neatly in a block."
+  }
+ },
+ "left-align-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "alignText",
+   "preset": {
+    "mode": "left",
+    "width": 40
+   },
+   "example": "apple\nbanana\ncherry\ndate\nelderberry\nfig\ngrape\nhoneydew"
+  }
+ },
+ "normalize-line-breaks-in-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "normalizeLineBreaks",
+   "example": "First line.\n\n\n\nSecond line."
+  }
+ },
+ "remove-a-prefix-from-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "removePrefixText",
+   "preset": {
+    "prefix": "Hello, "
+   },
+   "example": "Hello, world"
+  }
+ },
+ "remove-a-prefix-from-words": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "removePrefixWords",
+   "preset": {
+    "prefix": "#"
+   },
+   "example": "#hello #world #again"
+  }
+ },
+ "remove-a-suffix-from-text-lines": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "removeSuffixLines",
+   "preset": {
+    "suffix": ";"
+   },
+   "example": "apple;\nbanana;\ncherry;"
+  }
+ },
+ "remove-a-suffix-from-words": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "removeSuffixWords",
+   "preset": {
+    "suffix": "!"
+   },
+   "example": "hello! world! again!"
+  }
+ },
+ "remove-all-duplicate-lines": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "dedupeLines",
+   "example": "banana\napple\ncherry\napple\n\ndate"
+  }
+ },
+ "remove-all-empty-lines": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "removeEmptyLines",
+   "example": "banana\napple\ncherry\napple\n\ndate"
+  }
+ },
+ "remove-duplicate-lines": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "dedupeLines",
+   "preset": {
+    "caseInsensitive": true
+   },
+   "example": "Apple\napple\nBanana\nbanana\nCherry"
+  }
+ },
+ "remove-duplicate-words": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "dedupeWords",
+   "preset": {
+    "sep": "newline"
+   },
+   "example": "the cat and the dog and the bird"
+  }
+ },
+ "remove-duplicate-words-from-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "dedupeWords",
+   "preset": {
+    "sep": "space"
+   },
+   "example": "the cat and the dog and the bird"
+  }
+ },
+ "remove-empty-text-lines": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "removeEmptyLines",
+   "preset": {
+    "whitespaceOnly": false
+   },
+   "example": "banana\napple\ncherry\napple\n\ndate"
+  }
+ },
+ "remove-line-breaks": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "removeLineBreaks",
+   "example": "apple\nbanana\ncherry\ndate\nelderberry\nfig\ngrape\nhoneydew"
+  }
+ },
+ "remove-line-breaks-from-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "removeLineBreaks",
+   "preset": {
+    "joiner": ""
+   },
+   "example": "apple\nbanana\ncherry\ndate\nelderberry\nfig\ngrape\nhoneydew"
+  }
+ },
+ "remove-line-numbers": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "removeLineNumbers",
+   "example": "1. apple\n2. banana\n3) cherry"
+  }
+ },
+ "remove-quotes-from-lines": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "unquoteLines",
+   "example": "\"apple\"\n\"banana\"\n\"cherry\""
+  }
+ },
+ "replace-line-breaks-in-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "replaceLineBreaks",
+   "preset": {
+    "with": ", "
+   },
+   "example": "apple\nbanana\ncherry\ndate\nelderberry\nfig\ngrape\nhoneydew"
+  }
+ },
+ "reverse-paragraphs-in-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "reverseParagraphs",
+   "example": "First paragraph about apples and orchards.\n\nSecond paragraph about rivers and bridges.\n\nThird paragraph about mountains and snow."
+  }
+ },
+ "reverse-text-line-letters": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "reverseLineLetters",
+   "example": "apple\nbanana\ncherry\ndate\nelderberry\nfig\ngrape\nhoneydew"
+  }
+ },
+ "reverse-text-line-words": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "reverseLineWords",
+   "example": "one two three\nfour five six"
+  }
+ },
+ "right-align-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "alignText",
+   "preset": {
+    "mode": "right",
+    "width": 30
+   },
+   "example": "apple\nbanana\ncherry\ndate\nelderberry\nfig\ngrape\nhoneydew"
+  }
+ },
+ "shuffle-lines": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "shuffleLines",
+   "example": "apple\nbanana\ncherry\ndate\nelderberry\nfig\ngrape\nhoneydew",
+   "random": true
+  }
+ },
+ "sort-letters-in-words": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "sortLettersInWords",
+   "example": "banana orange apple"
+  }
+ },
+ "sort-lines": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "sortLines",
+   "example": "banana\napple\ncherry\ndate"
+  }
+ },
+ "sort-paragraphs-in-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "sortParagraphs",
+   "example": "First paragraph about apples and orchards.\n\nSecond paragraph about rivers and bridges.\n\nThird paragraph about mountains and snow."
+  }
+ },
+ "sort-sentences-in-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "sortSentences",
+   "example": "Zebras run fast. Apples fall down. Music plays softly."
+  }
+ },
+ "sort-symbols-in-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "sortSymbols",
+   "example": "!@# $%^ &*() ~`"
+  }
+ },
+ "sort-words-in-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "sortWords",
+   "example": "banana apple cherry date"
+  }
+ },
+ "split-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "splitText",
+   "preset": {
+    "sep": ","
+   },
+   "example": "apple,banana,cherry,date"
+  }
+ },
+ "swap-text-columns": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "swapColumns",
+   "preset": {
+    "a": 1,
+    "b": 2
+   },
+   "example": "name,age,city\nAna,30,Lisbon\nBob,25,Porto"
+  }
+ },
+ "text-to-columns": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "textToColumns",
+   "preset": {
+    "columns": 2
+   },
+   "example": "apple\nbanana\ncherry\ndate\nelderberry\nfig\ngrape\nhoneydew"
+  }
+ },
+ "unindent-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "unindentText",
+   "example": "    apple\n    banana\n        cherry"
+  }
+ },
+ "unwrap-text-lines": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "unwrapLines",
+   "example": "This paragraph was wrapped\nacross several short lines\nby an old editor.\n\nSecond paragraph here."
+  }
+ },
+ "word-wrap": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "wordWrap",
+   "preset": {
+    "width": 40
+   },
+   "example": "Word wrap breaks a long paragraph into shorter lines so it fits a narrow column without scrolling sideways."
+  }
+ },
+ "wrap-words-in-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "wrapWords",
+   "preset": {
+    "before": "[",
+    "after": "]"
+   }
+  }
+ },
+ "bionic-reading-converter": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "bionicReading",
+   "example": "Bionic reading bolds the first part of each word to guide your eyes."
+  }
+ },
+ "diff-checker": {
+  "family": "text",
+  "engine": "diff",
+  "config": {
+   "mode": "lines",
+   "exampleA": "apple\nbanana\ncherry",
+   "exampleB": "apple\nblueberry\ncherry\ndate"
+  }
+ },
+ "lorem-ipsum-generator": {
+  "family": "text",
+  "engine": "generator",
+  "config": {
+   "fn": "lorem"
+  }
+ },
+ "reading-speed-test": {
+  "family": "text",
+  "engine": "reader",
+  "config": {
+   "mode": "test"
+  }
+ },
+ "speed-reader": {
+  "family": "text",
+  "engine": "reader",
+  "config": {
+   "mode": "speed"
+  }
+ },
+ "change-text-alphabet": {
+  "family": "text",
+  "engine": "styles",
+  "config": {
+   "all": true
+  }
+ },
+ "flip-text-generator": {
+  "family": "text",
+  "engine": "styles",
+  "config": {
+   "style": "flip"
+  }
+ },
+ "generate-zalgo-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "zalgo",
+   "example": "zalgo rises",
+   "random": true
+  }
+ },
+ "mirror-text-generator": {
+  "family": "text",
+  "engine": "styles",
+  "config": {
+   "style": "mirror"
+  }
+ },
+ "remove-diacritics-from-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "removeDiacritics",
+   "example": "café, açaí, coração, naïve"
+  }
+ },
+ "remove-fancy-text-font": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "removeFancy",
+   "example": "𝐇𝐞𝐥𝐥𝐨 𝓌ℴ𝓇𝓁𝒹"
+  }
+ },
+ "remove-unicode-from-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "removeUnicode",
+   "example": "Hello café ☀ world"
+  }
+ },
+ "undo-zalgo-text-effect": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "unzalgo",
+   "example": "H̶e̶l̶l̶o̶ w̶o̶r̶l̶d̶"
+  }
+ },
+ "bold-text-generator": {
+  "family": "text",
+  "engine": "styles",
+  "config": {
+   "style": "bold"
+  }
+ },
+ "cursive-text-generator": {
+  "family": "text",
+  "engine": "styles",
+  "config": {
+   "style": "script"
+  }
+ },
+ "italic-text-generator": {
+  "family": "text",
+  "engine": "styles",
+  "config": {
+   "style": "italic"
+  }
+ },
+ "add-a-strikethrough-to-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "styleTransform",
+   "preset": {
+    "style": "strikethrough"
+   }
+  }
+ },
+ "add-comma-to-numbers": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "addCommaToNumbers",
+   "example": "Revenue was 1234567 dollars from 89012 orders."
+  }
+ },
+ "add-quotes-to-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "quoteText"
+  }
+ },
+ "add-quotes-to-words": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "quoteWords"
+  }
+ },
+ "add-symbols-around-letters": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "symbolsAroundLetters"
+  }
+ },
+ "add-symbols-around-words": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "wrapWords",
+   "preset": {
+    "before": "★",
+    "after": "★"
+   }
+  }
+ },
+ "anonymize-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "anonymize",
+   "example": "John Smith lives at 42 Oak Street."
+  }
+ },
+ "calculate-letter-sum": {
+  "family": "text",
+  "engine": "analyzer",
+  "config": {
+   "fn": "letterSum",
+   "example": "abc cab"
+  }
+ },
+ "censor-words-in-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "censorWords",
+   "preset": {
+    "words": "fox, dog"
+   }
+  }
+ },
+ "center-align-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "alignText",
+   "preset": {
+    "mode": "center",
+    "width": 40
+   },
+   "example": "apple\nbanana\ncherry\ndate\nelderberry\nfig\ngrape\nhoneydew"
+  }
+ },
+ "change-text-font": {
+  "family": "text",
+  "engine": "styles",
+  "config": {
+   "all": true
+  }
+ },
+ "check-if-text-is-a-palindrome": {
+  "family": "text",
+  "engine": "analyzer",
+  "config": {
+   "fn": "palindrome",
+   "example": "A man, a plan, a canal: Panama"
+  }
+ },
+ "convert-digits-to-letters": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "digitsToLetters",
+   "example": "8 5 12 12 15"
+  }
+ },
+ "convert-letters-to-digits": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "lettersToDigits",
+   "example": "hello world"
+  }
+ },
+ "create-a-palindrome": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "createPalindrome",
+   "example": "abc"
+  }
+ },
+ "create-a-text-marquee": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "marqueeFrames",
+   "preset": {
+    "width": 30
+   },
+   "example": "Marquee text demo"
+  }
+ },
+ "create-zigzag-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "zigzagText",
+   "example": "zig zag zig zag zig zag zig zag"
+  }
+ },
+ "decrement-letters-in-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "shiftLetters",
+   "preset": {
+    "shift": -1
+   },
+   "example": "hello"
+  }
+ },
+ "draw-a-box-around-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "boxAround",
+   "example": "Hello\nbeautiful world"
+  }
+ },
+ "erase-letters-from-words": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "eraseLetters",
+   "preset": {
+    "mode": "position",
+    "n": 2
+   }
+  }
+ },
+ "erase-words-from-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "eraseWords",
+   "preset": {
+    "n": 3
+   }
+  }
+ },
+ "filter-text-sentences": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "filterSentences",
+   "preset": {
+    "mode": "contains",
+    "query": "fox"
+   }
+  }
+ },
+ "filter-words-in-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "filterWords",
+   "preset": {
+    "mode": "longerThan",
+    "query": "4"
+   }
+  }
+ },
+ "find-top-letters-in-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "topLetters"
+  }
+ },
+ "find-top-words-in-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "topWords"
+  }
+ },
+ "find-unique-letters-in-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "uniqueLetters"
+  }
+ },
+ "find-unique-words-in-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "uniqueWords",
+   "example": "the cat and the dog and the bird"
+  }
+ },
+ "highlight-letters-in-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "highlightLetters",
+   "preset": {
+    "letters": "aeiou"
+   }
+  }
+ },
+ "highlight-regexp-matches-in-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "highlightPattern"
+  }
+ },
+ "highlight-sentences-in-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "highlightSentences",
+   "preset": {
+    "containing": "fox"
+   }
+  }
+ },
+ "highlight-words-in-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "highlightWords",
+   "preset": {
+    "words": "fox, dog"
+   }
+  }
+ },
+ "increase-text-spacing": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "increaseSpacing"
+  }
+ },
+ "increment-letters-in-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "shiftLetters",
+   "preset": {
+    "shift": 1
+   },
+   "example": "hello"
+  }
+ },
+ "insert-symbol-between-letters": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "insertBetweenLetters",
+   "preset": {
+    "symbol": "-"
+   },
+   "example": "hello world"
+  }
+ },
+ "insert-symbols-between-letters": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "insertBetweenLetters",
+   "preset": {
+    "symbol": "·"
+   },
+   "example": "hello world"
+  }
+ },
+ "introduce-errors-in-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "introduceErrors",
+   "example": "This sentence is perfectly correct and contains no mistakes at all.",
+   "random": true
+  }
+ },
+ "left-pad-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "padText",
+   "preset": {
+    "side": "left",
+    "char": "0",
+    "width": 10
+   },
+   "example": "42\n7\n123"
+  }
+ },
+ "normalize-numbers": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "normalizeNumbers",
+   "example": "Prices: 1.234,56 and 1,234.56 and 42"
+  }
+ },
+ "normalize-text-spacing": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "normalizeSpacing",
+   "example": "Hello    world .  How   are you ?"
+  }
+ },
+ "old-english-text-generator": {
+  "family": "text",
+  "engine": "styles",
+  "config": {
+   "style": "fraktur"
+  }
+ },
+ "pad-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "padText",
+   "preset": {
+    "side": "right",
+    "char": ".",
+    "width": 20
+   },
+   "example": "apple\nbanana\ncherry\ndate\nelderberry\nfig\ngrape\nhoneydew"
+  }
+ },
+ "print-text-statistics": {
+  "family": "text",
+  "engine": "analyzer",
+  "config": {
+   "fn": "stats"
+  }
+ },
+ "printf-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "printfText",
+   "preset": {
+    "args": "world\n42"
+   },
+   "example": "Hello, %s! You have %d messages."
+  }
+ },
+ "repeat-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "repeatText",
+   "preset": {
+    "times": 3,
+    "sep": " "
+   },
+   "example": "ha"
+  }
+ },
+ "reverse-sentences-in-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "reverseSentences"
+  }
+ },
+ "reverse-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "reverseText"
+  }
+ },
+ "reverse-words-in-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "reverseWords"
+  }
+ },
+ "right-pad-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "padText",
+   "preset": {
+    "side": "right",
+    "char": " ",
+    "width": 20
+   },
+   "example": "apple\nbanana\ncherry\ndate\nelderberry\nfig\ngrape\nhoneydew"
+  }
+ },
+ "rotate-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "rotateText",
+   "preset": {
+    "n": 2
+   },
+   "example": "abcdef"
+  }
+ },
+ "scramble-words": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "scrambleWords",
+   "preset": {
+    "keepEnds": true
+   },
+   "random": true
+  }
+ },
+ "slice-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "sliceText",
+   "preset": {
+    "start": 0,
+    "end": 20
+   }
+  }
+ },
+ "swap-letters-in-words": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "swapLettersInWords"
+  }
+ },
+ "swap-words-in-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "swapWordPairs"
+  }
+ },
+ "test-text-with-a-regexp": {
+  "family": "text",
+  "engine": "regex",
+  "config": {
+   "mode": "test",
+   "pattern": "\\bfox\\b",
+   "flags": "gi",
+   "example": "The quick brown fox jumps over the lazy dog."
+  }
+ },
+ "truncate-text": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "truncateText",
+   "preset": {
+    "length": 50
+   },
+   "example": "This is a fairly long sentence that will be truncated to fit a small space."
+  }
+ },
+ "visualize-text-structure": {
+  "family": "text",
+  "engine": "analyzer",
+  "config": {
+   "fn": "structure",
+   "example": "First paragraph about apples and orchards.\n\nSecond paragraph about rivers and bridges.\n\nThird paragraph about mountains and snow."
+  }
+ },
+ "write-text-in-subscript": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "styleTransform",
+   "preset": {
+    "style": "subscript"
+   },
+   "example": "H2O and CO2"
+  }
+ },
+ "write-text-in-superscript": {
+  "family": "text",
+  "engine": "transform",
+  "config": {
+   "fn": "styleTransform",
+   "preset": {
+    "style": "superscript"
+   },
+   "example": "E = mc2"
+  }
+ }
+}
