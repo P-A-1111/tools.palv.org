@@ -1,0 +1,487 @@
+package main
+
+import (
+	"compress/gzip"
+	"embed"
+	"encoding/json"
+	"fmt"
+	"html"
+	"io/fs"
+	"log"
+	"net/http"
+	"os"
+	"sort"
+	"strings"
+)
+
+//go:embed static data/tools.json data/descriptions-*.json
+var assets embed.FS
+
+type Tool struct {
+	Name     string          `json:"name"`
+	Slug     string          `json:"slug"`
+	Category string          `json:"category"`
+	Family   string          `json:"family"`
+	Engine   string          `json:"engine"`
+	Config   json.RawMessage `json:"config,omitempty"`
+}
+
+var tools []Tool
+var bySlug = map[string]*Tool{}
+var categories []string
+var catSlug = map[string]string{}   // category name -> slug
+var slugCat = map[string]string{}   // slug -> category name
+
+const lastmod = "2026-12-16"
+const githubURL = "https://github.com/P-A-1111/tools.palv.org"
+
+// AdSense stays fully off until a real publisher ID is configured.
+var adsenseID = os.Getenv("ADSENSE_PUBLISHER_ID")
+var adsTxtLine = os.Getenv("ADS_TXT_LINE")
+
+func adSlot() string {
+	if adsenseID == "" {
+		return ""
+	}
+	return `<div class="ad-slot" aria-label="Advertisement"><ins class="adsbygoogle" style="display:block" data-ad-client="` +
+		esc(adsenseID) + `" data-ad-format="auto" data-full-width-responsive="true"></ins></div>`
+}
+
+func consentScript() string {
+	if adsenseID == "" {
+		return ""
+	}
+	return `<div id="consent" class="consent glass" role="dialog" aria-label="Cookie consent" hidden>` +
+		`<p>We use cookies to show ads and measure traffic. Tools themselves run locally and never upload your data. <a href="/cookies">Cookie policy</a></p>` +
+		`<div class="row"><button class="btn btn-p" id="consent-yes" type="button">Accept</button>` +
+		`<button class="btn" id="consent-no" type="button">Decline</button></div></div>` +
+		`<script>(function(){var k='tools-consent',v=null;try{v=localStorage.getItem(k)}catch(e){}` +
+		`function loadAds(){var s=document.createElement('script');s.async=true;s.crossOrigin='anonymous';` +
+		`s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=` + esc(adsenseID) + `';` +
+		`s.onload=function(){document.querySelectorAll('.adsbygoogle').forEach(function(){(window.adsbygoogle=window.adsbygoogle||[]).push({})})};document.head.appendChild(s)}` +
+		`if(v==='yes'){loadAds();return}if(v==='no')return;var b=document.getElementById('consent');b.hidden=false;` +
+		`document.getElementById('consent-yes').onclick=function(){try{localStorage.setItem(k,'yes')}catch(e){}b.hidden=true;loadAds()};` +
+		`document.getElementById('consent-no').onclick=function(){try{localStorage.setItem(k,'no')}catch(e){}b.hidden=true}})()</script>`
+}
+
+type Description struct {
+	Meta    string      `json:"meta"`
+	About   []string    `json:"about"`
+	How     []string    `json:"how"`
+	Example *struct {
+		Input  string `json:"input"`
+		Output string `json:"output"`
+	} `json:"example"`
+	Notes []string    `json:"notes"`
+	FAQ   [][2]string `json:"faq"`
+}
+
+var descriptions = map[string]*Description{}
+
+func slugify(s string) string {
+	s = strings.ToLower(s)
+	var b strings.Builder
+	lastDash := false
+	for _, r := range s {
+		if (r >= 'a' && r <= 'z') || (r >= '0' && r <= '9') {
+			b.WriteRune(r)
+			lastDash = false
+		} else if !lastDash && b.Len() > 0 {
+			b.WriteByte('-')
+			lastDash = true
+		}
+	}
+	return strings.Trim(b.String(), "-")
+}
+
+func esc(s string) string { return html.EscapeString(s) }
+
+func page(title, desc, canonical, bodyAttrs, headExtra, body string) string {
+	return `<!doctype html><html lang="en"><head><meta charset="utf-8">` +
+		`<meta name="viewport" content="width=device-width,initial-scale=1">` +
+		`<title>` + esc(title) + `</title>` +
+		`<meta name="description" content="` + esc(desc) + `">` +
+		`<link rel="canonical" href="` + canonical + `">` +
+		`<meta property="og:title" content="` + esc(title) + `">` +
+		`<meta property="og:description" content="` + esc(desc) + `">` +
+		`<meta property="og:type" content="website">` +
+		`<meta property="og:url" content="` + canonical + `">` +
+		`<meta property="og:image" content="https://tools.palv.org/static/p.svg">` +
+		`<meta name="twitter:card" content="summary">` +
+		`<meta name="twitter:title" content="` + esc(title) + `">` +
+		`<meta name="twitter:description" content="` + esc(desc) + `">` +
+		`<link rel="icon" href="/static/p.svg" type="image/svg+xml">` +
+		`<link rel="manifest" href="/manifest.webmanifest">` +
+		`<link rel="stylesheet" href="/static/style.css">` + headExtra + `</head>` +
+		`<body ` + bodyAttrs + `>` +
+		`<header class="top"><a class="brand" href="/"><img src="/static/p.svg" alt="">tools<em>.palv.org</em></a>` +
+		`<div class="top-note">runs in your browser · nothing uploaded</div></header>` +
+		`<main>` + body + `</main>` +
+		`<footer><span>tools.palv.org — free browser tools</span>` +
+		`<nav class="foot-nav" aria-label="Site"><a href="/about">About</a><a href="/contact">Contact</a>` +
+		`<a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/cookies">Cookies</a>` +
+		`<a href="` + githubURL + `" rel="noopener">GitHub</a></nav>` +
+		`<span>Your text and files never leave your device.</span></footer>` + consentScript() +
+		`</body></html>`
+}
+
+func hub(w http.ResponseWriter, r *http.Request) {
+	var catLinks []string
+	for _, c := range categories {
+		n := 0
+		for _, t := range tools {
+			if t.Category == c {
+				n++
+			}
+		}
+		catLinks = append(catLinks, fmt.Sprintf(`<a class="card" href="/category/%s"><b>%s</b><span>%d tools</span></a>`, catSlug[c], esc(c), n))
+	}
+	ld := `<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"tools.palv.org","url":"https://tools.palv.org/","description":"Free browser tools that run entirely on your device."}</script>`
+	body := fmt.Sprintf(`<section class="hero"><h1>Every tool.<br>One place.</h1>`+
+		`<p>%d free tools that run entirely in your browser. No uploads, no sign-up, nothing leaves your device.</p>`+
+		`<div class="search glass"><input id="q" type="search" aria-label="Search tools" placeholder="Search %d tools…" autocomplete="off" autofocus></div>`+
+		`<div class="chips" id="chips"></div><p class="note" id="count" style="margin-top:16px"></p></section>`+
+		`+adSlot()+`<div id="results"></div>`+
+		`<section class="sec"><h2>Browse by category</h2><div class="grid">`+strings.Join(catLinks, "")+`</div></section>`+
+		`<script src="/static/hub.js" defer></script>`, len(tools), len(tools))
+	writeHTML(w, page("tools.palv.org — free browser tools",
+		fmt.Sprintf("%d free online tools that run in your browser: text, image, code, color, games and more. Nothing is uploaded.", len(tools)),
+		"https://tools.palv.org/", "", ld, body))
+}
+
+func toolPage(w http.ResponseWriter, r *http.Request, t *Tool) {
+	cfg := "{}"
+	if len(t.Config) > 0 {
+		cfg = string(t.Config)
+	}
+	toolJSON, _ := json.Marshal(map[string]any{
+		"slug": t.Slug, "name": t.Name, "category": t.Category,
+		"engine": t.Engine, "config": json.RawMessage(cfg),
+	})
+	var related []string
+	for i := range tools {
+		o := &tools[i]
+		if o.Category == t.Category && o.Slug != t.Slug && len(related) < 8 {
+			related = append(related, `<a class="card" href="/`+o.Slug+`"><b>`+esc(o.Name)+`</b><span>`+esc(o.Category)+`</span></a>`)
+		}
+	}
+	rel := ""
+	if len(related) > 0 {
+		rel = `<section class="sec"><h2>Related tools</h2><div class="grid">` + strings.Join(related, "") + `</div></section>`
+	}
+	d := descriptions[t.Slug]
+	desc := t.Name + " — free online tool that runs entirely in your browser. Nothing you type or open is uploaded."
+	aboutHTML, ld := "", ""
+	if d != nil {
+		if d.Meta != "" {
+			desc = d.Meta
+		}
+		var b strings.Builder
+		b.WriteString(`<section class="sec desc"><h2>About ` + esc(t.Name) + `</h2>`)
+		for _, para := range d.About {
+			b.WriteString(`<p>` + esc(para) + `</p>`)
+		}
+		if len(d.How) > 0 {
+			b.WriteString(`<h3>How to use</h3><ol>`)
+			for _, step := range d.How {
+				b.WriteString(`<li>` + esc(step) + `</li>`)
+			}
+			b.WriteString(`</ol>`)
+		}
+		if d.Example != nil && (d.Example.Input != "" || d.Example.Output != "") {
+			b.WriteString(`<h3>Example</h3><div class="ex"><div><span>Input</span><pre>` + esc(d.Example.Input) + `</pre></div><div><span>Output</span><pre>` + esc(d.Example.Output) + `</pre></div></div>`)
+		}
+		if len(d.Notes) > 0 {
+			b.WriteString(`<h3>Notes and limits</h3><ul>`)
+			for _, n := range d.Notes {
+				b.WriteString(`<li>` + esc(n) + `</li>`)
+			}
+			b.WriteString(`</ul>`)
+		}
+		if len(d.FAQ) > 0 {
+			b.WriteString(`<h3>FAQ</h3>`)
+			for _, qa := range d.FAQ {
+				b.WriteString(`<h4>` + esc(qa[0]) + `</h4><p>` + esc(qa[1]) + `</p>`)
+			}
+		}
+		b.WriteString(`</section>`)
+		aboutHTML = b.String()
+	}
+	ldObj := map[string]any{
+		"@context": "https://schema.org",
+		"@graph": []any{
+			map[string]any{"@type": "WebApplication", "name": t.Name, "url": "https://tools.palv.org/" + t.Slug,
+				"description": desc, "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any",
+				"browserRequirements": "Requires JavaScript",
+				"offers":              map[string]any{"@type": "Offer", "price": "0", "priceCurrency": "USD"}},
+			map[string]any{"@type": "BreadcrumbList", "itemListElement": []any{
+				map[string]any{"@type": "ListItem", "position": 1, "name": "Tools", "item": "https://tools.palv.org/"},
+				map[string]any{"@type": "ListItem", "position": 2, "name": t.Category, "item": "https://tools.palv.org/category/" + catSlug[t.Category]},
+				map[string]any{"@type": "ListItem", "position": 3, "name": t.Name, "item": "https://tools.palv.org/" + t.Slug},
+			}},
+		},
+	}
+	if d != nil && len(d.FAQ) > 0 {
+		var qs []any
+		for _, qa := range d.FAQ {
+			qs = append(qs, map[string]any{"@type": "Question", "name": qa[0],
+				"acceptedAnswer": map[string]any{"@type": "Answer", "text": qa[1]}})
+		}
+		ldObj["@graph"] = append(ldObj["@graph"].([]any),
+			map[string]any{"@type": "FAQPage", "mainEntity": qs})
+	}
+	ldJSON, _ := json.Marshal(ldObj)
+	ld = `<script type="application/ld+json">` + string(ldJSON) + `</script>`
+	body := `<div class="tool-head"><div class="crumb"><a href="/">tools</a> / <a href="/category/` + catSlug[t.Category] + `">` + esc(t.Category) + `</a></div>` +
+		`<h1>` + esc(t.Name) + `</h1><p>` + esc(desc) + `</p>` +
+		`<div class="row"><button class="btn" id="fav" type="button">☆ Save</button></div></div>` +
+		`<div class="panel glass" id="app"></div>` +
+		adSlot() + aboutHTML + rel +
+		`<script>window.TOOL=` + string(toolJSON) + `</script>` +
+		`<script src="/static/base.js"></script>` +
+		`<script src="/static/families/` + t.Family + `.js"></script>` +
+		`<script>ToolFamilies[` + fmt.Sprintf("%q", t.Family) + `].mount(document.getElementById('app'),window.TOOL)</script>`
+	writeHTML(w, page(t.Name+" — Free Online Tool | tools.palv.org", desc, "https://tools.palv.org/"+t.Slug,
+		`data-slug="`+t.Slug+`"`, ld, body))
+}
+
+var catText = map[string]string{
+	"Text Transform": "Rewrite text in place: change case, reverse, repeat, wrap, pad and reshape strings without opening an editor. Every tool here runs locally in your browser, so drafts and private notes never leave your device.",
+	"Lines & Lists": "Work line by line: sort, shuffle, dedupe, number, join, split and filter lists. Handy for cleaning CSV columns, word lists, logs and copy-pasted data before it goes into a spreadsheet or script.",
+	"Clean & Convert": "Strip the mess out of pasted text and convert between formats: remove extra spaces, line breaks, accents and markup, or turn text into slugs, entities and other clean forms.",
+	"Encode & Decode": "Encode and decode Base64, URLs, HTML entities, Morse, binary and more, entirely on your device. Useful for debugging APIs, links and payloads without sending them to a server.",
+	"Coding": "Small developer utilities for JSON, YAML, CSV, Markdown, regex and diffs. Paste, check, format and copy back — your code and data stay in the browser tab.",
+	"CSS": "Generate CSS visually: gradients, shadows, borders and effects with copy-ready code. Adjust sliders, preview live, paste the result into your stylesheet.",
+	"Color": "Pick, convert and explore colors: HEX, RGB, HSL, shades and palettes, with values ready to copy into design tools and code.",
+	"Image": "Edit images locally with canvas: resize, crop, convert, filter and inspect colors. Files are opened on your device and never uploaded.",
+	"Social Media": "Make profile-ready graphics and text: monograms, stickers, grids and styled bios, generated in your browser and ready to download.",
+	"Music & Audio": "Practice and create with sound: metronomes, tuners, ear training, drum tools and audio file utilities that run on your device.",
+	"Games & Randomizers": "Fair picks and quick games: wheels, dice, random names, groups and draws, using your browser's random generator with nothing sent anywhere.",
+	"Gaming": "Tools for players and streamers: calculators, trackers, name generators and helpers for popular games, all client-side.",
+	"Sports": "Scoreboards, timers, stat trackers and calculators for game day, from basketball shot clocks to savings-style training challenges.",
+	"Typing": "Measure and improve typing speed with timed tests and games that score words per minute and accuracy right in the page.",
+	"Security": "Passwords, hashes and checks computed locally. Secrets you paste here are processed in your browser and never transmitted.",
+	"QR & Barcode": "Create QR codes and barcodes from text or links and download them as images, generated entirely on your device.",
+	"Generate": "Generators for text, names, numbers and placeholders: lorem ipsum, usernames, styled text and other ready-to-copy output.",
+	"Analyze & Extract": "Pull structure out of raw text: extract emails, URLs and numbers, count words and characters, and inspect what a block of text contains.",
+	"Editors": "Focused in-browser editors for text, tables and notes, with no account and no upload — close the tab and nothing was sent anywhere.",
+	"Device Tests": "Check your screen, keyboard, mouse, microphone and connection with quick tests that read your hardware locally.",
+	"Science & Math Simulators": "Interactive simulators and calculators for physics and math: change the inputs and watch the model respond in real time.",
+	"Faith": "Prayer, rosary and scripture tools for daily practice, usable offline in the browser once loaded.",
+	"Military": "Fitness and readiness calculators for service members. Scores are estimates for training, not official results.",
+	"Miscellaneous": "Everything that does not fit elsewhere: calculators, planners, converters and small utilities that run entirely in your browser.",
+}
+
+func categoryPage(w http.ResponseWriter, r *http.Request, cat string) {
+	var items []string
+	names := []string{}
+	for _, t := range tools {
+		if t.Category == cat {
+			items = append(items, `<a class="card" href="/`+t.Slug+`"><b>`+esc(t.Name)+`</b><span>`+esc(t.Category)+`</span></a>`)
+			if len(names) < 6 {
+				names = append(names, t.Name)
+			}
+		}
+	}
+	intro := catText[cat]
+	if intro == "" {
+		intro = fmt.Sprintf("Free %s tools that run entirely in your browser. No uploads, no sign-up, nothing leaves your device.", strings.ToLower(cat))
+	}
+	desc := fmt.Sprintf("%d free %s tools — %s and more. All run in your browser, nothing is uploaded.", len(items), cat, strings.Join(names, ", "))
+	if len(desc) > 160 {
+		desc = desc[:157] + "…"
+	}
+	body := `<div class="tool-head"><div class="crumb"><a href="/">tools</a> / ` + esc(cat) + `</div>` +
+		`<h1>` + esc(cat) + ` tools</h1><p>` + esc(intro) + `</p></div>` +
+		`<section class="sec"><h2>` + fmt.Sprint(len(items)) + ` tools</h2><div class="grid">` + strings.Join(items, "") + `</div></section>`
+	ld := `<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":` +
+		fmt.Sprintf("%q", cat+" tools") + `,"url":"https://tools.palv.org/category/` + catSlug[cat] + `"}</script>`
+	writeHTML(w, page(cat+" Tools — Free Online | tools.palv.org", desc,
+		"https://tools.palv.org/category/"+catSlug[cat], "", ld, body))
+}
+
+func writeHTML(w http.ResponseWriter, s string) {
+	w.Header().Set("Content-Type", "text/html; charset=utf-8")
+	w.Header().Set("Cache-Control", "public, max-age=300")
+	fmt.Fprint(w, s)
+}
+
+type gzWriter struct {
+	http.ResponseWriter
+	gz *gzip.Writer
+}
+
+func (g gzWriter) Write(b []byte) (int, error) { return g.gz.Write(b) }
+
+func gzipWrap(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if !strings.Contains(r.Header.Get("Accept-Encoding"), "gzip") {
+			next.ServeHTTP(w, r)
+			return
+		}
+		w.Header().Set("Content-Encoding", "gzip")
+		w.Header().Add("Vary", "Accept-Encoding")
+		gz := gzip.NewWriter(w)
+		defer gz.Close()
+		next.ServeHTTP(gzWriter{w, gz}, r)
+	})
+}
+
+func main() {
+	raw, err := assets.ReadFile("data/tools.json")
+	if err != nil {
+		log.Fatal(err)
+	}
+	if err := json.Unmarshal(raw, &tools); err != nil {
+		log.Fatal(err)
+	}
+	sort.Slice(tools, func(i, j int) bool { return tools[i].Name < tools[j].Name })
+	catSet := map[string]bool{}
+	for i := range tools {
+		bySlug[tools[i].Slug] = &tools[i]
+		if !catSet[tools[i].Category] {
+			catSet[tools[i].Category] = true
+			categories = append(categories, tools[i].Category)
+		}
+	}
+	sort.Strings(categories)
+	for _, c := range categories {
+		catSlug[c] = slugify(c)
+		slugCat[catSlug[c]] = c
+	}
+	descFiles, _ := fs.Glob(assets, "data/descriptions-*.json")
+	for _, f := range descFiles {
+		rawDesc, err := assets.ReadFile(f)
+		if err != nil {
+			log.Fatal(err)
+		}
+		var m map[string]*Description
+		if err := json.Unmarshal(rawDesc, &m); err != nil {
+			log.Fatalf("%s: %v", f, err)
+		}
+		for slug, d := range m {
+			descriptions[slug] = d
+		}
+	}
+	log.Printf("tools-palv: %d descriptions loaded", len(descriptions))
+
+	staticFS, _ := fs.Sub(assets, "static")
+	mux := http.NewServeMux()
+	mux.Handle("/static/", http.StripPrefix("/static/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Cache-Control", "public, max-age=86400")
+		http.FileServer(http.FS(staticFS)).ServeHTTP(w, r)
+	})))
+	mux.HandleFunc("/healthz", func(w http.ResponseWriter, r *http.Request) { fmt.Fprint(w, "ok") })
+	mux.HandleFunc("/robots.txt", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "text/plain")
+		fmt.Fprint(w, "User-agent: *\nAllow: /\nSitemap: https://tools.palv.org/sitemap.xml\n")
+	})
+	mux.HandleFunc("/sitemap.xml", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/xml")
+		w.Header().Set("Cache-Control", "public, max-age=3600")
+		var b strings.Builder
+		b.WriteString(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`)
+		b.WriteString(`<url><loc>https://tools.palv.org/</loc><lastmod>` + lastmod + `</lastmod></url>`)
+		for _, c := range categories {
+			b.WriteString(`<url><loc>https://tools.palv.org/category/` + catSlug[c] + `</loc><lastmod>` + lastmod + `</lastmod></url>`)
+		}
+		for _, t := range tools {
+			b.WriteString(`<url><loc>https://tools.palv.org/` + t.Slug + `</loc><lastmod>` + lastmod + `</lastmod></url>`)
+		}
+		b.WriteString(`</urlset>`)
+		fmt.Fprint(w, b.String())
+	})
+
+	staticPages := map[string]struct{ title, desc, body string }{
+		"about": {"About — tools.palv.org", "What tools.palv.org is: hundreds of free tools that run entirely in your browser, with no uploads and no sign-up.",
+			`<div class="tool-head"><h1>About</h1></div><section class="sec desc">` +
+				`<p>tools.palv.org is a collection of free everyday tools — text, image, code, color, calculators, games and more — built to be fast, private and usable without an account.</p>` +
+				`<p>Every tool runs entirely in your browser. When you type text or open a file here, it is processed on your own device and never uploaded to a server. That makes the tools safe for drafts, documents and data you would not paste into a random website, and it keeps them quick even on slow connections.</p>` +
+				`<p>The site is open source. You can read how each tool works, report a bug or suggest a new tool on <a href="` + githubURL + `" rel="noopener">GitHub</a>.</p></section>`},
+		"contact": {"Contact — tools.palv.org", "How to contact tools.palv.org: email for questions, bug reports and tool requests.",
+			`<div class="tool-head"><h1>Contact</h1></div><section class="sec desc">` +
+				`<p>Questions, bug reports and tool requests are welcome by email: <a href="mailto:contact@palv.org">contact@palv.org</a>.</p>` +
+				`<p>For bugs, please include the tool name, what you entered, what you expected and what happened instead. Never send passwords, private keys or sensitive documents — tools here never need them, and neither do we.</p>` +
+				`<p>Code issues and feature ideas can also be opened on <a href="` + githubURL + `" rel="noopener">GitHub</a>.</p></section>`},
+		"privacy": {"Privacy Policy — tools.palv.org", "Privacy policy for tools.palv.org: tools run locally in your browser, what is stored, cookies and advertising.",
+			`<div class="tool-head"><h1>Privacy Policy</h1></div><section class="sec desc">` +
+				`<p>Last updated: ` + lastmod + `.</p><h3>Your data stays on your device</h3>` +
+				`<p>All tools on this site run in your browser. Text you type and files you open are processed locally and are not uploaded, stored or seen by us. Closing the tab discards them.</p>` +
+				`<h3>What is stored in your browser</h3><p>Favorites and recently used tools are saved in your browser's local storage so the hub can show them back to you. This data never leaves your device and you can clear it any time in your browser settings. If advertising is enabled and you accept cookies, your consent choice is also stored locally.</p>` +
+				`<h3>Cookies and advertising</h3><p>When advertising is active, Google AdSense may set cookies to serve and measure ads, including personalized ads where allowed. You can decline in the consent banner, manage choices in your <a href="https://adssettings.google.com" rel="noopener">Google Ads settings</a>, and read how Google uses data at <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">policies.google.com/technologies/partner-sites</a>. See also our <a href="/cookies">Cookie Policy</a>.</p>` +
+				`<h3>Server logs</h3><p>Like most websites, our hosting and CDN (Cloudflare) keep standard technical logs such as IP address, browser type and requested page, used for security, abuse prevention and reliability. Logs are not used to profile tool contents, which we never receive.</p>` +
+				`<h3>Contact</h3><p>Privacy questions: <a href="mailto:contact@palv.org">contact@palv.org</a>.</p></section>`},
+		"terms": {"Terms of Use — tools.palv.org", "Terms of use for tools.palv.org: free browser tools provided as-is, acceptable use and liability.",
+			`<div class="tool-head"><h1>Terms of Use</h1></div><section class="sec desc">` +
+				`<p>Last updated: ` + lastmod + `.</p>` +
+				`<p>tools.palv.org provides free tools that run in your browser, provided "as is" without warranties of any kind. Results — calculations, conversions, generated files — should be checked before you rely on them for legal, medical, financial or safety-critical decisions; estimators on this site are not official measurements.</p>` +
+				`<p>You may use the tools for personal and commercial work and use their output freely. You agree not to use the site to break the law, infringe others' rights, impersonate real people, or attack, scrape abusively or disrupt the service.</p>` +
+				`<p>To the maximum extent permitted by law, we are not liable for damages arising from use of the tools or their output. The source code is available under the MIT license on <a href="` + githubURL + `" rel="noopener">GitHub</a>.</p>` +
+				`<p>Questions about these terms: <a href="mailto:contact@palv.org">contact@palv.org</a>.</p></section>`},
+		"cookies": {"Cookie Policy — tools.palv.org", "Cookie policy for tools.palv.org: local storage, consent and advertising cookies.",
+			`<div class="tool-head"><h1>Cookie Policy</h1></div><section class="sec desc">` +
+				`<p>Last updated: ` + lastmod + `.</p>` +
+				`<p>The tools themselves do not need cookies. Favorites, recent tools and your consent choice are kept in local storage on your device, not sent to us.</p>` +
+				`<p>If advertising is enabled, Google AdSense and its partners may set cookies to serve ads, limit how often you see the same ad and measure performance. These cookies are only loaded after you accept in the consent banner. Declining keeps the site fully usable without advertising cookies.</p>` +
+				`<p>You can withdraw consent by clearing this site's data in your browser, and manage ad personalization in your <a href="https://adssettings.google.com" rel="noopener">Google Ads settings</a>.</p></section>`},
+	}
+	for slug, sp := range staticPages {
+		slug, sp := slug, sp
+		mux.HandleFunc("/"+slug, func(w http.ResponseWriter, r *http.Request) {
+			writeHTML(w, page(sp.title, sp.desc, "https://tools.palv.org/"+slug, "", "", sp.body))
+		})
+	}
+	mux.HandleFunc("/ads.txt", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "text/plain")
+		if adsTxtLine != "" {
+			fmt.Fprintln(w, adsTxtLine)
+		} else {
+			fmt.Fprintln(w, "# ads.txt — no advertising partner configured yet")
+		}
+	})
+	mux.HandleFunc("/manifest.webmanifest", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/manifest+json")
+		fmt.Fprint(w, `{"name":"tools.palv.org","short_name":"tools","start_url":"/","display":"standalone","background_color":"#09090b","theme_color":"#09090b","icons":[{"src":"/static/p.svg","sizes":"any","type":"image/svg+xml"}]}`)
+	})
+	mux.HandleFunc("/index.json", func(w http.ResponseWriter, r *http.Request) {
+		type item struct {
+			N string `json:"n"`
+			S string `json:"s"`
+			C string `json:"c"`
+		}
+		items := make([]item, len(tools))
+		for i, t := range tools {
+			items[i] = item{t.Name, t.Slug, t.Category}
+		}
+		w.Header().Set("Content-Type", "application/json")
+		w.Header().Set("Cache-Control", "public, max-age=3600")
+		json.NewEncoder(w).Encode(items)
+	})
+	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path == "/" {
+			hub(w, r)
+			return
+		}
+		if strings.HasPrefix(r.URL.Path, "/category/") {
+			if cat, ok := slugCat[strings.TrimPrefix(r.URL.Path, "/category/")]; ok {
+				categoryPage(w, r, cat)
+				return
+			}
+		}
+		slug := strings.Trim(r.URL.Path, "/")
+		if t, ok := bySlug[slug]; ok && !strings.Contains(slug, "/") {
+			toolPage(w, r, t)
+			return
+		}
+		w.WriteHeader(404)
+		writeHTML(w, page("Not found — tools.palv.org", "Tool not found.", "https://tools.palv.org/",
+			"", "", `<section class="hero"><h1>Not found</h1><p>That tool does not exist yet.</p><a class="btn btn-p" href="/">Browse all tools</a></section>`))
+	})
+
+	port := os.Getenv("PORT")
+	if port == "" {
+		port = "9460"
+	}
+	log.Printf("tools-palv: %d tools on :%s", len(tools), port)
+	log.Fatal(http.ListenAndServe("127.0.0.1:"+port, gzipWrap(mux)))
+}
