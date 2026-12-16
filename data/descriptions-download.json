@@ -1,0 +1,506 @@
+{
+ "tiktok-downloader": {
+  "meta": "Download videos and photo slideshows. Paste the TikTok link, get the file. Free, no sign-up, only for content you own or may save.",
+  "about": [
+   "I built this page because saving your own TikTok back should not mean installing an app that watermarks it twice. Paste the share link, pick video or audio, download. Slideshows come back as a list of images you can save one by one.",
+   "What you get: videos and photo slideshows, with an audio-only option when you just want the sound. The link you paste is sent to our resolver, which fetches the public media file and hands you a download link. Nothing else about you is collected, and there is no account to create.",
+   "One rule, said plainly: only download content that is yours or that you have the right to save. This tool does not remove DRM, does not log into anyone's account and does not touch private content."
+  ],
+  "how": [
+   "Copy the TikTok link from the app or your browser — the share button gives you the right format.",
+   "Paste it into the box above. Choose video or audio-only if you want just the sound.",
+   "Hit Download and save the file when the button appears. The link expires after a while, so grab it now, not tomorrow."
+  ],
+  "example": {
+   "input": "https://www.tiktok.com/@user/video/1234567890",
+   "output": "A direct download button for the TikTok media file (MP4, or MP3 in audio mode), ready to save."
+  },
+  "notes": [
+   "Private accounts and deleted videos stay out of reach, obviously. Some sounds are region-locked by the label that owns them, and when that happens the audio option can fail even though the video works.",
+   "The download link is temporary. If it expires before you click, just run the tool again.",
+   "Quality depends on what was uploaded. This page cannot upscale a blurry original into something it never was."
+  ],
+  "faq": [
+   [
+    "Is this TikTok downloader free?",
+    "Yes. No sign-up, no watermark added by us, no daily counter. If it ever gets abused I will add rate limits, not paywalls."
+   ],
+   [
+    "Can I download private content?",
+    "No. Public links only. If a post needs a login to view, this tool cannot see it either."
+   ],
+   [
+    "Is it legal to download videos?",
+    "Saving your own content, or content you have permission to keep, is fine. Downloading other people's work to repost or sell is on you, and usually against the platform's rules."
+   ]
+  ]
+ },
+ "instagram-downloader": {
+  "meta": "Download public reels. Paste the Instagram link, get the file. Free, no sign-up, only for content you own or may save. Public links only.",
+  "about": [
+   "Reels are easy to post and weirdly hard to get back as a clean file. This page takes a public post or reel link and hands you the actual media file, no screen recording, no cropped UI in the frame.",
+   "What you get: public reels, videos and photos, including carousels where you pick which items to save. The link you paste is sent to our resolver, which fetches the public media file and hands you a download link. Nothing else about you is collected, and there is no account to create.",
+   "One rule, said plainly: only download content that is yours or that you have the right to save. This tool does not remove DRM, does not log into anyone's account and does not touch private content."
+  ],
+  "how": [
+   "Copy the Instagram link from the app or your browser — the share button gives you the right format.",
+   "Paste it into the box above. Choose video or audio-only if you want just the sound.",
+   "Hit Download and save the file when the button appears. The link expires after a while, so grab it now, not tomorrow."
+  ],
+  "example": {
+   "input": "https://www.instagram.com/reel/ABC123xyz/",
+   "output": "A direct download button for the Instagram media file (MP4, or MP3 in audio mode), ready to save."
+  },
+  "notes": [
+   "Public posts only. Private accounts, stories from people you do not follow and anything behind a login will not work here, and I am not interested in building a way around that.",
+   "The download link is temporary. If it expires before you click, just run the tool again.",
+   "Quality depends on what was uploaded. This page cannot upscale a blurry original into something it never was."
+  ],
+  "faq": [
+   [
+    "Is this Instagram downloader free?",
+    "Yes. No sign-up, no watermark added by us, no daily counter. If it ever gets abused I will add rate limits, not paywalls."
+   ],
+   [
+    "Can I download private content?",
+    "No. Public links only. If a post needs a login to view, this tool cannot see it either."
+   ],
+   [
+    "Is it legal to download videos?",
+    "Saving your own content, or content you have permission to keep, is fine. Downloading other people's work to repost or sell is on you, and usually against the platform's rules."
+   ]
+  ]
+ },
+ "twitter-downloader": {
+  "meta": "Download videos and GIFs from public posts. Paste the X link, get the file. Free, no sign-up, only for content you own or may save.",
+  "about": [
+   "X compresses everything and then hides the file from you. Paste a post link and this pulls the highest-resolution version that was uploaded, which for a lot of clips is noticeably better than what the timeline shows you.",
+   "What you get: videos and GIFs from public posts, at the best quality the post actually has. The link you paste is sent to our resolver, which fetches the public media file and hands you a download link. Nothing else about you is collected, and there is no account to create.",
+   "One rule, said plainly: only download content that is yours or that you have the right to save. This tool does not remove DRM, does not log into anyone's account and does not touch private content."
+  ],
+  "how": [
+   "Copy the X link from the app or your browser — the share button gives you the right format.",
+   "Paste it into the box above. Choose video or audio-only if you want just the sound.",
+   "Hit Download and save the file when the button appears. The link expires after a while, so grab it now, not tomorrow."
+  ],
+  "example": {
+   "input": "https://x.com/user/status/1234567890",
+   "output": "A direct download button for the X media file (MP4, or MP3 in audio mode), ready to save."
+  },
+  "notes": [
+   "Posts from protected accounts will not resolve. Very old videos sometimes only exist in a low resolution because that is all that was ever uploaded.",
+   "The download link is temporary. If it expires before you click, just run the tool again.",
+   "Quality depends on what was uploaded. This page cannot upscale a blurry original into something it never was."
+  ],
+  "faq": [
+   [
+    "Is this X downloader free?",
+    "Yes. No sign-up, no watermark added by us, no daily counter. If it ever gets abused I will add rate limits, not paywalls."
+   ],
+   [
+    "Can I download private content?",
+    "No. Public links only. If a post needs a login to view, this tool cannot see it either."
+   ],
+   [
+    "Is it legal to download videos?",
+    "Saving your own content, or content you have permission to keep, is fine. Downloading other people's work to repost or sell is on you, and usually against the platform's rules."
+   ]
+  ]
+ },
+ "facebook-downloader": {
+  "meta": "Download public videos and reels. Paste the Facebook link, get the file. Free, no sign-up, only for content you own or may save. Public links only.",
+  "about": [
+   "Family videos, page reels, that one clip your aunt posted in 2019. If it is public, paste the link and get the file. Works with reel links and normal watch links.",
+   "What you get: public videos and reels, saved as a plain MP4 you can keep or repost. The link you paste is sent to our resolver, which fetches the public media file and hands you a download link. Nothing else about you is collected, and there is no account to create.",
+   "One rule, said plainly: only download content that is yours or that you have the right to save. This tool does not remove DRM, does not log into anyone's account and does not touch private content."
+  ],
+  "how": [
+   "Copy the Facebook link from the app or your browser — the share button gives you the right format.",
+   "Paste it into the box above.",
+   "Hit Download and save the file when the button appears. The link expires after a while, so grab it now, not tomorrow."
+  ],
+  "example": {
+   "input": "https://www.facebook.com/reel/1234567890",
+   "output": "A direct download button for the Facebook media file (MP4), ready to save."
+  },
+  "notes": [
+   "Only public content. Friends-only posts, private groups and anything that needs your login cannot be fetched, and live streams are not supported.",
+   "The download link is temporary. If it expires before you click, just run the tool again.",
+   "Quality depends on what was uploaded. This page cannot upscale a blurry original into something it never was."
+  ],
+  "faq": [
+   [
+    "Is this Facebook downloader free?",
+    "Yes. No sign-up, no watermark added by us, no daily counter. If it ever gets abused I will add rate limits, not paywalls."
+   ],
+   [
+    "Can I download private content?",
+    "No. Public links only. If a post needs a login to view, this tool cannot see it either."
+   ],
+   [
+    "Is it legal to download videos?",
+    "Saving your own content, or content you have permission to keep, is fine. Downloading other people's work to repost or sell is on you, and usually against the platform's rules."
+   ]
+  ]
+ },
+ "vimeo-downloader": {
+  "meta": "Download public Vimeo videos in MP4. Paste the Vimeo link, get the file. Free, no sign-up, only for content you own or may save. Public links only.",
+  "about": [
+   "Vimeo is where people put work they actually care about, which is exactly the stuff you want a local copy of when it is yours. Paste the video link and pick a quality.",
+   "What you get: public Vimeo videos in MP4, up to the quality the uploader made available. The link you paste is sent to our resolver, which fetches the public media file and hands you a download link. Nothing else about you is collected, and there is no account to create.",
+   "One rule, said plainly: only download content that is yours or that you have the right to save. This tool does not remove DRM, does not log into anyone's account and does not touch private content."
+  ],
+  "how": [
+   "Copy the Vimeo link from the app or your browser — the share button gives you the right format.",
+   "Paste it into the box above. Choose video or audio-only if you want just the sound.",
+   "Hit Download and save the file when the button appears. The link expires after a while, so grab it now, not tomorrow."
+  ],
+  "example": {
+   "input": "https://vimeo.com/123456789",
+   "output": "A direct download button for the Vimeo media file (MP4, or MP3 in audio mode), ready to save."
+  },
+  "notes": [
+   "Password-protected and private videos stay private. If the uploader disabled downloads and marked the video private, there is nothing this page can or should do.",
+   "The download link is temporary. If it expires before you click, just run the tool again.",
+   "Quality depends on what was uploaded. This page cannot upscale a blurry original into something it never was."
+  ],
+  "faq": [
+   [
+    "Is this Vimeo downloader free?",
+    "Yes. No sign-up, no watermark added by us, no daily counter. If it ever gets abused I will add rate limits, not paywalls."
+   ],
+   [
+    "Can I download private content?",
+    "No. Public links only. If a post needs a login to view, this tool cannot see it either."
+   ],
+   [
+    "Is it legal to download videos?",
+    "Saving your own content, or content you have permission to keep, is fine. Downloading other people's work to repost or sell is on you, and usually against the platform's rules."
+   ]
+  ]
+ },
+ "dailymotion-downloader": {
+  "meta": "Download public Dailymotion videos in MP4. Paste the Dailymotion link, get the file. Free, no sign-up, only for content you own or may save.",
+  "about": [
+   "Dailymotion still hosts a lot of news clips and older uploads that never made it anywhere else. When you need the file instead of the embed, paste the link here.",
+   "What you get: public Dailymotion videos in MP4, with an audio-only option. The link you paste is sent to our resolver, which fetches the public media file and hands you a download link. Nothing else about you is collected, and there is no account to create.",
+   "One rule, said plainly: only download content that is yours or that you have the right to save. This tool does not remove DRM, does not log into anyone's account and does not touch private content."
+  ],
+  "how": [
+   "Copy the Dailymotion link from the app or your browser — the share button gives you the right format.",
+   "Paste it into the box above. Choose video or audio-only if you want just the sound.",
+   "Hit Download and save the file when the button appears. The link expires after a while, so grab it now, not tomorrow."
+  ],
+  "example": {
+   "input": "https://www.dailymotion.com/video/x123abc",
+   "output": "A direct download button for the Dailymotion media file (MP4, or MP3 in audio mode), ready to save."
+  },
+  "notes": [
+   "Age-gated and geo-blocked videos may refuse. The quality ceiling is whatever Dailymotion encoded, which for older uploads can be modest.",
+   "The download link is temporary. If it expires before you click, just run the tool again.",
+   "Quality depends on what was uploaded. This page cannot upscale a blurry original into something it never was."
+  ],
+  "faq": [
+   [
+    "Is this Dailymotion downloader free?",
+    "Yes. No sign-up, no watermark added by us, no daily counter. If it ever gets abused I will add rate limits, not paywalls."
+   ],
+   [
+    "Can I download private content?",
+    "No. Public links only. If a post needs a login to view, this tool cannot see it either."
+   ],
+   [
+    "Is it legal to download videos?",
+    "Saving your own content, or content you have permission to keep, is fine. Downloading other people's work to repost or sell is on you, and usually against the platform's rules."
+   ]
+  ]
+ },
+ "bluesky-downloader": {
+  "meta": "Download videos and images from public Bluesky posts. Paste the Bluesky link, get the file. Free, no sign-up, only for content you own or may save.",
+  "about": [
+   "Bluesky posts with video are easy to share and annoying to archive. Paste the post link and save the media before the account changes its mind and deletes it.",
+   "What you get: videos and images from public Bluesky posts. The link you paste is sent to our resolver, which fetches the public media file and hands you a download link. Nothing else about you is collected, and there is no account to create.",
+   "One rule, said plainly: only download content that is yours or that you have the right to save. This tool does not remove DRM, does not log into anyone's account and does not touch private content."
+  ],
+  "how": [
+   "Copy the Bluesky link from the app or your browser — the share button gives you the right format.",
+   "Paste it into the box above. Choose video or audio-only if you want just the sound.",
+   "Hit Download and save the file when the button appears. The link expires after a while, so grab it now, not tomorrow."
+  ],
+  "example": {
+   "input": "https://bsky.app/profile/user.bsky.social/post/abc123",
+   "output": "A direct download button for the Bluesky media file (MP4, or MP3 in audio mode), ready to save."
+  },
+  "notes": [
+   "Only public posts. If the author blocked the resolver or the post is from a private feed, the link will not resolve.",
+   "The download link is temporary. If it expires before you click, just run the tool again.",
+   "Quality depends on what was uploaded. This page cannot upscale a blurry original into something it never was."
+  ],
+  "faq": [
+   [
+    "Is this Bluesky downloader free?",
+    "Yes. No sign-up, no watermark added by us, no daily counter. If it ever gets abused I will add rate limits, not paywalls."
+   ],
+   [
+    "Can I download private content?",
+    "No. Public links only. If a post needs a login to view, this tool cannot see it either."
+   ],
+   [
+    "Is it legal to download videos?",
+    "Saving your own content, or content you have permission to keep, is fine. Downloading other people's work to repost or sell is on you, and usually against the platform's rules."
+   ]
+  ]
+ },
+ "tumblr-downloader": {
+  "meta": "Download native videos from public Tumblr posts. Paste the Tumblr link, get the file. Free, no sign-up, only for content you own or may save.",
+  "about": [
+   "Tumblr is an archive of the internet's weirdest decade and half of it only exists there. Paste a post link and keep the media somewhere safer than a dashboard.",
+   "What you get: native videos from public Tumblr posts. The link you paste is sent to our resolver, which fetches the public media file and hands you a download link. Nothing else about you is collected, and there is no account to create.",
+   "One rule, said plainly: only download content that is yours or that you have the right to save. This tool does not remove DRM, does not log into anyone's account and does not touch private content."
+  ],
+  "how": [
+   "Copy the Tumblr link from the app or your browser — the share button gives you the right format.",
+   "Paste it into the box above. Choose video or audio-only if you want just the sound.",
+   "Hit Download and save the file when the button appears. The link expires after a while, so grab it now, not tomorrow."
+  ],
+  "example": {
+   "input": "https://www.tumblr.com/blogname/123456789/post",
+   "output": "A direct download button for the Tumblr media file (MP4, or MP3 in audio mode), ready to save."
+  },
+  "notes": [
+   "Photo and GIF posts are not supported by the resolver, only native Tumblr video. Password-protected blogs and private posts are out too.",
+   "The download link is temporary. If it expires before you click, just run the tool again.",
+   "Quality depends on what was uploaded. This page cannot upscale a blurry original into something it never was."
+  ],
+  "faq": [
+   [
+    "Is this Tumblr downloader free?",
+    "Yes. No sign-up, no watermark added by us, no daily counter. If it ever gets abused I will add rate limits, not paywalls."
+   ],
+   [
+    "Can I download private content?",
+    "No. Public links only. If a post needs a login to view, this tool cannot see it either."
+   ],
+   [
+    "Is it legal to download videos?",
+    "Saving your own content, or content you have permission to keep, is fine. Downloading other people's work to repost or sell is on you, and usually against the platform's rules."
+   ]
+  ]
+ },
+ "twitch-clip-downloader": {
+  "meta": "Download Twitch clips as MP4. Paste the Twitch link, get the file. Free, no sign-up, only for content you own or may save. Public links only.",
+  "about": [
+   "Clips are how streams survive. If you made the play, or your friend did, paste the clip link and keep the file instead of trusting it to exist forever.",
+   "What you get: Twitch clips as MP4, at source quality when the clip has it. The link you paste is sent to our resolver, which fetches the public media file and hands you a download link. Nothing else about you is collected, and there is no account to create.",
+   "One rule, said plainly: only download content that is yours or that you have the right to save. This tool does not remove DRM, does not log into anyone's account and does not touch private content."
+  ],
+  "how": [
+   "Copy the Twitch link from the app or your browser — the share button gives you the right format.",
+   "Paste it into the box above. Choose video or audio-only if you want just the sound.",
+   "Hit Download and save the file when the button appears. The link expires after a while, so grab it now, not tomorrow."
+  ],
+  "example": {
+   "input": "https://clips.twitch.tv/ClipNameHere",
+   "output": "A direct download button for the Twitch media file (MP4, or MP3 in audio mode), ready to save."
+  },
+  "notes": [
+   "Clips only, not full VODs or live streams. Deleted clips and clips from banned channels are gone for good.",
+   "The download link is temporary. If it expires before you click, just run the tool again.",
+   "Quality depends on what was uploaded. This page cannot upscale a blurry original into something it never was."
+  ],
+  "faq": [
+   [
+    "Is this Twitch downloader free?",
+    "Yes. No sign-up, no watermark added by us, no daily counter. If it ever gets abused I will add rate limits, not paywalls."
+   ],
+   [
+    "Can I download private content?",
+    "No. Public links only. If a post needs a login to view, this tool cannot see it either."
+   ],
+   [
+    "Is it legal to download videos?",
+    "Saving your own content, or content you have permission to keep, is fine. Downloading other people's work to repost or sell is on you, and usually against the platform's rules."
+   ]
+  ]
+ },
+ "snapchat-downloader": {
+  "meta": "Download public Spotlight videos and public story content that has a share link. Paste the Snapchat link, get the file. Free, no sign-up, only for content…",
+  "about": [
+   "Spotlight clips with a public link can be saved like any other video. Paste the share link and download the MP4.",
+   "What you get: public Spotlight videos and public story content that has a share link. The link you paste is sent to our resolver, which fetches the public media file and hands you a download link. Nothing else about you is collected, and there is no account to create.",
+   "One rule, said plainly: only download content that is yours or that you have the right to save. This tool does not remove DRM, does not log into anyone's account and does not touch private content."
+  ],
+  "how": [
+   "Copy the Snapchat link from the app or your browser — the share button gives you the right format.",
+   "Paste it into the box above.",
+   "Hit Download and save the file when the button appears. The link expires after a while, so grab it now, not tomorrow."
+  ],
+  "example": {
+   "input": "https://www.snapchat.com/spotlight/abc123",
+   "output": "A direct download button for the Snapchat media file (MP4), ready to save."
+  },
+  "notes": [
+   "Private snaps and anything sent to you personally cannot be fetched, by design. If there is no public link, there is nothing to paste here.",
+   "The download link is temporary. If it expires before you click, just run the tool again.",
+   "Quality depends on what was uploaded. This page cannot upscale a blurry original into something it never was."
+  ],
+  "faq": [
+   [
+    "Is this Snapchat downloader free?",
+    "Yes. No sign-up, no watermark added by us, no daily counter. If it ever gets abused I will add rate limits, not paywalls."
+   ],
+   [
+    "Can I download private content?",
+    "No. Public links only. If a post needs a login to view, this tool cannot see it either."
+   ],
+   [
+    "Is it legal to download videos?",
+    "Saving your own content, or content you have permission to keep, is fine. Downloading other people's work to repost or sell is on you, and usually against the platform's rules."
+   ]
+  ]
+ },
+ "streamable-downloader": {
+  "meta": "Download Streamable videos as MP4. Paste the Streamable link, get the file. Free, no sign-up, only for content you own or may save.",
+  "about": [
+   "Streamable links have a habit of dying right when you need them. Paste one here and keep a local copy of your own clips and highlights.",
+   "What you get: Streamable videos as MP4, before the link expires or the uploader deletes it. The link you paste is sent to our resolver, which fetches the public media file and hands you a download link. Nothing else about you is collected, and there is no account to create.",
+   "One rule, said plainly: only download content that is yours or that you have the right to save. This tool does not remove DRM, does not log into anyone's account and does not touch private content."
+  ],
+  "how": [
+   "Copy the Streamable link from the app or your browser — the share button gives you the right format.",
+   "Paste it into the box above. Choose video or audio-only if you want just the sound.",
+   "Hit Download and save the file when the button appears. The link expires after a while, so grab it now, not tomorrow."
+  ],
+  "example": {
+   "input": "https://streamable.com/abc12",
+   "output": "A direct download button for the Streamable media file (MP4, or MP3 in audio mode), ready to save."
+  },
+  "notes": [
+   "Password-protected videos stay locked. Free-tier uploads may already be compressed, and this page cannot invent quality that was never there.",
+   "The download link is temporary. If it expires before you click, just run the tool again.",
+   "Quality depends on what was uploaded. This page cannot upscale a blurry original into something it never was."
+  ],
+  "faq": [
+   [
+    "Is this Streamable downloader free?",
+    "Yes. No sign-up, no watermark added by us, no daily counter. If it ever gets abused I will add rate limits, not paywalls."
+   ],
+   [
+    "Can I download private content?",
+    "No. Public links only. If a post needs a login to view, this tool cannot see it either."
+   ],
+   [
+    "Is it legal to download videos?",
+    "Saving your own content, or content you have permission to keep, is fine. Downloading other people's work to repost or sell is on you, and usually against the platform's rules."
+   ]
+  ]
+ },
+ "vk-downloader": {
+  "meta": "Download public VK videos in MP4. Paste the VK link, get the file. Free, no sign-up, only for content you own or may save. Public links only.",
+  "about": [
+   "VK hosts a lot of video that exists nowhere else, especially older uploads. If it is public and you have the link, paste it here and keep the file.",
+   "What you get: public VK videos in MP4, up to 1080p when the upload has it. The link you paste is sent to our resolver, which fetches the public media file and hands you a download link. Nothing else about you is collected, and there is no account to create.",
+   "One rule, said plainly: only download content that is yours or that you have the right to save. This tool does not remove DRM, does not log into anyone's account and does not touch private content."
+  ],
+  "how": [
+   "Copy the VK link from the app or your browser — the share button gives you the right format.",
+   "Paste it into the box above. Choose video or audio-only if you want just the sound.",
+   "Hit Download and save the file when the button appears. The link expires after a while, so grab it now, not tomorrow."
+  ],
+  "example": {
+   "input": "https://vk.com/video-123456_789012",
+   "output": "A direct download button for the VK media file (MP4, or MP3 in audio mode), ready to save."
+  },
+  "notes": [
+   "Private videos and anything behind a login will not resolve. Quality tops out at whatever VK encoded for that upload.",
+   "The download link is temporary. If it expires before you click, just run the tool again.",
+   "Quality depends on what was uploaded. This page cannot upscale a blurry original into something it never was."
+  ],
+  "faq": [
+   [
+    "Is this VK downloader free?",
+    "Yes. No sign-up, no watermark added by us, no daily counter. If it ever gets abused I will add rate limits, not paywalls."
+   ],
+   [
+    "Can I download private content?",
+    "No. Public links only. If a post needs a login to view, this tool cannot see it either."
+   ],
+   [
+    "Is it legal to download videos?",
+    "Saving your own content, or content you have permission to keep, is fine. Downloading other people's work to repost or sell is on you, and usually against the platform's rules."
+   ]
+  ]
+ },
+ "rutube-downloader": {
+  "meta": "Download public Rutube videos in MP4. Paste the Rutube link, get the file. Free, no sign-up, only for content you own or may save.",
+  "about": [
+   "Rutube links get shared in places where the embed never loads. Paste the video link and save the file directly instead of fighting the player.",
+   "What you get: public Rutube videos in MP4, with an audio-only option. The link you paste is sent to our resolver, which fetches the public media file and hands you a download link. Nothing else about you is collected, and there is no account to create.",
+   "One rule, said plainly: only download content that is yours or that you have the right to save. This tool does not remove DRM, does not log into anyone's account and does not touch private content."
+  ],
+  "how": [
+   "Copy the Rutube link from the app or your browser — the share button gives you the right format.",
+   "Paste it into the box above. Choose video or audio-only if you want just the sound.",
+   "Hit Download and save the file when the button appears. The link expires after a while, so grab it now, not tomorrow."
+  ],
+  "example": {
+   "input": "https://rutube.ru/video/0123456789abcdef0123456789abcdef/",
+   "output": "A direct download button for the Rutube media file (MP4, or MP3 in audio mode), ready to save."
+  },
+  "notes": [
+   "Removed and region-locked videos return an error. If the page itself 404s on Rutube, there is nothing left to download.",
+   "The download link is temporary. If it expires before you click, just run the tool again.",
+   "Quality depends on what was uploaded. This page cannot upscale a blurry original into something it never was."
+  ],
+  "faq": [
+   [
+    "Is this Rutube downloader free?",
+    "Yes. No sign-up, no watermark added by us, no daily counter. If it ever gets abused I will add rate limits, not paywalls."
+   ],
+   [
+    "Can I download private content?",
+    "No. Public links only. If a post needs a login to view, this tool cannot see it either."
+   ],
+   [
+    "Is it legal to download videos?",
+    "Saving your own content, or content you have permission to keep, is fine. Downloading other people's work to repost or sell is on you, and usually against the platform's rules."
+   ]
+  ]
+ },
+ "ok-ru-downloader": {
+  "meta": "Download public OK.ru (Odnoklassniki) videos in MP4. Paste the OK.ru link, get the file. Free, no sign-up, only for content you own or may save.",
+  "about": [
+   "Plenty of older clips live only on OK.ru. Paste a public video link and get a plain MP4 you can archive or share anywhere.",
+   "What you get: public OK.ru (Odnoklassniki) videos in MP4. The link you paste is sent to our resolver, which fetches the public media file and hands you a download link. Nothing else about you is collected, and there is no account to create.",
+   "One rule, said plainly: only download content that is yours or that you have the right to save. This tool does not remove DRM, does not log into anyone's account and does not touch private content."
+  ],
+  "how": [
+   "Copy the OK.ru link from the app or your browser — the share button gives you the right format.",
+   "Paste it into the box above. Choose video or audio-only if you want just the sound.",
+   "Hit Download and save the file when the button appears. The link expires after a while, so grab it now, not tomorrow."
+  ],
+  "example": {
+   "input": "https://ok.ru/video/123456789012",
+   "output": "A direct download button for the OK.ru media file (MP4, or MP3 in audio mode), ready to save."
+  },
+  "notes": [
+   "Private and login-walled videos stay out of reach. Very old uploads may only exist in low resolutions like 360p or 480p.",
+   "The download link is temporary. If it expires before you click, just run the tool again.",
+   "Quality depends on what was uploaded. This page cannot upscale a blurry original into something it never was."
+  ],
+  "faq": [
+   [
+    "Is this OK.ru downloader free?",
+    "Yes. No sign-up, no watermark added by us, no daily counter. If it ever gets abused I will add rate limits, not paywalls."
+   ],
+   [
+    "Can I download private content?",
+    "No. Public links only. If a post needs a login to view, this tool cannot see it either."
+   ],
+   [
+    "Is it legal to download videos?",
+    "Saving your own content, or content you have permission to keep, is fine. Downloading other people's work to repost or sell is on you, and usually against the platform's rules."
+   ]
+  ]
+ }
+}

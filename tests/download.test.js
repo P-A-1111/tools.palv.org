@@ -1,0 +1,15 @@
+'use strict';
+const assert = require('assert');
+global.window = {};
+const { hostOk } = require('../families/download.js');
+let n = 0; const ok = (v, m) => { assert.ok(v, m); n++; };
+const tt = { hosts: ['tiktok.com'] };
+ok(hostOk(tt, 'https://www.tiktok.com/@u/video/1'));
+ok(hostOk(tt, 'https://vm.tiktok.com/abc/'));
+ok(!hostOk(tt, 'https://evil-tiktok.com/@u/video/1'));
+ok(!hostOk(tt, 'https://youtube.com/watch?v=1'));
+ok(!hostOk(tt, 'not a url'));
+const pin = { hosts: [], contains: 'pinterest.' };
+ok(hostOk(pin, 'https://br.pinterest.com/pin/1/'));
+ok(!hostOk(pin, 'https://example.com/pin/1/'));
+console.log('download tests passed:', n);

@@ -63,7 +63,7 @@ for group in ['text','dev','media','play']:
         published.append({'name':t['name'],'slug':slug,'category':cat(t['category']),
                           'family':group,'engine':m.get('engine',''),'config':m.get('config',{})})
 added=[]
-for group in ['text','dev','media','play']:
+for group in ['text','dev','media','play','download']:
     path=os.path.join(base,'data',f'additions-{group}.json')
     if not os.path.exists(path): print('no additions',group); continue
     for t in json.load(open(path)):

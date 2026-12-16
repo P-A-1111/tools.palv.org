@@ -1,10 +1,12 @@
 # tools.palv.org
 
-326 free browser tools in one place: text, image, code, color, calculators, PDF and more. Live at https://tools.palv.org
+340 free tools in one place: downloaders, text, image, code, color, calculators, PDF and more. Live at https://tools.palv.org
 
-Every tool runs 100% in the visitor's browser. The server only delivers
-HTML, CSS and JavaScript — no uploads, no accounts, no tracking. Text and
-files never leave the device.
+Almost every tool runs 100% in the visitor's browser — no uploads, no
+accounts, no tracking. The exception is the downloader pages, which send
+the public link you paste to a self-hosted Cobalt resolver
+(resolver.invalid) that fetches the media file. Public links only; only
+download content that is yours or that you have the right to save.
 
 ## Architecture
 
@@ -17,7 +19,7 @@ files never leave the device.
   (about, how to use, example, notes, FAQ) rendered below each tool and
   used for meta descriptions and structured data.
 - `families/<family>.js` — tool engines grouped by family (`text`, `dev`,
-  `media`, `play`), copied to `static/families/`. A tool page loads only
+  `media`, `play`, `download`), copied to `static/families/`. A tool page loads only
   its own family's script.
 - `mappings/<family>.json` — which engine/config implements each catalog
   entry. `python3 build_catalog.py` regenerates `data/tools.json` and
@@ -32,6 +34,7 @@ node tests/text.test.js
 node tests/dev.test.js
 node tests/media.test.js
 node tests/play.test.js
+node tests/download.test.js
 ```
 
 ## Add a tool
@@ -43,9 +46,25 @@ node tests/play.test.js
 3. Add a description for the slug in `data/descriptions-<family>.json`.
 4. Add or extend tests, then rebuild the Go binary.
 
-Tools that cannot run honestly in the browser (server APIs, heavy models,
-third-party brand assets) stay out of the published catalog; see
-`PENDING.md`.
+Tools that cannot run honestly stay out of the published catalog. The
+design recreates the Bootstrap 2.0 classic look in one small stylesheet;
+`/llms.txt` and `/llms-full.txt` describe the catalog for AI crawlers.
+
+## Search, prefetch and assets
+
+- Search is Pagefind (MIT): `scripts/build-pagefind.py` snapshots the
+  published pages and builds a static index into `static/pagefind/`.
+  Queries run locally in the browser; instant name matching is the
+  fast path and fallback.
+- Navigation uses the Speculation Rules API (prerender on hover,
+  downloaders excluded) with quicklink (Apache-2.0) prefetch as the
+  fallback for browsers without it, respecting data saver.
+- In production, CSS/JS/libs and the Pagefind index are served from
+  R2 (`static.palv.org/tools/<assetV>/...`, 30-day immutable cache)
+  by setting `ASSET_BASE`; without it everything is same-origin.
+  HTML stays on the Go server. Pinned lib versions live in
+  `libs.json`; a weekly workflow reports upstream updates and an
+  update only ships after tests pass and a manual deploy.
 
 ## Credits
 

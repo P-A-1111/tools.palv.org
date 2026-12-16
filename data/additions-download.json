@@ -1,0 +1,234 @@
+[
+ {
+  "name": "TikTok Downloader",
+  "slug": "tiktok-downloader",
+  "category": "Downloaders",
+  "family": "download",
+  "engine": "downloader",
+  "config": {
+   "service": "tiktok",
+   "label": "TikTok",
+   "hosts": [
+    "tiktok.com"
+   ],
+   "audio": true,
+   "example": "https://www.tiktok.com/@user/video/1234567890"
+  }
+ },
+ {
+  "name": "Instagram Downloader",
+  "slug": "instagram-downloader",
+  "category": "Downloaders",
+  "family": "download",
+  "engine": "downloader",
+  "config": {
+   "service": "instagram",
+   "label": "Instagram",
+   "hosts": [
+    "instagram.com",
+    "instagr.am"
+   ],
+   "audio": true,
+   "example": "https://www.instagram.com/reel/ABC123xyz/"
+  }
+ },
+ {
+  "name": "X (Twitter) Downloader",
+  "slug": "twitter-downloader",
+  "category": "Downloaders",
+  "family": "download",
+  "engine": "downloader",
+  "config": {
+   "service": "twitter",
+   "label": "X",
+   "hosts": [
+    "x.com",
+    "twitter.com"
+   ],
+   "audio": true,
+   "example": "https://x.com/user/status/1234567890"
+  }
+ },
+ {
+  "name": "Facebook Downloader",
+  "slug": "facebook-downloader",
+  "category": "Downloaders",
+  "family": "download",
+  "engine": "downloader",
+  "config": {
+   "service": "facebook",
+   "label": "Facebook",
+   "hosts": [
+    "facebook.com",
+    "fb.watch",
+    "fb.com"
+   ],
+   "audio": false,
+   "example": "https://www.facebook.com/reel/1234567890"
+  }
+ },
+ {
+  "name": "Vimeo Downloader",
+  "slug": "vimeo-downloader",
+  "category": "Downloaders",
+  "family": "download",
+  "engine": "downloader",
+  "config": {
+   "service": "vimeo",
+   "label": "Vimeo",
+   "hosts": [
+    "vimeo.com"
+   ],
+   "audio": true,
+   "example": "https://vimeo.com/123456789"
+  }
+ },
+ {
+  "name": "Dailymotion Downloader",
+  "slug": "dailymotion-downloader",
+  "category": "Downloaders",
+  "family": "download",
+  "engine": "downloader",
+  "config": {
+   "service": "dailymotion",
+   "label": "Dailymotion",
+   "hosts": [
+    "dailymotion.com",
+    "dai.ly"
+   ],
+   "audio": true,
+   "example": "https://www.dailymotion.com/video/x123abc"
+  }
+ },
+ {
+  "name": "Bluesky Downloader",
+  "slug": "bluesky-downloader",
+  "category": "Downloaders",
+  "family": "download",
+  "engine": "downloader",
+  "config": {
+   "service": "bluesky",
+   "label": "Bluesky",
+   "hosts": [
+    "bsky.app"
+   ],
+   "audio": true,
+   "example": "https://bsky.app/profile/user.bsky.social/post/abc123"
+  }
+ },
+ {
+  "name": "Tumblr Downloader",
+  "slug": "tumblr-downloader",
+  "category": "Downloaders",
+  "family": "download",
+  "engine": "downloader",
+  "config": {
+   "service": "tumblr",
+   "label": "Tumblr",
+   "hosts": [
+    "tumblr.com"
+   ],
+   "audio": true,
+   "example": "https://www.tumblr.com/blogname/123456789/post"
+  }
+ },
+ {
+  "name": "Twitch Clip Downloader",
+  "slug": "twitch-clip-downloader",
+  "category": "Downloaders",
+  "family": "download",
+  "engine": "downloader",
+  "config": {
+   "service": "twitch-clip",
+   "label": "Twitch",
+   "hosts": [
+    "clips.twitch.tv",
+    "twitch.tv"
+   ],
+   "audio": true,
+   "example": "https://clips.twitch.tv/ClipNameHere"
+  }
+ },
+ {
+  "name": "Snapchat Downloader",
+  "slug": "snapchat-downloader",
+  "category": "Downloaders",
+  "family": "download",
+  "engine": "downloader",
+  "config": {
+   "service": "snapchat",
+   "label": "Snapchat",
+   "hosts": [
+    "snapchat.com"
+   ],
+   "audio": false,
+   "example": "https://www.snapchat.com/spotlight/abc123"
+  }
+ },
+ {
+  "name": "Streamable Downloader",
+  "slug": "streamable-downloader",
+  "category": "Downloaders",
+  "family": "download",
+  "engine": "downloader",
+  "config": {
+   "service": "streamable",
+   "label": "Streamable",
+   "hosts": [
+    "streamable.com"
+   ],
+   "audio": true,
+   "example": "https://streamable.com/abc12"
+  }
+ },
+ {
+  "name": "VK Downloader",
+  "slug": "vk-downloader",
+  "category": "Downloaders",
+  "family": "download",
+  "engine": "downloader",
+  "config": {
+   "service": "vk",
+   "label": "VK",
+   "hosts": [
+    "vk.com",
+    "vkvideo.ru"
+   ],
+   "audio": true,
+   "example": "https://vk.com/video-123456_789012"
+  }
+ },
+ {
+  "name": "Rutube Downloader",
+  "slug": "rutube-downloader",
+  "category": "Downloaders",
+  "family": "download",
+  "engine": "downloader",
+  "config": {
+   "service": "rutube",
+   "label": "Rutube",
+   "hosts": [
+    "rutube.ru"
+   ],
+   "audio": true,
+   "example": "https://rutube.ru/video/0123456789abcdef0123456789abcdef/"
+  }
+ },
+ {
+  "name": "OK.ru Downloader",
+  "slug": "ok-ru-downloader",
+  "category": "Downloaders",
+  "family": "download",
+  "engine": "downloader",
+  "config": {
+   "service": "ok-ru",
+   "label": "OK.ru",
+   "hosts": [
+    "ok.ru",
+    "odnoklassniki.ru"
+   ],
+   "audio": true,
+   "example": "https://ok.ru/video/123456789012"
+  }
+ }
+]
