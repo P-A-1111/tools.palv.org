@@ -111,6 +111,130 @@ function weightedPick(items,rng){const total=items.reduce((s,i)=>s+Math.max(0,i.
  for(const i of items){r-=Math.max(0,i.weight);if(r<0)return i;}return items[items.length-1];}
 function tapBpm(times){if(times.length<2)return 0;const span=times[times.length-1]-times[0];return span>0?60000*(times.length-1)/span:0;}
 function formatTime(ms){const s=Math.floor(ms/1000);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")+"."+String(Math.floor(ms%1000/10)).padStart(2,"0");}
+
+/* ---------- pure helpers: convert/rotate/split/favicon/audio/pdf (Node-tested) ---------- */
+function rotatedBounds(w,h,deg){const r=(+deg||0)*Math.PI/180,c=Math.abs(Math.cos(r)),sn=Math.abs(Math.sin(r));
+ return{width:Math.max(1,Math.round(w*c+h*sn)),height:Math.max(1,Math.round(w*sn+h*c))};}
+function resizeFit(w,h,tw,th,keep){tw=clamp(Math.round(+tw)||w,1,8000);th=clamp(Math.round(+th)||h,1,8000);
+ if(!keep)return{width:tw,height:th};const sc=Math.min(tw/w,th/h);
+ return{width:Math.max(1,Math.round(w*sc)),height:Math.max(1,Math.round(h*sc))};}
+function capPixels(w,h,maxPx){if(w*h<=maxPx)return{width:w,height:h,capped:false};
+ const sc=Math.sqrt(maxPx/(w*h));return{width:Math.max(1,Math.floor(w*sc)),height:Math.max(1,Math.floor(h*sc)),capped:true};}
+function splitTiles(w,h,rows,cols){rows=clamp(Math.round(rows)||1,1,20);cols=clamp(Math.round(cols)||1,1,20);const out=[];
+ for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const x=Math.round(c*w/cols),y=Math.round(r*h/rows);
+  out.push({row:r,col:c,x:x,y:y,width:Math.round((c+1)*w/cols)-x,height:Math.round((r+1)*h/rows)-y});}return out;}
+function watermarkPos(w,h,tw,th,pos,margin){const m=margin==null?Math.round(w*0.03):margin;
+ const x=pos==="tl"||pos==="bl"?m:pos==="center"?(w-tw)/2:w-tw-m;
+ const y=pos==="tl"||pos==="tr"?m:pos==="center"?(h-th)/2:h-th-m;return{x:Math.round(x),y:Math.round(y)};}
+function sniffImageMime(b){const eq=(o,a)=>a.every((v,i)=>b[o+i]===v);
+ if(eq(0,[0x89,0x50,0x4E,0x47]))return"image/png";
+ if(eq(0,[0xFF,0xD8,0xFF]))return"image/jpeg";
+ if(eq(0,[0x47,0x49,0x46,0x38]))return"image/gif";
+ if(eq(0,[0x52,0x49,0x46,0x46])&&eq(8,[0x57,0x45,0x42,0x50]))return"image/webp";
+ if(eq(0,[0x42,0x4D]))return"image/bmp";
+ const head=String.fromCharCode(...b.slice(0,256)).trimStart();
+ if(head.startsWith("<")&&head.includes("<svg"))return"image/svg+xml";
+ return"application/octet-stream";}
+function parseBase64Image(input){let s=String(input||"").trim(),mime=null;
+ const m=/^data:([^;,]+)?(;base64)?,([\s\S]*)$/i.exec(s);
+ if(m){if(!m[2])throw new Error("That data URI is not base64-encoded.");mime=(m[1]||"").toLowerCase()||null;s=m[3];}
+ s=s.replace(/\s+/g,"");
+ if(!s)throw new Error("Paste a base64 string first.");
+ if(!/^[A-Za-z0-9+/]+={0,2}$/.test(s))throw new Error("That does not look like base64 (bad characters).");
+ while(s.length%4)s+="=";
+ let bin;try{bin=atob(s);}catch(e){throw new Error("Base64 decoding failed — the string may be truncated.");}
+ const bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+ if(!mime)mime=sniffImageMime(bytes);
+ const ext={"image/png":"png","image/jpeg":"jpg","image/gif":"gif","image/webp":"webp","image/bmp":"bmp","image/svg+xml":"svg"}[mime]||"bin";
+ return{mime:mime,bytes:bytes,ext:ext};}
+function buildIco(pngs){if(!pngs.length)throw new Error("No PNG sizes to pack.");
+ const head=6+16*pngs.length;let total=head;pngs.forEach(p=>total+=p.bytes.length);
+ const out=new Uint8Array(total),v=new DataView(out.buffer);
+ v.setUint16(0,0,true);v.setUint16(2,1,true);v.setUint16(4,pngs.length,true);
+ let off=head;pngs.forEach((p,i)=>{const e=6+16*i;
+  out[e]=p.size>=256?0:p.size;out[e+1]=p.size>=256?0:p.size;out[e+2]=0;out[e+3]=0;
+  v.setUint16(e+4,1,true);v.setUint16(e+6,32,true);
+  v.setUint32(e+8,p.bytes.length,true);v.setUint32(e+12,off,true);
+  out.set(p.bytes,off);off+=p.bytes.length;});
+ return out;}
+function trimRange(duration,start,end){duration=Math.max(0,+duration||0);
+ const a=clamp(+start||0,0,duration);
+ const b=(end==null||end==="")?duration:clamp(+end,0,duration);
+ return{start:a,end:b,duration:Math.max(0,b-a),valid:b>a};}
+function encodeWav(channels,sampleRate){const ch=Math.min(2,channels.length),frames=channels[0].length;
+ const len=44+frames*ch*2,out=new Uint8Array(len),v=new DataView(out.buffer);
+ const ws=(o,str)=>{for(let i=0;i<str.length;i++)out[o+i]=str.charCodeAt(i);};
+ ws(0,"RIFF");v.setUint32(4,len-8,true);ws(8,"WAVEfmt ");v.setUint32(16,16,true);
+ v.setUint16(20,1,true);v.setUint16(22,ch,true);v.setUint32(24,sampleRate,true);
+ v.setUint32(28,sampleRate*ch*2,true);v.setUint16(32,ch*2,true);v.setUint16(34,16,true);
+ ws(36,"data");v.setUint32(40,len-44,true);let o=44;
+ for(let i=0;i<frames;i++)for(let c=0;c<ch;c++){v.setInt16(o,clamp(channels[c][i],-1,1)*32767,true);o+=2;}
+ return out;}
+function latin1(bytes){let s="";for(let i=0;i<bytes.length;i+=32768)
+ s+=String.fromCharCode(...bytes.subarray(i,i+32768));return s;}
+function buildPdfFromJpegs(images,opts){opts=opts||{};if(!images.length)throw new Error("No images.");
+ const margin=opts.margin==null?36:opts.margin,fit=opts.page==="fit";
+ const pw=opts.pageWidth||595,ph=opts.pageHeight||842;
+ const chunks=[],offsets={};let length=0;
+ const push=b=>{chunks.push(b);length+=b.length;};
+ const pushStr=str=>{const b=new Uint8Array(str.length);
+  for(let i=0;i<str.length;i++)b[i]=str.charCodeAt(i)&0xff;push(b);};
+ const obj=(id,body)=>{offsets[id]=length;pushStr(id+" 0 obj\n");body();pushStr("\nendobj\n");};
+ pushStr("%PDF-1.4\n%\xe2\xe3\xcf\xd3\n");
+ const pageIds=images.map((_,i)=>3+i*3);
+ obj(1,()=>pushStr("<< /Type /Catalog /Pages 2 0 R >>"));
+ obj(2,()=>pushStr("<< /Type /Pages /Kids ["+pageIds.map(id=>id+" 0 R").join(" ")+
+  "] /Count "+images.length+" >>"));
+ images.forEach((im,i)=>{const pid=pageIds[i],cid=pid+1,xid=pid+2;
+  const W=fit?im.width:pw,H=fit?im.height:ph;
+  const sc=fit?1:Math.min((W-2*margin)/im.width,(H-2*margin)/im.height);
+  const dw=im.width*sc,dh=im.height*sc,x=(W-dw)/2,y=(H-dh)/2;
+  const content="q "+dw.toFixed(2)+" 0 0 "+dh.toFixed(2)+" "+x.toFixed(2)+" "+y.toFixed(2)+
+   " cm /Im"+i+" Do Q";
+  obj(pid,()=>pushStr("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 "+W+" "+H+
+   "] /Resources << /XObject << /Im"+i+" "+xid+" 0 R >> >> /Contents "+cid+" 0 R >>"));
+  obj(cid,()=>{pushStr("<< /Length "+content.length+" >>\nstream\n"+content+"\nendstream");});
+  obj(xid,()=>{pushStr("<< /Type /XObject /Subtype /Image /Width "+im.width+" /Height "+im.height+
+   " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+im.jpeg.length+
+   " >>\nstream\n");push(im.jpeg);pushStr("\nendstream");});});
+ const count=3+images.length*3,xrefAt=length;
+ pushStr("xref\n0 "+count+"\n0000000000 65535 f \n");
+ for(let id=1;id<count;id++)pushStr(String(offsets[id]).padStart(10,"0")+" 00000 n \n");
+ pushStr("trailer\n<< /Size "+count+" /Root 1 0 R >>\nstartxref\n"+xrefAt+"\n%%EOF\n");
+ const out=new Uint8Array(length);let o=0;chunks.forEach(c=>{out.set(c,o);o+=c.length;});
+ return out;}
+function decodePdfBytes(bytes){
+ if(bytes[0]===0xFE&&bytes[1]===0xFF){let s="";
+  for(let i=2;i+1<bytes.length;i+=2)s+=String.fromCharCode(bytes[i]<<8|bytes[i+1]);return s;}
+ return bytes.map(b=>String.fromCharCode(b)).join("");}
+function decodePdfString(raw){const bytes=[];
+ for(let i=0;i<raw.length;i++){const c=raw[i];
+  if(c==="\\"){const n=raw[++i];
+   if(n==="n")bytes.push(10);else if(n==="r")bytes.push(13);else if(n==="t")bytes.push(9);
+   else if(n>="0"&&n<="7"){let oct=n;for(let k=0;k<2&&raw[i+1]>="0"&&raw[i+1]<="7";k++)oct+=raw[++i];
+    bytes.push(parseInt(oct,8)&0xff);}
+   else if(n!=null)bytes.push(n.charCodeAt(0)&0xff);}
+  else bytes.push(c.charCodeAt(0)&0xff);}
+ return decodePdfBytes(bytes);}
+function parsePdfMetadata(bytes){const text=latin1(bytes);
+ const out={version:null,pages:0,encrypted:/\/Encrypt\b/.test(text),
+  objectStreams:/\/ObjStm\b/.test(text),info:{},infoFound:false};
+ const vm=/^%PDF-([\d.]+)/.exec(text);if(vm)out.version=vm[1];
+ out.pages=(text.match(/\/Type\s*\/Page(?![a-zA-Z])/g)||[]).length;
+ const ref=/\/Info\s+(\d+)\s+\d+\s+R/.exec(text);
+ if(ref){const om=new RegExp("(?:^|\\n)"+ref[1]+"\\s+\\d+\\s+obj([\\s\\S]*?)endobj").exec(text);
+  if(om){out.infoFound=true;const dict=om[1];
+   ["Title","Author","Subject","Keywords","Creator","Producer","CreationDate","ModDate"].forEach(k=>{
+    const lit=new RegExp("/"+k+"\\s*\\(((?:\\\\.|[^\\\\()])*)\\)").exec(dict);
+    const hex=new RegExp("/"+k+"\\s*<([0-9A-Fa-f\\s]+)>").exec(dict);
+    if(lit)out.info[k]=decodePdfString(lit[1]);
+    else if(hex){const clean=hex[1].replace(/\s+/g,""),hb=[];
+     for(let i=0;i+1<clean.length;i+=2)hb.push(parseInt(clean.substr(i,2),16));
+     out.info[k]=decodePdfBytes(hb);}});
+   const tr=/\/Trapped\s*\/(True|False|Unknown)/.exec(dict);
+   if(tr)out.info.Trapped=tr[1];}}
+ return out;}
+
 /* ---------- DOM helpers (browser only) ---------- */
 function h(tag,attrs,children){return TB.el(tag,attrs||{},children||[]);}
 function inp(type,val,extra){const e=h("input",Object.assign({type:type||"text"},extra||{}));if(val!=null)e.value=val;return e;}
@@ -138,26 +262,26 @@ function noiseBurst(dur,filterFreq,type,vol,when){const ac=audioCtx(),t=when||ac
  for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);const src=ac.createBufferSource();src.buffer=buf;
  const f=ac.createBiquadFilter();f.type=type||"highpass";f.frequency.value=filterFreq||6000;const g=ac.createGain();g.gain.value=vol||0.25;
  src.connect(f).connect(g).connect(ac.destination);src.start(t);}
-function wavBlob(buffer){const ch=Math.min(2,buffer.numberOfChannels),len=buffer.length*ch*2+44,ab=new ArrayBuffer(len),v=new DataView(ab);
- const ws=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i));};
- ws(0,"RIFF");v.setUint32(4,len-8,true);ws(8,"WAVEfmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,ch,true);
- v.setUint32(24,buffer.sampleRate,true);v.setUint32(28,buffer.sampleRate*ch*2,true);v.setUint16(32,ch*2,true);v.setUint16(34,16,true);
- ws(36,"data");v.setUint32(40,len-44,true);let o=44;const chans=[];for(let c=0;c<ch;c++)chans.push(buffer.getChannelData(c));
- for(let i=0;i<buffer.length;i++)for(let c=0;c<ch;c++){v.setInt16(o,clamp(chans[c][i],-1,1)*32767,true);o+=2;}
- return new Blob([ab],{type:"audio/wav"});}
+function wavBlob(buffer){const chans=[];for(let c=0;c<Math.min(2,buffer.numberOfChannels);c++)
+ chans.push(buffer.getChannelData(c));
+ return new Blob([encodeWav(chans,buffer.sampleRate)],{type:"audio/wav"});}
 /* ---------- image engine ---------- */
-function mountImage(root,tool){const mode=(tool.config&&tool.config.mode)||"filters";let img=null,file=null,lastBlob=null,lastName="image.png";
+function mountImage(root,tool){const cfg=tool.config||{},mode=cfg.mode||"filters";
+ if(mode==="base64in")return mountBase64Image(root);
+ let img=null,file=null,lastBlob=null,lastName="image.png",batchFiles=[],renderSeq=0;
  const canvas=mkCanvas(800,500),info=TB.note("Choose an image to start. It never leaves your device."),extra=h("div");
  const out=TB.output();
  const ctl={};
  function addCtl(key,label,el){ctl[key]=el;root.appendChild(TB.field(label,el));return el;}
- root.appendChild(fileBtn(mode==="svg2png"?"image/svg+xml,.svg":"image/*","Image file",f=>{file=f;loadImg(f,(im)=>{img=im;
+ root.appendChild(fileBtn(cfg.accept||(mode==="svg2png"?"image/svg+xml,.svg":"image/*"),cfg.fromLabel||"Image file",f=>{file=f;loadImg(f,(im)=>{img=im;
    if(mode==="resize"){ctl.w.value=im.width;ctl.h.value=im.height;}
    info.textContent=f.name+" — "+im.width+"×"+im.height+" px, "+(f.size/1024).toFixed(1)+" KB, "+(f.type||"unknown type");render();});}));
  root.appendChild(info);
  const filterPresets={none:[100,100,100,0,0,0,0,0],vivid:[105,115,140,0,0,0,0,0],mono:[100,110,0,100,0,0,0,0],warm:[103,105,115,0,45,0,0,0],cool:[100,105,110,0,0,-15,0,0],fade:[110,85,80,0,20,0,0,0],noir:[95,140,0,100,0,0,0,0],invert:[100,100,100,0,0,0,0,100]};
  if(mode==="resize"||mode==="thumb"){addCtl("w","Width (px)",num(mode==="thumb"?200:800));addCtl("h","Height (px)",num(mode==="thumb"?230:600));
   addCtl("keep","Keep aspect ratio",sel([["1","Yes"],["0","No"]],"1"));
+  if(mode==="resize"){addCtl("fmt","Output format",sel([["image/png","PNG"],["image/jpeg","JPEG"],["image/webp","WebP"]],"image/png"));
+   addCtl("q","Quality % (JPEG/WebP)",rng(10,100,90));}
   if(mode==="thumb")addCtl("preset","Preset size",sel([["200x230","200×230 (thumb impression)"],["300x300","300×300"],["413x531","413×531 (passport-ish)"],["600x600","600×600"]],"200x230"));}
  if(mode==="crop"){["x","y","w","h"].forEach((k,i)=>addCtl(k,["Left %","Top %","Width %","Height %"][i],rng(0,100,[0,0,100,100][i])));}
  if(mode==="filters"||mode==="instagram"){addCtl("preset","Preset",sel(Object.keys(filterPresets).map(k=>[k,k[0].toUpperCase()+k.slice(1)]),"none"));
@@ -165,8 +289,12 @@ function mountImage(root,tool){const mode=(tool.config&&tool.config.mode)||"filt
   .forEach(a=>addCtl(a[0],a[1],rng(a[2],a[3],a[4])));}
  if(mode==="preset"){addCtl("strength","Effect strength %",rng(0,100,70));addCtl("stamp","Date stamp text",inp("text",new Date().toISOString().slice(0,10)));}
  if(mode==="compress"){addCtl("kb","Target size (KB)",num(100));addCtl("fmt","Format",sel([["image/jpeg","JPEG"],["image/webp","WebP"]],"image/jpeg"));}
- if(mode==="convert"||mode==="removeMeta"||mode==="svg2png"){addCtl("fmt","Output format",sel([["image/png","PNG"],["image/jpeg","JPEG"],["image/webp","WebP"]],mode==="svg2png"?"image/png":"image/jpeg"));
-  addCtl("q","Quality % (JPEG/WebP)",rng(10,100,90));if(mode==="svg2png"){addCtl("w","Width (px)",num(1024));addCtl("h","Height (px)",num(1024));}}
+ if(mode==="convert"||mode==="removeMeta"||mode==="svg2png"){
+  const fmts=[["image/png","PNG"],["image/jpeg","JPEG"],["image/webp","WebP"]];
+  addCtl("fmt","Output format",sel(cfg.to?fmts.filter(f=>f[0]===cfg.to):fmts,cfg.to||(mode==="svg2png"?"image/png":"image/jpeg")));
+  if(cfg.to!=="image/png")addCtl("q","Quality % (JPEG/WebP)",rng(10,100,90));
+  if(cfg.to==="image/jpeg"||!cfg.to)addCtl("bg","Background where transparent (JPEG)",inp("color","#ffffff"));
+  if(mode==="svg2png"){addCtl("w","Width (px)",num(1024));addCtl("h","Height (px)",num(1024));}}
  if(mode==="datestamp"){addCtl("text","Stamp text",inp("text",new Date().toLocaleDateString()));addCtl("pos","Position",sel([["br","Bottom right"],["bl","Bottom left"],["tr","Top right"],["tl","Top left"]],"br"));
   addCtl("color","Color",inp("color","#ff9d00"));addCtl("size","Size %",rng(2,12,5));}
  if(mode==="censor"){["x","y","w","h"].forEach((k,i)=>addCtl(k,["Left %","Top %","Width %","Height %"][i],rng(0,100,[30,30,40,40][i])));
@@ -179,10 +307,54 @@ function mountImage(root,tool){const mode=(tool.config&&tool.config.mode)||"filt
  if(mode==="grid"){addCtl("rows","Rows",num(3,1,1,10));addCtl("cols","Columns",num(3,1,1,10));}
  if(mode==="polaroid"||mode==="photocard"){addCtl("caption","Caption",inp("text",mode==="photocard"?"★":""));addCtl("bg","Frame color",inp("color","#ffffff"));}
  if(mode==="thumbnail"){addCtl("title","Title text",inp("text","My video title"));addCtl("color","Text color",inp("color","#ffffff"));}
+ if(mode==="rotate"){addCtl("angle","Angle (degrees, clockwise)",rng(-180,180,90));
+  addCtl("bg","Corner background",inp("color","#ffffff"));
+  addCtl("transparent","Corners",sel([["1","Transparent (PNG)"],["0","Fill with background color"]],"1"));}
+ if(mode==="flip"){addCtl("dir","Flip",sel([["h","Horizontal (mirror left-right)"],["v","Vertical (upside down)"],["both","Both"]],"h"));}
+ if(mode==="watermark"){addCtl("text","Watermark text",inp("text","© your name"));
+  addCtl("pos","Position",sel([["br","Bottom right"],["bl","Bottom left"],["tr","Top right"],["tl","Top left"],["center","Center"],["tile","Tiled across the image"]],"br"));
+  addCtl("opacity","Opacity %",rng(5,100,45));addCtl("size","Text size % of width",rng(2,20,6));
+  addCtl("color","Color",inp("color","#ffffff"));}
+ if(mode==="split"){addCtl("rows","Rows",num(2,1,1,20));addCtl("cols","Columns",num(2,1,1,20));}
+ if(mode==="compress")root.appendChild(TB.note("Works at your image's full resolution — no silent 1600 px cap. If the KB target is unreachable at full size, dimensions shrink step by step and the result line says the final size."));
  root.appendChild(canvas);root.appendChild(extra);
- const dlBtn=TB.button("Download result",()=>{if(lastBlob)TB.download(lastName,lastBlob,lastBlob.type);else dlCanvas(canvas,"image.png");},true);
+ const dlBtn=TB.button("Download result",()=>{if(lastBlob)TB.download(lastName,lastBlob,lastBlob.type);else dlCanvas(canvas,lastName);},true);
  root.appendChild(TB.row(dlBtn));
- if(mode==="base64"||mode==="metadata"){root.appendChild(out.root);}
+ if(mode==="base64"||mode==="metadata"||mode==="favicon"){root.appendChild(out.root);}
+ if(mode==="resize"||mode==="compress"){
+  root.append(TB.note("Batch: apply the same settings to several images. Each result downloads as its own file — your browser may ask you to allow multiple downloads."),
+   fileBtn("image/*","Batch images",fs=>{batchFiles=fs;info.textContent=fs.length+" batch image(s) ready.";},true),
+   TB.button("Process batch & download each",runBatch));}
+ function canvasBlob(c,fmt,q){return new Promise(r=>c.toBlob(r,fmt,q));}
+ function loadImgP(f){return new Promise((res,rej)=>{const u=URL.createObjectURL(f),im=new Image();
+  im.onload=()=>res(im);im.onerror=rej;im.src=u;});}
+ async function compressToTarget(src,target,fmt){let scale=1;
+  while(scale>0.12){const c=document.createElement("canvas");
+   c.width=Math.max(1,Math.round(src.width*scale));c.height=Math.max(1,Math.round(src.height*scale));
+   const x=c.getContext("2d");x.fillStyle="#ffffff";x.fillRect(0,0,c.width,c.height);
+   x.drawImage(src,0,0,c.width,c.height);
+   let lo=0.05,hi=0.95,best=null;
+   for(let t=0;t<11&&hi-lo>0.02;t++){const q=(lo+hi)/2,b=await canvasBlob(c,fmt,q);
+    if(b&&b.size<=target){best={blob:b,q:q,canvas:c,scale:scale};lo=q;}else hi=q;}
+   if(best)return best;scale*=0.7;}
+  return null;}
+ async function runBatch(){if(!batchFiles.length)return alert("Choose batch images first.");
+  let done=0;
+  for(const f of batchFiles){try{const im=await loadImgP(f),base=f.name.replace(/\.[^.]+$/,"");
+    if(mode==="resize"){const d=resizeFit(im.width,im.height,+ctl.w.value,+ctl.h.value,ctl.keep.value==="1");
+     const c=document.createElement("canvas");c.width=d.width;c.height=d.height;
+     const x=c.getContext("2d");if(ctl.fmt.value==="image/jpeg"){x.fillStyle="#ffffff";x.fillRect(0,0,d.width,d.height);}
+     x.drawImage(im,0,0,d.width,d.height);
+     const b=await canvasBlob(c,ctl.fmt.value,+ctl.q.value/100);
+     TB.download(base+"-resized."+(ctl.fmt.value==="image/jpeg"?"jpg":ctl.fmt.value.split("/")[1]),b,b.type);}
+    else{const cap=capPixels(im.width,im.height,40000000),c=document.createElement("canvas");
+     c.width=cap.width;c.height=cap.height;c.getContext("2d").drawImage(im,0,0,cap.width,cap.height);
+     const r=await compressToTarget(c,(+ctl.kb.value||100)*1024,ctl.fmt.value);
+     if(r)TB.download(base+"-compressed."+(ctl.fmt.value==="image/jpeg"?"jpg":"webp"),r.blob,r.blob.type);
+     else info.textContent=f.name+": could not reach the target, skipped.";}
+    done++;info.textContent="Batch: "+done+"/"+batchFiles.length+" done.";
+    await new Promise(r=>setTimeout(r,350));
+   }catch(e){info.textContent=f.name+": could not be read, skipped.";}}}
  function filterStr(){if(mode==="filters"||mode==="instagram"){const p=filterPresets[ctl.preset.value];
    if(ctl.preset.dataset.applied!==ctl.preset.value){["bright","contrast","sat","gray","sepia","hue","blur","invert"].forEach((k,i)=>ctl[k].value=p[i]);ctl.preset.dataset.applied=ctl.preset.value;}
    return "brightness("+ctl.bright.value+"%) contrast("+ctl.contrast.value+"%) saturate("+ctl.sat.value+"%) grayscale("+ctl.gray.value+"%) sepia("+ctl.sepia.value+"%) hue-rotate("+ctl.hue.value+"deg) blur("+ctl.blur.value+"px) invert("+ctl.invert.value+"%)";}
@@ -195,29 +367,40 @@ function mountImage(root,tool){const mode=(tool.config&&tool.config.mode)||"filt
  function render(){if(!img)return;lastBlob=null;extra.replaceChildren();
   const ctx0=canvas.getContext("2d");
   if(mode==="resize"||mode==="thumb"){if(mode==="thumb"&&ctl.preset.dataset.v!==ctl.preset.value){const[a,b]=ctl.preset.value.split("x");ctl.w.value=a;ctl.h.value=b;ctl.preset.dataset.v=ctl.preset.value;}
-   let w=clamp(+ctl.w.value||img.width,1,8000),hh=clamp(+ctl.h.value||img.height,1,8000);
-   if(ctl.keep.value==="1"){const s=Math.min(w/img.width,hh/img.height);w=Math.round(img.width*s);hh=Math.round(img.height*s);}
-   canvas.width=w;canvas.height=hh;ctx0.drawImage(img,0,0,w,hh);info.textContent="Output: "+w+"×"+hh+" px (from "+img.width+"×"+img.height+")";return;}
+   const d=resizeFit(img.width,img.height,+ctl.w.value,+ctl.h.value,ctl.keep.value==="1");
+   canvas.width=d.width;canvas.height=d.height;
+   if(mode==="resize"&&ctl.fmt.value==="image/jpeg"){ctx0.fillStyle="#ffffff";ctx0.fillRect(0,0,d.width,d.height);}
+   ctx0.drawImage(img,0,0,d.width,d.height);
+   info.textContent="Output: "+d.width+"×"+d.height+" px (from "+img.width+"×"+img.height+")";
+   if(mode==="resize"){const seq=++renderSeq;
+    canvas.toBlob(b=>{if(seq!==renderSeq||!b)return;lastBlob=b;
+     lastName="resized."+(ctl.fmt.value==="image/jpeg"?"jpg":ctl.fmt.value.split("/")[1]);
+     info.textContent="Output: "+d.width+"×"+d.height+" px, "+(b.size/1024).toFixed(1)+" KB (from "+img.width+"×"+img.height+")";},
+     ctl.fmt.value,+ctl.q.value/100);}
+   return;}
   if(mode==="crop"){const x=img.width*ctl.x.value/100,y=img.height*ctl.y.value/100,w=img.width*ctl.w.value/100,hh=img.height*ctl.h.value/100;
    canvas.width=Math.max(1,w);canvas.height=Math.max(1,hh);ctx0.drawImage(img,x,y,w,hh,0,0,canvas.width,canvas.height);return;}
   if(mode==="convert"||mode==="removeMeta"||mode==="svg2png"){let w=img.width,hh=img.height;
    if(mode==="svg2png"){w=+ctl.w.value||1024;hh=+ctl.h.value||1024;}
-   canvas.width=w;canvas.height=hh;if(ctl.fmt.value==="image/jpeg"){ctx0.fillStyle="#fff";ctx0.fillRect(0,0,w,hh);}
+   canvas.width=w;canvas.height=hh;if(ctl.fmt.value==="image/jpeg"){ctx0.fillStyle=ctl.bg?ctl.bg.value:"#ffffff";ctx0.fillRect(0,0,w,hh);}
    ctx0.drawImage(img,0,0,w,hh);
    canvas.toBlob(b=>{lastBlob=b;lastName="image."+(ctl.fmt.value.split("/")[1]==="jpeg"?"jpg":ctl.fmt.value.split("/")[1]);
-     info.textContent=(mode==="removeMeta"?"Re-encoded without metadata. ":"")+"Output "+w+"×"+hh+", "+(b.size/1024).toFixed(1)+" KB";},ctl.fmt.value,+ctl.q.value/100);return;}
-  if(mode==="compress"){baseDraw(1600);const target=(+ctl.kb.value||100)*1024,fmt=ctl.fmt.value;let lo=0.05,hi=0.95,best=null,scale=1;
-   const attempt=()=>{const c=document.createElement("canvas");c.width=Math.round(canvas.width*scale);c.height=Math.round(canvas.height*scale);
-     const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(canvas,0,0,c.width,c.height);
-     let tries=0;const step=()=>{const q=(lo+hi)/2;c.toBlob(b=>{tries++;
-       if(b.size<=target){best={b,q,c};lo=q;}else hi=q;
-       if(tries<12&&hi-lo>0.02)step();
-       else if(!best&&scale>0.15){scale*=0.7;lo=0.05;hi=0.95;attempt();}
-       else if(best){lastBlob=best.b;lastName="compressed."+(fmt==="image/jpeg"?"jpg":"webp");
-         canvas.width=best.c.width;canvas.height=best.c.height;canvas.getContext("2d").drawImage(best.c,0,0);
-         info.textContent="Result: "+(best.b.size/1024).toFixed(1)+" KB at quality "+Math.round(best.q*100)+"%, "+best.c.width+"×"+best.c.height+" px";}
-       else info.textContent="Could not reach that target; try a larger KB value.";},fmt,q);};step();};
-   attempt();return;}
+     info.textContent=(mode==="removeMeta"?"Re-encoded without metadata. ":"")+"Output "+w+"×"+hh+", "+(b.size/1024).toFixed(1)+" KB";},ctl.fmt.value,ctl.q?+ctl.q.value/100:undefined);return;}
+  if(mode==="compress"){const seq=++renderSeq;
+   const cap=capPixels(img.width,img.height,40000000);
+   canvas.width=cap.width;canvas.height=cap.height;ctx0.drawImage(img,0,0,cap.width,cap.height);
+   const warn=cap.capped?"Note: "+img.width+"×"+img.height+" is over 40 megapixels, so this runs at "+cap.width+"×"+cap.height+" to keep your browser alive. ":"";
+   info.textContent=warn+"Compressing at "+cap.width+"×"+cap.height+"…";
+   compressToTarget(canvas,(+ctl.kb.value||100)*1024,ctl.fmt.value).then(r=>{
+    if(seq!==renderSeq)return;
+    if(!r){info.textContent=warn+"Could not reach that target even after shrinking; try a larger KB value.";return;}
+    lastBlob=r.blob;lastName="compressed."+(ctl.fmt.value==="image/jpeg"?"jpg":"webp");
+    canvas.width=r.canvas.width;canvas.height=r.canvas.height;
+    canvas.getContext("2d").drawImage(r.canvas,0,0);
+    info.textContent=warn+"Result: "+(r.blob.size/1024).toFixed(1)+" KB at quality "+Math.round(r.q*100)+
+     "%, "+r.canvas.width+"×"+r.canvas.height+" px"+
+     (r.scale<1?" (dimensions reduced to "+Math.round(r.scale*100)+"% to hit the target)":" (full dimensions kept)");});
+   return;}
   if(mode==="profile"||mode==="highlight"||mode==="sticker"){const S=mode==="sticker"?512:800;canvas.width=S;canvas.height=S;const ctx=ctx0;
    if(mode==="sticker"){ctx.clearRect(0,0,S,S);const b=+ctl.border.value;ctx.fillStyle="#fff";
      ctx.beginPath();ctx.roundRect(8,8,S-16,S-16,60);ctx.fill();
@@ -238,6 +421,65 @@ function mountImage(root,tool){const mode=(tool.config&&tool.config.mode)||"filt
    ctx.font="bold 72px sans-serif";ctx.textAlign="left";wrapText(ctx,ctl.title.value,48,600,1180,82,2);
    const small=mkCanvas(320,180);small.getContext("2d").drawImage(canvas,0,0,320,180);
    extra.append(TB.note("Preview at small size (how it reads in a feed):"),small);return;}
+  if(mode==="rotate"){const deg=+ctl.angle.value,d=rotatedBounds(img.width,img.height,deg);
+   canvas.width=d.width;canvas.height=d.height;
+   if(ctl.transparent.value==="0"){ctx0.fillStyle=ctl.bg.value;ctx0.fillRect(0,0,d.width,d.height);}
+   ctx0.save();ctx0.translate(d.width/2,d.height/2);ctx0.rotate(deg*Math.PI/180);
+   ctx0.drawImage(img,-img.width/2,-img.height/2);ctx0.restore();
+   lastName="rotated.png";info.textContent="Rotated "+deg+"° → "+d.width+"×"+d.height+" px (full resolution).";return;}
+  if(mode==="flip"){canvas.width=img.width;canvas.height=img.height;ctx0.save();
+   ctx0.translate(ctl.dir.value!=="v"?img.width:0,ctl.dir.value!=="h"?img.height:0);
+   ctx0.scale(ctl.dir.value!=="v"?-1:1,ctl.dir.value!=="h"?-1:1);
+   ctx0.drawImage(img,0,0);ctx0.restore();lastName="flipped.png";
+   info.textContent="Flipped at full resolution: "+img.width+"×"+img.height+" px.";return;}
+  if(mode==="watermark"){canvas.width=img.width;canvas.height=img.height;ctx0.drawImage(img,0,0);
+   const fs=Math.max(10,Math.round(img.width*+ctl.size.value/100)),text=ctl.text.value||"©";
+   ctx0.font="bold "+fs+"px sans-serif";ctx0.fillStyle=ctl.color.value;
+   ctx0.globalAlpha=+ctl.opacity.value/100;ctx0.shadowColor="rgba(0,0,0,.45)";ctx0.shadowBlur=Math.max(2,fs/12);
+   const tw=ctx0.measureText(text).width;
+   if(ctl.pos.value==="tile"){ctx0.save();ctx0.translate(img.width/2,img.height/2);ctx0.rotate(-Math.PI/6);
+    const diag=Math.hypot(img.width,img.height);
+    for(let y=-diag/2;y<diag/2;y+=fs*4)for(let x=-diag/2;x<diag/2;x+=tw+fs*3)ctx0.fillText(text,x,y);
+    ctx0.restore();}
+   else{const pos=watermarkPos(img.width,img.height,tw,fs,ctl.pos.value);
+    ctx0.textBaseline="top";ctx0.fillText(text,pos.x,pos.y);ctx0.textBaseline="alphabetic";}
+   ctx0.globalAlpha=1;ctx0.shadowBlur=0;lastName="watermarked.png";
+   info.textContent="Watermark drawn at full resolution ("+img.width+"×"+img.height+"). It is burned into the pixels — anyone can crop a corner mark off, so use the tiled option for previews you care about.";return;}
+  if(mode==="split"){const rows=clamp(+ctl.rows.value||2,1,20),cols=clamp(+ctl.cols.value||2,1,20);
+   const sc=Math.min(1,1200/img.width);canvas.width=Math.round(img.width*sc);canvas.height=Math.round(img.height*sc);
+   ctx0.drawImage(img,0,0,canvas.width,canvas.height);
+   ctx0.strokeStyle="rgba(255,60,60,.9)";ctx0.lineWidth=2;
+   for(let i=1;i<cols;i++){ctx0.beginPath();ctx0.moveTo(canvas.width*i/cols,0);ctx0.lineTo(canvas.width*i/cols,canvas.height);ctx0.stroke();}
+   for(let i=1;i<rows;i++){ctx0.beginPath();ctx0.moveTo(0,canvas.height*i/rows);ctx0.lineTo(canvas.width,canvas.height*i/rows);ctx0.stroke();}
+   info.textContent="Preview is scaled; tiles download at full resolution. "+(rows*cols)+" tiles from "+img.width+"×"+img.height+".";
+   extra.appendChild(TB.note("Download each tile (row by row, left to right):"));
+   const rowEl=TB.row();splitTiles(img.width,img.height,rows,cols).forEach((t,i)=>{
+    rowEl.appendChild(TB.button("Tile "+(i+1)+" ("+t.width+"×"+t.height+")",()=>{
+     const c=document.createElement("canvas");c.width=t.width;c.height=t.height;
+     c.getContext("2d").drawImage(img,t.x,t.y,t.width,t.height,0,0,t.width,t.height);
+     dlCanvas(c,"tile-"+(i+1)+".png");}));});
+   extra.appendChild(rowEl);return;}
+  if(mode==="favicon"){const makeIcon=size=>{const c=document.createElement("canvas");
+     c.width=size;c.height=size;drawCover(c.getContext("2d"),img,0,0,size,size);return c;};
+   canvas.width=256;canvas.height=256;drawCover(ctx0,img,0,0,256,256);
+   info.textContent="Center-cropped to a square. "+(Math.min(img.width,img.height)<512?
+    "Heads up: your source is "+img.width+"×"+img.height+", so the 512 px icon will be upscaled and soft — a 512×512 or larger square source looks best.":
+    "Source is big enough for every size below.");
+   const rowEl=TB.row();
+   [16,32,48,180,192,512].forEach(size=>rowEl.appendChild(TB.button("PNG "+size+"×"+size,
+    ()=>dlCanvas(makeIcon(size),"favicon-"+size+"x"+size+".png"))));
+   rowEl.appendChild(TB.button("favicon.ico (16+32+48)",async()=>{
+     const pngs=[];for(const size of[16,32,48]){
+      const b=await canvasBlob(makeIcon(size),"image/png");
+      pngs.push({size:size,bytes:new Uint8Array(await b.arrayBuffer())});}
+     TB.download("favicon.ico",new Blob([buildIco(pngs)],{type:"image/x-icon"}),"image/x-icon");},true));
+   extra.append(TB.note("Download the sizes you need, then paste this into your page <head>:"),rowEl);
+   out.set('<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">\n'+
+    '<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">\n'+
+    '<link rel="apple-touch-icon" sizes="180x180" href="/favicon-180x180.png">\n'+
+    '<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">\n'+
+    '<link rel="icon" type="image/png" sizes="512x512" href="/favicon-512x512.png">');
+   lastName="favicon-256x256.png";return;}
   const ctx=baseDraw(mode==="preset"&&tool.config.preset==="fisheye"?900:1400);
   if(mode==="preset"){const s=+ctl.strength.value/100,kind=tool.config.preset,w=canvas.width,hh=canvas.height;
    if(kind==="fisheye"){const src=ctx.getImageData(0,0,w,hh),dst=ctx.createImageData(w,hh),cx=w/2,cy=hh/2,R=Math.min(w,hh)/2;
@@ -729,7 +971,9 @@ function mountEngineSim(root,tool){const kind=tool.config.kind;
   if(nodes){nodes.o.frequency.value=freq();nodes.o2.frequency.value=freq()*2.02;}}
  onAll([rpm],upd);
 }
-function mountAudioFile(root,tool){const mode=tool.config.mode;let buffer=null,src=null,nodes=null,raf=null;
+function mountAudioFile(root,tool){const mode=tool.config.mode;
+ if(mode==="trim")return mountAudioTrim(root);
+ let buffer=null,src=null,nodes=null,raf=null;
  const presets={bass:{semi:0,bass:14,rate:1,reverb:0},key:{semi:2,bass:0,rate:1,reverb:0},pitch:{semi:4,bass:0,rate:1,reverb:0},
   nightcore:{semi:0,bass:2,rate:1.28,reverb:0},slowed:{semi:0,bass:4,rate:0.82,reverb:0.55},visualizer:{semi:0,bass:0,rate:1,reverb:0}};
  const p=presets[mode]||presets.key;
@@ -861,15 +1105,118 @@ function mountVocal(root,tool){const mode=tool.config.mode,msg=h("p",{text:mode=
    else if(found)break;lastCorr=corr;}
   return best>0?sr/best:-1;}
 }
+
+/* ---------- base64 -> image ---------- */
+function mountBase64Image(root){let blob=null,ext="png";
+ const text=area("Paste base64 here — a full data:image/png;base64,… URI or the raw string",6),
+  info=TB.note("Decoding happens in your browser; nothing is uploaded."),
+  preview=h("img",{alt:"Decoded image preview"});
+ preview.style.maxWidth="100%";preview.style.display="none";
+ root.append(TB.field("Base64 string",text),TB.row(
+  TB.button("Decode & preview",()=>{try{const r=parseBase64Image(text.value);
+    blob=new Blob([r.bytes],{type:r.mime});ext=r.ext;
+    preview.src=URL.createObjectURL(blob);preview.style.display="block";
+    preview.onload=()=>{info.textContent="Decoded: "+r.mime+", "+preview.naturalWidth+"×"+
+     preview.naturalHeight+" px, "+(r.bytes.length/1024).toFixed(1)+" KB.";};
+    preview.onerror=()=>{info.textContent="Decoded "+r.bytes.length+" bytes ("+r.mime+
+     "), but the browser cannot display it as an image — it may be truncated or not an image at all. You can still download the raw bytes.";};
+   }catch(e){info.textContent=e.message;preview.style.display="none";blob=null;}},true),
+  TB.button("Download image",()=>{if(!blob)return alert("Decode something first.");
+   TB.download("image."+ext,blob,blob.type);})),info,preview,
+  TB.note("Raw base64 with no data: prefix is fine too — the format is sniffed from the first bytes (PNG, JPEG, GIF, WebP, BMP, SVG)."));
+}
+/* ---------- audio trimmer ---------- */
+function mountAudioTrim(root){let buffer=null,src=null;
+ const info=TB.note("Choose an audio file. It stays on your device."),
+  start=num(0,0.1,0),end=num(0,0.1,0),canvas=mkCanvas(900,160);
+ root.append(fileBtn("audio/*","Audio file",async f=>{try{
+   buffer=await audioCtx().decodeAudioData(await f.arrayBuffer());
+   start.value=0;end.value=buffer.duration.toFixed(2);
+   info.textContent=f.name+" — "+buffer.duration.toFixed(2)+" s, "+buffer.sampleRate+
+    " Hz, "+buffer.numberOfChannels+" channel(s). Set start/end in seconds.";
+   draw();}catch(e){info.textContent="Could not decode that file — your browser may not support its format (MP3, WAV, OGG and M4A usually work).";}}),
+  info,TB.field("Start (seconds)",start),TB.field("End (seconds)",end),canvas,TB.row(
+  TB.button("▶ Play selection",()=>{const r=range();if(!r)return;stop();
+   const ac=audioCtx();src=ac.createBufferSource();src.buffer=buffer;
+   src.connect(ac.destination);src.start(0,r.start,r.duration);},true),
+  TB.button("Stop",stop),
+  TB.button("Download trimmed WAV",()=>{const r=range();if(!r)return;
+   const chans=[];for(let c=0;c<Math.min(2,buffer.numberOfChannels);c++)
+    chans.push(buffer.getChannelData(c).subarray(
+     Math.floor(r.start*buffer.sampleRate),Math.floor(r.end*buffer.sampleRate)));
+   TB.download("trimmed.wav",new Blob([encodeWav(chans,buffer.sampleRate)],{type:"audio/wav"}),"audio/wav");})),
+  TB.note("Output is uncompressed WAV, so a few seconds can be a megabyte or more. Trimming is sample-accurate; there are no fades, so a cut mid-waveform can click."));
+ function range(){if(!buffer){alert("Choose an audio file first.");return null;}
+  const r=trimRange(buffer.duration,+start.value,end.value===""?null:+end.value);
+  if(!r.valid){info.textContent="End must be after start (file is "+buffer.duration.toFixed(2)+" s long).";return null;}
+  info.textContent="Selection: "+r.start.toFixed(2)+"s → "+r.end.toFixed(2)+"s ("+r.duration.toFixed(2)+" s).";
+  return r;}
+ function stop(){if(src){try{src.stop();}catch(e){}src=null;}}
+ function draw(){const ctx=canvas.getContext("2d");ctx.fillStyle="#111418";ctx.fillRect(0,0,900,160);
+  if(!buffer)return;const d=buffer.getChannelData(0),r=trimRange(buffer.duration,+start.value,
+   end.value===""?null:+end.value),step=Math.max(1,Math.floor(d.length/900));
+  ctx.fillStyle="#7ac74f";
+  for(let x=0;x<900;x++){let peak=0;const o=x*step;
+   for(let i=0;i<step;i+=Math.max(1,step>>4))peak=Math.max(peak,Math.abs(d[o+i]||0));
+   const inSel=buffer.duration&&(x/900*buffer.duration>=r.start&&x/900*buffer.duration<=r.end);
+   ctx.globalAlpha=inSel?1:0.3;ctx.fillRect(x,80-peak*76,1,Math.max(1,peak*152));}
+  ctx.globalAlpha=1;}
+ onAll([start,end],draw);
+}
+/* ---------- PDF engine (metadata viewer + images to PDF) ---------- */
+function mountPdf(root,tool){const mode=tool.config.mode,out=TB.output();
+ if(mode==="metadata"){
+  const info=TB.note("Choose a PDF. It is read locally and never uploaded.");
+  root.append(fileBtn("application/pdf,.pdf","PDF file",async f=>{
+   const bytes=new Uint8Array(await f.arrayBuffer());
+   if(latin1(bytes.subarray(0,5))!=="%PDF-"){info.textContent="That file does not start with %PDF- — it is probably not a PDF.";return;}
+   const m=parsePdfMetadata(bytes),lines=[
+    "File: "+f.name,"Size: "+(f.size/1024).toFixed(1)+" KB",
+    "PDF version: "+(m.version||"unknown"),
+    "Pages (counted from page objects): "+m.pages,
+    "Encrypted: "+(m.encrypted?"yes":"no")];
+   const labels={Title:"Title",Author:"Author",Subject:"Subject",Keywords:"Keywords",
+    Creator:"Creator",Producer:"Producer",CreationDate:"Created",ModDate:"Modified",Trapped:"Trapped"};
+   Object.keys(labels).forEach(k=>{if(m.info[k])lines.push(labels[k]+": "+m.info[k]);});
+   if(!m.infoFound)lines.push("No readable document-info dictionary found.");
+   if(m.objectStreams)lines.push("Note: this PDF uses compressed object streams. Metadata stored only inside them (common in newer PDFs) cannot be read by this lightweight parser, so fields may be missing even though the file has them.");
+   out.set(lines.join("\n"));info.textContent="Done — see below.";}),info,out.root,
+   TB.note("Reads the trailer and document-info dictionary directly. XMP-only metadata and info hidden in compressed object streams are not shown; the page count can also be off in files that compress their page tree."));
+  return;}
+ let files=[];
+ const info=TB.note("Choose images — one PDF page per image, in the order you pick them. They stay on your device."),
+  page=sel([["a4","A4 page"],["letter","Letter page"],["fit","Page fits each image"]],"a4"),
+  margin=num(36,1,0,200),q=rng(40,100,88);
+ root.append(fileBtn("image/*","Images",fs=>{files=fs;
+   info.textContent=fs.length+" image(s) ready: "+fs.map(f=>f.name).join(", ");},true),info,
+  TB.field("Page size",page),TB.field("Margin (points, A4/Letter only)",margin),
+  TB.field("JPEG quality %",q),
+  TB.button("Build & download PDF",async()=>{if(!files.length)return alert("Choose images first.");
+   info.textContent="Building PDF…";const images=[];
+   for(const f of files){const im=await new Promise((res,rej)=>{
+     const u=URL.createObjectURL(f),i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=u;});
+    const cap=capPixels(im.width,im.height,4000000),c=document.createElement("canvas");
+    c.width=cap.width;c.height=cap.height;const x=c.getContext("2d");
+    x.fillStyle="#ffffff";x.fillRect(0,0,cap.width,cap.height);x.drawImage(im,0,0,cap.width,cap.height);
+    const b=await new Promise(r=>c.toBlob(r,"image/jpeg",+q.value/100));
+    images.push({jpeg:new Uint8Array(await b.arrayBuffer()),width:cap.width,height:cap.height});}
+   const pdf=buildPdfFromJpegs(images,{page:page.value,margin:+margin.value||0,
+    pageWidth:page.value==="letter"?612:595,pageHeight:page.value==="letter"?792:842});
+   TB.download("images.pdf",new Blob([pdf],{type:"application/pdf"}),"application/pdf");
+   info.textContent="PDF built: "+images.length+" page(s), "+(pdf.length/1024).toFixed(1)+" KB.";},true),
+  TB.note("Images are re-encoded as JPEG inside the PDF (transparency becomes white), and anything over 4 megapixels is scaled down first so the file stays sane. Page order follows your file selection — there is no reordering step."));
+}
 /* ---------- dispatch ---------- */
 const ENGINES={image:mountImage,multi:mountMulti,poster:mountPoster,name:mountName,token:mountToken,
  minecraft:mountMinecraft,calc:mountCalc,simulator:mountSimulator,timer:mountTimer,textgen:mountTextGen,
  art:mountArt,booth:mountBooth,drum:mountDrum,ear:mountEar,engineSim:mountEngineSim,audioFile:mountAudioFile,
- camelot:mountCamelot,distribution:mountDistribution,midi:mountMidi,vocal:mountVocal};
+ camelot:mountCamelot,distribution:mountDistribution,midi:mountMidi,vocal:mountVocal,pdf:mountPdf};
 if(typeof window!=="undefined"){window.ToolFamilies=window.ToolFamilies||{};
  window.ToolFamilies.media={mount(root,tool){const fn=ENGINES[tool.engine];
    if(!fn){root.appendChild(TB.note("Unknown engine: "+tool.engine));return;}fn(root,tool);}};}
 if(typeof module!=="undefined"&&module.exports){module.exports={averageColor,extractPalette,stylizeName,generateNames,mulberry,
  minecraftCircle,sphereLayers,chunkInfo,netherCoords,slimeChunk,heartGrid,camelotCode,camelotCompatible,
  lineDistribution,cm360,edpi,sensConvert,discordTimestamp,ansiText,alternatingCase,ogTags,noteName,noteFreq,
- blobPath,patternSVG,parseImageMeta,parseMidi,weightedPick,tapBpm,formatTime,ENGINES:Object.keys(ENGINES)};}
+ blobPath,patternSVG,parseImageMeta,parseMidi,weightedPick,tapBpm,formatTime,
+ rotatedBounds,resizeFit,capPixels,splitTiles,watermarkPos,parseBase64Image,sniffImageMime,
+ buildIco,trimRange,encodeWav,buildPdfFromJpegs,parsePdfMetadata,ENGINES:Object.keys(ENGINES)};}
