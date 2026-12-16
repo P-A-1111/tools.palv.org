@@ -20,7 +20,7 @@ function savedSections(){
  return html;}
 function render(){
  const term=norm(q.value.trim());
- let list=tools.filter(t=>(!active||t.c===active)&&(!term||norm(t.n).includes(term)||norm(t.c).includes(term)||norm(t.s).includes(term)));
+ let list=tools.filter(t=>(!active||t.c===active)&&(!term||norm(t.n).includes(term)||norm(t.c).includes(term)||norm(t.s).includes(term)||norm(t.k||'').includes(term)));
  count.textContent=list.length+(list.length===1?' tool':' tools');
  if(term||active){
   wrap.innerHTML=list.length?section(active||'Results',list.slice(0,240))+
@@ -34,6 +34,9 @@ function render(){
   wrap.innerHTML=html||'<div class="empty"><p>No saved or recent tools yet. Open a tool and tap Save.</p><a class="btn btn-p" href="/">Browse all tools</a></div>';
   count.textContent='Saved & recent';return;}
  let html=savedSections();
+ const pop=['fancy-text-generator','case-converter','word-counter','json-formatter','base64-encode-decode','qr-code-generator','password-generator','uuid-generator','jpg-to-png-converter','images-to-pdf','image-resizer','spin-the-wheel'];
+ const byS=Object.fromEntries(tools.map(t=>[t.s,t]));
+ html+=section('Popular',pop.map(s=>byS[s]).filter(Boolean));
  for(const c of cats)html+=section(c,tools.filter(t=>t.c===c));
  wrap.innerHTML=html;}
 chips.innerHTML='<button class="chip on" data-c="">All</button>'+cats.map(c=>`<button class="chip" data-c="${esc(c)}">${esc(c)}</button>`).join('');

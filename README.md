@@ -1,7 +1,6 @@
 # tools.palv.org
 
-646 free browser tools in one place: text, image, code, color, games,
-calculators and more. Live at https://tools.palv.org
+326 free browser tools in one place: text, image, code, color, calculators, PDF and more. Live at https://tools.palv.org
 
 Every tool runs 100% in the visitor's browser. The server only delivers
 HTML, CSS and JavaScript — no uploads, no accounts, no tracking. Text and
@@ -47,6 +46,13 @@ node tests/play.test.js
 Tools that cannot run honestly in the browser (server APIs, heavy models,
 third-party brand assets) stay out of the published catalog; see
 `PENDING.md`.
+
+## Credits
+
+Tool selection and UX were informed by IT-Tools (GPL-3.0, reference only, no
+code copied), OmniTools (MIT), CyberChef (Apache-2.0), Stirling-PDF
+(open-core; no proprietary code used) and delphitools (0BSD). Implementations
+here are original. See https://tools.palv.org/credits
 
 ## License
 

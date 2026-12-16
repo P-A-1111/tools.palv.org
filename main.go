@@ -15,7 +15,7 @@ import (
 	"time"
 )
 
-//go:embed static data/tools.json data/descriptions-*.json
+//go:embed static data/tools.json data/descriptions-*.json data/redirects.json
 var assets embed.FS
 
 type Tool struct {
@@ -35,7 +35,7 @@ var slugCat = map[string]string{} // slug -> category name
 
 const lastmod = "2026-12-16"
 const githubURL = "https://github.com/P-A-1111/tools.palv.org"
-const assetV = "20261216b"
+const assetV = "20261216c"
 
 // AdSense stays fully off until a real publisher ID is configured.
 var adsenseID = os.Getenv("ADSENSE_PUBLISHER_ID")
@@ -79,6 +79,7 @@ type Description struct {
 }
 
 var descriptions = map[string]*Description{}
+var redirects = map[string]string{}
 
 func slugify(s string) string {
 	s = strings.ToLower(s)
@@ -100,14 +101,14 @@ func esc(s string) string { return html.EscapeString(s) }
 
 func footerHTML() string {
 	popular := []string{"fancy-text-generator", "case-converter", "word-counter", "json-formatter",
-		"base64-encode-decode", "qr-code-generator", "password-generator", "image-resizer"}
+		"base64-encode-decode", "qr-code-generator", "password-generator", "uuid-generator"}
 	var pop strings.Builder
 	for _, slug := range popular {
 		if t, ok := bySlug[slug]; ok {
 			pop.WriteString(`<a href="/` + slug + `">` + esc(t.Name) + `</a>`)
 		}
 	}
-	topCats := []string{"Text Transform", "Lines & Lists", "Image", "Coding", "Encode & Decode", "Games & Randomizers", "Music & Audio", "Generate"}
+	topCats := []string{"Text", "Lines & Lists", "Image", "PDF", "Coding", "Encode & Decode", "Audio & Music", "Games & Random"}
 	var cats strings.Builder
 	for _, c := range topCats {
 		if slug, ok := catSlug[c]; ok {
@@ -123,7 +124,7 @@ func footerHTML() string {
 		`<a href="/categories">All categories</a></nav>` +
 		`<nav class="foot-col" aria-label="Site"><h2>Site</h2>` +
 		`<a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a>` +
-		`<a href="/terms">Terms</a><a href="/cookies">Cookies</a><a href="` + githubURL + `" rel="noopener">GitHub</a></nav>` +
+		`<a href="/terms">Terms</a><a href="/cookies">Cookies</a><a href="/credits">Credits</a><a href="` + githubURL + `" rel="noopener">GitHub</a></nav>` +
 		`</div><div class="foot-bar"><span>© ` + fmt.Sprint(time.Now().Year()) + ` tools.palv.org</span>` +
 		`<span>Runs in your browser · nothing uploaded</span>` +
 		`<button class="foot-top" id="to-top" type="button">Back to top ↑</button></div></footer>`
@@ -170,8 +171,8 @@ func hub(w http.ResponseWriter, r *http.Request) {
 		catLinks = append(catLinks, fmt.Sprintf(`<a class="card" href="/category/%s"><b>%s</b><span>%d tools</span></a>`, catSlug[c], esc(c), n))
 	}
 	ld := `<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"tools.palv.org","url":"https://tools.palv.org/","description":"Free browser tools that run entirely on your device."}</script>`
-	body := fmt.Sprintf(`<section class="hero"><h1>Every tool.<br>One place.</h1>`+
-		`<p>%d free tools that run entirely in your browser. No uploads, no sign-up, nothing leaves your device.</p>`+
+	body := fmt.Sprintf(`<section class="hero"><h1>Free online tools</h1>`+
+		`<p>%d tools, picked to be worth using. Type to search, tap a result, copy. Everything runs in your browser — nothing is uploaded.</p>`+
 		`<div class="search glass"><input id="q" type="search" aria-label="Search tools" placeholder="Search %d tools…" autocomplete="off" autofocus></div>`+
 		`<div class="chips" id="chips"></div><p class="note" id="count" style="margin-top:16px"></p></section>`+
 		adSlot()+`<div id="results"></div>`+
@@ -280,6 +281,14 @@ func toolPage(w http.ResponseWriter, r *http.Request, t *Tool) {
 }
 
 var catText = map[string]string{
+	"Text":                      "Style, reshape and clean up text: fancy Unicode fonts you can copy anywhere, case conversion, reversing, repeating and wrapping. Paste, tap a result, copy — it all happens in your browser.",
+	"Clean & Extract":           "Pull the useful parts out of messy text and strip the rest: emails, URLs, duplicates, accents, extra spaces and markup. Nothing you paste is uploaded.",
+	"Color & CSS":               "Colors and CSS you can see before you copy: converters, contrast checks, gradients, shadows and generators with live previews and ready-to-paste code.",
+	"PDF":                       "PDF tools that run on your device: turn images into a PDF and inspect a file's metadata without uploading documents to a stranger's server.",
+	"Audio & Music":             "Make and practice music in the browser: slowed and reverb, pitch and key tools, drum machines, tuners and ear training, all processed locally.",
+	"Social":                    "Profile-ready text and graphics for social media: styled names, stickers, grids, thumbnails and meta tags, generated on your device.",
+	"Games & Random":            "Fair picks and quick games: wheels, dice, random groups, bingo and classroom draws, using your browser's random generator.",
+	"Calculators":               "Straight answers to everyday math: percentages, dates, units, loans, tips and measurements, computed instantly in the page.",
 	"Text Transform":            "Rewrite text in place: change case, reverse, repeat, wrap, pad and reshape strings without opening an editor. Every tool here runs locally in your browser, so drafts and private notes never leave your device.",
 	"Lines & Lists":             "Work line by line: sort, shuffle, dedupe, number, join, split and filter lists. Handy for cleaning CSV columns, word lists, logs and copy-pasted data before it goes into a spreadsheet or script.",
 	"Clean & Convert":           "Strip the mess out of pasted text and convert between formats: remove extra spaces, line breaks, accents and markup, or turn text into slugs, entities and other clean forms.",
@@ -383,6 +392,37 @@ func gzipWrap(next http.Handler) http.Handler {
 	})
 }
 
+var toolKeywords = map[string]string{
+	"fancy-text-generator":      "instagram fonts fancy text unicode copy paste bio",
+	"uuid-generator":            "guid random id unique identifier",
+	"cron-expression-generator": "crontab schedule cron job",
+	"subnet-calculator":         "cidr ip network mask",
+	"unix-timestamp-converter":  "epoch time date",
+	"qr-code-generator":         "qrcode link",
+	"wifi-qr-code-generator":    "wifi password qrcode",
+	"password-generator":        "random secure passphrase",
+	"hash-generator":            "md5 sha1 sha256 checksum",
+	"file-hash-calculator":      "sha256 checksum verify file",
+	"aes-encrypt-decrypt":       "encrypt decrypt password cipher",
+	"totp-generator":            "2fa otp authenticator",
+	"merge-pdf":                 "combine pdf join",
+	"images-to-pdf":             "jpg png photo to pdf",
+	"jpg-to-png-converter":      "jpeg convert image",
+	"png-to-jpg-converter":      "jpeg convert image",
+	"convert-to-webp":           "webp convert image compress",
+	"word-counter":              "count words characters",
+	"case-converter":            "uppercase lowercase title camel snake",
+	"json-formatter":            "json beautify pretty print validate",
+	"base64-encode-decode":      "b64 encode decode",
+	"image-resizer":             "resize scale dimensions",
+	"audio-trimmer":             "cut mp3 wav audio",
+	"contrast-checker":          "wcag accessibility color ratio",
+	"color-converter":           "hex rgb hsl cmyk",
+	"percentage-calculator":     "percent discount increase",
+	"random-number-generator":   "rng random pick",
+	"spin-the-wheel":            "random picker name wheel",
+}
+
 func main() {
 	raw, err := assets.ReadFile("data/tools.json")
 	if err != nil {
@@ -419,6 +459,9 @@ func main() {
 			descriptions[slug] = d
 		}
 	}
+	if rawRedir, err := assets.ReadFile("data/redirects.json"); err == nil {
+		json.Unmarshal(rawRedir, &redirects)
+	}
 	log.Printf("tools-palv: %d descriptions loaded", len(descriptions))
 
 	staticFS, _ := fs.Sub(assets, "static")
@@ -448,7 +491,7 @@ func main() {
 		name := strings.TrimSuffix(strings.TrimPrefix(r.URL.Path, "/sitemaps/"), ".xml")
 		var urls []string
 		if name == "pages" {
-			urls = []string{"/", "/categories", "/about", "/contact", "/privacy", "/terms", "/cookies"}
+			urls = []string{"/", "/categories", "/about", "/contact", "/privacy", "/terms", "/cookies", "/credits"}
 			for _, c := range categories {
 				urls = append(urls, "/category/"+catSlug[c])
 			}
@@ -479,6 +522,15 @@ func main() {
 				`<p>tools.palv.org is a collection of free everyday tools — text, image, code, color, calculators, games and more — built to be fast, private and usable without an account.</p>` +
 				`<p>Every tool runs entirely in your browser. When you type text or open a file here, it is processed on your own device and never uploaded to a server. That makes the tools safe for drafts, documents and data you would not paste into a random website, and it keeps them quick even on slow connections.</p>` +
 				`<p>The site is open source. You can read how each tool works, report a bug or suggest a new tool on <a href="` + githubURL + `" rel="noopener">GitHub</a>.</p></section>`},
+		"credits": {"Credits — tools.palv.org", "Open source credits for tools.palv.org: the projects that inspired this toolbox and their licenses.",
+			`<div class="tool-head"><nav class="crumb" aria-label="Breadcrumb"><a href="/">tools</a> / <span aria-current="page">Credits</span></nav><h1>Credits</h1></div><section class="sec desc">` +
+				`<p>This toolbox is original code, written for this site. The tool selection and interface were informed by studying a few excellent open source projects:</p><ul>` +
+				`<li><a href="https://github.com/CorentinTh/it-tools" rel="noopener">IT-Tools</a> by Corentin Thomasset (GPL-3.0) — reference for developer-tool selection and UX. No code copied.</li>` +
+				`<li><a href="https://github.com/iib0011/omni-tools" rel="noopener">OmniTools</a> (MIT) — reference for everyday image, PDF, audio and data tools.</li>` +
+				`<li><a href="https://github.com/gchq/CyberChef" rel="noopener">CyberChef</a> by GCHQ (Apache-2.0) — reference for encoding, hashing and data operations.</li>` +
+				`<li><a href="https://github.com/Stirling-Tools/Stirling-PDF" rel="noopener">Stirling-PDF</a> (open-core; core MIT) — reference for which PDF tools people actually need. No proprietary code used.</li>` +
+				`<li><a href="https://github.com/1612elphi/delphitools" rel="noopener">delphitools</a> (0BSD) — reference for creative, local-only browser tools.</li></ul>` +
+				`<p>Where an implementation follows a standard algorithm (QR codes, hashes, ciphers), it was written from the specification for this site. This site's own source is MIT licensed on <a href="` + githubURL + `" rel="noopener">GitHub</a>.</p></section>`},
 		"contact": {"Contact — tools.palv.org", "How to contact tools.palv.org: email for questions, bug reports and tool requests.",
 			`<div class="tool-head"><nav class="crumb" aria-label="Breadcrumb"><a href="/">tools</a> / <span aria-current="page">Contact</span></nav><h1>Contact</h1></div><section class="sec desc">` +
 				`<p>Questions, bug reports and tool requests are welcome by email: <a href="mailto:contact@palv.org">contact@palv.org</a>.</p>` +
@@ -529,10 +581,11 @@ func main() {
 			N string `json:"n"`
 			S string `json:"s"`
 			C string `json:"c"`
+			K string `json:"k,omitempty"`
 		}
 		items := make([]item, len(tools))
 		for i, t := range tools {
-			items[i] = item{t.Name, t.Slug, t.Category}
+			items[i] = item{t.Name, t.Slug, t.Category, toolKeywords[t.Slug]}
 		}
 		w.Header().Set("Content-Type", "application/json")
 		w.Header().Set("Cache-Control", "public, max-age=3600")
@@ -556,6 +609,16 @@ func main() {
 		slug := strings.Trim(r.URL.Path, "/")
 		if t, ok := bySlug[slug]; ok && !strings.Contains(slug, "/") {
 			toolPage(w, r, t)
+			return
+		}
+		if dest, ok := redirects[slug]; ok && !strings.Contains(slug, "/") {
+			if dest == "410" {
+				w.WriteHeader(410)
+				writeHTML(w, page("Removed — tools.palv.org", "This tool was removed in a quality cleanup.", "https://tools.palv.org/",
+					"", `<meta name="robots" content="noindex">`, `<section class="hero"><h1>Removed</h1><p>That tool did not make the quality cut and was removed.</p><a class="btn btn-p" href="/">Browse the tools that stayed</a></section>`))
+				return
+			}
+			http.Redirect(w, r, dest, http.StatusMovedPermanently)
 			return
 		}
 		w.WriteHeader(404)
