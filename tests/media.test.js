@@ -1,8 +1,7 @@
 "use strict";
 const assert=require("assert");
 const m=require("../static/families/media.js");
-const mapping=require("../mappings/media.json");
-const input=require("../mappings/input-media.json");
+const catalog=require("../data/tools.json").filter(x=>x.family==="media");
 let n=0;function eq(a,b,msg){assert.deepStrictEqual(a,b,msg);n++;}
 function ok(v,msg){assert.ok(v,msg);n++;}
 
@@ -197,21 +196,9 @@ eq(enc.encrypted,true,"pdf encrypted detected");
 eq(enc.objectStreams,true,"pdf object streams detected (limitation flag)");
 eq(enc.infoFound,false,"pdf no info dictionary");
 
-/* additions file integrity */
-const additions=require("../data/additions-media.json");
-eq(additions.length,13,"13 additions");
-eq(new Set(additions.map(a=>a.slug)).size,13,"addition slugs unique");
-additions.forEach(a=>{eq(a.family,"media","addition family "+a.slug);
- ok(m.ENGINES.includes(a.engine),"addition engine exists: "+a.slug+" -> "+a.engine);
- ok(a.name&&a.category&&a.config&&a.config.mode,"addition fields "+a.slug);});
-
-/* mapping integrity */
-const inputSlugs=new Set(input.map(x=>x.slug));
-eq(input.length,140,"input is 140");
-Object.entries(mapping).forEach(([slug,v])=>{
- ok(inputSlugs.has(slug),"mapped slug exists in input: "+slug);
- eq(v.family,"media","family for "+slug);
- ok(m.ENGINES.includes(v.engine),"engine exists for "+slug+": "+v.engine);});
-ok(Object.keys(mapping).length>=120,"at least 120 implemented: "+Object.keys(mapping).length);
-
-console.log("media.test.js: "+n+" assertions passed, "+Object.keys(mapping).length+"/140 tools mapped");
+/* published catalog integrity */
+eq(new Set(catalog.map(a=>a.slug)).size,catalog.length,"catalog slugs unique");
+catalog.forEach(a=>{eq(a.family,"media","catalog family "+a.slug);
+ ok(m.ENGINES.includes(a.engine),"catalog engine exists: "+a.slug+" -> "+a.engine);
+ ok(a.name&&a.category&&a.config,"catalog fields "+a.slug);});
+console.log("media.test.js: "+n+" assertions passed, "+catalog.length+" tools in catalog");

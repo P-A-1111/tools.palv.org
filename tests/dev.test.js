@@ -10,11 +10,11 @@ function eq(actual, expected, msg) { assert.deepStrictEqual(actual, expected, ms
 function ok(cond, msg) { assert.ok(cond, msg); passed++; }
 function throws(fn, re, msg) { assert.throws(fn, re, msg); passed++; }
 
-/* mapping: existing entries are dev-family; new tools live in additions-dev.json */
+/* published catalog: dev entries are well-formed */
 {
-  const map = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'mappings', 'dev.json'), 'utf8'));
-  ok(Object.keys(map).length > 0);
-  ok(Object.values(map).every(v => v.family === 'dev' && typeof v.engine === 'string'));
+  const catalog = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'tools.json'), 'utf8')).filter(x => x.family === 'dev');
+  ok(catalog.length > 80);
+  ok(catalog.every(v => v.family === 'dev' && typeof v.engine === 'string'));
 }
 
 /* basics */
@@ -265,30 +265,18 @@ for (const algo of ['bubble', 'selection', 'insertion']) {
 }
 
 
-/* ---- dev additions ---- */
+/* ---- dev catalog descriptions ---- */
 {
-  const add = JSON.parse(fs.readFileSync(
-    path.join(__dirname, '..', 'data', 'additions-dev.json'), 'utf8'));
-  eq(add.length, 39, '39 new dev tools');
-  eq(new Set(add.map(x => x.slug)).size, 39, 'addition slugs unique');
-  ok(add.every(x => x.family === 'dev' && x.name && x.category &&
-    ['devTool','transform','color','qr','hash'].includes(x.engine) &&
-    x.config && typeof x.config === 'object'), 'additions well-formed');
+  const catalog = JSON.parse(fs.readFileSync(
+    path.join(__dirname, '..', 'data', 'tools.json'), 'utf8')).filter(x => x.family === 'dev');
+  eq(new Set(catalog.map(x => x.slug)).size, catalog.length, 'catalog slugs unique');
+  ok(catalog.every(x => x.family === 'dev' && x.name && x.category &&
+    typeof x.engine === 'string' && x.engine &&
+    x.config && typeof x.config === 'object'), 'catalog well-formed');
   const desc = JSON.parse(fs.readFileSync(
     path.join(__dirname, '..', 'data', 'descriptions-dev.json'), 'utf8'));
-  const kept = ('barcode-generator,base64-encode-decode,bulk-qr-code-generator,' +
-    'code-to-image-converter,color-shades-generator,css-background-pattern-generator,' +
-    'css-border-radius-generator,css-box-shadow-generator,css-clip-path-generator,' +
-    'css-cubic-bezier-generator,css-formatter,css-glassmorphism-generator,' +
-    'css-gradient-generator,css-loader-generator,css-minifier,css-triangle-generator,' +
-    'csv-editor,csv-to-json,har-viewer,hash-identifier,hex-to-rgba-converter,' +
-    'html-editor,html-formatter,html-minifier,html-to-markdown,javascript-formatter,' +
-    'javascript-minifier,json-diff,json-editor,json-formatter,json-to-csv,json-to-yaml,' +
-    'json-validator,jwt-encoder-decoder,markdown-editor,markdown-table-generator,' +
-    'markdown-to-html,password-generator,qr-code-generator,rgba-to-hex-converter,' +
-    'slug-generator,sorting-algorithm-visualizer,url-encode-decode,yaml-to-json').split(',');
-  eq(Object.keys(desc).sort(), [...kept, ...add.map(x => x.slug)].sort(),
-     'descriptions cover exactly kept + new dev tools');
+  eq(Object.keys(desc).sort(), catalog.map(x => x.slug).sort(),
+     'descriptions cover exactly the dev catalog');
   for (const [slug, v] of Object.entries(desc)) {
     ok(v.meta.length >= 130 && v.meta.length <= 160, slug + ' meta 130-160 chars');
     ok(Array.isArray(v.about) && v.about.length && Array.isArray(v.how) &&

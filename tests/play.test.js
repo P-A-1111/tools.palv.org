@@ -346,22 +346,16 @@ t("stopwatch format and engine registered", () => {
     .forEach(e => assert.strictEqual(typeof P.ENGINES[e], "function", e));
 });
 
-/* mapping integrity */
-t("mapping only references implemented engines and input slugs", () => {
-  const mapping = JSON.parse(fs.readFileSync(
-    path.join(__dirname, "..", "mappings", "play.json"), "utf8"));
-  const input = JSON.parse(fs.readFileSync(
-    path.join(__dirname, "..", "mappings", "input-play.json"), "utf8"));
-  const inputSlugs = new Set(input.map(x => x.slug));
-  const slugs = Object.keys(mapping);
-  assert.ok(slugs.length > 200, slugs.length + " mapped");
-  slugs.forEach(slug => {
-    assert.ok(inputSlugs.has(slug), slug + " not in input");
-    assert.strictEqual(mapping[slug].family, "play");
-    assert.strictEqual(typeof P.ENGINES[mapping[slug].engine], "function",
-      slug + " engine " + mapping[slug].engine + " missing");
+/* published catalog integrity */
+t("catalog only references implemented engines", () => {
+  const catalog = JSON.parse(fs.readFileSync(
+    path.join(__dirname, "..", "data", "tools.json"), "utf8")).filter(x => x.family === "play");
+  assert.ok(catalog.length > 90, catalog.length + " in catalog");
+  catalog.forEach(tool => {
+    assert.strictEqual(typeof P.ENGINES[tool.engine], "function",
+      tool.slug + " engine " + tool.engine + " missing");
   });
-  console.log("   mapped " + slugs.length + " of " + input.length);
+  console.log("   catalog " + catalog.length);
 });
 
 console.log("\n" + passed + " tests passed");

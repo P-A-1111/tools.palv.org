@@ -1,6 +1,6 @@
 # tools.palv.org
 
-340 free tools in one place: downloaders, text, image, code, color, calculators, PDF and more. Live at https://tools.palv.org
+359 free tools in one place: downloaders, text, image, code, color, calculators, PDF and more. Live at https://tools.palv.org
 
 Almost every tool runs 100% in the visitor's browser — no uploads, no
 accounts, no tracking. The exception is the downloader pages, which send
@@ -30,9 +30,6 @@ there, never from the site domain:
 - `static/families/<family>.js` — tool engines grouped by family (`text`,
   `dev`, `media`, `play`, `download`). A tool page loads only its own
   family's script.
-- `mappings/<family>.json` — which engine/config implements each catalog
-  entry. `python3 build_catalog.py` regenerates `data/tools.json` and
-  `data/pending.json` from the mappings.
 - `tests/<family>.test.js` — Node tests for the engines.
 
 ## Run locally
@@ -48,12 +45,10 @@ node tests/download.test.js
 
 ## Add a tool
 
-1. Add an entry to the right `mappings/<family>.json` pointing at an
-   existing engine with its config, or implement a new engine in
-   `static/families/<family>.js`.
-2. Run `python3 build_catalog.py` to regenerate the catalog.
-3. Add a description for the slug in `data/descriptions-<family>.json`.
-4. Add or extend tests, then rebuild the Go binary.
+1. Add an entry to `data/tools.json` pointing at an existing engine with
+   its config, or implement a new engine in `static/families/<family>.js`.
+2. Add a description for the slug in `data/descriptions-<family>.json`.
+3. Add or extend tests, then rebuild the Go binary.
 
 Descriptions are impersonal: describe the tool, never in first person
 (no "I built", "my favorite", "our resolver"). Keep them detailed

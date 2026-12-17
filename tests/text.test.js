@@ -364,12 +364,10 @@ eq([dr.rows[1].aLine, dr.rows[2].bLine], [2, 2], "diff rows line numbers");
 eq(m.diffLines("", "").rows, [], "diff empty rows");
 
 /* ---- mapping integrity: every mapped slug is real and runs ---- */
-const input = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "mappings", "input-text.json"), "utf8"));
-const mapping = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "mappings", "text.json"), "utf8"));
-const inputSlugs = new Set(input.map(x => x.slug));
-ok(Object.keys(mapping).length >= 200, "mapping covers most of the 249 slugs");
+const catalog = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "tools.json"), "utf8")).filter(x => x.family === "text");
+const mapping = Object.fromEntries(catalog.map(x => [x.slug, x]));
+ok(Object.keys(mapping).length >= 80, "catalog covers text tools");
 for (const [slug, entry] of Object.entries(mapping)) {
-ok(inputSlugs.has(slug), "mapped slug exists in input: " + slug);
 eq(entry.family, "text", "family is text: " + slug);
 const cfg = entry.config || {};
 if (entry.engine === "transform") {
