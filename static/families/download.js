@@ -220,10 +220,21 @@ window.ToolFamilies = window.ToolFamilies || {};
     }
     function show(node) { out.innerHTML = ''; out.append(node); }
     function parseName(name) {
-      const clean = (name || '').replace(/\.[a-z0-9]{2,5}$/i, '').trim();
-      const parts = clean.split(/\s+-\s+/);
-      if (parts.length > 1) return { author: parts[0], title: parts.slice(1).join(' - ') };
-      return { author: label, title: clean || (label + ' download') };
+      let clean = (name || '').replace(/\.[a-z0-9]{2,5}$/i, '')
+        .replace(/[_]+/g, ' ')
+        .replace(/\b(2160|1440|1080|720|480|360)p?\b/gi, '')
+        .replace(/\b(no watermark|without watermark|hd|fhd)\b/gi, '')
+        .replace(/\s{2,}/g, ' ').trim();
+      const parts = clean.split(/\s+-\s+/).map(x => x.trim()).filter(Boolean);
+      let author = label, title = clean;
+      if (parts.length > 1) { author = parts[0]; title = parts.slice(1).join(' - '); }
+      // Drop a repeated author/service prefix and bare numeric IDs
+      // so the card never shows the raw filename twice.
+      title = title.replace(new RegExp('^' + author.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*-\\s*', 'i'), '')
+        .replace(/^\d{8,}\s*-?\s*/, '').trim();
+      if (!title || title.toLowerCase() === author.toLowerCase()) title = label + ' video';
+      if (title.length > 140) title = title.slice(0, 137).trim() + '…';
+      return { author, title };
     }
     function fmtDur(sec) {
       if (!isFinite(sec) || sec <= 0) return '';
@@ -267,14 +278,20 @@ window.ToolFamilies = window.ToolFamilies || {};
         preview = TB.el('div', { class: 'dl-preview' }, [player, dur]);
         // If the Vidstack CDN module does not define the element,
         // fall back to a native preview so it never stays black.
-        Promise.race([
-          loadVidstack().then(() => customElements.whenDefined('media-player')),
-          sleep(4000)
-        ]).then(() => {
-          if (customElements.get('media-player')) return;
+        let playable = false;
+        player.addEventListener('can-play', () => { playable = true; });
+        loadVidstack();
+        sleep(4500).then(() => {
+          if (playable || !player.isConnected) return;
+          // Vidstack never became playable (CDN or tunnel range
+          // issue): native player with a real first frame instead
+          // of an endless spinner on black.
           const video = TB.el('video', { src: data.url, preload: 'metadata', playsinline: '', controls: '', class: 'dl-video' });
           video.muted = true;
-          video.addEventListener('loadedmetadata', () => { dur.textContent = fmtDur(video.duration); });
+          video.addEventListener('loadedmetadata', () => {
+            dur.textContent = fmtDur(video.duration);
+            try { video.currentTime = Math.min(0.1, video.duration / 2 || 0); } catch (e) {}
+          });
           player.replaceWith(video);
         });
       }
@@ -292,7 +309,7 @@ window.ToolFamilies = window.ToolFamilies || {};
           const standard = Object.assign({ quality: qualityFromName(data.filename) }, stdMeta || {});
           const hd = Object.assign({ quality: qualityFromName(hdData.filename) }, hdMeta || {});
           if (!isDistinctHD(standard, hd)) {
-            checking.textContent = 'HD is not available for this post — no distinct higher-resolution file was found.';
+            checking.remove();
             return;
           }
           const note = TB.el('p', { class: 'dl-hd-note', text: 'A distinct higher-resolution file is available. The standard download above stays free either way.' });
@@ -330,8 +347,6 @@ window.ToolFamilies = window.ToolFamilies || {};
           });
           checking.replaceWith(unlock, note);
         });
-      } else if (modeValue === 'auto') {
-        hdSlot.append(TB.el('p', { class: 'dl-hd-note', text: 'HD is not available for this post.' }));
       }
       buttons.push(hdSlot);
       // Other real formats are fetched on demand, never faked:
@@ -373,12 +388,11 @@ window.ToolFamilies = window.ToolFamilies || {};
             ])
           ]),
           TB.el('p', { class: 'dl-title', text: info.title }),
-          TB.el('p', { class: 'dl-meta', text: data.filename || '' }),
           TB.el('p', { class: 'dl-choose', text: 'Choose a format' }),
           ...buttons,
           (() => {
             const ins = document.createElement('ins');
-            ins.style.width = '300px'; ins.style.height = '250px';
+            ins.style.width = '100%'; ins.style.maxWidth = '300px'; ins.style.height = '250px';
             ins.dataset.width = '300'; ins.dataset.height = '250';
             ins.className = 'w6e1aab1709';
             ins.dataset.domain = '//data527.click';
