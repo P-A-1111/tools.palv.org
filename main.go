@@ -107,11 +107,18 @@ func adRail(side string) string {
 // Global Privacy Control signal is present, so no advertising cookie
 // is set before acceptance. GPC forces ads off / opt-out on and the
 // banner never asks a GPC visitor to accept targeted advertising.
-func consentScript(monetag bool) string {
-	partnerNote := "Advertica banners run on tools pages and Monetag vignette runs on downloader pages only; both load only after you accept targeted advertising below."
+func consentScript(monetag, libtl bool) string {
+	partnerNote := "Advertica banners run on tools pages, Monetag vignette runs on downloader pages, and the Monetag rewarded SDK runs on the home and downloader pages; all load only after you accept targeted advertising below."
 	loadAds := `function loadAds(){if(adsLoaded||!state.ads||state.optout||gpc)return;adsLoaded=true;var a=document.createElement('script');a.async=true;a.src='https://data527.click/js/responsive.js';a.onload=function(){if(window.affilistStart)window.affilistStart()};document.body.appendChild(a);`
 	if monetag {
 		loadAds += `(function(s){s.dataset.zone='12514898';s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement,document.body].filter(Boolean).pop().appendChild(document.createElement('script')));`
+	}
+	if libtl {
+		// Rewarded SDK: inert until loadAds runs after affirmative
+		// targeted-advertising consent, no opt-out and no GPC.
+		// No CSP header is set by this server, so libtl.com needs
+		// no allowlist entry here.
+		loadAds += `var r=document.createElement('script');r.src='//libtl.com/sdk.js';r.dataset.zone='12514938';r.dataset.sdk='show_12514938';document.body.appendChild(r);`
 	}
 	if adsenseID != "" {
 		loadAds += `var s=document.createElement('script');s.async=true;s.crossOrigin='anonymous';` +
@@ -260,8 +267,10 @@ func footerHTML() string {
 		`<button class="foot-top" id="to-top" type="button">Back to top ↑</button></div></footer>`
 }
 
-func page(title, desc, canonical, bodyAttrs, headExtra, body string) string { return pageAds(title, desc, canonical, bodyAttrs, headExtra, body, false) }
-func pageAds(title, desc, canonical, bodyAttrs, headExtra, body string, monetag bool) string {
+func page(title, desc, canonical, bodyAttrs, headExtra, body string) string {
+	return pageAds(title, desc, canonical, bodyAttrs, headExtra, body, false, false)
+}
+func pageAds(title, desc, canonical, bodyAttrs, headExtra, body string, monetag, libtl bool) string {
 	return `<!doctype html><html lang="en"><head><meta charset="utf-8">` +
 		`<meta name="viewport" content="width=device-width,initial-scale=1">` +
 		`<title>` + esc(title) + `</title>` +
@@ -300,7 +309,7 @@ func pageAds(title, desc, canonical, bodyAttrs, headExtra, body string, monetag 
 		`<div class="search-hint"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>` +
 		`</div></div>` +
 		`<div class="content-wrap">` + adRail("l") + `<main id="main" data-pagefind-body>` + body + `</main>` + adRail("r") + `</div>` +
-		footerHTML() + consentScript(monetag) +
+		footerHTML() + consentScript(monetag, libtl) +
 		prefetchScripts() +
 		`<script src="` + asset("site.js") + `?v=` + assetV + `" defer></script>` +
 		`</body></html>`
@@ -353,9 +362,9 @@ func hub(w http.ResponseWriter, r *http.Request) {
 		featuredHTML+adSlot()+`<div id="results"></div>`+adBox()+
 		`<section class="sec"><div class="sec-head"><h2>Categories</h2><a class="sec-link" href="/categories">View all</a></div><div class="grid cat-grid">`+strings.Join(catLinks, "")+`</div></section>`+
 		`<script src="`+asset("hub.js")+`?v=`+assetV+`" defer></script>`, len(tools))
-	writeHTML(w, page("tools.palv.org — free browser tools",
+	writeHTML(w, pageAds("tools.palv.org — free browser tools",
 		fmt.Sprintf("%d free online tools that run in your browser: text, image, code, color, games and more. Nothing is uploaded.", len(tools)),
-		"https://tools.palv.org/", "", ld, body))
+		"https://tools.palv.org/", "", ld, body, false, true))
 }
 
 func toolPage(w http.ResponseWriter, r *http.Request, t *Tool) {
@@ -455,7 +464,7 @@ func toolPage(w http.ResponseWriter, r *http.Request, t *Tool) {
 		`<script src="` + asset("families/"+t.Family+".js") + `?v=` + assetV + `"></script>` +
 		`<script>ToolFamilies[` + fmt.Sprintf("%q", t.Family) + `].mount(document.getElementById('app'),window.TOOL)</script>`
 	writeHTML(w, pageAds(t.Name+" — Free Online Tool | tools.palv.org", desc, "https://tools.palv.org/"+t.Slug,
-		`data-slug="`+t.Slug+`"`, ld, body, t.Category == "Downloaders"))
+		`data-slug="`+t.Slug+`"`, ld, body, t.Category == "Downloaders", t.Category == "Downloaders"))
 }
 
 var catText = map[string]string{
