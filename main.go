@@ -38,9 +38,9 @@ var categories []string
 var catSlug = map[string]string{} // category name -> slug
 var slugCat = map[string]string{} // slug -> category name
 
-const lastmod = "2026-12-16"
+const lastmod = "2026-12-17"
 const githubURL = "https://github.com/P-A-1111/tools.palv.org"
-const assetV = "20261216e"
+const assetV = "20261217a"
 
 // Assets (CSS/JS/libs/Pagefind index) are served from R2 via
 // static.palv.org under a versioned path when ASSET_BASE is set,
@@ -158,7 +158,18 @@ func footerHTML() string {
 		`<nav class="foot-col" aria-label="Site"><h2>Site</h2>` +
 		`<a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a>` +
 		`<a href="/terms">Terms</a><a href="/cookies">Cookies</a><a href="/credits">Credits</a><a href="` + githubURL + `" rel="noopener">GitHub</a></nav>` +
-		`</div><div class="foot-bar"><span>© ` + fmt.Sprint(time.Now().Year()) + ` tools.palv.org</span>` +
+		`</div><nav class="foot-links" aria-label="Legal and Google links">` +
+		`<a href="/privacy">Privacy</a><span aria-hidden="true">·</span>` +
+		`<a href="/terms">Terms</a><span aria-hidden="true">·</span>` +
+		`<a href="/ad-choices">Advertising</a><span aria-hidden="true">·</span>` +
+		`<a href="/ad-choices">Ad choices <svg class="adchoices" viewBox="0 0 16 16" width="14" height="14" role="img" aria-label="AdChoices"><path d="M8 1.5 15 14H1z" fill="#2b7cd3"/><path d="m5.4 10.2 1.8 1.8 3.6-4" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a><span aria-hidden="true">·</span>` +
+		`<a href="/cookies">Cookies</a><span aria-hidden="true">·</span>` +
+		`<a href="/about">More</a>` +
+		`<span class="foot-links-gap" aria-hidden="true"></span>` +
+		`<a href="https://sustainability.google/?utm_source=about&amp;utm_medium=referral&amp;utm_campaign=footer-link" target="_blank" rel="noopener noreferrer">Sustainability</a><span aria-hidden="true">·</span>` +
+		`<a href="https://www.google.com/accessibility/?utm_source=about.google&amp;utm_medium=referral&amp;utm_campaign=footer" target="_blank" rel="noopener noreferrer">Accessibility</a><span aria-hidden="true">·</span>` +
+		`<a href="https://blog.google/image-library/" target="_blank" rel="noopener noreferrer">Image library</a></nav>` +
+		`<div class="foot-bar"><span>© ` + fmt.Sprint(time.Now().Year()) + ` tools.palv.org</span>` +
 		`<span>Most tools run in your browser · downloaders use the backend</span>` +
 		`<button class="foot-top" id="to-top" type="button">Back to top ↑</button></div></footer>`
 }
@@ -675,7 +686,7 @@ func main() {
 		name := strings.TrimSuffix(strings.TrimPrefix(r.URL.Path, "/sitemaps/"), ".xml")
 		var urls []string
 		if name == "pages" {
-			urls = []string{"/", "/categories", "/about", "/contact", "/privacy", "/terms", "/cookies", "/credits"}
+			urls = []string{"/", "/categories", "/about", "/contact", "/privacy", "/terms", "/cookies", "/credits", "/ad-choices"}
 			for _, c := range categories {
 				urls = append(urls, "/category/"+catSlug[c])
 			}
@@ -745,6 +756,13 @@ func main() {
 				`<p>The tools themselves do not need cookies. Favorites, recent tools and your consent choice are kept in local storage on your device, not sent to us.</p>` +
 				`<p>If advertising is enabled, Google AdSense and its partners may set cookies to serve ads, limit how often you see the same ad and measure performance. These cookies are only loaded after you accept in the consent banner. Declining keeps the site fully usable without advertising cookies.</p>` +
 				`<p>You can withdraw consent by clearing this site's data in your browser, and manage ad personalization in your <a href="https://adssettings.google.com" rel="noopener">Google Ads settings</a>.</p></section>`},
+		"ad-choices": {"Ad Choices — tools.palv.org", "Ad choices for tools.palv.org: current advertising status, consent, cookies and how to manage Google ad personalization.",
+			`<div class="tool-head"><nav class="crumb" aria-label="Breadcrumb"><a href="/">tools</a> / <span aria-current="page">Ad Choices</span></nav><h1>Ad Choices</h1></div><section class="sec desc">` +
+				`<p>Last updated: ` + lastmod + `.</p>` +
+				`<h3>Current status</h3><p>No advertising is active on tools.palv.org at the moment. The site is prepared for Google AdSense, but the ad code stays switched off until a publisher account is configured. Until then, no advertising cookies are loaded and no ad network receives data from this site.</p>` +
+				`<h3>When advertising is switched on</h3><p>If advertising is enabled, Google AdSense and its partners may use cookies and similar technologies to serve ads, limit how often the same ad is shown, measure performance and, where allowed, personalize ads. Advertising scripts only load after acceptance in the consent banner. Declining keeps every tool fully usable without advertising cookies.</p>` +
+				`<h3>Choices available</h3><p>Consent can be withdrawn at any time by clearing this site's data in the browser. Ad personalization across Google services is managed in <a href="https://adssettings.google.com" rel="noopener">Google Ads settings</a>, and the way Google uses data from partner sites is explained at <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">policies.google.com/technologies/partner-sites</a>. Site-level details are covered by the <a href="/privacy">Privacy Policy</a> and the <a href="/cookies">Cookie Policy</a>.</p>` +
+				`<h3>Tools stay local</h3><p>Advertising choices do not change how the tools work. Text and files opened in the tools are processed in the browser and are not uploaded for advertising purposes.</p></section>`},
 	}
 	for slug, sp := range staticPages {
 		slug, sp := slug, sp
@@ -806,7 +824,7 @@ func main() {
 			}
 		}
 		b.WriteString("\n## Site\n\n")
-		b.WriteString("- [About](https://tools.palv.org/about)\n- [Contact](https://tools.palv.org/contact)\n- [Privacy](https://tools.palv.org/privacy)\n- [Terms](https://tools.palv.org/terms)\n- [Credits](https://tools.palv.org/credits)\n")
+		b.WriteString("- [About](https://tools.palv.org/about)\n- [Contact](https://tools.palv.org/contact)\n- [Privacy](https://tools.palv.org/privacy)\n- [Terms](https://tools.palv.org/terms)\n- [Cookies](https://tools.palv.org/cookies)\n- [Ad Choices](https://tools.palv.org/ad-choices)\n- [Credits](https://tools.palv.org/credits)\n")
 		b.WriteString("- [Sitemap](https://tools.palv.org/sitemap.xml)\n- [Full tool list for LLMs](https://tools.palv.org/llms-full.txt)\n")
 		b.WriteString("- [Source code](https://github.com/P-A-1111/tools.palv.org): AGPL-3.0 licensed\n")
 		return b.String()
