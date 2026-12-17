@@ -28,7 +28,7 @@ import (
 	"time"
 )
 
-//go:embed static data/tools.json data/descriptions-*.json data/redirects.json
+//go:embed static data/tools.json data/descriptions-*.json data/redirects.json data/guides.json
 var assets embed.FS
 
 type Tool struct {
@@ -163,6 +163,33 @@ type Description struct {
 	FAQ   [][2]string `json:"faq"`
 }
 
+type GuideSection struct {
+	Heading    string   `json:"heading"`
+	Paragraphs []string `json:"paragraphs"`
+}
+type Guide struct {
+	Slug        string         `json:"slug"`
+	Title       string         `json:"title"`
+	Description string         `json:"description"`
+	Category    string         `json:"category"`
+	Author      string         `json:"author"`
+	Date        string         `json:"date"`
+	Updated     string         `json:"updated"`
+	Intro       string         `json:"intro"`
+	Sections    []GuideSection `json:"sections"`
+	Steps       []string       `json:"steps"`
+	Example     struct {
+		Title string `json:"title"`
+		Body  string `json:"body"`
+	} `json:"example"`
+	Mistakes []string    `json:"mistakes"`
+	FAQ      [][2]string `json:"faq"`
+	Related  []string    `json:"related"`
+}
+
+var guides []Guide
+var guideBySlug = map[string]*Guide{}
+
 var descriptions = map[string]*Description{}
 var redirects = map[string]string{}
 
@@ -206,7 +233,7 @@ func footerHTML() string {
 		`<p class="foot-note">Open source on <a href="` + githubURL + `" rel="noopener">GitHub</a>.</p></div>` +
 		`<nav class="foot-col" aria-label="Popular tools"><h2>Popular tools</h2>` + pop.String() + `</nav>` +
 		`<nav class="foot-col" aria-label="Categories"><h2>Categories</h2>` + cats.String() +
-		`<a href="/categories">All categories</a></nav>` +
+		`<a href="/categories">All categories</a><a href="/guides">Guides</a></nav>` +
 		`</div><nav class="foot-legal" aria-label="Site"><a class="foot-palv" href="https://palv.org" aria-label="palv"><img src="https://static.palv.org/brand/palv.svg" alt="palv" height="26"></a>` +
 		`<a href="https://palv.org/about"><svg class="foot-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".6" fill="currentColor"/></svg>About</a><a href="https://palv.org/contact"><svg class="foot-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Contact</a><a href="https://palv.org/privacy"><svg class="foot-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>Privacy</a>` +
 		`<a href="https://palv.org/terms"><svg class="foot-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></svg>Terms</a><a href="https://palv.org/cookies"><svg class="foot-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12.2A8.5 8.5 0 1 1 11.8 3.5a3.2 3.2 0 0 0 3.4 3.4 3.2 3.2 0 0 0 5.3 5.3z"/><circle cx="8.5" cy="10" r=".7" fill="currentColor"/><circle cx="12" cy="15.5" r=".7" fill="currentColor"/><circle cx="16" cy="13" r=".7" fill="currentColor"/></svg>Cookies</a><a href="https://palv.org/credits#tools.palv.org"><svg class="foot-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="m8.8 13.2-1.6 7 4.8-2.7 4.8 2.7-1.6-7"/><path d="m12 6.2 1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z" fill="currentColor" stroke="none"/></svg>Credits</a>` +
@@ -250,13 +277,13 @@ func pageAds(title, desc, canonical, bodyAttrs, headExtra, body string, monetag,
 		`<body ` + bodyAttrs + `>` +
 		`<a class="skip" href="#main">Skip to content</a>` +
 		`<header class="top navbar navbar-inverse" data-pagefind-ignore><div class="top-inner"><a class="brand" href="/" aria-label="tools home"><img src="https://static.palv.org/brand/p.svg" alt="palv logo"><span>tools</span></a>` +
-		`<nav class="top-nav" aria-label="Main"><a href="/#featured">Featured</a><a href="/categories">Categories</a><a href="/?saved=1">Saved</a></nav>` +
+		`<nav class="top-nav" aria-label="Main"><a href="/#featured">Featured</a><a href="/categories">Categories</a><a href="/guides">Guides</a><a href="/?saved=1">Saved</a></nav>` +
 		`<form class="top-search" action="/" method="get" role="search">` +
 		`<svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>` +
 		`<input id="top-q" type="search" name="q" aria-label="Search tools" placeholder="Search tools" autocomplete="off" aria-haspopup="dialog" aria-controls="search-popup"><kbd aria-hidden="true">/</kbd></form>` +
 		`<button class="burger btn btn-navbar" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="top-menu"><span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"></span></button>` +
 		`<nav class="top-menu" id="top-menu" aria-label="Main" hidden>` +
-		`<a href="/#featured">Featured</a><a href="/categories">Categories</a><a href="/?saved=1">Saved</a>` +
+		`<a href="/#featured">Featured</a><a href="/categories">Categories</a><a href="/guides">Guides</a><a href="/?saved=1">Saved</a>` +
 		`<a href="https://palv.org/about"><svg class="foot-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".6" fill="currentColor"/></svg>About</a><a href="https://palv.org/contact"><svg class="foot-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Contact</a><a href="https://palv.org/privacy"><svg class="foot-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>Privacy</a><a href="https://palv.org/terms"><svg class="foot-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></svg>Terms</a><a href="https://palv.org/credits#tools.palv.org"><svg class="foot-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="m8.8 13.2-1.6 7 4.8-2.7 4.8 2.7-1.6-7"/><path d="m12 6.2 1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z" fill="currentColor" stroke="none"/></svg>Credits</a>` +
 		`<a href="` + githubURL + `" rel="noopener">GitHub</a></nav></div></header>` +
 		`<div class="search-overlay" id="search-overlay" hidden><div class="search-popup" id="search-popup" role="dialog" aria-modal="true" aria-label="Search tools">` +
@@ -272,6 +299,102 @@ func pageAds(title, desc, canonical, bodyAttrs, headExtra, body string, monetag,
 		`<script src="` + asset("site.js") + `?v=` + assetV + `" defer></script>` +
 		`</body></html>`
 }
+
+func guideCards(limit int) string {
+	var cards []string
+	for i := range guides {
+		if limit > 0 && len(cards) >= limit {
+			break
+		}
+		g := &guides[i]
+		cards = append(cards, `<a class="card guide-card" href="/guides/`+g.Slug+`"><span class="label label-info">`+esc(g.Category)+`</span><b>`+esc(g.Title)+`</b><span>`+esc(g.Description)+`</span><small>`+esc(g.Author)+` &middot; <time datetime="`+esc(g.Date)+`">`+esc(g.Date)+`</time></small></a>`)
+	}
+	return strings.Join(cards, "")
+}
+
+func guidesPage(w http.ResponseWriter, r *http.Request) {
+	ld := `<script type="application/ld+json">{"@context":"https://schema.org","@type":"Blog","name":"tools.palv.org guides","url":"https://tools.palv.org/guides","description":"Practical guides to text, image, code, PDF and privacy tasks, written around free browser tools."}</script>`
+	body := `<section class="home-head"><div class="home-title"><h1>Guides</h1>` +
+		`<p>Practical, worked-through guides to common text, image, code, PDF and privacy tasks. Each guide links the free browser tools that do the job, with examples, limits and mistakes to avoid.</p></div></section>` +
+		adSlot() +
+		`<section class="sec"><div class="grid guide-grid">` + guideCards(0) + `</div></section>` + adBox()
+	writeHTML(w, pageAds("Guides — practical how-tos | tools.palv.org",
+		"Practical guides to text, image, code, PDF and privacy tasks, with worked examples and free browser tools for each step.",
+		"https://tools.palv.org/guides", "", ld, body, false, false))
+}
+
+func guidePage(w http.ResponseWriter, r *http.Request, g *Guide) {
+	var b strings.Builder
+	b.WriteString(`<article class="guide"><div class="crumb breadcrumb" data-pagefind-ignore><a href="/">tools</a> / <a href="/guides">Guides</a> / ` + esc(g.Category) + `</div>`)
+	b.WriteString(`<h1>` + esc(g.Title) + `</h1><p class="guide-lede">` + esc(g.Description) + `</p>`)
+	b.WriteString(`<p class="guide-byline">By ` + esc(g.Author) + ` &middot; Published <time datetime="` + esc(g.Date) + `">` + esc(g.Date) + `</time> &middot; Updated <time datetime="` + esc(g.Updated) + `">` + esc(g.Updated) + `</time></p>`)
+	b.WriteString(adSlot())
+	b.WriteString(`<p>` + esc(g.Intro) + `</p>`)
+	for _, sec := range g.Sections {
+		b.WriteString(`<h2>` + esc(sec.Heading) + `</h2>`)
+		for _, para := range sec.Paragraphs {
+			b.WriteString(`<p>` + esc(para) + `</p>`)
+		}
+	}
+	if len(g.Steps) > 0 {
+		b.WriteString(`<h2>Step by step</h2><ol>`)
+		for _, step := range g.Steps {
+			b.WriteString(`<li>` + esc(step) + `</li>`)
+		}
+		b.WriteString(`</ol>`)
+	}
+	if g.Example.Body != "" {
+		b.WriteString(`<h2>` + esc(g.Example.Title) + `</h2><div class="guide-example"><p>` + esc(g.Example.Body) + `</p></div>`)
+	}
+	if len(g.Mistakes) > 0 {
+		b.WriteString(`<h2>Common mistakes</h2><ul>`)
+		for _, m := range g.Mistakes {
+			b.WriteString(`<li>` + esc(m) + `</li>`)
+		}
+		b.WriteString(`</ul>`)
+	}
+	if len(g.FAQ) > 0 {
+		b.WriteString(`<h2>FAQ</h2>`)
+		for _, qa := range g.FAQ {
+			b.WriteString(`<h3>` + esc(qa[0]) + `</h3><p>` + esc(qa[1]) + `</p>`)
+		}
+	}
+	b.WriteString(adBox())
+	var rel []string
+	for _, slug := range g.Related {
+		if t, ok := bySlug[slug]; ok && !isDownloader(t) {
+			rel = append(rel, `<a class="card" href="/`+slug+`"><b>`+esc(t.Name)+`</b><span>`+esc(t.Category)+`</span></a>`)
+		}
+	}
+	if len(rel) > 0 {
+		b.WriteString(`<section class="sec"><h2>Tools used in this guide</h2><div class="grid">` + strings.Join(rel, "") + `</div></section>`)
+	}
+	var more []string
+	for i := range guides {
+		o := &guides[i]
+		if o.Slug != g.Slug && o.Category == g.Category && len(more) < 3 {
+			more = append(more, `<a class="card guide-card" href="/guides/`+o.Slug+`"><b>`+esc(o.Title)+`</b><span>`+esc(o.Description)+`</span></a>`)
+		}
+	}
+	if len(more) > 0 {
+		b.WriteString(`<section class="sec"><h2>More guides</h2><div class="grid">` + strings.Join(more, "") + `</div></section>`)
+	}
+	b.WriteString(`</article>`)
+	ldObj := map[string]any{
+		"@context": "https://schema.org", "@type": "Article",
+		"headline": g.Title, "description": g.Description,
+		"url": "https://tools.palv.org/guides/" + g.Slug,
+		"datePublished": g.Date, "dateModified": g.Updated,
+		"author":    map[string]any{"@type": "Organization", "name": g.Author, "url": "https://palv.org/about"},
+		"publisher": map[string]any{"@type": "Organization", "name": "palv", "url": "https://palv.org"},
+		"mainEntityOfPage": "https://tools.palv.org/guides/" + g.Slug,
+	}
+	ldJSON, _ := json.Marshal(ldObj)
+	ld := `<meta property="og:type" content="article"><script type="application/ld+json">` + string(ldJSON) + `</script>`
+	writeHTML(w, pageAds(g.Title+" | tools.palv.org guides", g.Description,
+		"https://tools.palv.org/guides/"+g.Slug, "", ld, b.String(), false, false))
+}
+
 
 func hub(w http.ResponseWriter, r *http.Request) {
 	var catLinks []string
@@ -314,6 +437,7 @@ func hub(w http.ResponseWriter, r *http.Request) {
 		`<p class="note" id="count" aria-live="polite"></p></div>`+
 		`<input id="q" type="hidden" value="">`+
 		featuredHTML+adSlot()+`<div id="results"></div>`+adBox()+
+		`<section class="sec"><div class="sec-head"><h2>Guides</h2><a class="sec-link" href="/guides">All guides</a></div><div class="grid guide-grid">`+guideCards(6)+`</div></section>`+
 		`<section class="sec"><div class="sec-head"><h2>Categories</h2><a class="sec-link" href="/categories">View all</a></div><div class="grid cat-grid">`+strings.Join(catLinks, "")+`</div></section>`+
 		`<script src="`+asset("hub.js")+`?v=`+assetV+`" defer></script>`, visibleCount())
 	writeHTML(w, pageAds("tools.palv.org — free browser tools",
@@ -846,9 +970,17 @@ func previewStart(w http.ResponseWriter, r *http.Request) {
 	// Download the resolved file server-side only; its URL is
 	// never returned to the client.
 	req, _ := http.NewRequest(http.MethodGet, data.URL, nil)
+	if u, err := url.Parse(payload.URL); err == nil {
+		req.Header.Set("Referer", u.Scheme+"://"+u.Host+"/")
+	}
 	req.Header.Set("User-Agent", "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36")
 	res, err := (&http.Client{Timeout: 90 * time.Second}).Do(req)
 	if err != nil || res.StatusCode != 200 {
+		status := 0
+		if res != nil {
+			status = res.StatusCode
+		}
+		log.Printf("preview fetch failed err=%v status=%d", err, status)
 		if res != nil {
 			res.Body.Close()
 		}
@@ -972,6 +1104,15 @@ func main() {
 	if rawRedir, err := assets.ReadFile("data/redirects.json"); err == nil {
 		json.Unmarshal(rawRedir, &redirects)
 	}
+	if rawGuides, err := assets.ReadFile("data/guides.json"); err == nil {
+		if err := json.Unmarshal(rawGuides, &guides); err != nil {
+			log.Fatalf("guides: %v", err)
+		}
+		for i := range guides {
+			guideBySlug[guides[i].Slug] = &guides[i]
+		}
+	}
+	log.Printf("tools-palv: %d guides loaded", len(guides))
 	log.Printf("tools-palv: %d descriptions loaded", len(descriptions))
 
 	staticFS, _ := fs.Sub(assets, "static")
@@ -998,6 +1139,7 @@ func main() {
 		var b strings.Builder
 		b.WriteString(`<?xml version="1.0" encoding="UTF-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`)
 		b.WriteString(`<sitemap><loc>https://tools.palv.org/sitemaps/pages.xml</loc><lastmod>` + lastmod + `</lastmod></sitemap>`)
+		b.WriteString(`<sitemap><loc>https://tools.palv.org/sitemaps/guides.xml</loc><lastmod>` + lastmod + `</lastmod></sitemap>`)
 		for _, c := range categories {
 			if c == "Downloaders" {
 				continue
@@ -1010,8 +1152,13 @@ func main() {
 	mux.HandleFunc("/sitemaps/", func(w http.ResponseWriter, r *http.Request) {
 		name := strings.TrimSuffix(strings.TrimPrefix(r.URL.Path, "/sitemaps/"), ".xml")
 		var urls []string
-		if name == "pages" {
-			urls = []string{"/", "/categories"}
+		if name == "guides" {
+			urls = []string{"/guides"}
+			for _, g := range guides {
+				urls = append(urls, "/guides/"+g.Slug)
+			}
+		} else if name == "pages" {
+			urls = []string{"/", "/categories", "/guides"}
 			for _, c := range categories {
 				if c == "Downloaders" {
 					continue
@@ -1115,6 +1262,10 @@ func main() {
 				b.WriteString("\n")
 			}
 		}
+		b.WriteString("\n## Guides\n\n")
+		for _, g := range guides {
+			b.WriteString(fmt.Sprintf("- [%s](https://tools.palv.org/guides/%s): %s\n", g.Title, g.Slug, g.Description))
+		}
 		b.WriteString("\n## Site\n\n")
 		b.WriteString("- [About](https://palv.org/about)\n- [Contact](https://palv.org/contact)\n- [Privacy](https://palv.org/privacy)\n- [Terms](https://palv.org/terms)\n- [Cookies](https://palv.org/cookies)\n- [Ad Choices](https://palv.org/ad-choices)\n- [Your Privacy Choices](https://palv.org/privacy-choices)\n- [Credits](https://palv.org/credits#tools.palv.org)\n- [Sustainability](https://palv.org/sustainability)\n- [Accessibility](https://palv.org/accessibility)\n- [Trademarks](https://palv.org/trademarks)\n")
 		b.WriteString("- [Sitemap](https://tools.palv.org/sitemap.xml)\n- [Full tool list for LLMs](https://tools.palv.org/llms-full.txt)\n")
@@ -1160,6 +1311,16 @@ func main() {
 		if r.URL.Path == "/categories" {
 			categoriesPage(w, r)
 			return
+		}
+		if r.URL.Path == "/guides" {
+			guidesPage(w, r)
+			return
+		}
+		if strings.HasPrefix(r.URL.Path, "/guides/") {
+			if g, ok := guideBySlug[strings.TrimPrefix(r.URL.Path, "/guides/")]; ok {
+				guidePage(w, r, g)
+				return
+			}
 		}
 		if strings.HasPrefix(r.URL.Path, "/category/") {
 			if cat, ok := slugCat[strings.TrimPrefix(r.URL.Path, "/category/")]; ok {
