@@ -23,6 +23,18 @@ window.ToolFamilies = window.ToolFamilies || {};
     if (cfg.contains && host.includes(cfg.contains)) return true;
     return (cfg.hosts || []).some(h => host === h || host.endsWith('.' + h));
   }
+  function qualityFromName(name) {
+    const hits = String(name || '').match(/(2160|1440|1080|720|480|360)p?\b/g) || [];
+    return hits.reduce((best, hit) => Math.max(best, parseInt(hit, 10) || 0), 0);
+  }
+  function isDistinctHD(standard, hd) {
+    if (!standard || !hd) return false;
+    if (hd.width && hd.height && standard.width && standard.height) {
+      return hd.width * hd.height > standard.width * standard.height * 1.05 &&
+        Math.min(hd.width, hd.height) > Math.min(standard.width, standard.height);
+    }
+    return (hd.quality || 0) > Math.max(720, standard.quality || 0);
+  }
   function mount(root, tool) {
     const cfg = tool.config || {};
     const label = cfg.label || 'media';
@@ -141,9 +153,16 @@ window.ToolFamilies = window.ToolFamilies || {};
       btn.disabled = true; btn.textContent = 'Fetching…';
       const prog = progressCard();
       try {
-        const data = await fetchMode(url, modeValue);
+        // Standard video is capped at 720p. A separate max-quality
+        // probe runs beside it only to prove whether a genuinely
+        // distinct HD file exists before any rewarded button shows.
+        const standard = fetchMode(url, modeValue, modeValue === 'audio' ? undefined : '720');
+        const hdProbe = modeValue === 'auto'
+          ? fetchMode(url, 'auto', 'max').catch(() => null)
+          : Promise.resolve(null);
+        const [data, hdData] = await Promise.all([standard, hdProbe]);
         await prog.finish();
-        render(data, url);
+        render(data, url, hdData);
       } catch (e) {
         prog.stop();
         show(TB.note('Could not reach the resolver. Check your connection and try again in a minute.'));
@@ -164,7 +183,18 @@ window.ToolFamilies = window.ToolFamilies || {};
       return m + ':' + ss;
     }
     const MODE_LABEL = { auto: 'Save video + audio', mute: 'Save video only', audio: 'Save audio (MP3)' };
-    function resultCard(data, sourceUrl) {
+    function videoMeta(url) {
+      return new Promise(resolve => {
+        const v = document.createElement('video');
+        const done = value => { v.removeAttribute('src'); resolve(value); };
+        const timer = setTimeout(() => done(null), 3500);
+        v.preload = 'metadata'; v.muted = true; v.playsInline = true;
+        v.onloadedmetadata = () => { clearTimeout(timer); done({ width: v.videoWidth, height: v.videoHeight }); };
+        v.onerror = () => { clearTimeout(timer); done(null); };
+        v.src = url;
+      });
+    }
+    function resultCard(data, sourceUrl, hdData) {
       const info = parseName(data.filename);
       const isAudio = modeValue === 'audio';
       const dur = TB.el('span', { class: 'dl-dur' });
@@ -187,6 +217,56 @@ window.ToolFamilies = window.ToolFamilies || {};
         TB.el('span', { text: MODE_LABEL[modeValue] })
       ]);
       buttons.push(main);
+      const hdSlot = TB.el('div', { class: 'dl-hd-slot' });
+      if (modeValue === 'auto' && hdData && (hdData.status === 'tunnel' || hdData.status === 'redirect')) {
+        const checking = TB.el('p', { class: 'dl-hd-note', text: 'Checking whether a distinct HD file exists…' });
+        hdSlot.append(checking);
+        Promise.all([videoMeta(data.url), videoMeta(hdData.url)]).then(([stdMeta, hdMeta]) => {
+          const standard = Object.assign({ quality: qualityFromName(data.filename) }, stdMeta || {});
+          const hd = Object.assign({ quality: qualityFromName(hdData.filename) }, hdMeta || {});
+          if (!isDistinctHD(standard, hd)) {
+            checking.textContent = 'HD is not available for this post — no distinct higher-resolution file was found.';
+            return;
+          }
+          const note = TB.el('p', { class: 'dl-hd-note', text: 'A distinct higher-resolution file is available. The standard download above stays free either way.' });
+          const unlock = TB.el('button', { class: 'dl-save dl-save-hd', type: 'button' }, [
+            TB.el('span', { class: 'dl-save-ico', text: '▶' }),
+            TB.el('span', { text: 'Watch ad to unlock HD' }),
+            TB.el('span', { class: 'dl-ad-badge', text: 'AD' })
+          ]);
+          unlock.addEventListener('click', async () => {
+            const consent = window.palvConsent || {};
+            if (!consent.ads || consent.optout || consent.gpc) {
+              note.textContent = 'Accept targeted advertising in Cookie preferences to use the rewarded HD option. The standard download above is unaffected.';
+              return;
+            }
+            const showAd = window.show_12514938;
+            if (typeof showAd !== 'function') {
+              note.textContent = 'The ad SDK has not loaded yet. Wait a moment and try again — the standard download above is unaffected.';
+              return;
+            }
+            unlock.disabled = true;
+            unlock.children[1].textContent = 'Opening ad…';
+            try {
+              await showAd('pop');
+              const ready = TB.el('a', { class: 'dl-save dl-save-hd', href: hdData.url, target: '_blank', rel: 'noopener' }, [
+                TB.el('span', { class: 'dl-save-ico', text: '↓' }),
+                TB.el('span', { text: 'Save HD video + audio — ready' })
+              ]);
+              unlock.replaceWith(ready);
+              note.textContent = 'HD unlocked.';
+            } catch (e) {
+              unlock.disabled = false;
+              unlock.children[1].textContent = 'Watch ad to unlock HD';
+              note.textContent = 'The ad did not complete, so HD was not unlocked. The standard download above is unaffected.';
+            }
+          });
+          checking.replaceWith(unlock, note);
+        });
+      } else if (modeValue === 'auto') {
+        hdSlot.append(TB.el('p', { class: 'dl-hd-note', text: 'HD is not available for this post.' }));
+      }
+      buttons.push(hdSlot);
       // Other real formats are fetched on demand, never faked:
       // each button runs the resolver in that mode first.
       if (cfg.audio) {
@@ -198,7 +278,7 @@ window.ToolFamilies = window.ToolFamilies || {};
           b.addEventListener('click', async () => {
             b.disabled = true; b.lastChild.textContent = 'Preparing…';
             try {
-              const d2 = await fetchMode(sourceUrl, m);
+              const d2 = await fetchMode(sourceUrl, m, m === 'audio' ? undefined : '720');
               if (d2.status === 'tunnel' || d2.status === 'redirect') {
                 const a = TB.el('a', { class: b.className, href: d2.url, target: '_blank', rel: 'noopener' }, [
                   TB.el('span', { class: 'dl-save-ico', text: m === 'audio' ? '♪' : '↓' }),
@@ -233,9 +313,9 @@ window.ToolFamilies = window.ToolFamilies || {};
         ])
       ]);
     }
-    function render(data, sourceUrl) {
+    function render(data, sourceUrl, hdData) {
       if (data.status === 'tunnel' || data.status === 'redirect') {
-        show(resultCard(data, sourceUrl));
+        show(resultCard(data, sourceUrl, hdData));
       } else if (data.status === 'picker' && Array.isArray(data.picker)) {
         const first = data.picker.find(i => i.thumb) || {};
         const head = TB.el('div', { class: 'dl-card' }, [
@@ -264,5 +344,5 @@ window.ToolFamilies = window.ToolFamilies || {};
     }
   }
   window.ToolFamilies.download = { mount };
-  if (typeof module !== 'undefined') module.exports = { hostOk };
+  if (typeof module !== 'undefined') module.exports = { hostOk, qualityFromName, isDistinctHD };
 })();

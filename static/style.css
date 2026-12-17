@@ -347,3 +347,8 @@ main{padding-top:30px}
 .dl-head-text{min-width:0}
 .dl-source{margin:3px 0 0;color:#b8b2dc;font-size:13px}
 .dl-choose{margin:8px 0 0;color:#fff;font-size:13px;font-weight:bold;letter-spacing:.08em;text-transform:uppercase}
+
+.dl-hd-slot{display:flex;flex-direction:column;gap:8px}
+.dl-save-hd{background:linear-gradient(90deg,#7c3aed,#db2777)}
+.dl-ad-badge{flex:0 0 auto;margin-right:14px;border:1px solid rgba(255,255,255,.75);border-radius:99px;padding:2px 8px;font-size:11px;letter-spacing:.08em}
+.dl-hd-note{margin:0;color:#b8b2dc;font-size:13px;line-height:1.5}
