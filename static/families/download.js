@@ -294,8 +294,8 @@ window.ToolFamilies = window.ToolFamilies || {};
             preview.replaceChildren(TB.el('p', { class: 'dl-preview-note', text: 'Preview unavailable — use the save buttons.' }), dur);
             return;
           }
-          player.setAttribute('src', playlist);
-          sleep(6000).then(() => {
+          player.src = { src: playlist, type: 'application/x-mpegurl' };
+          sleep(3500).then(() => {
             if (playable || !player.isConnected) return;
             // Native HLS fallback (Safari) or hls.js, still only
             // segments, no download control, no save menu.
