@@ -117,8 +117,8 @@ func consentScript(monetag, libtl bool) string {
 	if libtl {
 		// Rewarded SDK: inert until loadAds runs after affirmative
 		// targeted-advertising consent, no opt-out and no GPC.
-		// No CSP header is set by this server, so libtl.com needs
-		// no allowlist entry here.
+		// The CSP allows third-party HTTPS scripts, so libtl.com
+		// needs no separate allowlist entry.
 		loadAds += `var r=document.createElement('script');r.src='//libtl.com/sdk.js';r.dataset.zone='12514938';r.dataset.sdk='show_12514938';document.body.appendChild(r);`
 	}
 	if adsenseID != "" {
@@ -569,6 +569,12 @@ func gzipWrap(next http.Handler) http.Handler {
 		w.Header().Set("X-Content-Type-Options", "nosniff")
 		w.Header().Set("Referrer-Policy", "strict-origin-when-cross-origin")
 		w.Header().Set("Permissions-Policy", "camera=(self), microphone=(self), geolocation=(self)")
+		w.Header().Set("Strict-Transport-Security", "max-age=31536000; includeSubDomains")
+		// Ad partners (Advertica, Monetag/libtl), Turnstile, Vidstack,
+		// Tree-Nation and downloader previews load from third-party
+		// HTTPS origins that rotate, so subresource directives allow
+		// https: while object/base/frame-ancestors stay locked down.
+		w.Header().Set("Content-Security-Policy", "default-src 'self'; script-src 'self' https: 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob:; style-src 'self' https: 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' https: data:; connect-src 'self' https: wss:; media-src 'self' https: data: blob:; frame-src https:; child-src https: blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https:; frame-ancestors 'self'; upgrade-insecure-requests")
 		if !strings.Contains(r.Header.Get("Accept-Encoding"), "gzip") {
 			next.ServeHTTP(w, r)
 			return
