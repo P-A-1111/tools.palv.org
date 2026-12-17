@@ -110,7 +110,7 @@ async function renderSearch(term,raw){
  for(const t of instant.slice(0,12)){seen.add('/'+t.s);cards.push(card(t));}
  for(const r of results){
   const url=pfUrl(r.url);
-  if(seen.has(url))continue;seen.add(url);cards.push(pfCard(r));}
+  if(seen.has(url)||/-downloader$/.test(url)||url==='/category/downloaders')continue;seen.add(url);cards.push(pfCard(r));}
  count.textContent=cards.length+(cards.length===1?' result':' results');
  if(cards.length)mountLazy(queueOf([['Results',cards]]));
  else{wrap.innerHTML=emptyHTML();bindClear();}}

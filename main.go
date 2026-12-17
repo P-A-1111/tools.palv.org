@@ -82,6 +82,20 @@ func prefetchScripts() string {
 var adsenseID = os.Getenv("ADSENSE_PUBLISHER_ID")
 var adsTxtLine = os.Getenv("ADS_TXT_LINE")
 
+// Downloaders stay reachable by direct link only: excluded from the
+// home, featured, categories, search index, sitemap and llms lists,
+// noindex on their pages, and AdSense never loads on them.
+func isDownloader(t *Tool) bool { return t.Category == "Downloaders" }
+func visibleCount() int {
+	n := 0
+	for i := range tools {
+		if !isDownloader(&tools[i]) {
+			n++
+		}
+	}
+	return n
+}
+
 // Advertica banners: the ins elements are inert markup. The
 // responsive.js loader is injected by loadAds() only after
 // affirmative targeted-advertising consent, no opt-out, no GPC.
@@ -116,9 +130,13 @@ func adRail(side string) string {
 // is set before acceptance. GPC forces ads off / opt-out on and the
 // banner never asks a GPC visitor to accept targeted advertising.
 func consentScript(monetag, libtl bool) string {
+	adsID := adsenseID
+	if monetag {
+		adsID = ""
+	}
 	partnerNote := "Advertica banners run on tools pages, Monetag vignette runs on downloader pages, and the Monetag rewarded SDK runs on the home and downloader pages; all load only after you accept targeted advertising below."
 	flag := func(on bool) string { if on { return "1" }; return "0" }
-	return `<div id="palv-consent-banner" class="consent cookie-consent" data-cookie-consent="true" data-monetag="` + flag(monetag) + `" data-libtl="` + flag(libtl) + `" data-adsense-id="` + esc(adsenseID) + `" role="dialog" aria-modal="false" aria-label="Cookie consent" aria-labelledby="palv-consent-title" aria-describedby="palv-consent-text" tabindex="-1">` +
+	return `<div id="palv-consent-banner" class="consent cookie-consent" data-cookie-consent="true" data-monetag="` + flag(monetag) + `" data-libtl="` + flag(libtl) + `" data-adsense-id="` + esc(adsID) + `" role="dialog" aria-modal="false" aria-label="Cookie consent" aria-labelledby="palv-consent-title" aria-describedby="palv-consent-text" tabindex="-1">` +
 		`<h2 id="palv-consent-title">Cookie consent and privacy choices</h2>` +
 		`<p id="palv-consent-text">We use cookies for analytics and, only with your consent, targeted advertising &mdash; the sale or sharing of personal information for cross-context behavioral advertising. ` + partnerNote +
 		` Content you enter into a tool is never shared for advertising. <a href="https://palv.org/privacy">Privacy</a> &middot; <a href="https://palv.org/cookies">Cookies</a> &middot; <a href="https://palv.org/privacy-choices">Your Privacy Choices</a></p>` +
@@ -170,7 +188,7 @@ func slugify(s string) string {
 func esc(s string) string { return html.EscapeString(s) }
 
 func footerHTML() string {
-	popular := []string{"tiktok-downloader", "instagram-downloader", "fancy-text-generator", "case-converter",
+	popular := []string{"fancy-text-generator", "case-converter", "uuid-generator", "qr-code-generator",
 		"word-counter", "json-formatter", "qr-code-generator", "images-to-pdf"}
 	var pop strings.Builder
 	for _, slug := range popular {
@@ -178,7 +196,7 @@ func footerHTML() string {
 			pop.WriteString(`<a href="/` + slug + `">` + esc(t.Name) + `</a>`)
 		}
 	}
-	topCats := []string{"Downloaders", "Text", "Image", "PDF", "Coding", "Encode & Decode", "Audio & Music", "Games & Random"}
+	topCats := []string{"Text", "Image", "PDF", "Coding", "Encode & Decode", "Audio & Music", "Games & Random"}
 	var cats strings.Builder
 	for _, c := range topCats {
 		if slug, ok := catSlug[c]; ok {
@@ -187,7 +205,7 @@ func footerHTML() string {
 	}
 	return `<footer data-pagefind-ignore><div class="foot-grid">` +
 		`<div class="foot-brand"><a class="brand" href="/"><img src="https://static.palv.org/brand/p.svg" alt="palv logo">tools</a>` +
-		`<p>` + fmt.Sprint(len(tools)) + ` free tools. Most run entirely in your browser; downloaders fetch public media through the backend. No sign-up.</p>` +
+		`<p>` + fmt.Sprint(visibleCount()) + ` free tools. Most run entirely in your browser. No sign-up.</p>` +
 		`<p class="foot-note">Open source on <a href="` + githubURL + `" rel="noopener">GitHub</a>.</p></div>` +
 		`<nav class="foot-col" aria-label="Popular tools"><h2>Popular tools</h2>` + pop.String() + `</nav>` +
 		`<nav class="foot-col" aria-label="Categories"><h2>Categories</h2>` + cats.String() +
@@ -206,7 +224,7 @@ func footerHTML() string {
 		`</nav><div class="foot-trees"><div data-widget-type="tree-counter" data-tree-nation-code="c8d9a132bdca5534" data-lang="en" data-theme="dark"></div></div>` +
 		`<script src="https://widgets.tree-nation.com/js/widgets/v3/widgets.min.js" defer></script>` +
 		`<div class="foot-bar"><p class="foot-copy">© ` + fmt.Sprint(time.Now().Year()) + ` P.A. LLC. The <img class="inline-logo" src="https://static.palv.org/brand/palv.svg" alt="palv"> logo, the <img class="inline-p" src="https://static.palv.org/brand/p.svg" alt="p"> symbol and the <img class="inline-logo" src="https://static.palv.org/brand/palv.svg" alt="palv"> name are trademarks of P.A. LLC. They may not be used, copied, modified or presented in a way that suggests endorsement by <img class="inline-logo" src="https://static.palv.org/brand/palv.svg" alt="palv"> without prior written authorization. The source code of this site is licensed under AGPL-3.0, but that license does not grant any right to use the <img class="inline-logo" src="https://static.palv.org/brand/palv.svg" alt="palv"> logo, the <img class="inline-p" src="https://static.palv.org/brand/p.svg" alt="p"> symbol or any other <img class="inline-logo" src="https://static.palv.org/brand/palv.svg" alt="palv"> brand asset. <a href="https://palv.org/trademarks">Learn more</a>.</p>` +
-		`<span>Most tools run in your browser · downloaders use the backend</span>` +
+		`<span>Most tools run in your browser</span>` +
 		`<button class="foot-top" id="to-top" type="button">Back to top ↑</button></div></footer>`
 }
 
@@ -235,13 +253,13 @@ func pageAds(title, desc, canonical, bodyAttrs, headExtra, body string, monetag,
 		`<body ` + bodyAttrs + `>` +
 		`<a class="skip" href="#main">Skip to content</a>` +
 		`<header class="top navbar navbar-inverse" data-pagefind-ignore><div class="top-inner"><a class="brand" href="/" aria-label="tools home"><img src="https://static.palv.org/brand/p.svg" alt="palv logo"><span>tools</span></a>` +
-		`<nav class="top-nav" aria-label="Main"><a href="/#featured">Featured</a><a href="/category/downloaders">Downloaders</a><a href="/categories">Categories</a><a href="/?saved=1">Saved</a></nav>` +
+		`<nav class="top-nav" aria-label="Main"><a href="/#featured">Featured</a><a href="/categories">Categories</a><a href="/?saved=1">Saved</a></nav>` +
 		`<form class="top-search" action="/" method="get" role="search">` +
 		`<svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>` +
 		`<input id="top-q" type="search" name="q" aria-label="Search tools" placeholder="Search tools" autocomplete="off" aria-haspopup="dialog" aria-controls="search-popup"><kbd aria-hidden="true">/</kbd></form>` +
 		`<button class="burger btn btn-navbar" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="top-menu"><span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"></span></button>` +
 		`<nav class="top-menu" id="top-menu" aria-label="Main" hidden>` +
-		`<a href="/#featured">Featured</a><a href="/category/downloaders">Downloaders</a><a href="/categories">Categories</a><a href="/?saved=1">Saved</a>` +
+		`<a href="/#featured">Featured</a><a href="/categories">Categories</a><a href="/?saved=1">Saved</a>` +
 		`<a href="https://palv.org/about"><svg class="foot-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".6" fill="currentColor"/></svg>About</a><a href="https://palv.org/contact"><svg class="foot-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Contact</a><a href="https://palv.org/privacy"><svg class="foot-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>Privacy</a><a href="https://palv.org/terms"><svg class="foot-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></svg>Terms</a><a href="https://palv.org/credits#tools.palv.org"><svg class="foot-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="m8.8 13.2-1.6 7 4.8-2.7 4.8 2.7-1.6-7"/><path d="m12 6.2 1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z" fill="currentColor" stroke="none"/></svg>Credits</a>` +
 		`<a href="` + githubURL + `" rel="noopener">GitHub</a></nav></div></header>` +
 		`<div class="search-overlay" id="search-overlay" hidden><div class="search-popup" id="search-popup" role="dialog" aria-modal="true" aria-label="Search tools">` +
@@ -261,6 +279,9 @@ func pageAds(title, desc, canonical, bodyAttrs, headExtra, body string, monetag,
 func hub(w http.ResponseWriter, r *http.Request) {
 	var catLinks []string
 	for _, c := range categories {
+		if c == "Downloaders" {
+			continue
+		}
 		n := 0
 		for _, t := range tools {
 			if t.Category == c {
@@ -272,12 +293,6 @@ func hub(w http.ResponseWriter, r *http.Request) {
 	ld := `<meta name="monetag" content="d19add91b227bb2670044e9b78746fd1">` +
 		`<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"tools.palv.org","url":"https://tools.palv.org/","description":"Free browser tools that run entirely on your device.","sameAs":["https://github.com/P-A-1111/tools.palv.org"]}</script>`
 	featured := []struct{ slug, label, cls string }{
-		{"tiktok-downloader", "Downloader", "label-important"},
-		{"instagram-downloader", "Downloader", "label-important"},
-		{"twitter-downloader", "Downloader", "label-important"},
-		{"facebook-downloader", "Downloader", "label-important"},
-		{"twitch-clip-downloader", "Downloader", "label-important"},
-		{"vimeo-downloader", "Downloader", "label-important"},
 		{"fancy-text-generator", "Popular", "label-info"},
 		{"case-converter", "Popular", "label-info"},
 		{"word-counter", "Popular", "label-info"},
@@ -294,19 +309,18 @@ func hub(w http.ResponseWriter, r *http.Request) {
 			featCards = append(featCards, `<a class="card" href="/`+f.slug+`"><span class="label `+f.cls+`">`+f.label+`</span><b>`+esc(t.Name)+`</b><span>`+esc(t.Category)+`</span></a>`)
 		}
 	}
-	featuredHTML := `<section class="sec" id="featured"><div class="sec-head"><h2>Featured</h2><a class="sec-link" href="/category/downloaders">All downloaders</a></div><div class="grid">` + strings.Join(featCards, "") + `</div>` +
-		`<p class="note sec-note">Downloaders save public media you own or have the right to keep.</p></section>`
+	featuredHTML := `<section class="sec" id="featured"><div class="sec-head"><h2>Featured</h2></div><div class="grid">` + strings.Join(featCards, "") + `</div>` + `</section>`
 	body := fmt.Sprintf(`<section class="home-head"><div class="home-title"><h1>Free online tools</h1>`+
-		`<p>Downloaders, text, image, code and PDF tools. Most run in your browser. No sign-up.</p></div>`+
+		`<p>Text, image, code and PDF tools. Most run in your browser. No sign-up.</p></div>`+
 		`<p class="home-meta"><b>%d</b><span>tools</span></p></section>`+
 		`<div class="home-tools"><div class="chips" id="chips" aria-label="Filter by category"></div>`+
 		`<p class="note" id="count" aria-live="polite"></p></div>`+
 		`<input id="q" type="hidden" value="">`+
 		featuredHTML+adSlot()+`<div id="results"></div>`+adBox()+
 		`<section class="sec"><div class="sec-head"><h2>Categories</h2><a class="sec-link" href="/categories">View all</a></div><div class="grid cat-grid">`+strings.Join(catLinks, "")+`</div></section>`+
-		`<script src="`+asset("hub.js")+`?v=`+assetV+`" defer></script>`, len(tools))
+		`<script src="`+asset("hub.js")+`?v=`+assetV+`" defer></script>`, visibleCount())
 	writeHTML(w, pageAds("tools.palv.org — free browser tools",
-		fmt.Sprintf("%d free online tools that run in your browser: text, image, code, color, games and more. Nothing is uploaded.", len(tools)),
+		fmt.Sprintf("%d free online tools that run in your browser: text, image, code, color, games and more. Nothing is uploaded.", visibleCount()),
 		"https://tools.palv.org/", "", ld, body, false, true))
 }
 
@@ -394,7 +408,8 @@ func toolPage(w http.ResponseWriter, r *http.Request, t *Tool) {
 	ldJSON, _ := json.Marshal(ldObj)
 	ld = `<script type="application/ld+json">` + string(ldJSON) + `</script>`
 	if t.Category == "Downloaders" {
-		ld = `<meta name="monetag" content="d19add91b227bb2670044e9b78746fd1">` + ld
+		ld = `<meta name="robots" content="noindex,nofollow">` +
+			`<meta name="monetag" content="d19add91b227bb2670044e9b78746fd1">` + ld
 	}
 	body := `<div class="tool-head"><div class="crumb breadcrumb" data-pagefind-ignore><a href="/">tools</a> / <a href="/category/` + catSlug[t.Category] + `">` + esc(t.Category) + `</a></div>` +
 		`<h1>` + esc(t.Name) + `</h1><p>` + esc(desc) + `</p>` +
@@ -495,6 +510,9 @@ func categoryPage(w http.ResponseWriter, r *http.Request, cat string) {
 		`<section class="sec"><h2>` + fmt.Sprint(len(items)) + ` tools</h2><div class="grid">` + strings.Join(items, "") + `</div></section>`
 	ld := `<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":` +
 		fmt.Sprintf("%q", cat+" tools") + `,"url":"https://tools.palv.org/category/` + catSlug[cat] + `"}</script>`
+	if cat == "Downloaders" {
+		ld = `<meta name="robots" content="noindex,nofollow">` + ld
+	}
 	writeHTML(w, page(cat+" Tools — Free Online | tools.palv.org", desc,
 		"https://tools.palv.org/category/"+catSlug[cat], "", ld, body))
 }
@@ -502,6 +520,9 @@ func categoryPage(w http.ResponseWriter, r *http.Request, cat string) {
 func categoriesPage(w http.ResponseWriter, r *http.Request) {
 	var items []string
 	for _, c := range categories {
+		if c == "Downloaders" {
+			continue
+		}
 		n := 0
 		for _, t := range tools {
 			if t.Category == c {
@@ -511,10 +532,10 @@ func categoriesPage(w http.ResponseWriter, r *http.Request) {
 		items = append(items, fmt.Sprintf(`<a class="card" href="/category/%s"><b>%s</b><span>%d tools</span></a>`, catSlug[c], esc(c), n))
 	}
 	body := `<div class="tool-head"><nav class="crumb" aria-label="Breadcrumb"><a href="/">tools</a> / <span aria-current="page">Categories</span></nav>` +
-		`<h1>Categories</h1><p>Browse all ` + fmt.Sprint(len(tools)) + ` tools by category. Every tool runs in your browser.</p></div>` +
+		`<h1>Categories</h1><p>Browse all ` + fmt.Sprint(visibleCount()) + ` tools by category. Every tool runs in your browser.</p></div>` +
 		`<section class="sec"><div class="grid">` + strings.Join(items, "") + `</div></section>`
 	writeHTML(w, page("Tool Categories — tools.palv.org",
-		fmt.Sprintf("Browse %d free browser tools by category: text, image, code, color, games and more.", len(tools)),
+		fmt.Sprintf("Browse %d free browser tools by category: text, image, code, color, games and more.", visibleCount()),
 		"https://tools.palv.org/categories", "", "", body))
 }
 
@@ -979,6 +1000,9 @@ func main() {
 		b.WriteString(`<?xml version="1.0" encoding="UTF-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`)
 		b.WriteString(`<sitemap><loc>https://tools.palv.org/sitemaps/pages.xml</loc><lastmod>` + lastmod + `</lastmod></sitemap>`)
 		for _, c := range categories {
+			if c == "Downloaders" {
+				continue
+			}
 			b.WriteString(`<sitemap><loc>https://tools.palv.org/sitemaps/` + catSlug[c] + `.xml</loc><lastmod>` + lastmod + `</lastmod></sitemap>`)
 		}
 		b.WriteString(`</sitemapindex>`)
@@ -990,9 +1014,12 @@ func main() {
 		if name == "pages" {
 			urls = []string{"/", "/categories"}
 			for _, c := range categories {
+				if c == "Downloaders" {
+					continue
+				}
 				urls = append(urls, "/category/"+catSlug[c])
 			}
-		} else if cat, ok := slugCat[name]; ok {
+		} else if cat, ok := slugCat[name]; ok && cat != "Downloaders" {
 			for _, t := range tools {
 				if t.Category == cat {
 					urls = append(urls, "/"+t.Slug)
@@ -1045,9 +1072,9 @@ func main() {
 	llms := func(full bool) string {
 		var b strings.Builder
 		b.WriteString("# tools.palv.org\n\n")
-		b.WriteString(fmt.Sprintf("> %d free online tools. Most run entirely in the visitor's browser (text, image, code, color, PDF, calculators, games); downloader pages fetch public media through a self-hosted resolver. No sign-up.\n\n", len(tools)))
+		b.WriteString(fmt.Sprintf("> %d free online tools. Most run entirely in the visitor's browser (text, image, code, color, PDF, calculators, games); No sign-up.\n\n", visibleCount()))
 		b.WriteString("## Featured\n\n")
-		for _, slug := range []string{"tiktok-downloader", "instagram-downloader", "twitter-downloader", "facebook-downloader", "twitch-clip-downloader", "vimeo-downloader", "fancy-text-generator", "case-converter", "word-counter", "json-formatter", "qr-code-generator", "images-to-pdf"} {
+		for _, slug := range []string{"fancy-text-generator", "case-converter", "word-counter", "json-formatter", "qr-code-generator", "images-to-pdf"} {
 			if t, ok := bySlug[slug]; ok {
 				d := ""
 				if desc := descriptions[slug]; desc != nil {
@@ -1058,6 +1085,9 @@ func main() {
 		}
 		b.WriteString("\n## Categories\n\n")
 		for _, c := range categories {
+			if c == "Downloaders" {
+				continue
+			}
 			n := 0
 			for _, t := range tools {
 				if t.Category == c {
@@ -1069,6 +1099,9 @@ func main() {
 		if full {
 			b.WriteString("\n## All tools\n\n")
 			for _, c := range categories {
+				if c == "Downloaders" {
+					continue
+				}
 				b.WriteString("### " + c + "\n\n")
 				for _, t := range tools {
 					if t.Category != c {
@@ -1109,9 +1142,12 @@ func main() {
 			C string `json:"c"`
 			K string `json:"k,omitempty"`
 		}
-		items := make([]item, len(tools))
-		for i, t := range tools {
-			items[i] = item{t.Name, t.Slug, t.Category, toolKeywords[t.Slug]}
+		items := []item{}
+		for _, t := range tools {
+			if t.Category == "Downloaders" {
+				continue
+			}
+			items = append(items, item{t.Name, t.Slug, t.Category, toolKeywords[t.Slug]})
 		}
 		w.Header().Set("Content-Type", "application/json")
 		w.Header().Set("Cache-Control", "public, max-age=3600")

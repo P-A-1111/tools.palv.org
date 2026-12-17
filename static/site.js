@@ -58,7 +58,7 @@ function paint(){
  const on=list.querySelector('.search-item.on');
  if(on)on.scrollIntoView({block:'nearest'});}
 function defaults(all){
- const picks=['tiktok-downloader','instagram-downloader','fancy-text-generator','case-converter','word-counter','json-formatter','qr-code-generator','password-generator'];
+ const picks=['fancy-text-generator','case-converter','word-counter','json-formatter','qr-code-generator','password-generator'];
  const by=Object.fromEntries(all.map(t=>[t.s,t]));
  return picks.map(s=>by[s]).filter(Boolean).map(t=>({url:'/'+t.s,title:t.n,cat:t.c,sub:''}));}
 async function search(){
@@ -78,7 +78,7 @@ async function search(){
  const seen=new Set(items.map(i=>i.url));
  for(const r of results){
   const url=pfUrl(r.url);
-  if(seen.has(url)||url==='/')continue;
+  if(seen.has(url)||url==='/'||/-downloader$/.test(url)||url==='/category/downloaders')continue;
   seen.add(url);
   const title=(r.meta&&r.meta.title||url).replace(/ — Free Online Tool \| tools\.palv\.org$/,'').replace(/ — tools\.palv\.org$/,'');
   items.push({url,title,cat:'',sub:cleanExcerpt(r.excerpt).slice(0,120)});
