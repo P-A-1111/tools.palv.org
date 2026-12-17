@@ -383,3 +383,5 @@ main{padding-top:30px}
 .guide-byline{color:#9a9a9a;font-size:13px;border-bottom:1px solid #333;padding-bottom:14px}
 .guide-example{border:1px solid #3a3a3a;border-radius:8px;padding:6px 18px;background:#181818}
 .guide-card small{color:#8f8f8f}
+
+.dl-captcha-main{justify-content:flex-start;margin:12px 0}
