@@ -40,7 +40,7 @@ var slugCat = map[string]string{} // slug -> category name
 
 const lastmod = "2026-12-17"
 const githubURL = "https://github.com/P-A-1111/tools.palv.org"
-const assetV = "20261217l"
+const assetV = "20261217m"
 
 // Assets (CSS/JS/libs/Pagefind index) are served from R2 via
 // static.palv.org under a versioned path when ASSET_BASE is set,
@@ -435,8 +435,8 @@ func toolPage(w http.ResponseWriter, r *http.Request, t *Tool) {
 		`<h1>` + esc(t.Name) + `</h1><p>` + esc(desc) + `</p>` +
 		`<div class="row" data-pagefind-ignore><button class="btn" id="fav" type="button">☆ Save</button>` +
 		`<button class="btn" id="share" type="button">Copy link</button></div></div>` +
-		`<div class="panel well" id="app"></div>` +
-		adSlot() + aboutHTML + rel +
+		adSlot() + `<div class="panel well" id="app"></div>` +
+		aboutHTML + rel +
 		`<script>window.TOOL=` + string(toolJSON) + `;window.TOOLS_JWT=` + fmt.Sprintf("%q", issueJWT()) + `</script>` +
 		`<script src="` + asset("base.js") + `?v=` + assetV + `"></script>` +
 		`<script src="` + asset("families/"+t.Family+".js") + `?v=` + assetV + `"></script>` +

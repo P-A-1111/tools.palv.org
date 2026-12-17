@@ -290,3 +290,15 @@ main{padding-top:30px}
 .foot-legal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));justify-items:center;gap:12px 8px;max-width:560px;padding:14px 14px 0}
 .foot-legal a,.foot-legal button{min-width:0;justify-content:center;white-space:normal;text-align:center}
 }
+
+/* Ad placeholders must be visible while AdSense is off: leaderboard
+   sits under the tool title, rails join at 1280px by narrowing main
+   so 160+900+160+gaps fits without overflow or footer invasion. */
+.top-search{margin:0 0 0 auto}
+.tool-head+.ad-slot{margin:22px auto 0;max-width:728px;min-height:90px}
+@media(min-width:1280px){
+ .content-wrap{gap:16px}
+ .content-wrap main{max-width:900px}
+ .ad-rail{display:flex;position:sticky;top:24px;flex:0 0 160px;width:160px;height:min(600px,calc(100dvh - 48px));margin-top:24px}
+}
+@media(min-width:1400px){.content-wrap{gap:24px}.content-wrap main{max-width:940px}}
