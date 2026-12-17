@@ -1508,6 +1508,12 @@ type dlConfig struct {
 // redirect and no arbitrary URL ever reaches the resolver here.
 func supportedDownloader(raw string) (*Tool, bool) {
 	target := raw
+	// Go's mux cleans // in paths, so /https://host arrives as
+	// https:/host after its redirect; restore the scheme slashes.
+	target = strings.Replace(target, "https:/", "https://", 1)
+	target = strings.Replace(target, "http:/", "http://", 1)
+	target = strings.Replace(target, "https:////", "https://", 1)
+	target = strings.Replace(target, "http:////", "http://", 1)
 	if !strings.HasPrefix(target, "http://") && !strings.HasPrefix(target, "https://") {
 		target = "https://" + target
 	}
