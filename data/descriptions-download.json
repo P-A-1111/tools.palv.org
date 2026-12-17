@@ -539,42 +539,6 @@
    ]
   ]
  },
- "instagram-photo-downloader": {
-  "meta": "Download public Instagram photos at the size the post serves. Paste a public Instagram link, pick the format, and save the file. No sign-up, nothing private, no added watermark.",
-  "about": [
-   "This page saves public Instagram photos at the size the post serves. The link goes to the backend, which fetches the public media file and returns a temporary download link. Nothing else is collected and there is no account to create.",
-   "Format choices sit above the result: Video only, Video+audio and Audio only where the service allows separation, plus a quality cap for video. The file that comes back is the one the platform serves for that post, without an added watermark and without re-encoding beyond what format conversion needs.",
-   "Only public posts work. Private accounts, login-walled content, deleted posts and region-locked media cannot be fetched, and no attempt is made to bypass DRM, login or privacy settings. The right use is saving content that belongs to the person downloading it, or content with permission to keep."
-  ],
-  "how": [
-   "Copy the public Instagram link for the photo.",
-   "Paste the link into the field at the top of this page.",
-   "Pick Video only, Video+audio or Audio only, and a quality if wanted.",
-   "Press Download, then save the file from the result before the temporary link expires."
-  ],
-  "example": {
-   "input": "https://www.instagram.com/reel/ABC123xyz/",
-   "output": "A temporary download link for the photo file, ready to save."
-  },
-  "notes": [
-   "Temporary links expire quickly; saving straight away avoids a second fetch.",
-   "Quality is capped by what the original upload actually has. A low-resolution source does not become HD here."
-  ],
-  "faq": [
-   [
-    "Does this work for private Instagram posts?",
-    "No. Only public links resolve. Private, deleted or login-walled content returns an error."
-   ],
-   [
-    "Is a watermark added?",
-    "No watermark is added by this tool. Anything burned into the source file stays as it was."
-   ],
-   [
-    "Can the audio be saved on its own?",
-    "Where the format picker offers Audio only, the result is an MP3 of the audio track. Where that option is disabled, the service only returns video with audio."
-   ]
-  ]
- },
  "instagram-carousel-downloader": {
   "meta": "Download every item of a public Instagram carousel, picked one by one. Paste a public Instagram link, pick the format, and save the file. No sign-up, nothing private, no added watermark.",
   "about": [
@@ -863,42 +827,6 @@
    ]
   ]
  },
- "twitter-audio-downloader": {
-  "meta": "Download the audio of a public X video as MP3. Paste a public X link, pick the format, and save the file. No sign-up, nothing private, no added watermark.",
-  "about": [
-   "This page saves the audio of a public X video as MP3. The link goes to the backend, which fetches the public media file and returns a temporary download link. Nothing else is collected and there is no account to create.",
-   "Format choices sit above the result: Video only, Video+audio and Audio only where the service allows separation, plus a quality cap for video. The file that comes back is the one the platform serves for that post, without an added watermark and without re-encoding beyond what format conversion needs.",
-   "Only public posts work. Private accounts, login-walled content, deleted posts and region-locked media cannot be fetched, and no attempt is made to bypass DRM, login or privacy settings. The right use is saving content that belongs to the person downloading it, or content with permission to keep."
-  ],
-  "how": [
-   "Copy the public X link for the audio.",
-   "Paste the link into the field at the top of this page.",
-   "Pick Video only, Video+audio or Audio only, and a quality if wanted.",
-   "Press Download, then save the file from the result before the temporary link expires."
-  ],
-  "example": {
-   "input": "https://x.com/user/status/1234567890",
-   "output": "A temporary download link for the audio file, ready to save."
-  },
-  "notes": [
-   "Temporary links expire quickly; saving straight away avoids a second fetch.",
-   "Quality is capped by what the original upload actually has. A low-resolution source does not become HD here."
-  ],
-  "faq": [
-   [
-    "Does this work for private X posts?",
-    "No. Only public links resolve. Private, deleted or login-walled content returns an error."
-   ],
-   [
-    "Is a watermark added?",
-    "No watermark is added by this tool. Anything burned into the source file stays as it was."
-   ],
-   [
-    "Can the audio be saved on its own?",
-    "Where the format picker offers Audio only, the result is an MP3 of the audio track. Where that option is disabled, the service only returns video with audio."
-   ]
-  ]
- },
  "snapchat-spotlight-downloader": {
   "meta": "Download public Snapchat Spotlight videos as MP4. Paste a public Snapchat link, pick the format, and save the file. No sign-up, nothing private, no added watermark.",
   "about": [
@@ -1115,42 +1043,6 @@
    ]
   ]
  },
- "vk-audio-downloader": {
-  "meta": "Download the audio track of a public VK video as MP3. Paste a public VK link, pick the format, and save the file. No sign-up, nothing private, no added watermark.",
-  "about": [
-   "This page saves the audio track of a public VK video as MP3. The link goes to the backend, which fetches the public media file and returns a temporary download link. Nothing else is collected and there is no account to create.",
-   "Format choices sit above the result: Video only, Video+audio and Audio only where the service allows separation, plus a quality cap for video. The file that comes back is the one the platform serves for that post, without an added watermark and without re-encoding beyond what format conversion needs.",
-   "Only public posts work. Private accounts, login-walled content, deleted posts and region-locked media cannot be fetched, and no attempt is made to bypass DRM, login or privacy settings. The right use is saving content that belongs to the person downloading it, or content with permission to keep."
-  ],
-  "how": [
-   "Copy the public VK link for the audio.",
-   "Paste the link into the field at the top of this page.",
-   "Pick Video only, Video+audio or Audio only, and a quality if wanted.",
-   "Press Download, then save the file from the result before the temporary link expires."
-  ],
-  "example": {
-   "input": "https://vk.com/video-123456_789012",
-   "output": "A temporary download link for the audio file, ready to save."
-  },
-  "notes": [
-   "Temporary links expire quickly; saving straight away avoids a second fetch.",
-   "Quality is capped by what the original upload actually has. A low-resolution source does not become HD here."
-  ],
-  "faq": [
-   [
-    "Does this work for private VK posts?",
-    "No. Only public links resolve. Private, deleted or login-walled content returns an error."
-   ],
-   [
-    "Is a watermark added?",
-    "No watermark is added by this tool. Anything burned into the source file stays as it was."
-   ],
-   [
-    "Can the audio be saved on its own?",
-    "Where the format picker offers Audio only, the result is an MP3 of the audio track. Where that option is disabled, the service only returns video with audio."
-   ]
-  ]
- },
  "rutube-audio-downloader": {
   "meta": "Download the audio track of a public Rutube video as MP3. Paste a public Rutube link, pick the format, and save the file. No sign-up, nothing private, no added watermark.",
   "about": [
@@ -1175,42 +1067,6 @@
   "faq": [
    [
     "Does this work for private Rutube posts?",
-    "No. Only public links resolve. Private, deleted or login-walled content returns an error."
-   ],
-   [
-    "Is a watermark added?",
-    "No watermark is added by this tool. Anything burned into the source file stays as it was."
-   ],
-   [
-    "Can the audio be saved on its own?",
-    "Where the format picker offers Audio only, the result is an MP3 of the audio track. Where that option is disabled, the service only returns video with audio."
-   ]
-  ]
- },
- "ok-ru-audio-downloader": {
-  "meta": "Download the audio track of a public OK.ru video as MP3. Paste a public OK.ru link, pick the format, and save the file. No sign-up, nothing private, no added watermark.",
-  "about": [
-   "This page saves the audio track of a public OK.ru video as MP3. The link goes to the backend, which fetches the public media file and returns a temporary download link. Nothing else is collected and there is no account to create.",
-   "Format choices sit above the result: Video only, Video+audio and Audio only where the service allows separation, plus a quality cap for video. The file that comes back is the one the platform serves for that post, without an added watermark and without re-encoding beyond what format conversion needs.",
-   "Only public posts work. Private accounts, login-walled content, deleted posts and region-locked media cannot be fetched, and no attempt is made to bypass DRM, login or privacy settings. The right use is saving content that belongs to the person downloading it, or content with permission to keep."
-  ],
-  "how": [
-   "Copy the public OK.ru link for the audio.",
-   "Paste the link into the field at the top of this page.",
-   "Pick Video only, Video+audio or Audio only, and a quality if wanted.",
-   "Press Download, then save the file from the result before the temporary link expires."
-  ],
-  "example": {
-   "input": "https://ok.ru/video/123456789012",
-   "output": "A temporary download link for the audio file, ready to save."
-  },
-  "notes": [
-   "Temporary links expire quickly; saving straight away avoids a second fetch.",
-   "Quality is capped by what the original upload actually has. A low-resolution source does not become HD here."
-  ],
-  "faq": [
-   [
-    "Does this work for private OK.ru posts?",
     "No. Only public links resolve. Private, deleted or login-walled content returns an error."
    ],
    [
@@ -1256,6 +1112,64 @@
    [
     "Can the audio be saved on its own?",
     "Where the format picker offers Audio only, the result is an MP3 of the audio track. Where that option is disabled, the service only returns video with audio."
+   ]
+  ]
+ },
+ "bluesky-photo-downloader": {
+  "meta": "Download photos from public Bluesky posts as JPG. Paste a public Bluesky link, pick the format, and save the file. No sign-up, nothing private.",
+  "about": [
+   "This page saves photos from public Bluesky posts as JPG. The link goes to the backend, which fetches the public media file and returns a temporary download link. Nothing else is collected and there is no account to create.",
+   "Only public posts work. Private feeds, deleted posts and login-walled content cannot be fetched, and no attempt is made to bypass privacy settings. The right use is saving content that belongs to the person downloading it, or content with permission to keep."
+  ],
+  "how": [
+   "Copy the public Bluesky post link.",
+   "Paste the link into the field at the top of this page.",
+   "Press Download, then save the file from the result before the temporary link expires."
+  ],
+  "example": {
+   "input": "https://bsky.app/profile/user.bsky.social/post/abc123",
+   "output": "A temporary download link for the file, ready to save."
+  },
+  "notes": [
+   "Temporary links expire quickly; saving straight away avoids a second fetch."
+  ],
+  "faq": [
+   [
+    "Does this work for private posts?",
+    "No. Only public links resolve."
+   ],
+   [
+    "Is a watermark added?",
+    "No watermark is added by this tool."
+   ]
+  ]
+ },
+ "bluesky-audio-downloader": {
+  "meta": "Download the audio track of a public Bluesky video as MP3. Paste a public Bluesky link, pick the format, and save the file. No sign-up, nothing private.",
+  "about": [
+   "This page saves the audio track of a public Bluesky video as MP3. The link goes to the backend, which fetches the public media file and returns a temporary download link. Nothing else is collected and there is no account to create.",
+   "Only public posts work. Private feeds, deleted posts and login-walled content cannot be fetched, and no attempt is made to bypass privacy settings. The right use is saving content that belongs to the person downloading it, or content with permission to keep."
+  ],
+  "how": [
+   "Copy the public Bluesky post link.",
+   "Paste the link into the field at the top of this page.",
+   "Press Download, then save the file from the result before the temporary link expires."
+  ],
+  "example": {
+   "input": "https://bsky.app/profile/user.bsky.social/post/abc123",
+   "output": "A temporary download link for the file, ready to save."
+  },
+  "notes": [
+   "Temporary links expire quickly; saving straight away avoids a second fetch."
+  ],
+  "faq": [
+   [
+    "Does this work for private posts?",
+    "No. Only public links resolve."
+   ],
+   [
+    "Is a watermark added?",
+    "No watermark is added by this tool."
    ]
   ]
  }

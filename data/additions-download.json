@@ -194,7 +194,7 @@
     "vk.com",
     "vkvideo.ru"
    ],
-   "audio": true,
+   "audio": false,
    "example": "https://vk.com/video-123456_789012"
   }
  },
@@ -227,7 +227,7 @@
     "ok.ru",
     "odnoklassniki.ru"
    ],
-   "audio": true,
+   "audio": false,
    "example": "https://ok.ru/video/123456789012"
   }
  },
@@ -247,24 +247,6 @@
    "audio": true,
    "example": "https://www.instagram.com/reel/ABC123xyz/",
    "variant": "reel"
-  }
- },
- {
-  "name": "Instagram Photo Downloader",
-  "slug": "instagram-photo-downloader",
-  "category": "Downloaders",
-  "family": "download",
-  "engine": "downloader",
-  "config": {
-   "service": "instagram",
-   "label": "Instagram",
-   "hosts": [
-    "instagram.com",
-    "instagr.am"
-   ],
-   "audio": true,
-   "example": "https://www.instagram.com/reel/ABC123xyz/",
-   "variant": "photo"
   }
  },
  {
@@ -412,24 +394,6 @@
   }
  },
  {
-  "name": "X Audio Downloader",
-  "slug": "twitter-audio-downloader",
-  "category": "Downloaders",
-  "family": "download",
-  "engine": "downloader",
-  "config": {
-   "service": "twitter",
-   "label": "X",
-   "hosts": [
-    "x.com",
-    "twitter.com"
-   ],
-   "audio": true,
-   "example": "https://x.com/user/status/1234567890",
-   "variant": "audio"
-  }
- },
- {
   "name": "Snapchat Spotlight Downloader",
   "slug": "snapchat-spotlight-downloader",
   "category": "Downloaders",
@@ -533,24 +497,6 @@
   }
  },
  {
-  "name": "VK Audio Downloader",
-  "slug": "vk-audio-downloader",
-  "category": "Downloaders",
-  "family": "download",
-  "engine": "downloader",
-  "config": {
-   "service": "vk",
-   "label": "VK",
-   "hosts": [
-    "vk.com",
-    "vkvideo.ru"
-   ],
-   "audio": true,
-   "example": "https://vk.com/video-123456_789012",
-   "variant": "audio"
-  }
- },
- {
   "name": "Rutube Audio Downloader",
   "slug": "rutube-audio-downloader",
   "category": "Downloaders",
@@ -564,24 +510,6 @@
    ],
    "audio": true,
    "example": "https://rutube.ru/video/0123456789abcdef0123456789abcdef/",
-   "variant": "audio"
-  }
- },
- {
-  "name": "OK.ru Audio Downloader",
-  "slug": "ok-ru-audio-downloader",
-  "category": "Downloaders",
-  "family": "download",
-  "engine": "downloader",
-  "config": {
-   "service": "ok-ru",
-   "label": "OK.ru",
-   "hosts": [
-    "ok.ru",
-    "odnoklassniki.ru"
-   ],
-   "audio": true,
-   "example": "https://ok.ru/video/123456789012",
    "variant": "audio"
   }
  },
@@ -600,6 +528,40 @@
    ],
    "audio": true,
    "example": "https://clips.twitch.tv/ClipNameHere",
+   "variant": "audio"
+  }
+ },
+ {
+  "name": "Bluesky Photo Downloader",
+  "slug": "bluesky-photo-downloader",
+  "category": "Downloaders",
+  "family": "download",
+  "engine": "downloader",
+  "config": {
+   "service": "bluesky",
+   "label": "Bluesky",
+   "hosts": [
+    "bsky.app"
+   ],
+   "audio": true,
+   "example": "https://bsky.app/profile/user.bsky.social/post/abc123",
+   "variant": "photo"
+  }
+ },
+ {
+  "name": "Bluesky Audio Downloader",
+  "slug": "bluesky-audio-downloader",
+  "category": "Downloaders",
+  "family": "download",
+  "engine": "downloader",
+  "config": {
+   "service": "bluesky",
+   "label": "Bluesky",
+   "hosts": [
+    "bsky.app"
+   ],
+   "audio": true,
+   "example": "https://bsky.app/profile/user.bsky.social/post/abc123",
    "variant": "audio"
   }
  }
