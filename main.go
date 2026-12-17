@@ -14,6 +14,7 @@ import (
 	"io/fs"
 	"log"
 	"net/http"
+	"net/url"
 	"os"
 	"sort"
 	"strings"
@@ -40,7 +41,7 @@ var slugCat = map[string]string{} // slug -> category name
 
 const lastmod = "2026-12-17"
 const githubURL = "https://github.com/P-A-1111/tools.palv.org"
-const assetV = "20261217p"
+const assetV = "20261217q"
 
 // Assets (CSS/JS/libs/Pagefind index) are served from R2 via
 // static.palv.org under a versioned path when ASSET_BASE is set,
@@ -459,7 +460,7 @@ func toolPage(w http.ResponseWriter, r *http.Request, t *Tool) {
 		`<button class="btn" id="share" type="button">Copy link</button></div></div>` +
 		adSlot() + `<div class="panel well" id="app"></div>` + adBox() +
 		aboutHTML + rel +
-		`<script>window.TOOL=` + string(toolJSON) + `;window.TOOLS_JWT=` + fmt.Sprintf("%q", issueJWT()) + `</script>` +
+		`<script>window.TOOL=` + string(toolJSON) + `;window.TOOLS_JWT=` + fmt.Sprintf("%q", issueJWT()) + `;window.TOOLS_TURNSTILE_SITE_KEY=` + fmt.Sprintf("%q", os.Getenv("TURNSTILE_SITE_KEY")) + `</script>` +
 		`<script src="` + asset("base.js") + `?v=` + assetV + `"></script>` +
 		`<script src="` + asset("families/"+t.Family+".js") + `?v=` + assetV + `"></script>` +
 		`<script>ToolFamilies[` + fmt.Sprintf("%q", t.Family) + `].mount(document.getElementById('app'),window.TOOL)</script>`
@@ -633,6 +634,7 @@ var toolKeywords = map[string]string{
 var jwtSecret = os.Getenv("TOOLS_JWT_SECRET")
 var resolverURL = os.Getenv("RESOLVER_URL")
 var cobaltKey = os.Getenv("COBALT_API_KEY")
+var turnstileSecret = os.Getenv("TURNSTILE_SECRET")
 
 func b64(b []byte) string { return base64.RawURLEncoding.EncodeToString(b) }
 
@@ -704,6 +706,33 @@ func downloadProxy(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		w.WriteHeader(400)
 		return
+	}
+	// Turnstile: enforced only when the server has a secret
+	// configured (TURNSTILE_SECRET + TURNSTILE_SITE_KEY env).
+	// The token never reaches the resolver backend.
+	if turnstileSecret != "" {
+		var payload map[string]any
+		if json.Unmarshal(body, &payload) != nil {
+			w.WriteHeader(400)
+			return
+		}
+		token, _ := payload["turnstileToken"].(string)
+		delete(payload, "turnstileToken")
+		form := url.Values{"secret": {turnstileSecret}, "response": {token}}
+		vres, verr := http.PostForm("https://challenges.cloudflare.com/turnstile/v0/siteverify", form)
+		ok := false
+		if verr == nil {
+			var verdict struct{ Success bool `json:"success"` }
+			json.NewDecoder(io.LimitReader(vres.Body, 8192)).Decode(&verdict)
+			vres.Body.Close()
+			ok = verdict.Success
+		}
+		if !ok {
+			w.WriteHeader(403)
+			fmt.Fprint(w, `{"status":"error","error":{"code":"error.api.captcha"}}`)
+			return
+		}
+		body, _ = json.Marshal(payload)
 	}
 	req, err := http.NewRequest(http.MethodPost, resolverURL, bytes.NewReader(body))
 	if err != nil {
