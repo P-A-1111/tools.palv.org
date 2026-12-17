@@ -40,7 +40,7 @@ var slugCat = map[string]string{} // slug -> category name
 
 const lastmod = "2026-12-17"
 const githubURL = "https://github.com/P-A-1111/tools.palv.org"
-const assetV = "20261217b"
+const assetV = "20261217c"
 
 // Assets (CSS/JS/libs/Pagefind index) are served from R2 via
 // static.palv.org under a versioned path when ASSET_BASE is set,
