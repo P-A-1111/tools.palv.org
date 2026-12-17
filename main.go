@@ -161,7 +161,9 @@ func footerHTML() string {
 		`<a href="/ad-choices">Ad choices <svg class="adchoices" viewBox="0 0 24 24" width="15" height="15" role="img" aria-label="AdChoices"><path d="M5.2 3.6c-.9-.5-2 .1-2 1.2v14.4c0 1 .9 1.7 1.9 1.3l13.7-7.2c.9-.5.9-1.8 0-2.3z" fill="#00adef"/><circle cx="8.6" cy="8.2" r="1.55" fill="#fff"/><path d="M7.3 11h2.6v6.1c0 .7-.6 1.3-1.3 1.3s-1.3-.6-1.3-1.3z" fill="#fff"/></svg></a>` +
 		`<a href="/privacy-choices">Your Privacy Choices <svg class="privacychoices" viewBox="0 0 36 18" width="30" height="15" role="img" aria-label="Your Privacy Choices"><rect x="1" y="1" width="34" height="16" rx="8" fill="#fff" stroke="#0066ff" stroke-width="2"/><path d="M18 1h9a8 8 0 0 1 0 16h-9z" fill="#0066ff"/><path d="m5.2 9.4 2.6 2.6 4.6-5.2" fill="none" stroke="#0066ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="m23.4 6.4 5.2 5.2m0-5.2-5.2 5.2" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></a>` +
 		`<a href="/sustainability">Sustainability</a>` +
-		`<a href="/accessibility">Accessibility</a></nav>` +
+		`<a href="/accessibility">Accessibility</a>` +
+		`<span class="foot-trees"><div data-widget-type="tree-counter" data-tree-nation-code="c8d9a132bdca5534" data-lang="en" data-theme="dark"></div></span></nav>` +
+		`<script src="https://widgets.tree-nation.com/js/widgets/v3/widgets.min.js" defer></script>` +
 		`<div class="foot-bar"><span>© ` + fmt.Sprint(time.Now().Year()) + ` tools.palv.org</span>` +
 		`<span>Most tools run in your browser · downloaders use the backend</span>` +
 		`<button class="foot-top" id="to-top" type="button">Back to top ↑</button></div></footer>`
