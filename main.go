@@ -40,7 +40,7 @@ var slugCat = map[string]string{} // slug -> category name
 
 const lastmod = "2026-12-17"
 const githubURL = "https://github.com/P-A-1111/tools.palv.org"
-const assetV = "20261217e"
+const assetV = "20261217f"
 
 // Assets (CSS/JS/libs/Pagefind index) are served from R2 via
 // static.palv.org under a versioned path when ASSET_BASE is set,
@@ -76,10 +76,18 @@ var adsTxtLine = os.Getenv("ADS_TXT_LINE")
 
 func adSlot() string {
 	if adsenseID == "" {
-		return ""
+		return `<div class="ad-slot ad-reserved" aria-label="Advertisement placeholder"><span>Advertisement</span><small>Reserved ad space</small></div>`
 	}
 	return `<div class="ad-slot" aria-label="Advertisement"><ins class="adsbygoogle" style="display:block" data-ad-client="` +
 		esc(adsenseID) + `" data-ad-format="auto" data-full-width-responsive="true"></ins></div>`
+}
+
+func adRails() string {
+	if adsenseID != "" {
+		return ""
+	}
+	return `<aside class="ad-rail ad-rail-l ad-reserved" aria-label="Advertisement placeholder"><span>Advertisement</span><small>Reserved ad space</small></aside>` +
+		`<aside class="ad-rail ad-rail-r ad-reserved" aria-label="Advertisement placeholder"><span>Advertisement</span><small>Reserved ad space</small></aside>`
 }
 
 func consentScript() string {
@@ -162,6 +170,9 @@ func footerHTML() string {
 		`<a href="/privacy-choices">Your Privacy Choices <svg class="privacychoices" viewBox="0 0 36 18" width="44" height="22" role="img" aria-label="Your Privacy Choices"><rect x="1" y="1" width="34" height="16" rx="8" fill="#fff" stroke="#0066ff" stroke-width="2"/><path d="M18 1h9a8 8 0 0 1 0 16h-9z" fill="#0066ff"/><path d="m5.2 9.4 2.6 2.6 4.6-5.2" fill="none" stroke="#0066ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="m23.4 6.4 5.2 5.2m0-5.2-5.2 5.2" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></a>` +
 		`<a href="/sustainability"><svg class="foot-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19C5 10 12 4 20 4c0 8-5 15-14 15"/><path d="M5 19c3-6 7-10 12-12"/></svg>Sustainability</a>` +
 		`<a href="/accessibility"><svg class="foot-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4.2" r="2"/><path d="M20.8 8.2c-2.8.7-5.7 1-8.8 1s-6-.3-8.8-1l-.5 2c2.4.6 4.8 1 7.3 1.1v3.2l-2.7 6.4 1.9.8 2.8-6 2.8 6 1.9-.8-2.7-6.4v-3.2c2.5-.1 4.9-.5 7.3-1.1z"/></svg>Accessibility</a>` +
+		`<a href="/sitemap.xml"><svg class="foot-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"/></svg>Sitemap</a>` +
+		`<a href="/llms.txt"><svg class="foot-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="2"/><path d="M12 8V4M8 4h8"/><circle cx="9.5" cy="13" r=".7" fill="currentColor"/><circle cx="14.5" cy="13" r=".7" fill="currentColor"/><path d="M9.5 16.5h5"/></svg>llms.txt</a>` +
+		`<a href="/llms-full.txt"><svg class="foot-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>llms-full.txt</a>` +
 		`</nav><div class="foot-trees"><div data-widget-type="tree-counter" data-tree-nation-code="c8d9a132bdca5534" data-lang="en" data-theme="dark"></div></div>` +
 		`<script src="https://widgets.tree-nation.com/js/widgets/v3/widgets.min.js" defer></script>` +
 		`<div class="foot-bar"><p class="foot-copy">© ` + fmt.Sprint(time.Now().Year()) + ` P.A. LLC. The <img class="inline-logo" src="` + asset("palv.svg") + `" alt="palv"> logo, the <img class="inline-p" src="` + asset("p.svg") + `" alt="p"> symbol and the <img class="inline-logo" src="` + asset("palv.svg") + `" alt="palv"> name are trademarks of P.A. LLC. They may not be used, copied, modified or presented in a way that suggests endorsement by <img class="inline-logo" src="` + asset("palv.svg") + `" alt="palv"> without prior written authorization. The source code of this site is licensed under AGPL-3.0, but that license does not grant any right to use the <img class="inline-logo" src="` + asset("palv.svg") + `" alt="palv"> logo, the <img class="inline-p" src="` + asset("p.svg") + `" alt="p"> symbol or any other <img class="inline-logo" src="` + asset("palv.svg") + `" alt="palv"> brand asset. <a href="/trademarks">Learn more</a>.</p>` +
@@ -191,6 +202,7 @@ func page(title, desc, canonical, bodyAttrs, headExtra, body string) string {
 		`<body ` + bodyAttrs + `>` +
 		`<a class="skip" href="#main">Skip to content</a>` +
 		`<header class="top navbar navbar-inverse" data-pagefind-ignore><a class="brand" href="/" aria-label="tools home"><img src="` + asset("p.svg") + `" alt=""><span>tools</span></a>` +
+		`<nav class="top-nav" aria-label="Main"><a href="/#featured">Featured</a><a href="/category/downloaders">Downloaders</a><a href="/categories">Categories</a><a href="/?saved=1">Saved</a></nav>` +
 		`<form class="top-search" action="/" method="get" role="search">` +
 		`<input id="top-q" type="search" name="q" aria-label="Search tools" placeholder="Search tools…  ( / )" autocomplete="off"></form>` +
 		`<button class="burger btn btn-navbar" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="top-menu"><span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"></span></button>` +
@@ -198,7 +210,7 @@ func page(title, desc, canonical, bodyAttrs, headExtra, body string) string {
 		`<a href="/#featured">Featured</a><a href="/category/downloaders">Downloaders</a><a href="/categories">Categories</a><a href="/?saved=1">Saved</a>` +
 		`<a href="/about"><svg class="foot-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".6" fill="currentColor"/></svg>About</a><a href="/contact"><svg class="foot-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Contact</a><a href="/privacy"><svg class="foot-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>Privacy</a><a href="/terms"><svg class="foot-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></svg>Terms</a><a href="/credits"><svg class="foot-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="m8.8 13.2-1.6 7 4.8-2.7 4.8 2.7-1.6-7"/><path d="m12 6.2 1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z" fill="currentColor" stroke="none"/></svg>Credits</a>` +
 		`<a href="` + githubURL + `" rel="noopener">GitHub</a></nav></header>` +
-		`<main id="main" data-pagefind-body>` + body + `</main>` +
+		`<main id="main" data-pagefind-body>` + body + `</main>` + adRails() +
 		footerHTML() + consentScript() +
 		prefetchScripts() +
 		`<script src="` + asset("site.js") + `?v=` + assetV + `" defer></script>` +
