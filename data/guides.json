@@ -1,0 +1,1505 @@
+[
+ {
+  "slug": "clean-messy-text-without-losing-meaning",
+  "title": "How to Clean Messy Text Without Losing Meaning",
+  "description": "Practical methods for removing duplicate lines, stray spaces, broken line breaks and inconsistent capitalization while preserving names, numbers and meaning.",
+  "category": "Text",
+  "author": "palv tools team",
+  "date": "2026-12-17",
+  "updated": "2026-12-17",
+  "intro": "Messy text often arrives from spreadsheets, PDFs, chat exports, forms and copied web pages. Cleaning such material is not a single operation. Extra spaces, blank lines, repeated entries, smart quotes and inconsistent capitalization each require a different decision. A careful sequence prevents a cosmetic cleanup from deleting account numbers, merging separate records or changing names that only look alike.",
+  "sections": [
+   {
+    "heading": "Start with a copy and a defined output",
+    "paragraphs": [
+     "An untouched copy makes every later step reversible. The target format also needs a definition before editing begins: one record per line, comma-separated values, a sorted list or plain paragraphs. Without that target, removing line breaks can look tidy while destroying the boundaries between addresses, product names or survey answers.",
+     "Character and word counts provide a simple before-and-after check. A drop from 4,820 to 4,790 characters after whitespace cleanup is plausible. A drop of 900 characters signals that punctuation, digits or whole lines disappeared. Counts do not prove correctness, but large unexplained changes deserve inspection before the cleaned version replaces the source."
+    ]
+   },
+   {
+    "heading": "Normalize whitespace before sorting or deduplication",
+    "paragraphs": [
+     "Tabs, repeated spaces, trailing spaces and empty lines interfere with comparisons. Two lines reading “Ana Silva” and “Ana Silva ” are not exact duplicates until trailing space is removed. Whitespace cleanup therefore belongs near the start, followed by blank-line removal when blank lines carry no structural meaning.",
+     "Line breaks need more caution. In a copied paragraph, a break after every visual line is usually accidental. In a list of addresses, each break separates records. Converting all breaks to spaces suits prose; preserving one break per record suits lists. The source layout and intended output decide which treatment is safe."
+    ]
+   },
+   {
+    "heading": "Treat duplicates, case and accents as editorial decisions",
+    "paragraphs": [
+     "Exact duplicate removal is appropriate for repeated email addresses, SKUs or tags. It is risky for transaction logs, attendance records and repeated survey responses, where repetition may represent separate events. Sorting first makes clusters visible and helps distinguish accidental copies from legitimate repeated values.",
+     "Case conversion has similar limits. Lowercase simplifies matching, yet it can alter acronyms, chemical symbols, product codes and names such as McDonald. Accent removal helps some search indexes and file names, but it can change Portuguese, Spanish or French words. A matching copy can be normalized aggressively while the display copy retains the original spelling."
+    ]
+   },
+   {
+    "heading": "Test the cleanup on a representative sample",
+    "paragraphs": [
+     "A sample containing accents, hyphenated names, decimal numbers, abbreviations and unusually long lines exposes side effects before the full file changes. Comparing the sample line by line with the source reveals whether punctuation removal, case conversion or duplicate handling behaves as intended.",
+     "Repeatable cleanup also benefits from a short transformation log. Recording the order of operations allows another editor to reproduce the result or reverse one decision. The log matters most when lists feed imports, mailing systems or databases where silent changes create mismatched records."
+    ]
+   }
+  ],
+  "steps": [
+   "Save an untouched copy and state the required output format in one sentence.",
+   "Record character, word and line counts before making changes.",
+   "Trim leading and trailing spaces, collapse repeated spaces and remove empty lines where appropriate.",
+   "Decide whether line breaks separate records or merely wrap paragraphs.",
+   "Sort a test copy, inspect repeated clusters and remove only confirmed duplicates.",
+   "Compare counts and spot-check names, numbers, punctuation and the first and last records."
+  ],
+  "example": {
+   "title": "Cleaning a supplier list copied from a PDF",
+   "body": "A copied supplier list contains 86 lines, blank rows, trailing spaces and three spellings of one company name. Whitespace cleanup reduces the list to 74 non-empty lines. Sorting places “Norte Parts”, “Norte Parts ” and “NORTE PARTS” together. Exact deduplication removes one copy, while manual review keeps the properly capitalized display name. The final count is 72 suppliers, with tax numbers checked against the untouched source."
+  },
+  "mistakes": [
+   "Removing every line break from a list and merging separate records into one paragraph.",
+   "Deleting repeated lines from logs or orders where repetition represents separate events.",
+   "Converting all text to lowercase before checking acronyms, codes and proper names.",
+   "Removing accents from display text when accents carry spelling or meaning."
+  ],
+  "faq": [
+   [
+    "Which cleanup step should come first?",
+    "Whitespace normalization usually comes first because trailing spaces and tabs prevent reliable sorting and duplicate detection. Structural changes, such as joining lines, need a separate decision based on the meaning of each break."
+   ],
+   [
+    "Does duplicate removal catch near-duplicates?",
+    "Exact duplicate removal catches identical lines only. Differences in capitalization, accents, punctuation or spacing require normalization or manual review. Sorting a copy makes those near-duplicates easier to inspect."
+   ],
+   [
+    "When should smart quotes be replaced?",
+    "Straight quotes suit code, CSV files, file names and some databases. Smart quotes often suit published prose. Replacement should follow the destination format rather than a general preference for one style."
+   ],
+   [
+    "How can accidental data loss be detected?",
+    "Compare line, word and character counts before and after each major step. Large changes, missing final lines or altered numbers indicate a step that needs reversal and closer inspection."
+   ]
+  ],
+  "related": [
+   "whitespace-cleaner",
+   "remove-duplicate-lines",
+   "sort-lines",
+   "diff-checker",
+   "character-counter"
+  ]
+ },
+ {
+  "slug": "find-and-fix-json-errors",
+  "title": "How to Find and Fix JSON Errors Without Changing the Data",
+  "description": "A practical workflow for finding JSON syntax errors, checking data types, formatting nested objects and comparing payloads without changing their meaning.",
+  "category": "Coding",
+  "author": "palv tools team",
+  "date": "2026-12-17",
+  "updated": "2026-12-17",
+  "intro": "JSON errors often look larger than they are. One missing comma can make an entire configuration file unreadable, while a correctly formatted document can still contain the wrong data type. Syntax validation, formatting, type inspection and comparison are separate tasks. Keeping those tasks apart prevents a quick repair from turning identifiers into numbers, deleting null values or changing nested records.",
+  "sections": [
+   {
+    "heading": "Separate syntax errors from data errors",
+    "paragraphs": [
+     "JSON syntax allows objects, arrays, strings, numbers, booleans and null. Keys require double quotes, strings require double quotes, and trailing commas are not permitted in strict JSON. Comments also fall outside the standard, even though some configuration formats that resemble JSON allow them.",
+     "A validator identifies the first position where parsing fails, but that position is not always the root cause. An unclosed bracket near the top can produce an error many lines later. Formatting a valid document exposes nesting; formatting cannot repair an invalid document until the parser can read the structure."
+    ]
+   },
+   {
+    "heading": "Check types before reformatting values",
+    "paragraphs": [
+     "Quotation marks change meaning. The value 00125 is not a valid JSON number with leading zeros, while “00125” preserves a postal code or product identifier. Large integers can lose precision in some parsers, so account identifiers and timestamps sometimes need string representation even when every character is a digit.",
+     "Null, an empty string, zero and false describe different states. Null can mean unknown, an empty string can mean intentionally blank, zero is a measured quantity and false is a definite negative. Replacing one with another during cleanup can change application behavior and reporting results."
+    ]
+   },
+   {
+    "heading": "Compare structure before comparing text",
+    "paragraphs": [
+     "Key order does not change the meaning of a JSON object, although array order usually matters. A text diff may flag harmless key reordering across hundreds of lines. Sorting object keys in both copies makes structural comparison calmer, while preserving array order protects sequences such as steps, coordinates or ranked results.",
+     "Minification belongs after validation. Removing whitespace reduces file size but makes manual inspection harder. A readable formatted copy should remain available for review, with the minified version treated as a delivery artifact rather than the only surviving source."
+    ]
+   },
+   {
+    "heading": "Document transformations for repeat imports",
+    "paragraphs": [
+     "Recurring JSON imports need written rules for identifiers, dates, missing fields and numeric precision. A schema or field map prevents each repair from becoming an individual judgment call. Example payloads with valid and invalid records make those rules testable.",
+     "Error reports should preserve the original file, parser message and corrected version. That record separates supplier mistakes from local conversion defects. Over time, repeated trailing commas, duplicate keys or type changes point to a generator that needs repair at the source."
+    ]
+   }
+  ],
+  "steps": [
+   "Save the original payload and note the system that produced it.",
+   "Run validation and repair the earliest reported syntax problem first.",
+   "Check brackets, commas, quoted keys and escaped characters around the error position.",
+   "Format the valid JSON and inspect nesting, arrays and repeated object shapes.",
+   "Verify identifiers, dates, large numbers, null values and booleans against the source meaning.",
+   "Sort keys in comparison copies, review differences and minify only after approval."
+  ],
+  "example": {
+   "title": "Repairing a product import file",
+   "body": "A product file fails validation near line 214. Inspection shows a trailing comma after the final item in an array and a SKU written as 000481. Removing the comma repairs the syntax. Changing the SKU to the string “000481” preserves the leading zeros required by the inventory system. A later comparison shows one price changed from 19.90 to 19.9; both represent the same JSON number, so display formatting belongs in the receiving application."
+  },
+  "mistakes": [
+   "Replacing double quotes with single quotes because the result looks like JavaScript.",
+   "Deleting null fields without checking whether absence and null trigger different behavior.",
+   "Converting identifiers with leading zeros into numbers.",
+   "Sorting arrays during comparison when sequence carries meaning."
+  ],
+  "faq": [
+   [
+    "Why does a validator report an error far from the actual mistake?",
+    "Parsers read sequentially and may continue until an unexpected token makes the structure impossible. An unclosed string, bracket or brace earlier in the file can therefore produce a later error position."
+   ],
+   [
+    "Is formatted JSON different from minified JSON?",
+    "Whitespace outside strings does not change JSON meaning. Formatted and minified versions represent the same data when keys, values, types and array order remain unchanged."
+   ],
+   [
+    "Should dates be stored as strings or numbers?",
+    "JSON has no native date type. ISO date-time strings are readable and carry time-zone offsets, while Unix timestamps are compact numbers. The receiving system contract decides which representation is correct."
+   ],
+   [
+    "Can duplicate keys be trusted?",
+    "Duplicate object keys create ambiguity because parsers handle them differently. A reliable file keeps one value per key or moves repeated entries into an array with explicit fields."
+   ]
+  ],
+  "related": [
+   "json-validator",
+   "json-formatter",
+   "json-minifier",
+   "sort-json-keys",
+   "json-diff"
+  ]
+ },
+ {
+  "slug": "resize-compress-and-convert-images",
+  "title": "How to Resize, Compress and Convert Images for the Web",
+  "description": "A practical guide to image dimensions, file formats, compression quality and aspect ratios for pages, forms and social previews without needless quality loss.",
+  "category": "Image",
+  "author": "palv tools team",
+  "date": "2026-12-17",
+  "updated": "2026-12-17",
+  "intro": "Image optimization begins with display size, not with a compression slider. A 4,000-pixel photograph placed in an 800-pixel article column carries far more data than the layout needs. Format, dimensions, quality and cropping solve different problems. Applying them in the right order keeps text legible, faces recognizable and file sizes proportionate to the page.",
+  "sections": [
+   {
+    "heading": "Set dimensions from the largest real display size",
+    "paragraphs": [
+     "Pixel dimensions describe the image grid; file size describes stored bytes. A layout slot measuring 800 by 450 CSS pixels may use a 1,600 by 900 source for high-density screens. Supplying 4,000 pixels across rarely improves that slot enough to justify the extra download on mobile connections.",
+     "Aspect ratio must remain consistent unless cropping is intentional. Forcing a 3:2 photograph into a 16:9 box without cropping stretches faces and objects. Cropping first establishes the composition, resizing then sets the pixel dimensions, and compression handles the remaining byte reduction."
+    ]
+   },
+   {
+    "heading": "Choose format according to image content",
+    "paragraphs": [
+     "JPEG suits photographs and complex gradients but does not support transparency. PNG suits diagrams, screenshots with sharp edges and transparent graphics, although photographic PNG files can be very large. WebP often compresses both photographs and graphics efficiently, with support and workflow compatibility still worth checking for the destination.",
+     "Converting a JPEG to PNG does not restore detail lost during earlier compression. The PNG may become larger while looking essentially identical. Conversion makes sense for editing, transparency or a required upload format, not as a quality upgrade. Repeated JPEG saves can also accumulate artifacts, so editing should start from the best available source."
+    ]
+   },
+   {
+    "heading": "Judge compression at the size readers will see",
+    "paragraphs": [
+     "Quality numbers are not standardized across encoders. A quality setting of 80 in one tool may not match 80 in another. Visual checks should focus on skin tones, skies, small text, product edges and dark areas, viewed at the intended display size rather than magnified far beyond normal use.",
+     "File-size targets need context. A hero image, a thumbnail and a downloadable press photograph have different budgets. Compressing every image to the same kilobyte limit can destroy a detailed diagram while leaving a simple thumbnail larger than necessary. Dimensions and content should set the target."
+    ]
+   },
+   {
+    "heading": "Keep master and delivery versions separate",
+    "paragraphs": [
+     "A master file preserves maximum available quality for future crops, print use and new layouts. Delivery versions derive from that master at specific dimensions and formats. Naming files by width or purpose prevents a thumbnail from replacing the only high-resolution copy.",
+     "Responsive pages may need several widths of one image. Each version should come from the master rather than from a smaller derivative. Consistent cropping across sizes keeps focal points stable, while file-size checks confirm that larger variants earn their extra bytes."
+    ]
+   }
+  ],
+  "steps": [
+   "Identify the largest layout slot and whether high-density displays need extra pixels.",
+   "Crop to the intended aspect ratio before resizing.",
+   "Resize from the best source and keep an untouched original.",
+   "Select JPEG, PNG or WebP according to transparency, edges and destination support.",
+   "Adjust compression gradually and inspect faces, text, gradients and dark areas.",
+   "Check final dimensions, format and file size before upload."
+  ],
+  "example": {
+   "title": "Preparing a 4,000-pixel product photograph",
+   "body": "A product photograph measures 4,000 by 3,000 pixels and weighs 5.8 MB. The product page displays it at 900 by 675 CSS pixels, with a larger zoom view at 1,800 pixels wide. A resized 1,800 by 1,350 WebP version at moderate quality weighs 286 KB and remains clear in both views. A separate PNG is unnecessary because the photograph has no transparency or sharp diagram lines."
+  },
+  "mistakes": [
+   "Compressing a huge image without reducing dimensions for a small layout slot.",
+   "Converting JPEG to PNG in the expectation of recovering lost detail.",
+   "Stretching an image into a new aspect ratio instead of cropping deliberately.",
+   "Judging quality only at extreme magnification rather than display size."
+  ],
+  "faq": [
+   [
+    "Does a larger file always mean better quality?",
+    "No. Dimensions, format and compression efficiency affect file size. A well-encoded WebP can look similar to a much larger PNG photograph, while a small file can still contain blurry or artifact-heavy content."
+   ],
+   [
+    "When is PNG the better choice?",
+    "PNG suits transparency, line art, logos and screenshots where sharp edges matter. Photographs usually compress more efficiently as JPEG or WebP unless a destination specifically requires PNG."
+   ],
+   [
+    "Should images be enlarged for high-density screens?",
+    "Enlarging a small source does not create real detail. A larger original can be resized to roughly twice the CSS display width when available, but artificial enlargement mainly increases file size."
+   ],
+   [
+    "Why does a resized image look soft?",
+    "Downscaling averages pixels and can soften fine detail. Mild sharpening after resizing may help photographs, while screenshots and diagrams need care to avoid halos around text."
+   ]
+  ],
+  "related": [
+   "image-resizer",
+   "compress-image-to-kb",
+   "convert-to-webp",
+   "image-cropper",
+   "png-to-jpg-converter"
+  ]
+ },
+ {
+  "slug": "prepare-images-and-metadata-for-pdf",
+  "title": "How to Prepare Images and Metadata for a PDF",
+  "description": "Practical guidance for turning images into a readable PDF, choosing page order and resolution, and checking document metadata before sharing or archiving.",
+  "category": "PDF",
+  "author": "palv tools team",
+  "date": "2026-12-17",
+  "updated": "2026-12-17",
+  "intro": "A PDF made from images can be a clean report, a scanned receipt bundle or an unreadable stack of oversized photographs. Page order, orientation, margins, resolution and metadata determine whether the result is easy to review. Preparation matters because a PDF container does not automatically fix blurry source images, sideways pages or misleading document properties.",
+  "sections": [
+   {
+    "heading": "Treat page order and orientation as content",
+    "paragraphs": [
+     "File names such as IMG_2041 and IMG_2042 may reflect capture order, not reading order. Receipts, identity documents, sketches and report pages should be arranged by the sequence a reader needs. Consistent naming with leading numbers, such as 01-cover and 02-summary, reduces accidental reordering during selection.",
+     "Orientation should be corrected before assembly. A sideways scan forces rotation on every page view and can confuse printing. Mixed portrait and landscape pages are acceptable when diagrams need width, but random orientation changes make a document feel unfinished and can hide cropped edges."
+    ]
+   },
+   {
+    "heading": "Balance resolution against legibility and size",
+    "paragraphs": [
+     "Screen reading often works well around 150 to 200 pixels per inch for scanned pages, while print and archival copies may need more. A photograph placed across an A4 page at 300 pixels per inch needs roughly 2,480 pixels across. Supplying far fewer pixels can blur small print; supplying far more mainly inflates the file.",
+     "Compression artifacts matter most around text, stamps, signatures and line drawings. A slightly larger PDF with crisp characters is usually more useful than a tiny file that cannot be read. Page count also matters: twenty detailed pages naturally weigh more than a two-page form."
+    ]
+   },
+   {
+    "heading": "Check metadata as part of the document",
+    "paragraphs": [
+     "PDF metadata can include title, author, subject, keywords, creation software and dates. A file named final.pdf with an internal title from an old draft looks careless in search results and document libraries. Accurate titles help recipients identify the correct version without opening every attachment.",
+     "Image metadata can travel into a PDF workflow through embedded files or document properties. Location data, device details and editing history deserve review when privacy matters. Removing metadata should happen on copies, because archival originals may need provenance information for later verification."
+    ]
+   },
+   {
+    "heading": "Consider search and reading access",
+    "paragraphs": [
+     "Image-only PDFs can exclude readers who rely on text extraction or screen readers. Optical character recognition adds a searchable layer, but recognition errors require proofreading around names, totals and dates. Reading order also needs checking when pages contain columns, stamps or handwritten notes.",
+     "Bookmarks help longer bundles, especially reports assembled from many scans. Descriptive file names and page labels support navigation outside the document. Accessibility work is easier during assembly than after a large archive has been distributed."
+    ]
+   }
+  ],
+  "steps": [
+   "Arrange source images in reading order and rename copies with leading numbers.",
+   "Rotate sideways pages and crop empty borders without cutting signatures or page numbers.",
+   "Choose page size and margins that match the destination, such as A4, Letter or screen-only review.",
+   "Resize very large images to a resolution suited to reading or print needs.",
+   "Assemble the PDF and inspect every page at normal reading zoom.",
+   "Check title, author, dates and file size before sending or archiving."
+  ],
+  "example": {
+   "title": "Bundling twelve scanned receipts",
+   "body": "Twelve receipt photographs arrive with camera file names and mixed orientation. Copies are renamed 01 through 12 by purchase date, rotated upright and cropped to remove table edges. Images are resized to 1,800 pixels on the long side, preserving totals and tax lines. The resulting PDF weighs 3.4 MB instead of 41 MB, and metadata identifies the month and expense category rather than a camera model."
+  },
+  "mistakes": [
+   "Assuming camera file names match the intended reading order.",
+   "Cropping so tightly that stamps, signatures or page numbers disappear.",
+   "Using extreme compression that turns small print into gray blocks.",
+   "Sending a PDF with an outdated internal title or unintended author name."
+  ],
+  "faq": [
+   [
+    "Does putting images into a PDF make text searchable?",
+    "No. Image-only pages remain pictures of text unless optical character recognition adds a text layer. Search, copying and screen-reader access depend on that extra step and on correct reading order."
+   ],
+   [
+    "Which page size should be selected?",
+    "A4 suits many international documents, Letter suits many North American workflows, and the source page size suits faithful scans. The recipient printing or filing process should guide the choice."
+   ],
+   [
+    "Why is an image PDF so large?",
+    "Large pixel dimensions, PNG encoding and many pages all add weight. Resizing to the needed resolution and using photograph-friendly compression usually reduces size without harming legibility."
+   ],
+   [
+    "Should metadata always be removed?",
+    "No. Titles and authorship help document management, while location or device details may be unnecessary. Review each field according to audience, retention needs and privacy risk."
+   ]
+  ],
+  "related": [
+   "images-to-pdf",
+   "pdf-metadata-viewer",
+   "image-metadata-viewer",
+   "remove-metadata-from-image"
+  ]
+ },
+ {
+  "slug": "create-strong-unique-passwords-and-passphrases",
+  "title": "How to Create Strong, Unique Passwords and Passphrases",
+  "description": "A practical guide to password length, randomness, passphrases, password managers and two-factor authentication for reducing account takeover risk.",
+  "category": "Security",
+  "author": "palv tools team",
+  "date": "2026-12-17",
+  "updated": "2026-12-17",
+  "intro": "Password strength depends on unpredictability, length and uniqueness. A clever-looking password reused across shopping, email and banking accounts creates a single point of failure. Random generation removes human patterns, while a password manager removes the need to memorize every credential. Recovery settings and two-factor authentication complete the account protection picture.",
+  "sections": [
+   {
+    "heading": "Length and randomness beat decorative complexity",
+    "paragraphs": [
+     "Short passwords with symbols can still be predictable when built from names, dates, keyboard walks or familiar substitutions. Length expands the search space, and randomness prevents attackers from exploiting common choices. A generated password of sixteen or more characters suits most accounts when the service accepts that length.",
+     "Passphrases use several unrelated words to create length that remains typeable. Random selection matters: a famous quotation, song lyric or family phrase is not equivalent to words chosen by a generator. Separators, capitalization and digits can satisfy site rules without turning the phrase into a personal clue."
+    ]
+   },
+   {
+    "heading": "Uniqueness limits the damage from one breach",
+    "paragraphs": [
+     "Credential stuffing uses leaked email and password pairs against other services. A unique password confines a breach to one account instead of exposing email, cloud storage and financial services. Small variations such as adding a site name or changing one digit remain predictable once the base password leaks.",
+     "Email deserves special protection because password-reset messages for other services often arrive there. Banking, cloud storage, domain registrars and password-manager accounts also merit the strongest available settings. Security questions should receive random answers stored like passwords, not facts discoverable from social profiles."
+    ]
+   },
+   {
+    "heading": "Managers and second factors handle different risks",
+    "paragraphs": [
+     "A reputable password manager stores unique credentials in an encrypted vault unlocked by a strong primary passphrase or device authentication. Autofill tied to the correct domain can also reduce phishing risk, because credentials saved for one site should not fill on a look-alike domain.",
+     "Two-factor authentication adds a separate proof after the password. Authenticator apps and hardware security keys generally resist phishing better than text-message codes, although any second factor is usually stronger than none. Backup codes need offline storage separate from the device that generates daily codes."
+    ]
+   },
+   {
+    "heading": "Recovery paths deserve equal rigor",
+    "paragraphs": [
+     "Account recovery can bypass an otherwise strong password when reset email, text messages or support questions are weak. Recovery addresses should belong to protected accounts, and phone numbers should remain current. Old devices and sessions deserve removal after password changes.",
+     "Emergency access planning prevents a password manager from becoming a single point of lockout. Printed recovery information, trusted contacts where supported and periodic vault backups address device loss. Storage location matters as much as the recovery method itself."
+    ]
+   }
+  ],
+  "steps": [
+   "Protect the primary email account first with a unique generated password.",
+   "Install a reputable password manager and secure the vault with a long passphrase.",
+   "Generate a different password for every account, favoring length within site limits.",
+   "Replace reused passwords, beginning with finance, cloud, shopping and social accounts.",
+   "Enable two-factor authentication, preferring an authenticator app or security key where supported.",
+   "Store recovery codes offline and review account recovery addresses and phone numbers."
+  ],
+  "example": {
+   "title": "Replacing a reused shopping password",
+   "body": "A password based on a pet name and birth year protects email, two shops and a streaming account. The email password is replaced first with a generated twenty-character value. Each shop then receives a different generated password stored in a manager. Two-factor authentication is enabled for email and the password vault. A later breach at one shop exposes only that shop credential, not the reset path for every other account."
+  },
+  "mistakes": [
+   "Changing one character for each site while keeping a recognizable base password.",
+   "Using a famous quotation as a passphrase and assuming length alone creates randomness.",
+   "Storing backup codes in the same phone notes app as account passwords.",
+   "Protecting minor accounts while leaving primary email with an old reused password."
+  ],
+  "faq": [
+   [
+    "How long should a password be?",
+    "Sixteen characters is a practical minimum for generated passwords, with longer values preferred for email, finance and password-manager vaults. Site limits sometimes require compromise, making uniqueness and two-factor authentication even more important."
+   ],
+   [
+    "Are passphrases weaker than random character strings?",
+    "Randomly selected words can provide strong resistance through length. Predictable phrases, quotations and personal details are weaker because attackers can include them in targeted guessing lists."
+   ],
+   [
+    "What happens if a password manager is unavailable?",
+    "Recovery depends on the provider design, emergency access settings and backup codes. A printed recovery kit stored securely can prevent permanent lockout after device loss."
+   ],
+   [
+    "Do password changes need a fixed schedule?",
+    "Routine forced changes often produce predictable variations. Immediate change matters after a breach, suspected phishing, device compromise or accidental sharing. Unique generated passwords reduce the need for calendar-based rotation."
+   ]
+  ],
+  "related": [
+   "password-generator",
+   "token-generator",
+   "totp-generator",
+   "hash-generator"
+  ]
+ },
+ {
+  "slug": "make-qr-codes-that-scan-reliably",
+  "title": "How to Make QR Codes That Scan Reliably",
+  "description": "Practical guidance for QR code content, size, contrast, quiet zones, error correction and print testing for links, Wi-Fi access and event materials.",
+  "category": "Coding",
+  "author": "palv tools team",
+  "date": "2026-12-17",
+  "updated": "2026-12-17",
+  "intro": "A QR code can encode a link, Wi-Fi credentials, contact details, plain text or payment information. Reliable scanning depends on more than the encoded content. Module density, print size, contrast, surface glare and the blank quiet zone around the code all affect recognition. Testing with ordinary phones under real lighting prevents elegant designs that fail at the door.",
+  "sections": [
+   {
+    "heading": "Keep encoded content as short as the task allows",
+    "paragraphs": [
+     "Long URLs, tracking parameters and detailed text create denser QR patterns with smaller modules. Short, stable destinations scan more easily at small sizes. Link shorteners add a dependency, so the destination service and account ownership need consideration for signs, packaging and printed manuals with long lives.",
+     "Wi-Fi QR codes encode network name, security type and password. A changed password makes printed codes obsolete, and a guest network is safer than exposing primary network credentials. Contact codes should contain only details intended for broad sharing, because anyone with the image can decode the contents."
+    ]
+   },
+   {
+    "heading": "Size, contrast and quiet zone decide print success",
+    "paragraphs": [
+     "Dark modules on a light background provide the most dependable contrast. Reversed codes, gradients, low-contrast brand colors and busy photographs behind the pattern can confuse cameras. A clear quiet zone, commonly at least four modules wide, separates the code from borders and nearby text.",
+     "Print size should reflect scanning distance. A code on a business card is read close to the phone; a poster code may need to work from a meter away. Matte surfaces reduce glare, while curved bottles and folded packaging distort modules. Physical proofs reveal problems that screen previews hide."
+    ]
+   },
+   {
+    "heading": "Error correction trades density for damage tolerance",
+    "paragraphs": [
+     "Higher error correction allows part of a code to be damaged or covered, but it also adds data and can make modules denser. Logos placed in the center consume that tolerance. A modest logo with strong contrast may scan well, while a large decorative overlay can push the code beyond recovery.",
+     "Bulk generation needs data validation before printing hundreds of labels. Duplicate destinations, missing rows, swapped names and expired links become expensive after production. A sample from the beginning, middle and end of a batch should be scanned and compared with the source list."
+    ]
+   },
+   {
+    "heading": "Choose static or dynamic destinations deliberately",
+    "paragraphs": [
+     "Static QR codes encode the final destination directly and continue working without a redirect service. Dynamic codes allow destination changes and scan statistics, but depend on provider continuity, account access and privacy practices. Printed packaging and signage need a longer horizon than a one-week event poster.",
+     "Redirects also add failure points: expired domains, broken certificates and changed URL paths. Ownership of the domain and renewal process should be documented. A short address under organizational control often provides flexibility without surrendering the destination to an unknown service."
+    ]
+   }
+  ],
+  "steps": [
+   "Define the destination or data and remove unnecessary tracking parameters.",
+   "Generate the code with strong dark-on-light contrast and an intact quiet zone.",
+   "Choose print size according to expected scanning distance and surface shape.",
+   "Add logos or brand colors only after a plain version scans reliably.",
+   "Test printed proofs with several phones, lighting conditions and camera angles.",
+   "Scan batch samples and verify destinations against the source list before distribution."
+  ],
+  "example": {
+   "title": "A café table code for guest Wi-Fi",
+   "body": "A café prints a Wi-Fi QR code on table cards measuring 35 millimeters square. The code uses the guest network rather than the payment-system network, with black modules on white matte card and a clear border. Staff test three phone models under window glare and evening lighting. A short printed network name remains beside the code for devices without camera scanning, and password changes trigger a planned card replacement."
+  },
+  "mistakes": [
+   "Encoding a long tracking URL into a tiny code on packaging.",
+   "Cropping the quiet zone to make the design look tighter.",
+   "Placing a large logo over the center without print testing.",
+   "Sharing primary Wi-Fi credentials instead of a guest network."
+  ],
+  "faq": [
+   [
+    "How large should a printed QR code be?",
+    "Size depends on scanning distance, data density and print quality. Small codes suit close-range cards and labels; posters and signs need larger modules. A physical proof at final size provides the reliable answer."
+   ],
+   [
+    "Can QR code colors be changed?",
+    "Yes, within contrast limits. Dark foreground modules on a pale background scan most reliably. Pale yellow, light gray, gradients and reversed designs require careful testing across phones."
+   ],
+   [
+    "Does a QR code expire?",
+    "The printed pattern does not expire by itself. Links can break, passwords can change and dynamic-code services can disable redirects. Destination maintenance matters for long-lived print."
+   ],
+   [
+    "Are QR codes private?",
+    "No. Anyone able to scan or decode the image can read encoded text, links or Wi-Fi credentials. Sensitive data should not be placed in a publicly displayed code."
+   ]
+  ],
+  "related": [
+   "qr-code-generator",
+   "wifi-qr-code-generator",
+   "bulk-qr-code-generator",
+   "barcode-generator"
+  ]
+ },
+ {
+  "slug": "choose-accessible-colors-and-contrast",
+  "title": "How to Choose Accessible Colors and Check Contrast",
+  "description": "A practical guide to color contrast ratios, readable text, focus states, color blindness and palette testing for websites, documents and interface design.",
+  "category": "Color & CSS",
+  "author": "palv tools team",
+  "date": "2026-12-17",
+  "updated": "2026-12-17",
+  "intro": "Color choices affect readability long before they affect brand recognition. Pale gray text, thin fonts and color-only status indicators can exclude readers with low vision or color-vision differences. Contrast ratios provide a measurable starting point, while typography, spacing, labels and focus visibility decide whether a palette works in real interfaces.",
+  "sections": [
+   {
+    "heading": "Contrast ratios measure luminance difference",
+    "paragraphs": [
+     "Contrast ratio compares the relative luminance of foreground and background colors. A ratio of 4.5:1 is the widely used WCAG AA target for normal text, while large text has a 3:1 target. Interface components and meaningful graphics also need sufficient contrast against adjacent colors.",
+     "Hex, RGB and HSL values describe the same color in different forms. Conversion helps move between design tools and CSS, but numeric equivalence does not guarantee equal perception on every display. Testing actual text at actual size remains essential, especially for thin weights and small labels."
+    ]
+   },
+   {
+    "heading": "Color should not carry meaning alone",
+    "paragraphs": [
+     "Red for error and green for success can fail for readers who do not distinguish those hues. Icons, text labels, underlines, patterns or position changes provide redundant cues. Form errors need messages near the relevant field, not only a red border around an input.",
+     "Links inside paragraphs need recognition beyond hue. Underlines remain the clearest signal, while a strong contrast difference from surrounding text can help in controlled designs. Hover-only changes do not assist touch or keyboard navigation."
+    ]
+   },
+   {
+    "heading": "States and backgrounds need separate checks",
+    "paragraphs": [
+     "Buttons, disabled controls, placeholders, focus outlines and visited links each create foreground-background pairs. A palette that passes for body text may fail for a pale focus ring or a badge placed over a photograph. Gradient and image backgrounds require testing at the lightest and darkest areas behind text.",
+     "Dark mode is not a simple inversion. Saturated colors can vibrate against black, shadows lose definition and pure white text can create glare. Separate tokens for surface, text, border and accent colors allow each mode to meet contrast targets without forcing identical hues."
+    ]
+   },
+   {
+    "heading": "Typography interacts with color",
+    "paragraphs": [
+     "Thin font weights and small sizes need stronger contrast than large bold headings. Letter spacing, line height and background texture also affect recognition. A color pair passing a numeric test can still fail when rendered in a light typeface over a busy image.",
+     "Testing should include zoomed layouts, forced-color modes and inexpensive displays. Focus indicators need enough thickness and offset to remain visible beside borders. Accessibility checks belong in component states, not only in a static palette document.",
+     "Component libraries should encode tested foreground, background, border and focus combinations as named tokens. Token discipline prevents a later redesign from reintroducing pale text through one-off color values scattered across templates."
+    ]
+   }
+  ],
+  "steps": [
+   "List every text, icon, border and focus-state color pair in the interface.",
+   "Measure contrast against the actual background, including gradients and images.",
+   "Darken or lighten colors until normal text reaches the selected target ratio.",
+   "Add labels, icons or underlines where color currently carries meaning alone.",
+   "Check keyboard focus visibility and error states without relying on hover.",
+   "Review the palette in grayscale and with color-vision simulation before release."
+  ],
+  "example": {
+   "title": "Fixing pale helper text in a checkout form",
+   "body": "Helper text in #8A8A8A on white produces a contrast ratio near 3.5:1, below the 4.5:1 target for small text. Darkening the text to #595959 raises the ratio to about 7:1 while preserving a quieter appearance than body text. Error messages gain an icon and explicit wording instead of relying on a red border. The focus outline becomes a dark double ring visible against white and light gray fields."
+  },
+  "mistakes": [
+   "Testing a brand color on white while placing text over photographs or gradients.",
+   "Using placeholder text as the only label for a form field.",
+   "Indicating errors, required fields or chart categories by color alone.",
+   "Assuming dark mode passes because light mode met contrast targets."
+  ],
+  "faq": [
+   [
+    "What contrast ratio should body text meet?",
+    "A ratio of at least 4.5:1 is the common WCAG AA target for normal text. Large text, generally 18 point or 14 point bold and above, has a 3:1 target under the same level."
+   ],
+   [
+    "Does contrast checking cover color blindness?",
+    "No. Contrast measures luminance difference, while color-vision differences affect hue distinction. Labels, patterns, icons and simulation tools address the separate problem."
+   ],
+   [
+    "Can brand colors remain unchanged?",
+    "Often yes. Brand hues can appear in headings, borders, charts or large elements, while darker or lighter variants handle small text. Accessibility targets constrain combinations more than individual colors."
+   ],
+   [
+    "Why does text over a photo pass in one place and fail in another?",
+    "Photographs contain many background luminances. The least favorable area behind letters controls readability. A solid overlay, text panel or shadow treatment can stabilize the background."
+   ]
+  ],
+  "related": [
+   "contrast-checker",
+   "color-converter",
+   "color-shades-generator",
+   "hex-to-rgba-converter",
+   "image-color-picker"
+  ]
+ },
+ {
+  "slug": "write-regular-expressions-without-overmatching",
+  "title": "How to Write Regular Expressions Without Overmatching",
+  "description": "A practical guide to regex anchors, character classes, quantifiers, groups and test cases for extracting or validating text with fewer false matches.",
+  "category": "Clean & Extract",
+  "author": "palv tools team",
+  "date": "2026-12-17",
+  "updated": "2026-12-17",
+  "intro": "Regular expressions are compact pattern languages for searching, extracting and validating text. Their power creates a familiar failure: a pattern matches the intended example and several unintended strings besides. Clear boundaries, restrained quantifiers and negative test cases turn a clever expression into a maintainable tool for logs, forms and data cleanup.",
+  "sections": [
+   {
+    "heading": "Define the match before writing symbols",
+    "paragraphs": [
+     "A pattern for order numbers might require the letters ORD, a hyphen and exactly six digits. That definition differs from finding any digits anywhere. Anchors mark the start and end of a string or line, while word boundaries prevent a short code from matching inside a longer identifier.",
+     "Character classes state allowed characters precisely. A class for hexadecimal digits contains 0-9, a-f and A-F. A broad dot matches almost any character and often hides uncertainty about the real format. Narrow classes produce fewer surprises and communicate intent to later maintainers."
+    ]
+   },
+   {
+    "heading": "Quantifiers need limits and careful greediness",
+    "paragraphs": [
+     "Greedy quantifiers consume as much text as possible while still allowing an overall match. A pattern searching for quoted text can span from the first quote to the last quote on a line. Lazy quantifiers stop earlier, and negated classes often express the boundary more clearly by excluding the closing quote.",
+     "Exact counts suit fixed formats, such as four-digit years or six-digit codes. Open-ended repetition suits names, paths and messages with variable length. Nested repetition over overlapping alternatives can create severe slowdowns on hostile or malformed input, particularly in server-side validation."
+    ]
+   },
+   {
+    "heading": "Test positives, negatives and edge cases",
+    "paragraphs": [
+     "Positive examples prove that valid values match. Negative examples prove that near-misses fail: missing prefixes, extra digits, spaces in forbidden places, lowercase where uppercase is required and empty strings. Extraction patterns also need surrounding text tests to reveal boundary problems.",
+     "Capture groups should isolate fields that later steps need, such as year, month and day. Non-capturing groups organize alternatives without cluttering results. Flags change behavior as well: case-insensitive matching, multiline anchors and dot-all mode should be deliberate choices, not defaults copied from an unrelated example."
+    ]
+   },
+   {
+    "heading": "Maintain examples beside the pattern",
+    "paragraphs": [
+     "A pattern without examples becomes difficult to modify safely. Valid matches, rejected near-misses and notes about flags explain the intended format. Version control can preserve those tests beside application code or data-cleaning scripts.",
+     "Comments inside verbose regex modes help where supported. Elsewhere, named groups and a short explanation serve the same purpose. Readability matters because a small change to a quantifier or boundary can alter thousands of records.",
+     "Performance testing belongs in the review when patterns process large logs or untrusted input. A pattern that behaves on ten examples can slow dramatically on long near-matches. Time limits, input length limits and simpler alternatives protect services from accidental denial of service."
+    ]
+   }
+  ],
+  "steps": [
+   "Write the required format in plain language, including length and allowed characters.",
+   "Collect valid examples, near-miss examples and text surrounding expected matches.",
+   "Start with anchors or boundaries and narrow character classes.",
+   "Add quantifiers with exact limits where the format is fixed.",
+   "Use capture groups only for fields needed after matching.",
+   "Run positive and negative tests, then simplify any pattern that is hard to explain."
+  ],
+  "example": {
+   "title": "Extracting order references from support messages",
+   "body": "Support messages contain references such as ORD-104829 beside dates, prices and tracking numbers. A pattern requiring ORD-, exactly six digits and word boundaries extracts the reference without taking the first six digits of a longer tracking code. Test messages include ord-104829, ORD-10482 and ORD-1048297. Case handling is decided from the ordering system rules, and the two malformed lengths remain unmatched."
+  },
+  "mistakes": [
+   "Using a dot where a specific character class describes the real format.",
+   "Forgetting anchors during validation and accepting extra characters around a match.",
+   "Testing only valid examples and never near-misses.",
+   "Building one huge pattern for a format that a parser already understands."
+  ],
+  "faq": [
+   [
+    "When is regex the wrong tool?",
+    "Nested formats such as HTML, JSON and many programming languages need parsers. Regex can find simple markers inside such text, but structural validation requires grammar-aware tools."
+   ],
+   [
+    "What does greedy matching mean?",
+    "A greedy quantifier takes as much text as possible before backtracking to satisfy the rest of the pattern. Lazy matching takes as little as possible. Boundary classes often make intent clearer than either choice."
+   ],
+   [
+    "Should email validation use a complex regex?",
+    "Practical validation usually checks basic shape, sends confirmation mail and handles delivery errors. Extremely complex patterns can reject valid addresses while still failing to prove mailbox ownership."
+   ],
+   [
+    "Why do patterns differ between languages?",
+    "Regex flavors vary in lookarounds, Unicode classes, flags and escaping. A pattern should be tested in the target language or tool rather than assumed portable."
+   ]
+  ],
+  "related": [
+   "regex-tester",
+   "find-and-replace",
+   "extract-emails",
+   "extract-urls",
+   "filter-text-lines"
+  ]
+ },
+ {
+  "slug": "compress-files-and-text-without-wasting-bytes",
+  "title": "How to Compress Files and Text Without Wasting Bytes",
+  "description": "A practical guide to gzip, minification, image compression and archive choices, including when compression helps, when it hurts and how to verify results.",
+  "category": "Coding",
+  "author": "palv tools team",
+  "date": "2026-12-17",
+  "updated": "2026-12-17",
+  "intro": "Compression reduces stored or transferred bytes by encoding repeated patterns more efficiently. Minification removes unnecessary characters from code. Image compression discards or reorganizes visual information. These techniques solve different problems, and stacking them blindly can waste processing time or damage quality. Measurement before and after each step keeps optimization honest.",
+  "sections": [
+   {
+    "heading": "Lossless compression preserves every byte",
+    "paragraphs": [
+     "Gzip and similar lossless methods reconstruct the original data exactly after decompression. Text, JSON, HTML, CSS, logs and uncompressed data often shrink substantially because repeated words and structures are common. Already compressed media such as JPEG, MP4 and many ZIP contents usually gains little from another lossless pass.",
+     "Compression level trades time and memory against size. Higher levels can help static files served many times, while dynamic responses may favor faster settings. A small percentage saving rarely matters if generation delays every request or exhausts memory on a constrained server."
+    ]
+   },
+   {
+    "heading": "Minification and compression work at different layers",
+    "paragraphs": [
+     "CSS, JavaScript and HTML minification removes comments, redundant whitespace and sometimes shortens names. The result remains code that browsers can execute or render, although debugging becomes harder without source maps or original files. Minified text still contains repeated patterns that gzip can compress further.",
+     "JSON minification removes formatting whitespace but does not change keys or values. A formatted copy should remain available for review. Sensitive values do not become safe through minification or gzip; encoding and compression provide no confidentiality."
+    ]
+   },
+   {
+    "heading": "Lossy media compression needs a quality budget",
+    "paragraphs": [
+     "JPEG, WebP, MP3 and video codecs discard information judged less noticeable. Recompressing an already compressed file can compound artifacts without meaningful savings. Starting from the best source, resizing to display dimensions and choosing quality for the content type usually beats repeated compression attempts.",
+     "Archives add another decision. Bundling many small files can simplify transfer, but a single archive prevents selective access and may duplicate compression already present in media. File names, directory structure and checksums inside an archive deserve review before distribution."
+    ]
+   },
+   {
+    "heading": "Measure storage and transfer separately",
+    "paragraphs": [
+     "A file stored once and transferred rarely has different economics from an asset served millions of times. Compression time, cache behavior and decompression support belong in the decision. Browser support for newer encodings also affects whether savings reach every visitor.",
+     "Backups add another layer because backup systems may deduplicate or compress data independently. Pre-compressed archives can reduce deduplication effectiveness. Restore testing confirms that space savings do not compromise recovery speed or integrity.",
+     "Measurement should include the complete delivery path rather than file size alone. A smaller asset can still arrive slowly when caching headers are wrong, a server recompresses every response or a format lacks support on target devices. Conversely, a modest saving repeated across millions of requests can reduce bandwidth costs and improve loading on constrained connections. Baseline and result measurements make that trade-off visible."
+    ]
+   }
+  ],
+  "steps": [
+   "Measure original size and identify whether content is text, code, media or an archive.",
+   "Remove obsolete fields, comments or duplicate assets before compression where appropriate.",
+   "Minify code or JSON from a preserved readable source.",
+   "Apply gzip or another lossless method to compressible text and compare results.",
+   "Resize and encode media from the best source instead of recompressing repeatedly.",
+   "Decompress or open the result and verify content, dimensions and checksums where relevant."
+  ],
+  "example": {
+   "title": "Reducing a product data export",
+   "body": "A formatted JSON export weighs 2.4 MB. Minification reduces the file to 1.7 MB by removing indentation. Gzip then reduces the minified text to 212 KB because keys and category names repeat across records. Product photographs inside a separate folder barely change under gzip, since JPEG data is already compressed. Resizing those photographs to catalog dimensions produces the meaningful saving."
+  },
+  "mistakes": [
+   "Compressing JPEG or MP4 files repeatedly and expecting large savings.",
+   "Treating gzip or Base64 encoding as encryption for sensitive data.",
+   "Deleting readable source files after minification.",
+   "Choosing maximum compression for dynamic content without measuring response time."
+  ],
+  "faq": [
+   [
+    "What is the difference between minification and gzip?",
+    "Minification edits code or data representation by removing unnecessary characters. Gzip losslessly encodes the resulting bytes for storage or transfer. The techniques can complement each other."
+   ],
+   [
+    "Why do some files grow after compression?",
+    "Compression adds headers and metadata. Small files or already compressed data may contain too little redundancy to offset that overhead."
+   ],
+   [
+    "Does compression protect private information?",
+    "No. Anyone with the compressed file and standard tools can decompress it. Encryption with proper key management is required for confidentiality."
+   ],
+   [
+    "When should maximum compression be used?",
+    "Static assets distributed many times can justify slower high-level compression. Frequently generated responses need timing measurements, because CPU cost may outweigh small bandwidth savings."
+   ]
+  ],
+  "related": [
+   "gzip-compress-decompress",
+   "json-minifier",
+   "css-minifier",
+   "html-minifier",
+   "compress-image-to-kb"
+  ]
+ },
+ {
+  "slug": "trim-and-adjust-audio-for-sharing",
+  "title": "How to Trim and Adjust Audio for Sharing",
+  "description": "Practical guidance for trimming recordings, changing pitch or tempo, controlling loudness and choosing export settings for clips, demos and voice notes.",
+  "category": "Audio & Music",
+  "author": "palv tools team",
+  "date": "2026-12-17",
+  "updated": "2026-12-17",
+  "intro": "Short audio edits often fail for ordinary reasons: clipped first syllables, long silence, harsh loudness, wrong pitch or an export format that the destination rejects. Trimming, pitch adjustment, tempo change and volume processing each affect the recording differently. A conservative edit from a preserved original keeps options open when a clip needs another version.",
+  "sections": [
+   {
+    "heading": "Trim around meaning, not only waveform peaks",
+    "paragraphs": [
+     "Silence at the beginning delays playback, while an overly tight cut can remove breaths, pick attacks or the first consonant of a word. Small handles of room tone before and after the important sound usually feel natural. Fades of a few milliseconds prevent clicks where a waveform is cut abruptly.",
+     "Long pauses inside speech may carry emphasis or mark a topic change. Removing every pause can make a voice sound rushed and synthetic. Editing decisions should follow comprehension and rhythm, with waveform inspection used to locate boundaries rather than dictate them."
+    ]
+   },
+   {
+    "heading": "Pitch, tempo and key are related but distinct",
+    "paragraphs": [
+     "Traditional speed change raises pitch when playback becomes faster and lowers pitch when playback slows. Pitch shifting attempts to change musical key while preserving duration, while time stretching changes duration while preserving pitch. Extreme settings can create metallic artifacts, doubled transients or unnatural voices.",
+     "Semitone changes provide a musical reference. Raising a recording by one semitone moves C toward C sharp; twelve semitones equal an octave. Small corrections suit practice tracks and vocal experiments, while large shifts need listening checks for formant distortion and lost intelligibility."
+    ]
+   },
+   {
+    "heading": "Loudness and peaks need separate attention",
+    "paragraphs": [
+     "Peak level shows the highest instantaneous sample; perceived loudness depends on duration, frequency content and dynamics. Normalizing peaks to near zero does not make a quiet recording sound consistently loud. Excessive limiting can flatten drums and create distortion, especially after pitch or bass processing.",
+     "Bass boosts consume headroom quickly on small speakers and phone playback. A version that sounds powerful on headphones may distort in a car or disappear on a laptop. Checking the export on ordinary devices reveals balance problems hidden by studio monitors."
+    ]
+   },
+   {
+    "heading": "Check metadata and destination limits",
+    "paragraphs": [
+     "Titles, artist names, episode numbers and cover art help audio players organize shared files. Incorrect metadata can make a polished clip appear under the wrong name. Private recording details, location tags and device information deserve removal before public distribution.",
+     "Platforms may impose duration, file-size, sample-rate or format limits and may transcode uploads. A master export preserves quality for later use, while a delivery copy matches the destination. Listening after upload confirms that platform processing did not introduce clipping or silence.",
+     "A final listening pass should use the exported file rather than the editing timeline. Export settings, fades and metadata changes only become certain after the delivered artifact is opened and checked."
+    ]
+   }
+  ],
+  "steps": [
+   "Preserve the original recording and work on a copy.",
+   "Mark the meaningful start and end, leaving small handles around speech or notes.",
+   "Apply short fades at cuts to prevent clicks.",
+   "Choose pitch shift, tempo change or speed change according to the musical goal.",
+   "Adjust volume after processing and leave headroom below clipping.",
+   "Export in the destination format and listen on headphones plus a small speaker."
+  ],
+  "example": {
+   "title": "Preparing a forty-second voice clip",
+   "body": "A voice recording lasts 58 seconds, including four seconds of silence and a long pause before the final sentence. Trimming leaves 0.3 seconds of room tone at the start and preserves a natural pause before the conclusion. A five-millisecond fade removes a click at the end. Peak level is set to -1 dB, producing a 43-second clip that remains clear on a phone speaker without harsh consonants."
+  },
+  "mistakes": [
+   "Cutting exactly at the first waveform peak and clipping a syllable or note attack.",
+   "Raising pitch and tempo unintentionally through a simple speed change.",
+   "Normalizing peaks and assuming perceived loudness is now consistent.",
+   "Boosting bass before checking headroom and small-speaker playback."
+  ],
+  "faq": [
+   [
+    "What is the difference between pitch shifting and speed change?",
+    "Pitch shifting changes musical pitch while attempting to preserve duration. Speed change alters duration and pitch together unless additional processing separates them."
+   ],
+   [
+    "How much silence should remain at the start?",
+    "A short handle, often around 0.1 to 0.5 seconds, prevents abrupt playback and clipped attacks. Music loops and sound effects may need tighter boundaries for timing reasons."
+   ],
+   [
+    "Why does an export sound distorted after volume increase?",
+    "Peaks may exceed the maximum representable level, or a limiter may be working too hard. Lowering input level and leaving headroom usually produces a cleaner result."
+   ],
+   [
+    "Which export format suits sharing?",
+    "MP3 and AAC offer broad compatibility for finished clips. WAV preserves editing quality but creates larger files. Destination limits and later editing needs should decide."
+   ]
+  ],
+  "related": [
+   "audio-trimmer",
+   "pitch-changer",
+   "key-changer",
+   "bass-booster",
+   "tap-tempo"
+  ]
+ },
+ {
+  "slug": "work-with-dates-times-and-time-zones",
+  "title": "How to Work With Dates, Times and Time Zones",
+  "description": "A practical guide to date differences, Unix timestamps, UTC offsets, daylight saving changes and unambiguous scheduling across cities and systems.",
+  "category": "Miscellaneous",
+  "author": "palv tools team",
+  "date": "2026-12-17",
+  "updated": "2026-12-17",
+  "intro": "Date and time errors often hide inside apparently simple values. A timestamp without a time zone, a deadline written as 03/04, or a meeting repeated across a daylight saving change can shift by hours or months. Clear units, explicit offsets and careful difference calculations prevent schedules and records from drifting apart.",
+  "sections": [
+   {
+    "heading": "Separate calendar dates from moments in time",
+    "paragraphs": [
+     "A birthday, invoice due date or holiday is a calendar date. A flight departure, log entry or video call is a moment tied to a place and time zone. Storing a calendar date as midnight UTC can display as the previous day in western time zones, creating an off-by-one error.",
+     "Date differences also need a definition. The span from January 1 to January 2 is one elapsed day, touches two calendar dates and may count as two inclusive days in a rental or leave policy. Business-day calculations add weekends and holidays, so elapsed days and working days should never share one label."
+    ]
+   },
+   {
+    "heading": "Unix timestamps count seconds from an epoch",
+    "paragraphs": [
+     "Unix time counts seconds since 1970-01-01 00:00:00 UTC, with milliseconds and microseconds used by many systems. A ten-digit value usually represents seconds, while thirteen digits often represent milliseconds. Treating milliseconds as seconds sends a date tens of thousands of years into the future.",
+     "Timestamps identify moments without naming a local time zone. Conversion to local time requires a zone rule, not merely a fixed offset, because daylight saving changes alter offsets during the year. Historical dates may also follow rules that differ from current practice."
+    ]
+   },
+   {
+    "heading": "Write schedules with zone names and offsets",
+    "paragraphs": [
+     "Abbreviations such as CST can refer to different regions and offsets. A city name plus offset, such as Chicago UTC-5 during daylight time, is clearer. International schedules benefit from UTC alongside local times for each participant, especially around seasonal clock changes.",
+     "Military and Zulu time reduce ambiguity in some operational settings, but recipients still need the date and zone reference. A 24-hour clock prevents AM and PM mistakes. Ambiguous numeric dates should be replaced with an ISO format such as 2026-12-17 or a written month."
+    ]
+   },
+   {
+    "heading": "Recurring events need explicit rules",
+    "paragraphs": [
+     "A weekly meeting at 09:00 local time shifts in UTC when daylight saving begins or ends. A meeting fixed to UTC shifts in local time instead. Calendar invitations should reflect the intended rule rather than whichever default a tool selected.",
+     "Elapsed duration also differs from wall-clock duration during clock transitions. A task from 00:30 to 03:30 on a spring-forward day may last two elapsed hours despite a three-hour clock difference. Payroll, medication and transport systems need that distinction.",
+     "Calendar invitations should include location, time zone and a plain-language summary for participants joining from other regions. That redundancy helps when calendar clients display a converted time incorrectly."
+    ]
+   }
+  ],
+  "steps": [
+   "Decide whether the value is a calendar date or a precise moment.",
+   "Record time zone city and UTC offset for meetings, deadlines and logs.",
+   "Check whether a timestamp uses seconds, milliseconds or microseconds.",
+   "State whether date differences are elapsed, inclusive or business days.",
+   "Review daylight saving transitions for recurring events and travel dates.",
+   "Display ISO dates and 24-hour times where ambiguity could cause harm."
+  ],
+  "example": {
+   "title": "Scheduling a call across three cities",
+   "body": "A call set for 14:00 in São Paulo on 2026-12-17 corresponds to 17:00 UTC because São Paulo is UTC-3 on that date. London is on GMT, so local time is also 17:00. New York is on Eastern Standard Time, UTC-5, giving 12:00 local time. Listing all three local times beside UTC prevents a participant from applying a summer offset during December."
+  },
+  "mistakes": [
+   "Storing a birth date or due date as midnight UTC and displaying the previous day.",
+   "Reading a thirteen-digit millisecond timestamp as seconds.",
+   "Using a time-zone abbreviation without a city or offset.",
+   "Counting inclusive days when a contract specifies elapsed days."
+  ],
+  "faq": [
+   [
+    "Why does a date change after time-zone conversion?",
+    "A precise moment falls on different calendar dates in different zones. Midnight UTC is still the previous evening in much of the Americas, so date-only values need date-only handling."
+   ],
+   [
+    "What does Zulu time mean?",
+    "Zulu time refers to UTC in aviation and military contexts. The letter Z marks the zero offset zone, although the calendar date still needs explicit statement."
+   ],
+   [
+    "How can daylight saving errors be reduced?",
+    "Use named time zones rather than fixed offsets for future local events. Calendar software can then apply the correct offset for each occurrence, including transition weeks."
+   ],
+   [
+    "Is 03/04/2026 March 4 or April 3?",
+    "The answer depends on regional convention. ISO order 2026-03-04 or a written month removes the ambiguity in international documents and data exchange."
+   ]
+  ],
+  "related": [
+   "date-difference-calculator",
+   "unix-timestamp-converter",
+   "discord-timestamp-generator",
+   "zulu-time-converter",
+   "military-time-converter"
+  ]
+ },
+ {
+  "slug": "convert-units-without-rounding-errors",
+  "title": "How to Convert Units Without Rounding Errors",
+  "description": "A practical guide to metric and imperial conversion, temperature formulas, data sizes, fractions and significant figures for accurate measurement work.",
+  "category": "Convert",
+  "author": "palv tools team",
+  "date": "2026-12-17",
+  "updated": "2026-12-17",
+  "intro": "Unit conversion errors rarely come from exotic formulas. They come from rounding too early, mixing similar units, confusing mass with weight, or treating data sizes as decimal when a system uses binary multiples. Keeping full precision until the final display and naming every unit protects measurements in cooking, construction, travel and computing.",
+  "sections": [
+   {
+    "heading": "Convert once and round at the end",
+    "paragraphs": [
+     "Intermediate rounding compounds across chained calculations. Converting inches to centimeters, rounding, then converting to meters can shift a final dimension enough to matter in fitted parts. Full precision should travel through the calculation, with rounding applied to the reported result according to the measuring instrument.",
+     "Significant figures communicate measurement quality. A board measured as 2.4 meters does not justify a conversion reported to six decimal places. Extra digits create false confidence. Final precision should reflect the original measurement and the tolerance of the task."
+    ]
+   },
+   {
+    "heading": "Similar names can hide different quantities",
+    "paragraphs": [
+     "Fluid ounces measure volume, while ounces measure mass. Pounds can describe mass in everyday commerce and force in engineering contexts. Tons differ across metric, short and long definitions. A converter result is reliable only when the selected unit matches the physical quantity being measured.",
+     "Temperature conversion includes an offset as well as a scale factor. Celsius to Fahrenheit multiplies by 9/5 and adds 32. Temperature differences convert by scale alone: a rise of 10 Celsius degrees equals a rise of 18 Fahrenheit degrees, without adding 32."
+    ]
+   },
+   {
+    "heading": "Data sizes need decimal or binary context",
+    "paragraphs": [
+     "Storage manufacturers commonly use decimal gigabytes, where one gigabyte equals 1,000,000,000 bytes. Operating systems may report gibibytes based on powers of 1,024 while still labeling the result GB. The apparent missing capacity often reflects unit definitions rather than lost storage.",
+     "Network speeds use bits, while file sizes use bytes. One byte contains eight bits, so a 100 megabit connection does not transfer 100 megabytes per second. Overhead, latency and server limits reduce practical throughput further. Unit labels should remain attached to every rate and capacity."
+    ]
+   },
+   {
+    "heading": "Conversion factors and calibration are separate issues",
+    "paragraphs": [
+     "Exact conversion factors cannot repair an inaccurate instrument. A stretched tape measure, uncalibrated scale or thermometer with an offset produces precise-looking conversions from flawed readings. Calibration and measurement technique set the ceiling for result quality.",
+     "Reference conditions matter for density, pressure and some electrical measurements. Temperature and altitude can change the relationship between volume and mass. A conversion table without conditions may be unsuitable for engineering or laboratory work.",
+     "Dimensional analysis provides a final sanity check. Units should cancel through multiplication and division until only the desired unit remains. A result in square meters from a length conversion, or liters from a mass calculation without density, signals a formula error even when arithmetic looks polished. Writing units beside every intermediate value makes such mistakes visible before a measurement reaches construction, cooking, shipping or laboratory work."
+    ]
+   }
+  ],
+  "steps": [
+   "Name the physical quantity and exact source unit before converting.",
+   "Check whether similar labels, such as fluid ounce and ounce, describe different quantities.",
+   "Use full precision through chained calculations.",
+   "Apply temperature offsets only to absolute temperatures, not temperature differences.",
+   "Confirm decimal or binary definitions for storage and memory sizes.",
+   "Round the final answer to a precision supported by the original measurement."
+  ],
+  "example": {
+   "title": "Checking a shelf dimension",
+   "body": "A shelf space measures 47.25 inches. Multiplying by 2.54 gives 120.015 centimeters, reported as 120.0 centimeters for a tape measure read to the nearest millimeter. A board cut at 119.6 centimeters leaves 4 millimeters of total clearance. Rounding the space to 120 centimeters at the start would hide the small margin and could produce a board that binds against uneven walls."
+  },
+  "mistakes": [
+   "Rounding after every step in a chained conversion.",
+   "Treating fluid ounces and weight ounces as interchangeable.",
+   "Adding 32 when converting a temperature difference.",
+   "Comparing advertised decimal gigabytes with operating-system binary units as if definitions matched."
+  ],
+  "faq": [
+   [
+    "Why do converted values differ between tools?",
+    "Tools may round at different stages or use different definitions for tons, gallons, data sizes and other regional units. Exact unit names and precision settings explain most differences."
+   ],
+   [
+    "How many decimal places should a conversion show?",
+    "Display precision should match measurement quality and task tolerance. A rough travel estimate needs fewer digits than a machined part or laboratory quantity."
+   ],
+   [
+    "What is the difference between MB and MiB?",
+    "MB commonly means one million bytes in decimal contexts. MiB means 1,048,576 bytes. Labels remain inconsistent across software, so byte counts settle disputes."
+   ],
+   [
+    "Can weight and mass be converted directly?",
+    "Everyday scales report mass under Earth gravity, while engineering force depends on acceleration. Context determines whether a simple pound-to-kilogram conversion is appropriate."
+   ]
+  ],
+  "related": [
+   "unit-converter",
+   "temperature-converter",
+   "byte-converter",
+   "feet-and-inches-calculator",
+   "inch-fraction-calculator"
+  ]
+ },
+ {
+  "slug": "write-portable-markdown-documents",
+  "title": "How to Write Portable Markdown Documents",
+  "description": "Practical guidance for Markdown headings, links, lists, tables, code blocks and HTML conversion that remains readable across editors and publishing systems.",
+  "category": "Convert",
+  "author": "palv tools team",
+  "date": "2026-12-17",
+  "updated": "2026-12-17",
+  "intro": "Markdown keeps writing readable as plain text while marking structure for conversion to HTML, documentation sites and notes applications. Portability depends on restraint. Standard headings, lists, links and code fences travel well; platform-specific extensions, fragile tables and raw HTML can break when a document moves to another renderer.",
+  "sections": [
+   {
+    "heading": "Structure should survive without styling",
+    "paragraphs": [
+     "A single top-level heading usually identifies the document title, followed by second-level sections and third-level subsections. Skipping levels for visual size confuses outlines, screen readers and generated tables of contents. Heading text should describe content rather than repeat generic labels such as Notes or More.",
+     "Blank lines separate paragraphs, lists and code blocks. Many rendering surprises come from missing blank lines around headings or lists. Consistent spacing makes source text easier to scan and reduces dependence on one parser being forgiving."
+    ]
+   },
+   {
+    "heading": "Links, images and code need explicit context",
+    "paragraphs": [
+     "Descriptive link text explains the destination without forcing readers to inspect a URL. Phrases such as “click here” become meaningless in link lists and screen-reader navigation. Reference-style links can keep long URLs out of paragraphs, although inline links remain simpler for short documents.",
+     "Fenced code blocks should name the language when syntax highlighting matters. Inline code suits commands, file names and short values, not whole sentences. Images need alternative text that conveys purpose; decorative images can use empty alternative text where the publishing system supports that convention."
+    ]
+   },
+   {
+    "heading": "Tables and extensions require destination checks",
+    "paragraphs": [
+     "Markdown tables suit small comparisons with short cell content. Wide tables, merged cells, footnotes, task lists and mathematical notation rely on extensions that vary by platform. A table that renders in one repository may appear as raw pipes in an email or notes application.",
+     "Conversion from HTML to Markdown can preserve headings and links while dropping layout, scripts and complex styling. Conversion back to HTML may add heading identifiers, sanitize raw markup or alter line breaks. A preview in the destination system is the meaningful test, especially for documentation with tables and embedded media."
+    ]
+   },
+   {
+    "heading": "Version control rewards plain-text discipline",
+    "paragraphs": [
+     "Markdown works well with diffs when paragraphs and list items follow consistent wrapping. One sentence per line can make reviews clearer in long documentation, although rendered output remains unchanged. Consistent heading and link styles reduce noise in change histories.",
+     "Images and attachments need stable relative paths when repositories move. Absolute local paths break for every other reader. A document bundle should include referenced assets or link to durable hosted copies with descriptive alternative text.",
+     "Long documents benefit from a linked table of contents only when heading anchors remain stable across renderers. Anchor generation differs for punctuation, accents and duplicate headings. Short, unique headings reduce broken links and make references from other documents easier to maintain during revisions."
+    ]
+   }
+  ],
+  "steps": [
+   "Use one title heading and a logical heading hierarchy without skipped levels.",
+   "Separate paragraphs, lists, headings and code blocks with blank lines.",
+   "Write descriptive link text and meaningful image alternative text.",
+   "Label fenced code blocks with the correct language.",
+   "Keep tables narrow and check extension support in the destination.",
+   "Preview the rendered document and inspect links, lists and code wrapping."
+  ],
+  "example": {
+   "title": "Turning meeting notes into a portable README",
+   "body": "Meeting notes begin as a wall of text with bold labels and pasted links. A title heading names the project, second-level headings separate Decisions, Tasks and References, and task items become a simple list. Long URLs move behind descriptive link text. A three-column table compares release dates, while a wide budget table remains in a spreadsheet linked from the document. The Markdown stays readable in a text editor and renders cleanly as HTML."
+  },
+  "mistakes": [
+   "Choosing heading levels by font size instead of document structure.",
+   "Using “click here” as link text throughout a document.",
+   "Placing wide or merged-cell tables into basic Markdown.",
+   "Assuming task lists, footnotes or math notation render everywhere."
+  ],
+  "faq": [
+   [
+    "Is Markdown a replacement for HTML?",
+    "Markdown covers common document structure with readable plain text. Complex layout, forms and interactive elements still need HTML or a publishing system designed for those features."
+   ],
+   [
+    "Why does a list render as one paragraph?",
+    "Missing blank lines, inconsistent indentation or mixed list markers can confuse parsers. A blank line before the list and consistent markers usually repair the structure."
+   ],
+   [
+    "Should raw HTML appear inside Markdown?",
+    "Small HTML elements can solve alignment or disclosure needs, but support and sanitization vary. Portable documents prefer standard Markdown unless the destination is known."
+   ],
+   [
+    "How should file names appear in prose?",
+    "Inline code distinguishes paths, commands and configuration keys from ordinary words. Long commands belong in fenced blocks where line wrapping and copying remain clear."
+   ]
+  ],
+  "related": [
+   "markdown-editor",
+   "markdown-to-html",
+   "html-to-markdown",
+   "markdown-table-generator",
+   "word-counter"
+  ]
+ },
+ {
+  "slug": "clean-and-convert-csv-data",
+  "title": "How to Clean and Convert CSV Data Safely",
+  "description": "A practical guide to CSV delimiters, quoted fields, headers, encoding, spreadsheet formulas and JSON conversion for tabular data that must remain intact.",
+  "category": "Coding",
+  "author": "palv tools team",
+  "date": "2026-12-17",
+  "updated": "2026-12-17",
+  "intro": "CSV looks simple until a field contains a comma, a product code loses leading zeros, or a spreadsheet interprets text as a formula. Delimiters, quoting, encoding and header rules define the format. Careful inspection before conversion prevents shifted columns, truncated identifiers and silent changes to dates or numbers.",
+  "sections": [
+   {
+    "heading": "Delimiters and quotes define the table",
+    "paragraphs": [
+     "Comma-separated values may use commas, semicolons or tabs depending on regional settings and source systems. A semicolon delimiter is common where commas serve as decimal marks. Guessing the delimiter from the file extension alone can collapse an entire row into one field.",
+     "Quoted fields can contain delimiters, line breaks and escaped quotation marks. Splitting a line by every comma breaks addresses and product descriptions. A CSV parser understands quoting rules; a plain text split does not. Row counts and column counts should remain consistent after parsing."
+    ]
+   },
+   {
+    "heading": "Spreadsheets can change data during opening",
+    "paragraphs": [
+     "Spreadsheet applications may convert long identifiers to scientific notation, strip leading zeros, reinterpret dates and evaluate values beginning with equals signs. Saving after such conversion can permanently alter source data. Import settings should mark identifier columns as text before the file opens.",
+     "Formula injection is a security concern when untrusted CSV files open in spreadsheet software. Cells beginning with =, +, - or @ can be interpreted as formulas in some contexts. Sanitizing exports from user-submitted data protects recipients who open files without inspecting cell contents."
+    ]
+   },
+   {
+    "heading": "Conversion to JSON requires type decisions",
+    "paragraphs": [
+     "CSV fields arrive as text, even when values look numeric. JSON conversion needs rules for numbers, booleans, null values and dates. Converting every numeric-looking field can destroy postal codes, phone numbers and SKUs. Header names become object keys, so duplicate or blank headers create ambiguity.",
+     "Nested data does not fit naturally into flat rows. Repeated columns such as tag1, tag2 and tag3 may need restructuring during conversion. Encoding also matters: UTF-8 preserves accented names when declared correctly, while a mismatched legacy encoding produces mojibake."
+    ]
+   },
+   {
+    "heading": "Validate records after structural cleanup",
+    "paragraphs": [
+     "A syntactically valid CSV can still contain impossible dates, negative quantities, duplicate identifiers or missing required fields. Validation rules should reflect the receiving system, with rejected rows reported rather than silently discarded. Totals and record counts provide reconciliation against the source.",
+     "Reference data changes over time, so country codes, currencies and category names need current lookup tables. Preserving the original value beside a standardized value helps audit decisions. Silent correction makes later disputes difficult to resolve.",
+     "File naming should preserve source, date and transformation stage, such as customers-2026-12-17-cleaned.csv. Clear names prevent an edited export from being mistaken for the untouched source during audits. A short data dictionary beside recurring exports explains headers, units, null handling and identifier rules for every recipient."
+    ]
+   }
+  ],
+  "steps": [
+   "Inspect the delimiter, header row, encoding and line-ending style.",
+   "Parse quoted fields with a CSV-aware tool rather than splitting on commas.",
+   "Check row counts, column counts and examples containing commas or line breaks.",
+   "Mark identifiers, postal codes and phone numbers as text before spreadsheet import.",
+   "Define type rules before converting to JSON or another structured format.",
+   "Compare totals, sample records and special characters after conversion."
+  ],
+  "example": {
+   "title": "Importing a customer export with addresses",
+   "body": "A customer file contains 1,240 rows, quoted street addresses with commas and customer codes such as 000731. Opening the file directly in a spreadsheet turns codes into 731 and shifts several address fields. A CSV parser keeps quoted addresses intact, while import settings preserve codes as text. Conversion to JSON treats balances as numbers, keeps postal codes as strings and represents missing email addresses as null according to the receiving system rules."
+  },
+  "mistakes": [
+   "Splitting rows on every comma without honoring quoted fields.",
+   "Letting a spreadsheet strip leading zeros from identifiers.",
+   "Assuming semicolon-delimited data is corrupt because commas were expected.",
+   "Converting every numeric-looking field to a JSON number."
+  ],
+  "faq": [
+   [
+    "Why do accented names appear garbled?",
+    "Encoding mismatch is the usual cause. UTF-8 files opened as a legacy Windows encoding produce distorted characters. Correct import encoding or a byte-order mark for certain spreadsheet workflows can help."
+   ],
+   [
+    "Should CSV files include a header row?",
+    "Headers help recipients and conversion tools name fields, but some import systems expect data only. The receiving specification should state header presence, names and column order."
+   ],
+   [
+    "How can shifted columns be detected?",
+    "Compare field counts per row and inspect records containing commas, quotes or line breaks. Sudden changes in count point to quoting or delimiter problems."
+   ],
+   [
+    "Are dates safe in CSV files?",
+    "ISO dates such as 2026-12-17 reduce regional ambiguity. Spreadsheet import can still reinterpret values, so date columns need explicit formatting or text handling."
+   ]
+  ],
+  "related": [
+   "csv-editor",
+   "csv-to-json",
+   "json-to-csv",
+   "extract-column-from-text",
+   "sort-lines"
+  ]
+ },
+ {
+  "slug": "choose-uuids-ulids-and-random-tokens",
+  "title": "How to Choose UUIDs, ULIDs and Random Tokens",
+  "description": "A practical guide to UUID versions, ULID ordering, random token length, collision risk and identifier design for databases, links and application records.",
+  "category": "Coding",
+  "author": "palv tools team",
+  "date": "2026-12-17",
+  "updated": "2026-12-17",
+  "intro": "Identifiers solve different problems depending on where they appear. Database records need uniqueness, public links need unpredictability, sortable logs benefit from time order, and human-facing codes need readability. UUIDs, ULIDs and random tokens overlap without being interchangeable. Format, entropy and exposure should match the job.",
+  "sections": [
+   {
+    "heading": "UUID versions encode different generation methods",
+    "paragraphs": [
+     "Version 4 UUIDs rely primarily on random bits and suit distributed systems that create identifiers without coordination. Version 1 and related time-based forms can expose creation time and node information, which may be undesirable in public URLs. Version 7 combines time ordering with randomness in a UUID layout.",
+     "Collision risk for random UUIDs is extremely low at ordinary application scale, but uniqueness still depends on a sound random source. Identifiers generated from timestamps, counters or weak random functions do not inherit the safety of the UUID format merely by looking similar."
+    ]
+   },
+   {
+    "heading": "ULIDs trade format for sortability",
+    "paragraphs": [
+     "ULIDs encode a millisecond timestamp and randomness in a compact Crockford Base32 string. Lexicographic sorting roughly follows creation time, which helps logs, queues and database indexes. The timestamp is visible to anyone who decodes the identifier, so creation-time privacy needs consideration.",
+     "Sortability does not guarantee strict order across machines with clock differences or within the same millisecond. Systems needing exact sequence should use a dedicated ordering field or database sequence. Identifier order should not become an undocumented substitute for event time."
+    ]
+   },
+   {
+    "heading": "Tokens need entropy matched to exposure",
+    "paragraphs": [
+     "Password-reset links, API keys and session tokens require cryptographic randomness and enough length to resist guessing. Encoding choices such as hexadecimal or Base64 change representation, not underlying entropy. A short token can be acceptable for a low-risk room code with rate limits, but not for account recovery.",
+     "Human-readable slugs serve navigation and search, not secrecy. Sequential database IDs reveal record counts and make enumeration easy. Public references can use random identifiers while internal relationships retain efficient numeric keys, provided mapping and authorization checks remain correct."
+    ]
+   },
+   {
+    "heading": "Storage and indexing affect identifier choice",
+    "paragraphs": [
+     "Random UUIDs can scatter inserts across database indexes, while time-ordered identifiers tend to append near recent entries. Storage format also matters: native UUID types use fewer bytes than text representations and avoid case inconsistencies.",
+     "Public identifiers may need check characters or restricted alphabets when people transcribe them. Ambiguous characters such as zero and capital O create support problems. Machine-only tokens can prioritize entropy and compact encoding instead.",
+     "Identifier design also affects support and debugging. Logs should record enough of an identifier to correlate events without exposing complete secret tokens. Redaction rules need testing because error reports, analytics tools and screenshots can copy values beyond intended boundaries. Rotation and revocation paths matter for tokens, while permanent record identifiers need stability across exports, backups and migrations. Separating public references, internal keys and secrets allows each value to change at the right rate without breaking unrelated systems."
+    ]
+   }
+  ],
+  "steps": [
+   "Define whether the identifier must be unique, sortable, secret or human-readable.",
+   "Select UUID, ULID, slug or random token according to that primary requirement.",
+   "Use a cryptographic random source for public or security-sensitive values.",
+   "Check timestamp exposure before placing time-based identifiers in public links.",
+   "Store identifiers in consistent case and format across systems.",
+   "Enforce authorization separately; possession of an identifier should not grant access by itself."
+  ],
+  "example": {
+   "title": "Identifiers for a support ticket system",
+   "body": "Internal ticket records use numeric database keys for joins. Public status links contain a random token with enough entropy to resist guessing, and the token expires after the case closes. Event logs use ULIDs so entries sort approximately by creation time across services. Human-facing references such as SUP-104829 remain sequential for phone conversations, while authorization checks prevent reference guessing from exposing ticket contents."
+  },
+  "mistakes": [
+   "Using sequential IDs as secret links for private records.",
+   "Assuming a UUID shape proves strong randomness.",
+   "Publishing time-based identifiers where creation time should remain private.",
+   "Treating identifier possession as authorization without account checks."
+  ],
+  "faq": [
+   [
+    "Are UUID collisions a practical concern?",
+    "Properly generated random UUIDs have extremely low collision probability at realistic scales. Weak random generation, duplicated seeds or manual copying create more practical risks."
+   ],
+   [
+    "When does ULID sorting help?",
+    "Time-ordered identifiers can improve log scanning and index locality. Clock skew and same-millisecond generation mean sorting remains approximate rather than a strict event sequence."
+   ],
+   [
+    "How long should a reset token be?",
+    "Account recovery tokens need substantial cryptographic entropy, short expiry and single-use handling. Length, rate limiting and invalidation after use work together."
+   ],
+   [
+    "Should identifiers be lowercase?",
+    "Consistent normalization prevents duplicate records caused by case differences. UUID text is commonly lowercase, while token encodings may be case-sensitive and require exact preservation."
+   ]
+  ],
+  "related": [
+   "uuid-generator",
+   "ulid-generator",
+   "token-generator",
+   "slug-generator",
+   "barcode-generator"
+  ]
+ },
+ {
+  "slug": "verify-files-and-messages-with-hashes",
+  "title": "How to Verify Files and Messages With Hashes and HMACs",
+  "description": "A practical guide to SHA-256 checksums, file integrity, HMAC authentication, hash identification and the limits of hashing for passwords and privacy.",
+  "category": "Security",
+  "author": "palv tools team",
+  "date": "2026-12-17",
+  "updated": "2026-12-17",
+  "intro": "A cryptographic hash turns data into a fixed-length fingerprint. Matching fingerprints provide strong evidence that two copies are identical; different fingerprints prove that something changed. Hashing does not encrypt data, prove authorship by itself or make weak passwords safe. HMACs add a secret key when message authenticity matters.",
+  "sections": [
+   {
+    "heading": "Checksums detect accidental and deliberate changes",
+    "paragraphs": [
+     "SHA-256 produces a 256-bit digest commonly written as 64 hexadecimal characters. Changing one byte in a file produces an unrelated-looking digest. Comparing a downloaded file with a publisher checksum can reveal corruption, incomplete transfer or substitution when the checksum comes through a trusted channel.",
+     "A checksum stored beside a file on the same compromised server offers limited protection, because both file and digest can be replaced together. Signed releases, trusted package repositories and independently published digests provide stronger provenance. Hash comparison answers identity, not safety; identical malware remains malware."
+    ]
+   },
+   {
+    "heading": "HMACs authenticate messages with a shared secret",
+    "paragraphs": [
+     "An HMAC combines a hash function with a secret key. A recipient holding the same key can verify that a message was produced by a key holder and was not altered. Webhooks, API requests and signed tokens use this pattern to detect tampering between systems.",
+     "Key handling decides the value of the scheme. Keys need cryptographic randomness, secure storage and rotation plans. Verification should use constant-time comparison where available, and timestamps or nonces may be needed to prevent replay of an old valid message."
+    ]
+   },
+   {
+    "heading": "Hash identification and password storage have limits",
+    "paragraphs": [
+     "Digest length and character set can suggest an algorithm, but identification remains probabilistic. A 32-character hexadecimal value could be an MD5 digest or another 128-bit value. Context, source system and expected format matter more than appearance alone.",
+     "Fast hashes such as SHA-256 are unsuitable as direct password storage because attackers can test guesses rapidly. Password systems need dedicated slow, salted functions such as Argon2id, bcrypt or scrypt with appropriate parameters. Hashing personal data also does not anonymize predictable values such as phone numbers."
+    ]
+   },
+   {
+    "heading": "Plan algorithm and key migration",
+    "paragraphs": [
+     "Hash algorithms age as attacks and computing power improve. Systems should record algorithm names beside digests so older values can be identified and replaced. Migration works best before an algorithm becomes practically unsafe for the intended purpose.",
+     "HMAC keys also need rotation after staff changes, suspected exposure or provider migration. Overlapping acceptance windows can prevent downtime, but old keys should expire on a stated schedule. Audit logs should record key identifiers without recording secret values.",
+     "Digest records should include algorithm, file name, byte size and source location. Size alone cannot verify identity, but mismatched size gives an immediate warning before hashing. Clear records also prevent a digest for one release from being compared against another archive with a similar name."
+    ]
+   }
+  ],
+  "steps": [
+   "Obtain the expected digest through a channel separate from the file when possible.",
+   "Confirm the algorithm, such as SHA-256, before calculating a digest.",
+   "Hash the exact file bytes without opening and resaving the document.",
+   "Compare the complete digest, including length and character set.",
+   "Use HMAC with a protected key when message authenticity is required.",
+   "Use dedicated password hashing functions for stored credentials, never a plain fast hash."
+  ],
+  "example": {
+   "title": "Verifying a software archive",
+   "body": "A release page lists a SHA-256 digest for an installer archive. After download, a file hash calculation produces the same 64-character hexadecimal value, confirming that the local bytes match the published archive. A second copy transferred through a failing drive produces a different digest and is discarded. The matching hash does not prove the software is safe; publisher reputation and signature checks address that separate question."
+  },
+  "mistakes": [
+   "Comparing only the first few characters of a digest.",
+   "Trusting a checksum copied from the same untrusted message as a suspicious file.",
+   "Using SHA-256 directly to store user passwords.",
+   "Assuming hashed email addresses or phone numbers are anonymous."
+  ],
+  "faq": [
+   [
+    "Does a matching hash prove a file is safe?",
+    "No. A match proves byte-for-byte identity with the expected file. Safety depends on the source, signatures, scanning and the trust placed in the publisher."
+   ],
+   [
+    "What is the difference between a hash and encryption?",
+    "Hashing is one-way fingerprinting with no decryption key. Encryption transforms data so authorized key holders can recover the original content."
+   ],
+   [
+    "When is HMAC preferable to a plain hash?",
+    "HMAC suits messages where sender authenticity matters and both sides can protect a shared secret. Plain hashes suit integrity checks against a trusted digest."
+   ],
+   [
+    "Can a hash algorithm be identified from length alone?",
+    "Length narrows possibilities but rarely proves the algorithm. Encoding, prefixes, source context and expected format provide stronger evidence."
+   ]
+  ],
+  "related": [
+   "hash-generator",
+   "file-hash-calculator",
+   "hmac-generator",
+   "hash-identifier",
+   "aes-encrypt-decrypt"
+  ]
+ },
+ {
+  "slug": "write-meta-tags-and-social-preview-data",
+  "title": "How to Write Meta Tags and Social Preview Data",
+  "description": "Practical guidance for page titles, meta descriptions, canonical URLs, Open Graph tags, preview images and favicons that describe pages accurately.",
+  "category": "Coding",
+  "author": "palv tools team",
+  "date": "2026-12-17",
+  "updated": "2026-12-17",
+  "intro": "Meta tags describe a page to browsers, search engines and social platforms. Titles and descriptions influence search presentation, Open Graph tags shape shared links, and canonical URLs clarify the preferred address. Accurate metadata cannot rescue thin content, but missing or duplicated tags can make a strong page look broken when shared.",
+  "sections": [
+   {
+    "heading": "Titles and descriptions should match the page",
+    "paragraphs": [
+     "A page title should name the specific topic before repeating a site name across every result. Unique titles help readers distinguish tabs, bookmarks and search listings. Keyword stuffing makes titles harder to scan and can misrepresent the content that follows.",
+     "Meta descriptions summarize the page in plain language. Search engines may rewrite descriptions according to a query, so the tag functions as a strong suggestion rather than a guaranteed snippet. Length should fit common display space while retaining the main subject, audience and distinguishing detail."
+    ]
+   },
+   {
+    "heading": "Open Graph tags control shared-link presentation",
+    "paragraphs": [
+     "Open Graph title, description, type, URL and image tags tell social platforms how to build a preview card. The image needs dimensions and file size suited to platform requirements, with important text kept away from crop edges. A generic logo on every article wastes the chance to show the actual subject.",
+     "Preview caches can retain old titles and images after a page changes. Debugging tools and cache refresh mechanisms vary by platform. Changing the image file name or URL can help when a corrected image refuses to replace a cached version."
+    ]
+   },
+   {
+    "heading": "Canonical, robots and icon tags need consistency",
+    "paragraphs": [
+     "A canonical URL identifies the preferred version when parameters, print views or duplicate routes expose similar content. The canonical target should be reachable, indexable and consistent with internal links. Pointing every page to a homepage sends a damaging signal rather than a tidy shortcut.",
+     "Robots directives control crawling and indexing hints for specific pages. Accidental noindex tags on production pages can remove important content from search results. Favicons complete browser presentation across tabs and bookmarks; multiple sizes and a web app manifest cover devices that request larger icons."
+    ]
+   },
+   {
+    "heading": "Structured data serves a different purpose",
+    "paragraphs": [
+     "Structured data describes entities such as articles, products, events and recipes in machine-readable form. Meta tags primarily support browser, search and sharing presentation. Consistent names, dates, prices and images across both layers prevent contradictory signals.",
+     "Markup should describe visible page content rather than aspirational claims. Incorrect prices, ratings or availability can mislead readers and platforms. Validation after template changes catches missing fields and malformed JSON-LD.",
+     "Template audits should sample home pages, articles, product pages, error pages and paginated archives separately. Metadata defects often hide in secondary templates after the main page type has been corrected. Automated checks can flag missing titles, duplicate descriptions, broken preview images and canonical URLs pointing to redirects."
+    ]
+   }
+  ],
+  "steps": [
+   "Write a unique title naming the page topic before the site name.",
+   "Draft a specific meta description without exaggerated claims or repeated keywords.",
+   "Set the canonical URL to the preferred reachable version of the page.",
+   "Add Open Graph title, description, URL, type and a suitably sized preview image.",
+   "Check robots directives before launch, especially on migrated pages.",
+   "Test shared previews and favicon display after deployment and cache refresh."
+  ],
+  "example": {
+   "title": "Metadata for a guide page",
+   "body": "A guide about QR codes uses the title “How to Make QR Codes That Scan Reliably” followed by the site name. The description mentions size, contrast, quiet zones and print testing. Open Graph tags reuse the title with a 1200 by 630 image showing a printed code and phone. The canonical URL removes tracking parameters, while the favicon set covers browser tabs and home-screen shortcuts."
+  },
+  "mistakes": [
+   "Repeating one title and description across an entire site.",
+   "Using a tiny logo as the social preview image for every article.",
+   "Pointing canonical tags to a homepage or an unreachable URL.",
+   "Leaving staging noindex directives on production pages."
+  ],
+  "faq": [
+   [
+    "Does a meta description directly determine ranking?",
+    "Descriptions mainly influence how a result can be presented and whether readers understand the page. Search engines may generate a different snippet, and content quality remains central."
+   ],
+   [
+    "Why does a shared link show an old image?",
+    "Social platforms cache preview data. Cache refresh tools, changed image URLs or waiting for recrawl may be required after metadata corrections."
+   ],
+   [
+    "What image size suits social previews?",
+    "A 1200 by 630 pixel image is a common starting point for link cards. Platform crops vary, so important subjects and text should stay away from edges."
+   ],
+   [
+    "When should noindex be used?",
+    "Noindex suits staging pages, internal search results, duplicate utility pages and content intentionally excluded from search. Production pages need review after migrations and redesigns."
+   ]
+  ],
+  "related": [
+   "meta-tag-generator",
+   "open-graph-meta-generator",
+   "favicon-generator",
+   "slug-generator",
+   "character-counter"
+  ]
+ },
+ {
+  "slug": "reduce-browser-and-file-privacy-leaks",
+  "title": "How to Reduce Browser and File Privacy Leaks",
+  "description": "Practical guidance for browser fingerprinting, device information, URL parameters, document metadata and image location data before sharing files or links.",
+  "category": "Security",
+  "author": "palv tools team",
+  "date": "2026-12-17",
+  "updated": "2026-12-17",
+  "intro": "Privacy leaks often travel inside ordinary artifacts: a photograph with location data, a document naming an author, a link carrying tracking parameters or a browser revealing device details. Reduction begins with inventory. Knowing which fields exist, who receives them and which details serve a purpose makes sharing decisions concrete rather than fearful.",
+  "sections": [
+   {
+    "heading": "Browsers reveal information for compatibility",
+    "paragraphs": [
+     "Websites can observe user-agent data, language, time zone, screen size, installed features and graphics rendering characteristics. Combined signals may form a fingerprint that distinguishes a browser even without cookies. Privacy tools can limit some signals, while unusual configurations can paradoxically become more distinctive.",
+     "Device information pages help inventory what a browser exposes. The goal is not to chase perfect invisibility, which ordinary browsing rarely achieves. Reducing third-party tracking, separating accounts, updating software and limiting permissions address common risks with measurable effect."
+    ]
+   },
+   {
+    "heading": "Files carry metadata beyond visible content",
+    "paragraphs": [
+     "Photographs may contain GPS coordinates, capture time, device model and editing history. PDFs can carry author names, producer software, creation dates and internal titles. Office documents may retain revision history, comments and tracked changes that visible pages do not show.",
+     "Metadata removal should use copies so originals remain available for provenance, legal or archival needs. Redaction requires more than drawing a black box over text; underlying text and embedded objects must be removed. Final files deserve reopening and inspection before distribution."
+    ]
+   },
+   {
+    "heading": "Links and copied text can contain hidden extras",
+    "paragraphs": [
+     "URLs may include campaign tags, session identifiers, referral codes and personal tokens. Sharing a copied link can expose account state or connect recipients to a browsing session. Removing query parameters requires care, because some parameters select the correct document, timestamp or product variant.",
+     "Copied text can contain zero-width characters, tracking markers or formatting that survives pasting into documents. Hidden-character inspection helps when text behaves strangely in search, code or forms. Plain-text pasting and source review reduce accidental transfer of invisible material."
+    ]
+   },
+   {
+    "heading": "Permissions and extensions need periodic review",
+    "paragraphs": [
+     "Browser extensions can read page content, modify requests or collect browsing data according to granted permissions. Removing unused extensions and limiting site access reduces exposure. Permission prompts deserve the same scrutiny as software installation decisions.",
+     "Camera, microphone, location and notification permissions also accumulate across sites. Periodic review revokes access that no longer serves a purpose. Account activity pages and connected-application lists reveal sessions or integrations that may have been forgotten.",
+     "Sharing checklists work best when tied to audience and purpose. A public listing, a legal archive and a private family album need different metadata decisions. Recording the intended audience before editing prevents both overexposure and unnecessary destruction of provenance. Final inspection should cover visible content, embedded files, comments, revision history and the destination link itself."
+    ]
+   }
+  ],
+  "steps": [
+   "Inventory browser signals, permissions and account separation before changing settings.",
+   "Inspect photographs and PDFs for location, author, device and revision metadata.",
+   "Create sharing copies and remove metadata that recipients do not need.",
+   "Review URLs for session tokens, tracking parameters and account identifiers.",
+   "Paste sensitive copied text as plain text and inspect hidden characters when behavior looks odd.",
+   "Reopen final files and links from a clean context before distribution."
+  ],
+  "example": {
+   "title": "Sharing a photograph from a home workshop",
+   "body": "A workshop photograph intended for a public listing contains GPS coordinates, phone model and capture time in image metadata. A copy is resized for the listing and stripped of location and device fields. The original remains in a private archive for insurance records. The listing link is copied without session parameters, then opened in a private browser window to confirm that the public page appears without account details."
+  },
+  "mistakes": [
+   "Drawing a black rectangle over PDF text while leaving the text layer intact.",
+   "Sharing an original photograph when a metadata-cleaned copy would serve the purpose.",
+   "Posting a URL containing a session or password-reset token.",
+   "Installing many privacy extensions without checking permissions or fingerprint uniqueness."
+  ],
+  "faq": [
+   [
+    "Does private browsing make activity anonymous?",
+    "Private browsing mainly limits local history and cookie persistence. Websites, networks and account logins can still observe activity. Separate tools and practices address network-level anonymity."
+   ],
+   [
+    "Should all metadata be removed from every file?",
+    "No. Authorship, dates and provenance can matter for archives, journalism, legal records and document management. Sharing copies can remove fields that a particular audience does not need."
+   ],
+   [
+    "Can browser fingerprinting be eliminated?",
+    "Ordinary browsers expose compatibility signals that can be combined. Reducing uniqueness and tracking is realistic; complete elimination usually requires specialized browsers and disciplined usage."
+   ],
+   [
+    "Why do copied links sometimes expose account pages?",
+    "Query strings and fragments can contain session identifiers, invite tokens or document keys. Links should be inspected and tested outside the signed-in session before public sharing."
+   ]
+  ],
+  "related": [
+   "device-information",
+   "image-metadata-viewer",
+   "remove-metadata-from-image",
+   "pdf-metadata-viewer",
+   "url-parser"
+  ]
+ }
+]

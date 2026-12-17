@@ -370,3 +370,12 @@ main{padding-top:30px}
 .dl-card-ad{display:none;flex-direction:column;align-items:center;gap:4px;overflow:hidden}
 .dl-card-ad.ad-filled{display:flex}
 .dl-card-ad .ad-label{font-size:11px;font-weight:bold;letter-spacing:.14em;text-transform:uppercase;color:#b9b4d6}
+
+/* Guides: readable article column, byline, worked example box. */
+.guide{max-width:760px;margin:0 auto;line-height:1.65}
+.guide h1{font-size:34px;line-height:1.2}
+.guide h2{margin-top:30px}
+.guide-lede{font-size:18px;color:#c9c9c9}
+.guide-byline{color:#9a9a9a;font-size:13px;border-bottom:1px solid #333;padding-bottom:14px}
+.guide-example{border:1px solid #3a3a3a;border-radius:8px;padding:6px 18px;background:#181818}
+.guide-card small{color:#8f8f8f}
