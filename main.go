@@ -101,22 +101,19 @@ func visibleCount() int {
 // affirmative targeted-advertising consent, no opt-out, no GPC.
 func adSlot() string {
 	return `<div class="ad-slot advertica advertica-leaderboard" aria-label="Advertisement"><span class="ad-label">Advertisement</span>` +
-		`<ins style="width:728px;height:90px" data-width="728" data-height="90" class="j54b0dd76d7" data-domain="//data527.click" data-affquery="/1d568e6386c86f008ef7/54b0dd76d7/?placementName=tools_palv_org"></ins>` +
-		`<small class="ad-reserved-note">Reserved ad space</small></div>`
+		`<ins style="width:728px;height:90px" data-width="728" data-height="90" class="j54b0dd76d7" data-domain="//data527.click" data-affquery="/1d568e6386c86f008ef7/54b0dd76d7/?placementName=tools_palv_org"></ins>` + `</div>`
 }
 
 func adBox() string {
 	return `<div class="ad-slot advertica advertica-box" aria-label="Advertisement"><span class="ad-label">Advertisement</span>` +
-		`<ins style="width:300px;height:250px" data-width="300" data-height="250" class="w6e1aab1709" data-domain="//data527.click" data-affquery="/bb69b4479b70dc3658f7/6e1aab1709/?placementName=tools_palv_org"></ins>` +
-		`<small class="ad-reserved-note">Reserved ad space</small></div>`
+		`<ins style="width:300px;height:250px" data-width="300" data-height="250" class="w6e1aab1709" data-domain="//data527.click" data-affquery="/bb69b4479b70dc3658f7/6e1aab1709/?placementName=tools_palv_org"></ins>` + `</div>`
 }
 
 // Side rails: Advertica 300x250 boxes stacked two high on very
 // wide screens only, inert until consent loads responsive.js.
 func adRail(side string) string {
 	box := `<div class="advertica advertica-rail-box" aria-label="Advertisement"><span class="ad-label">Advertisement</span>` +
-		`<ins style="width:300px;height:250px" data-width="300" data-height="250" class="w6e1aab1709" data-domain="//data527.click" data-affquery="/bb69b4479b70dc3658f7/6e1aab1709/?placementName=tools_palv_org"></ins>` +
-		`<small class="ad-reserved-note">Reserved ad space</small></div>`
+		`<ins style="width:300px;height:250px" data-width="300" data-height="250" class="w6e1aab1709" data-domain="//data527.click" data-affquery="/bb69b4479b70dc3658f7/6e1aab1709/?placementName=tools_palv_org"></ins>` + `</div>`
 	return `<aside class="ad-rail ad-rail-` + side + `" aria-label="Advertisement">` + box + box + `</aside>`
 }
 
@@ -848,7 +845,9 @@ func previewStart(w http.ResponseWriter, r *http.Request) {
 	}
 	// Download the resolved file server-side only; its URL is
 	// never returned to the client.
-	res, err := (&http.Client{Timeout: 90 * time.Second}).Get(data.URL)
+	req, _ := http.NewRequest(http.MethodGet, data.URL, nil)
+	req.Header.Set("User-Agent", "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36")
+	res, err := (&http.Client{Timeout: 90 * time.Second}).Do(req)
 	if err != nil || res.StatusCode != 200 {
 		if res != nil {
 			res.Body.Close()
