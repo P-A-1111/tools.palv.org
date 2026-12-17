@@ -160,7 +160,8 @@ window.ToolFamilies = window.ToolFamilies || {};
       };
     }
     async function fetchMode(url, mode, quality) {
-      const body = { url, filenameStyle: 'pretty', downloadMode: mode, turnstileToken };
+      const body = { url, filenameStyle: 'pretty', downloadMode: mode };
+      if (turnstileToken) body.turnstileToken = turnstileToken;
       if (mode === 'audio') body.audioFormat = 'mp3';
       if (mode !== 'audio' && quality && quality !== 'max') body.videoQuality = quality;
       const res = await fetch(ENDPOINT, {
