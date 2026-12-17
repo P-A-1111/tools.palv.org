@@ -288,13 +288,22 @@ window.ToolFamilies = window.ToolFamilies || {};
         player.setAttribute('title', info.title || label);
         player.setAttribute('playsinline', '');
         player.setAttribute('load', 'eager');
+        player.setAttribute('controls-delay', '8000');
         player.className = 'dl-vidstack';
         const provider = document.createElement('media-provider');
         const layout = document.createElement('media-video-layout');
         player.append(provider, layout);
+        const setRatio = (w, h) => {
+          if (!w || !h) return;
+          const ratio = Math.max(.45, Math.min(1.9, w / h));
+          preview.style.setProperty('--dl-ratio', ratio + ' / 1');
+          preview.style.setProperty('--dl-ratio-num', String(ratio));
+        };
         player.addEventListener('loaded-metadata', () => {
           const d = player.duration; if (d) dur.textContent = fmtDur(d);
+          setRatio(player.videoWidth, player.videoHeight);
         });
+        videoMeta(data.url).then(m => { if (m) setRatio(m.width, m.height); });
         preview = TB.el('div', { class: 'dl-preview' }, [player, dur]);
         // If the Vidstack CDN module does not define the element,
         // fall back to a native preview so it never stays black.
@@ -315,7 +324,7 @@ window.ToolFamilies = window.ToolFamilies || {};
             const video = TB.el('video', { preload: 'metadata', playsinline: '', controls: '', class: 'dl-video' });
             video.controlsList = 'nodownload';
             video.addEventListener('contextmenu', e => e.preventDefault());
-            video.addEventListener('loadedmetadata', () => { dur.textContent = fmtDur(video.duration); });
+            video.addEventListener('loadedmetadata', () => { dur.textContent = fmtDur(video.duration); setRatio(video.videoWidth, video.videoHeight); });
             if (video.canPlayType('application/vnd.apple.mpegurl')) {
               video.src = playlist;
             } else {
