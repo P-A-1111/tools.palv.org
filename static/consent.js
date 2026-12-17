@@ -85,6 +85,21 @@
     api.analytics = state.analytics; api.ads = state.ads;
     api.optout = state.optout; api.ts = state.ts; api.decided = decided;
   }
+
+  /* Collapse every ad slot until a real ad renders inside it. */
+  function markFilled() {
+    document.querySelectorAll('.advertica, .dl-card-ad').forEach(function (slot) {
+      var ins = slot.querySelector('ins');
+      var filled = !!(ins && (ins.querySelector('iframe, img, a, div') ||
+        (ins.textContent || '').trim()));
+      slot.classList.toggle('ad-filled', filled);
+    });
+  }
+  if (window.MutationObserver) {
+    new MutationObserver(markFilled).observe(document.documentElement,
+      { childList: true, subtree: true });
+  }
+  markFilled();
   function loadAds() {
     if (adsLoaded || !state.ads || state.optout || gpc) return;
     adsLoaded = true;

@@ -140,13 +140,8 @@ footer{border-top:1px solid #333;background:#181818;margin-top:14px}
 .foot-legal button{display:inline-flex;align-items:center;gap:4px;font-family:inherit;font-size:12.5px;line-height:1.3;padding:2px 0;color:#5db2e8;background:none;border:0;cursor:pointer;white-space:nowrap}
 .foot-legal button:hover,.foot-legal button:focus{color:#8fc9f2;text-decoration:underline}
 @media(max-width:640px){.consent{left:10px;right:10px;bottom:10px;padding:16px}.consent-actions .btn{flex-basis:40%}}
-.ad-slot{margin:24px auto;max-width:760px;min-height:120px}
-.ad-reserved{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1px dashed #4a4a4a;border-radius:4px;background:#1a1a1a;color:#8a8a8a;text-align:center}
-.ad-reserved span{font-size:11px;font-weight:bold;letter-spacing:.14em;text-transform:uppercase}
-.ad-reserved small{font-size:12px;color:#777}
+.ad-slot{margin:24px auto;max-width:760px}
 .ad-rail{display:none}
-/* 160x600 side rails: wide desktop only (940 content + 2x160 rails + gaps fits with room to spare), sticky inside .content-wrap so they stop at the end of the content and never overlap the footer. Height is capped by the viewport on short screens. */
-@media(min-width:1400px){.ad-rail{display:flex;position:sticky;top:24px;flex:0 0 160px;width:160px;height:min(600px,calc(100dvh - 48px));margin-top:24px}}
 @media(min-width:901px){.top .burger{display:none!important}}
 @media(max-width:900px){.top-nav{display:none}.top-search{margin-left:auto}.top .burger{margin-left:auto!important}}
 @media(max-width:860px){.foot-grid{grid-template-columns:1fr 1fr}.foot-brand{grid-column:1/-1}}
@@ -283,11 +278,10 @@ main{padding-top:30px}
 .foot-legal a,.foot-legal button{min-width:0;justify-content:center;white-space:normal;text-align:center}
 }
 
-/* Ad placeholders must be visible while AdSense is off: leaderboard
-   sits under the tool title, rails join at 1280px by narrowing main
-   so 160+900+160+gaps fits without overflow or footer invasion. */
+/* Ad slots stay collapsed until a real ad fills them: no reserved
+   placeholder boxes, no empty holes when consent is refused. */
 .top-search{margin:0 0 0 auto}
-.tool-head+.ad-slot{margin:22px auto 0;max-width:728px;min-height:90px}
+.tool-head+.ad-slot{margin:22px auto 0;max-width:728px}
 @media(min-width:1280px){
  .content-wrap{gap:16px}
  .content-wrap main{max-width:900px}
@@ -325,12 +319,12 @@ main{padding-top:30px}
 @media(max-width:640px){.dl-card{flex-direction:column}.dl-preview{flex:none;width:min(320px,100%);margin:0 auto;max-height:480px}.dl-body{padding:18px}.dl-author{font-size:22px}}
 @media(prefers-reduced-motion:reduce){.dl-spin{animation:none}.dl-bar{transition:none}}
 /* Advertica banners: labeled, consent-gated loader, responsive. */
-.advertica{display:flex;flex-direction:column;align-items:center;gap:4px;box-sizing:border-box;max-width:100%;overflow:hidden;border:1px dashed #4a4a4a;border-radius:4px;background:#1a1a1a;padding:8px}
+.advertica{display:none;flex-direction:column;align-items:center;gap:4px;box-sizing:border-box;max-width:100%;overflow:hidden;border:1px dashed #4a4a4a;border-radius:4px;background:#1a1a1a;padding:8px}
+.advertica.ad-filled{display:flex}
 .advertica .ad-label{font-size:11px;font-weight:bold;letter-spacing:.14em;text-transform:uppercase;color:#8a8a8a}
 .advertica ins{display:block;max-width:100%;margin:0 auto;overflow:hidden}
-.advertica-leaderboard{width:min(760px,100%);min-height:90px}
-.advertica-box{width:min(332px,100%);min-height:250px;margin:30px auto 0}
-.ad-reserved-note{font-size:12px;color:#777}
+.advertica-leaderboard{width:min(760px,100%)}
+.advertica-box{width:min(332px,100%);margin:30px auto 0}
 @media(max-width:640px){.advertica-leaderboard ins{width:100%!important;height:auto!important;min-height:90px}.advertica-box ins{width:min(300px,100%)!important}}
 
 /* Side rails fill with stacked Advertica 300x250 boxes, wide only. */
@@ -338,8 +332,8 @@ main{padding-top:30px}
 @media(min-width:1600px){
  .content-wrap{gap:20px}
  .content-wrap main{max-width:900px}
- .ad-rail{display:flex;flex-direction:column;gap:16px;position:sticky;top:24px;flex:0 0 316px;width:316px;height:auto;margin-top:24px}
- .advertica-rail-box{width:316px;min-height:250px;margin:0}
+ .ad-rail{display:none;flex-direction:column;gap:16px;position:sticky;top:24px;flex:0 0 316px;width:316px;height:auto;margin-top:24px}
+ .advertica-rail-box{width:316px;margin:0}
 }
 
 .dl-head{display:flex;align-items:center;gap:14px;min-width:0}
@@ -371,3 +365,8 @@ main{padding-top:30px}
 .dl-card-ad ins{display:block;width:100%!important;max-width:300px;height:250px;overflow:hidden}.dl-card-ad iframe{max-width:100%!important}
 @media(prefers-reduced-motion:reduce){.dl-modal .dl-bar{animation:none}}
 .dl-preview-note{color:#b9b4d6;font-size:14px;text-align:center;padding:20px;margin:0}
+
+@media(min-width:1600px){.ad-rail:has(.ad-filled){display:flex}}
+.dl-card-ad{display:none;flex-direction:column;align-items:center;gap:4px;overflow:hidden}
+.dl-card-ad.ad-filled{display:flex}
+.dl-card-ad .ad-label{font-size:11px;font-weight:bold;letter-spacing:.14em;text-transform:uppercase;color:#b9b4d6}
