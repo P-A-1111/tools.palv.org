@@ -40,7 +40,7 @@ var slugCat = map[string]string{} // slug -> category name
 
 const lastmod = "2026-12-17"
 const githubURL = "https://github.com/P-A-1111/tools.palv.org"
-const assetV = "20261217j"
+const assetV = "20261217l"
 
 // Assets (CSS/JS/libs/Pagefind index) are served from R2 via
 // static.palv.org under a versioned path when ASSET_BASE is set,
@@ -92,21 +92,90 @@ func adRail(side string) string {
 	return `<aside class="ad-rail ad-rail-` + side + ` ad-reserved" aria-label="Advertisement placeholder"><span>Advertisement</span><small>Reserved ad space</small></aside>`
 }
 
+// Consent banner: always shown to undecided visitors, even while no
+// advertising partner is active. The choice is shared across
+// *.palv.org via the palv-consent cookie (Domain=.palv.org, 180 days)
+// and mirrored in localStorage under the same key and value. AdSense
+// only loads when a publisher ID is configured AND targeted
+// advertising was accepted AND the visitor is not opted out AND no
+// Global Privacy Control signal is present, so no advertising cookie
+// is set before acceptance. GPC forces ads off / opt-out on and the
+// banner never asks a GPC visitor to accept targeted advertising.
 func consentScript() string {
-	if adsenseID == "" {
-		return ""
+	partnerNote := "No advertising partner is active today, so nothing is shared for advertising right now; sharing would only start after you accept and only while a partner is active."
+	loadAds := `function loadAds(){}`
+	if adsenseID != "" {
+		partnerNote = "An advertising partner is configured, but nothing is shared for advertising unless you accept targeted advertising below."
+		loadAds = `function loadAds(){if(adsLoaded||!state.ads||state.optout||gpc)return;adsLoaded=true;` +
+			`var s=document.createElement('script');s.async=true;s.crossOrigin='anonymous';` +
+			`s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+encodeURIComponent(` + fmt.Sprintf("%q", adsenseID) + `);` +
+			`s.onload=function(){document.querySelectorAll('.adsbygoogle').forEach(function(){(window.adsbygoogle=window.adsbygoogle||[]).push({})})};document.head.appendChild(s)}`
 	}
-	return `<div id="consent" class="consent" role="dialog" aria-label="Cookie consent" hidden>` +
-		`<p>We use cookies to show ads and measure traffic. Tools themselves run locally and never upload your data. <a href="https://palv.org/cookies">Cookie policy</a></p>` +
-		`<div class="row"><button class="btn btn-p" id="consent-yes" type="button">Accept</button>` +
-		`<button class="btn" id="consent-no" type="button">Decline</button></div></div>` +
-		`<script>(function(){var k='tools-consent',v=null;try{v=localStorage.getItem(k)}catch(e){}` +
-		`function loadAds(){var s=document.createElement('script');s.async=true;s.crossOrigin='anonymous';` +
-		`s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=` + esc(adsenseID) + `';` +
-		`s.onload=function(){document.querySelectorAll('.adsbygoogle').forEach(function(){(window.adsbygoogle=window.adsbygoogle||[]).push({})})};document.head.appendChild(s)}` +
-		`if(v==='yes'){loadAds();return}if(v==='no')return;var b=document.getElementById('consent');b.hidden=false;` +
-		`document.getElementById('consent-yes').onclick=function(){try{localStorage.setItem(k,'yes')}catch(e){}b.hidden=true;loadAds()};` +
-		`document.getElementById('consent-no').onclick=function(){try{localStorage.setItem(k,'no')}catch(e){}b.hidden=true}})()</script>`
+	return `<div id="palv-consent-banner" class="consent" role="dialog" aria-modal="false" aria-labelledby="palv-consent-title" aria-describedby="palv-consent-text" tabindex="-1" hidden>` +
+		`<h2 id="palv-consent-title">Your privacy choices</h2>` +
+		`<p id="palv-consent-text">We use cookies for analytics and, only with your consent, targeted advertising &mdash; the sale or sharing of personal information for cross-context behavioral advertising. ` + partnerNote +
+		` Content you enter into a tool is never shared for advertising. <a href="https://palv.org/privacy">Privacy</a> &middot; <a href="https://palv.org/cookies">Cookies</a> &middot; <a href="https://palv.org/privacy-choices">Your Privacy Choices</a></p>` +
+		`<p id="palv-consent-gpc" class="consent-gpc" hidden>Your Global Privacy Control signal is honored: targeted advertising is off, you are opted out of sale/sharing, and we will not ask you to accept targeted advertising.</p>` +
+		`<div id="palv-consent-custom" class="consent-custom" hidden>` +
+		`<label class="consent-opt" for="palv-consent-analytics"><input type="checkbox" id="palv-consent-analytics"><span><b>Analytics</b><small>Cookies that help measure visits and which tools are used.</small></span></label>` +
+		`<label class="consent-opt" for="palv-consent-ads"><input type="checkbox" id="palv-consent-ads"><span><b>Targeted advertising</b><small>Sale or sharing of personal information for cross-context behavioral advertising.</small><small id="palv-consent-ads-gpc" hidden>Off &mdash; your Global Privacy Control signal is honored.</small></span></label>` +
+		`</div>` +
+		`<div class="consent-actions">` +
+		`<button class="btn" id="palv-consent-accept" type="button">Accept all</button>` +
+		`<button class="btn" id="palv-consent-reject" type="button">Reject all</button>` +
+		`<button class="btn" id="palv-consent-customize" type="button" aria-expanded="false" aria-controls="palv-consent-custom">Customize</button>` +
+		`<button class="btn" id="palv-consent-save" type="button" hidden>Save choices</button>` +
+		`</div></div>` +
+		`<script data-cfasync="false">(function(){` +
+		`var KEY='palv-consent';` +
+		`var gpc=navigator.globalPrivacyControl===true;` +
+		`var adsLoaded=false;` +
+		`function parse(raw){if(!raw)return null;var o=null;try{o=JSON.parse(raw)}catch(e){try{o=JSON.parse(decodeURIComponent(raw))}catch(e2){return null}}` +
+		`if(!o||o.v!==1||typeof o.analytics!=='boolean'||typeof o.ads!=='boolean'||typeof o.optout!=='boolean')return null;` +
+		`return{v:1,analytics:o.analytics,ads:o.ads,optout:o.optout,ts:typeof o.ts==='number'?o.ts:0}}` +
+		`function readCookie(){var parts=document.cookie?document.cookie.split(';'):[];for(var i=0;i<parts.length;i++){var p=parts[i].replace(/^\s+/,'');if(p.indexOf(KEY+'=')===0)return parse(p.slice(KEY.length+1))}return null}` +
+		`function readLocal(){try{return parse(localStorage.getItem(KEY))}catch(e){return null}}` +
+		`function persist(){var val=encodeURIComponent(JSON.stringify({v:1,analytics:state.analytics,ads:state.ads,optout:state.optout,ts:state.ts}));` +
+		`document.cookie=KEY+'='+val+'; Domain=.palv.org; Path=/; Max-Age=15552000; Secure; SameSite=Lax';` +
+		`try{localStorage.setItem(KEY,val)}catch(e){}}` +
+		`var cookieState=readCookie(),localState=readLocal();` +
+		`var stored=cookieState||localState;` +
+		`var decided=!!stored;` +
+		`var state=stored?{v:1,analytics:stored.analytics,ads:stored.ads,optout:stored.optout,ts:stored.ts}:{v:1,analytics:false,ads:false,optout:true,ts:0};` +
+		`if(state.optout)state.ads=false;` +
+		`state.optout=!state.ads;` +
+		`if(gpc){state.ads=false;state.optout=true}` +
+		`if(gpc&&(!stored||stored.ads||!stored.optout)){state.ts=Date.now();persist()}` +
+		`else if(stored&&(!cookieState||!localState||cookieState.ts!==localState.ts||stored.ads!==state.ads||stored.optout!==state.optout)){persist()}` +
+		`var banner=document.getElementById('palv-consent-banner');` +
+		`var custom=document.getElementById('palv-consent-custom');` +
+		`var analyticsToggle=document.getElementById('palv-consent-analytics');` +
+		`var adsToggle=document.getElementById('palv-consent-ads');` +
+		`var acceptBtn=document.getElementById('palv-consent-accept');` +
+		`var rejectBtn=document.getElementById('palv-consent-reject');` +
+		`var customizeBtn=document.getElementById('palv-consent-customize');` +
+		`var saveBtn=document.getElementById('palv-consent-save');` +
+		`function syncToggles(){analyticsToggle.checked=state.analytics;adsToggle.checked=state.ads&&!gpc;adsToggle.disabled=gpc}` +
+		`function setCustom(open){custom.hidden=!open;saveBtn.hidden=!open;customizeBtn.setAttribute('aria-expanded',open?'true':'false')}` +
+		`function openBanner(){syncToggles();setCustom(true);banner.hidden=false;banner.focus()}` +
+		`var api={v:1,analytics:state.analytics,ads:state.ads,optout:state.optout,ts:state.ts,gpc:gpc,decided:decided,open:openBanner};` +
+		`window.palvConsent=api;` +
+		`function syncApi(){api.analytics=state.analytics;api.ads=state.ads;api.optout=state.optout;api.ts=state.ts;api.decided=decided}` +
+		loadAds + `;` +
+		`function apply(analytics,ads){if(gpc)ads=false;var reload=adsLoaded&&!ads;` +
+		`state={v:1,analytics:!!analytics,ads:!!ads,optout:!ads,ts:Date.now()};decided=true;persist();syncApi();syncToggles();banner.hidden=true;` +
+		`try{document.dispatchEvent(new CustomEvent('palv-consent',{detail:{v:1,analytics:state.analytics,ads:state.ads,optout:state.optout,ts:state.ts,gpc:gpc}}))}catch(e){}` +
+		`if(reload){location.reload();return}if(state.ads)loadAds()}` +
+		`acceptBtn.onclick=function(){apply(true,true)};` +
+		`rejectBtn.onclick=function(){apply(false,false)};` +
+		`customizeBtn.onclick=function(){syncToggles();setCustom(custom.hidden)};` +
+		`saveBtn.onclick=function(){apply(analyticsToggle.checked,adsToggle.checked)};` +
+		`banner.addEventListener('keydown',function(e){if(e.key==='Escape'&&decided)banner.hidden=true});` +
+		`var prefs=document.getElementById('cookie-preferences');if(prefs)prefs.onclick=function(){openBanner()};` +
+		`if(gpc){document.getElementById('palv-consent-gpc').hidden=false;document.getElementById('palv-consent-ads-gpc').hidden=false;acceptBtn.hidden=true}` +
+		`syncToggles();` +
+		`if(decided){if(state.ads&&!state.optout&&!gpc)loadAds()}else{banner.hidden=false}` +
+		`})()</script>`
 }
 
 type Description struct {
@@ -159,17 +228,18 @@ func footerHTML() string {
 		}
 	}
 	return `<footer data-pagefind-ignore><div class="foot-grid">` +
-		`<div class="foot-brand"><a class="brand" href="/"><img src="` + `"https://static.palv.org/brand/p.svg"` + `" alt="">tools</a>` +
+		`<div class="foot-brand"><a class="brand" href="/"><img src="https://static.palv.org/brand/p.svg" alt="">tools</a>` +
 		`<p>` + fmt.Sprint(len(tools)) + ` free tools. Most run entirely in your browser; downloaders fetch public media through the backend. No sign-up.</p>` +
 		`<p class="foot-note">Open source on <a href="` + githubURL + `" rel="noopener">GitHub</a>.</p></div>` +
 		`<nav class="foot-col" aria-label="Popular tools"><h2>Popular tools</h2>` + pop.String() + `</nav>` +
 		`<nav class="foot-col" aria-label="Categories"><h2>Categories</h2>` + cats.String() +
 		`<a href="/categories">All categories</a></nav>` +
-		`</div><nav class="foot-legal" aria-label="Site"><a class="foot-palv" href="https://palv.org" aria-label="palv"><img src="` + `"https://static.palv.org/brand/palv.svg"` + `" alt="palv" height="26"></a>` +
+		`</div><nav class="foot-legal" aria-label="Site"><a class="foot-palv" href="https://palv.org" aria-label="palv"><img src="https://static.palv.org/brand/palv.svg" alt="palv" height="26"></a>` +
 		`<a href="https://palv.org/about"><svg class="foot-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".6" fill="currentColor"/></svg>About</a><a href="https://palv.org/contact"><svg class="foot-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Contact</a><a href="https://palv.org/privacy"><svg class="foot-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>Privacy</a>` +
 		`<a href="https://palv.org/terms"><svg class="foot-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></svg>Terms</a><a href="https://palv.org/cookies"><svg class="foot-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12.2A8.5 8.5 0 1 1 11.8 3.5a3.2 3.2 0 0 0 3.4 3.4 3.2 3.2 0 0 0 5.3 5.3z"/><circle cx="8.5" cy="10" r=".7" fill="currentColor"/><circle cx="12" cy="15.5" r=".7" fill="currentColor"/><circle cx="16" cy="13" r=".7" fill="currentColor"/></svg>Cookies</a><a href="https://palv.org/credits#tools.palv.org"><svg class="foot-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="m8.8 13.2-1.6 7 4.8-2.7 4.8 2.7-1.6-7"/><path d="m12 6.2 1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z" fill="currentColor" stroke="none"/></svg>Credits</a>` +
-		`<a href="https://palv.org/ad-choices">AdChoices <img class="adchoices" src="` + asset("adchoices.png") + `" alt="AdChoices" width="14" height="15"></a>` +
-		`<a href="https://palv.org/privacy-choices">Your Privacy Choices <img class="privacychoices" src="` + asset("privacy-choices.svg") + `" alt="Your Privacy Choices" width="32" height="15"></a>` +
+		`<a href="https://palv.org/ad-choices">AdChoices <img class="adchoices" src="https://static.palv.org/brand/adchoices.png" alt="AdChoices" width="14" height="15"></a>` +
+		`<a href="https://palv.org/privacy-choices">Your Privacy Choices <img class="privacychoices" src="https://static.palv.org/brand/privacy-choices.svg" alt="Your Privacy Choices" width="32" height="15"></a>` +
+		`<button type="button" id="cookie-preferences"><svg class="foot-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Cookie preferences</button>` +
 		`<a href="https://palv.org/sustainability"><svg class="foot-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19C5 10 12 4 20 4c0 8-5 15-14 15"/><path d="M5 19c3-6 7-10 12-12"/></svg>Sustainability</a>` +
 		`<a href="https://palv.org/accessibility"><svg class="foot-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4.2" r="2"/><path d="M20.8 8.2c-2.8.7-5.7 1-8.8 1s-6-.3-8.8-1l-.5 2c2.4.6 4.8 1 7.3 1.1v3.2l-2.7 6.4 1.9.8 2.8-6 2.8 6 1.9-.8-2.7-6.4v-3.2c2.5-.1 4.9-.5 7.3-1.1z"/></svg>Accessibility</a>` +
 		`<a href="/sitemap.xml"><svg class="foot-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"/></svg>Sitemap</a>` +
@@ -177,7 +247,7 @@ func footerHTML() string {
 		`<a href="/llms-full.txt"><svg class="foot-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>llms-full.txt</a>` +
 		`</nav><div class="foot-trees"><div data-widget-type="tree-counter" data-tree-nation-code="c8d9a132bdca5534" data-lang="en" data-theme="dark"></div></div>` +
 		`<script src="https://widgets.tree-nation.com/js/widgets/v3/widgets.min.js" defer></script>` +
-		`<div class="foot-bar"><p class="foot-copy">© ` + fmt.Sprint(time.Now().Year()) + ` P.A. LLC. The <img class="inline-logo" src="` + `"https://static.palv.org/brand/palv.svg"` + `" alt="palv"> logo, the <img class="inline-p" src="` + `"https://static.palv.org/brand/p.svg"` + `" alt="p"> symbol and the <img class="inline-logo" src="` + `"https://static.palv.org/brand/palv.svg"` + `" alt="palv"> name are trademarks of P.A. LLC. They may not be used, copied, modified or presented in a way that suggests endorsement by <img class="inline-logo" src="` + `"https://static.palv.org/brand/palv.svg"` + `" alt="palv"> without prior written authorization. The source code of this site is licensed under AGPL-3.0, but that license does not grant any right to use the <img class="inline-logo" src="` + `"https://static.palv.org/brand/palv.svg"` + `" alt="palv"> logo, the <img class="inline-p" src="` + `"https://static.palv.org/brand/p.svg"` + `" alt="p"> symbol or any other <img class="inline-logo" src="` + `"https://static.palv.org/brand/palv.svg"` + `" alt="palv"> brand asset. <a href="https://palv.org/trademarks">Learn more</a>.</p>` +
+		`<div class="foot-bar"><p class="foot-copy">© ` + fmt.Sprint(time.Now().Year()) + ` P.A. LLC. The <img class="inline-logo" src="https://static.palv.org/brand/palv.svg" alt="palv"> logo, the <img class="inline-p" src="https://static.palv.org/brand/p.svg" alt="p"> symbol and the <img class="inline-logo" src="https://static.palv.org/brand/palv.svg" alt="palv"> name are trademarks of P.A. LLC. They may not be used, copied, modified or presented in a way that suggests endorsement by <img class="inline-logo" src="https://static.palv.org/brand/palv.svg" alt="palv"> without prior written authorization. The source code of this site is licensed under AGPL-3.0, but that license does not grant any right to use the <img class="inline-logo" src="https://static.palv.org/brand/palv.svg" alt="palv"> logo, the <img class="inline-p" src="https://static.palv.org/brand/p.svg" alt="p"> symbol or any other <img class="inline-logo" src="https://static.palv.org/brand/palv.svg" alt="palv"> brand asset. <a href="https://palv.org/trademarks">Learn more</a>.</p>` +
 		`<span>Most tools run in your browser · downloaders use the backend</span>` +
 		`<button class="foot-top" id="to-top" type="button">Back to top ↑</button></div></footer>`
 }
@@ -196,14 +266,14 @@ func page(title, desc, canonical, bodyAttrs, headExtra, body string) string {
 		`<meta name="twitter:card" content="summary">` +
 		`<meta name="twitter:title" content="` + esc(title) + `">` +
 		`<meta name="twitter:description" content="` + esc(desc) + `">` +
-		`<link rel="icon" href="` + `"https://static.palv.org/brand/p.svg"` + `" type="image/svg+xml">` +
+		`<link rel="icon" href="https://static.palv.org/brand/p.svg" type="image/svg+xml">` +
 		`<link rel="manifest" href="/manifest.webmanifest">` +
 		`<link rel="stylesheet" href="` + asset("vendor/bootstrap-2.3.2.css") + `?v=` + assetV + `">` +
 		`<link rel="stylesheet" href="` + asset("vendor/bootstrap-responsive-2.3.2.css") + `?v=` + assetV + `">` +
 		`<link rel="stylesheet" href="` + asset("style.css") + `?v=` + assetV + `">` + headExtra + `</head>` +
 		`<body ` + bodyAttrs + `>` +
 		`<a class="skip" href="#main">Skip to content</a>` +
-		`<header class="top navbar navbar-inverse" data-pagefind-ignore><div class="top-inner"><a class="brand" href="/" aria-label="tools home"><img src="` + `"https://static.palv.org/brand/p.svg"` + `" alt=""><span>tools</span></a>` +
+		`<header class="top navbar navbar-inverse" data-pagefind-ignore><div class="top-inner"><a class="brand" href="/" aria-label="tools home"><img src="https://static.palv.org/brand/p.svg" alt=""><span>tools</span></a>` +
 		`<nav class="top-nav" aria-label="Main"><a href="/#featured">Featured</a><a href="/category/downloaders">Downloaders</a><a href="/categories">Categories</a><a href="/?saved=1">Saved</a></nav>` +
 		`<form class="top-search" action="/" method="get" role="search">` +
 		`<svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>` +
