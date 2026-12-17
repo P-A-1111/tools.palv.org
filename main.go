@@ -701,7 +701,7 @@ func gzipWrap(next http.Handler) http.Handler {
 		// HTTPS origins that rotate, so subresource directives allow
 		// https: while object/base/frame-ancestors stay locked down.
 		w.Header().Set("Content-Security-Policy", "default-src 'self'; script-src 'self' https: 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob:; style-src 'self' https: 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' https: data:; connect-src 'self' https: wss:; media-src 'self' https: data: blob:; frame-src https:; child-src https: blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https:; frame-ancestors 'self'; upgrade-insecure-requests")
-		if !strings.Contains(r.Header.Get("Accept-Encoding"), "gzip") {
+		if strings.HasSuffix(r.URL.Path, ".xml.gz") || !strings.Contains(r.Header.Get("Accept-Encoding"), "gzip") {
 			next.ServeHTTP(w, r)
 			return
 		}
