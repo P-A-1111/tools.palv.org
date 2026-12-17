@@ -2,8 +2,8 @@ package main
 
 import (
 	"bytes"
-	"context"
 	"compress/gzip"
+	"context"
 	"crypto/hmac"
 	"crypto/rand"
 	"crypto/sha256"
@@ -23,8 +23,8 @@ import (
 	"path/filepath"
 	"regexp"
 	"sort"
-	"sync"
 	"strings"
+	"sync"
 	"time"
 )
 
@@ -149,7 +149,12 @@ func consentScript(monetag, libtl bool) string {
 	if adverticaEnabled {
 		partnerNote = "Advertica banners run on tools pages, Monetag vignette runs on downloader pages, and the Monetag rewarded SDK runs on the home and downloader pages; all load only after you accept targeted advertising below."
 	}
-	flag := func(on bool) string { if on { return "1" }; return "0" }
+	flag := func(on bool) string {
+		if on {
+			return "1"
+		}
+		return "0"
+	}
 	return `<div id="palv-consent-banner" class="consent cookie-consent" data-cookie-consent="true" data-advertica="` + flag(adverticaEnabled) + `" data-monetag="` + flag(monetag) + `" data-libtl="` + flag(libtl) + `" data-adsense-id="` + esc(adsID) + `" role="dialog" aria-modal="false" aria-label="Cookie consent" aria-labelledby="palv-consent-title" aria-describedby="palv-consent-text" tabindex="-1">` +
 		`<h2 id="palv-consent-title">Cookie consent and privacy choices</h2>` +
 		`<p id="palv-consent-text">We use cookies for analytics and, only with your consent, targeted advertising &mdash; the sale or sharing of personal information for cross-context behavioral advertising. ` + partnerNote +
@@ -400,10 +405,10 @@ func guidePage(w http.ResponseWriter, r *http.Request, g *Guide) {
 	ldObj := map[string]any{
 		"@context": "https://schema.org", "@type": "Article",
 		"headline": g.Title, "description": g.Description,
-		"url": "https://tools.palv.org/guides/" + g.Slug,
+		"url":           "https://tools.palv.org/guides/" + g.Slug,
 		"datePublished": g.Date, "dateModified": g.Updated,
-		"author":    map[string]any{"@type": "Organization", "name": g.Author, "url": "https://palv.org/about"},
-		"publisher": map[string]any{"@type": "Organization", "name": "palv", "url": "https://palv.org"},
+		"author":           map[string]any{"@type": "Organization", "name": g.Author, "url": "https://palv.org/about"},
+		"publisher":        map[string]any{"@type": "Organization", "name": "palv", "url": "https://palv.org"},
 		"mainEntityOfPage": "https://tools.palv.org/guides/" + g.Slug,
 	}
 	ldJSON, _ := json.Marshal(ldObj)
@@ -411,7 +416,6 @@ func guidePage(w http.ResponseWriter, r *http.Request, g *Guide) {
 	writeHTML(w, pageAds(g.Title+" | tools.palv.org guides", g.Description,
 		"https://tools.palv.org/guides/"+g.Slug, "", ld, b.String(), false, false))
 }
-
 
 func hub(w http.ResponseWriter, r *http.Request) {
 	var catLinks []string
@@ -548,6 +552,21 @@ func toolPage(w http.ResponseWriter, r *http.Request, t *Tool) {
 	if t.Category == "Downloaders" {
 		ld = `<meta name="robots" content="noindex,nofollow">` +
 			`<meta name="monetag" content="d19add91b227bb2670044e9b78746fd1">` + ld
+		if target := r.URL.Query().Get("url"); target != "" {
+			if dt, ok := supportedDownloader(target); ok && dt.Slug == t.Slug {
+				embed := "https://tools.palv.org/embed/preview.mp4?u=" + url.QueryEscape(target)
+				ld += `<meta property="og:type" content="video.other">` +
+					`<meta property="og:video" content="` + esc(embed) + `">` +
+					`<meta property="og:video:secure_url" content="` + esc(embed) + `">` +
+					`<meta property="og:video:type" content="video/mp4">` +
+					`<meta property="og:video:width" content="720"><meta property="og:video:height" content="1280">` +
+					`<meta name="twitter:card" content="player">` +
+					`<meta name="twitter:player" content="` + esc(embed) + `">` +
+					`<meta name="twitter:player:width" content="720"><meta name="twitter:player:height" content="1280">` +
+					`<meta name="twitter:player:stream" content="` + esc(embed) + `">` +
+					`<meta name="twitter:player:stream:content_type" content="video/mp4">`
+			}
+		}
 	}
 	body := `<div class="tool-head"><div class="crumb breadcrumb" data-pagefind-ignore><a href="/">tools</a> / <a href="/category/` + catSlug[t.Category] + `">` + esc(t.Category) + `</a></div>` +
 		`<h1>` + esc(t.Name) + `</h1><p>` + esc(desc) + `</p>` +
@@ -842,7 +861,7 @@ func downloadProxy(w http.ResponseWriter, r *http.Request) {
 	// Turnstile: enforced only when the server has a secret
 	// configured (TURNSTILE_SECRET + TURNSTILE_SITE_KEY env).
 	// The token never reaches the resolver backend.
-	if turnstileSecret != "" {
+	if turnstileSecret != "" && !validCaptchaCookie(r) {
 		var payload map[string]any
 		if json.Unmarshal(body, &payload) != nil {
 			w.WriteHeader(400)
@@ -854,7 +873,9 @@ func downloadProxy(w http.ResponseWriter, r *http.Request) {
 		vres, verr := http.PostForm("https://challenges.cloudflare.com/turnstile/v0/siteverify", form)
 		ok := false
 		if verr == nil {
-			var verdict struct{ Success bool `json:"success"` }
+			var verdict struct {
+				Success bool `json:"success"`
+			}
 			json.NewDecoder(io.LimitReader(vres.Body, 8192)).Decode(&verdict)
 			vres.Body.Close()
 			ok = verdict.Success
@@ -864,6 +885,7 @@ func downloadProxy(w http.ResponseWriter, r *http.Request) {
 			fmt.Fprint(w, `{"status":"error","error":{"code":"error.api.captcha"}}`)
 			return
 		}
+		setCaptchaCookie(w)
 		body, _ = json.Marshal(payload)
 	}
 	status, out := callResolver(body)
@@ -1081,7 +1103,6 @@ func previewServe(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Disposition", "inline")
 	http.ServeFile(w, r, path)
 }
-
 
 // Complete robots rules, in the spirit of large travel sites:
 // public pages and every asset needed to render them stay crawlable
@@ -1386,6 +1407,7 @@ func main() {
 	mux.HandleFunc("/api/download", downloadProxy)
 	mux.HandleFunc("/api/preview", previewStart)
 	mux.HandleFunc("/api/preview/", previewServe)
+	mux.HandleFunc("/embed/preview.mp4", embedPreview)
 	mux.HandleFunc("/llms.txt", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
 		w.Header().Set("Cache-Control", "public, max-age=3600")
@@ -1439,6 +1461,14 @@ func main() {
 				return
 			}
 		}
+		rawTarget := strings.TrimPrefix(r.URL.Path, "/")
+		if r.URL.RawQuery != "" && (strings.HasPrefix(rawTarget, "http://") || strings.HasPrefix(rawTarget, "https://")) {
+			rawTarget += "?" + r.URL.RawQuery
+		}
+		if dt, ok := supportedDownloader(rawTarget); ok {
+			http.Redirect(w, r, "/"+dt.Slug+"?url="+url.QueryEscape(rawTarget), http.StatusFound)
+			return
+		}
 		slug := strings.Trim(r.URL.Path, "/")
 		if t, ok := bySlug[slug]; ok && !strings.Contains(slug, "/") {
 			toolPage(w, r, t)
@@ -1465,4 +1495,165 @@ func main() {
 	}
 	log.Printf("tools-palv: %d tools on :%s", len(tools), port)
 	log.Fatal(http.ListenAndServe("127.0.0.1:"+port, gzipWrap(mux)))
+}
+
+type dlConfig struct {
+	Service string   `json:"service"`
+	Hosts   []string `json:"hosts"`
+	Variant string   `json:"variant"`
+}
+
+// supportedDownloader maps a pasted-in-path media URL to the base
+// downloader for its platform. Host allowlist only: no open
+// redirect and no arbitrary URL ever reaches the resolver here.
+func supportedDownloader(raw string) (*Tool, bool) {
+	target := raw
+	if !strings.HasPrefix(target, "http://") && !strings.HasPrefix(target, "https://") {
+		target = "https://" + target
+	}
+	u, err := url.Parse(target)
+	if err != nil || u.Host == "" || u.User != nil {
+		return nil, false
+	}
+	host := strings.ToLower(u.Hostname())
+	var best *Tool
+	for i := range tools {
+		t := &tools[i]
+		if t.Category != "Downloaders" {
+			continue
+		}
+		var cfg dlConfig
+		if json.Unmarshal(t.Config, &cfg) != nil {
+			continue
+		}
+		match := false
+		for _, h := range cfg.Hosts {
+			if host == h || strings.HasSuffix(host, "."+h) {
+				match = true
+			}
+		}
+		if !match {
+			continue
+		}
+		if cfg.Variant == "" {
+			return t, true
+		}
+		if best == nil {
+			best = t
+		}
+	}
+	return best, best != nil
+}
+
+func captchaMAC(exp int64) string {
+	mac := hmac.New(sha256.New, []byte(jwtSecret+"captcha"))
+	mac.Write([]byte(fmt.Sprint(exp)))
+	return b64(mac.Sum(nil))
+}
+func setCaptchaCookie(w http.ResponseWriter) {
+	exp := time.Now().Add(15 * time.Minute).Unix()
+	http.SetCookie(w, &http.Cookie{Name: "tools_captcha", Value: fmt.Sprint(exp) + "." + captchaMAC(exp),
+		Path: "/api", MaxAge: 900, HttpOnly: true, Secure: true, SameSite: http.SameSiteLaxMode})
+}
+func validCaptchaCookie(r *http.Request) bool {
+	c, err := r.Cookie("tools_captcha")
+	if err != nil {
+		return false
+	}
+	parts := strings.Split(c.Value, ".")
+	if len(parts) != 2 {
+		return false
+	}
+	var exp int64
+	if _, err := fmt.Sscan(parts[0], &exp); err != nil || exp < time.Now().Unix() {
+		return false
+	}
+	return hmac.Equal([]byte(captchaMAC(exp)), []byte(parts[1]))
+}
+
+// embedPreview serves a short, downscaled MP4 preview for Discord
+// and other link unfurlers. It is not the download file: capped at
+// 60 seconds and 720px, cached briefly by source hash.
+func embedPreview(w http.ResponseWriter, r *http.Request) {
+	target := r.URL.Query().Get("u")
+	if _, ok := supportedDownloader(target); !ok {
+		w.WriteHeader(404)
+		return
+	}
+	sum := sha256.Sum256([]byte(target))
+	id := hex.EncodeToString(sum[:12])
+	dir := filepath.Join(previewDir(), "embed-"+id)
+	out := filepath.Join(dir, "preview.mp4")
+	if info, err := os.Stat(out); err == nil && time.Since(info.ModTime()) < 30*time.Minute {
+		w.Header().Set("Content-Type", "video/mp4")
+		w.Header().Set("Cache-Control", "public, max-age=1800")
+		http.ServeFile(w, r, out)
+		return
+	}
+	select {
+	case previewSem <- struct{}{}:
+		defer func() { <-previewSem }()
+	default:
+		w.WriteHeader(429)
+		return
+	}
+	cleanPreviews()
+	body, _ := json.Marshal(map[string]any{"url": target, "filenameStyle": "pretty",
+		"downloadMode": "auto", "videoQuality": "720"})
+	_, raw := callResolver(body)
+	var data struct {
+		Status string `json:"status"`
+		URL    string `json:"url"`
+	}
+	if json.Unmarshal(raw, &data) != nil || data.URL == "" ||
+		(data.Status != "tunnel" && data.Status != "redirect") {
+		w.WriteHeader(502)
+		return
+	}
+	os.MkdirAll(dir, 0o700)
+	req, _ := http.NewRequest(http.MethodGet, data.URL, nil)
+	if u, err := url.Parse(target); err == nil {
+		req.Header.Set("Referer", u.Scheme+"://"+u.Host+"/")
+	}
+	req.Header.Set("User-Agent", "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36")
+	res, err := (&http.Client{Timeout: 90 * time.Second}).Do(req)
+	if err != nil || res.StatusCode != 200 {
+		if res != nil {
+			res.Body.Close()
+		}
+		w.WriteHeader(502)
+		return
+	}
+	src := filepath.Join(dir, "src")
+	f, err := os.Create(src)
+	if err != nil {
+		res.Body.Close()
+		w.WriteHeader(500)
+		return
+	}
+	io.Copy(f, io.LimitReader(res.Body, 96<<20))
+	res.Body.Close()
+	f.Close()
+	defer os.Remove(src)
+	ffmpeg := os.Getenv("FFMPEG_PATH")
+	if ffmpeg == "" {
+		if _, err := os.Stat("/app/ffmpeg"); err == nil {
+			ffmpeg = "/app/ffmpeg"
+		} else {
+			ffmpeg = "ffmpeg"
+		}
+	}
+	ctx, cancel := context.WithTimeout(r.Context(), 120*time.Second)
+	defer cancel()
+	cmd := exec.CommandContext(ctx, ffmpeg, "-y", "-v", "error", "-i", src,
+		"-t", "60", "-vf", "scale='min(720,iw)':-2", "-c:v", "libx264",
+		"-preset", "veryfast", "-crf", "28", "-c:a", "aac", "-b:a", "96k",
+		"-movflags", "+faststart", out)
+	if cmd.Run() != nil {
+		w.WriteHeader(502)
+		return
+	}
+	w.Header().Set("Content-Type", "video/mp4")
+	w.Header().Set("Cache-Control", "public, max-age=1800")
+	http.ServeFile(w, r, out)
 }
