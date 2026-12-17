@@ -262,7 +262,7 @@ func page(title, desc, canonical, bodyAttrs, headExtra, body string) string {
 		`<meta property="og:description" content="` + esc(desc) + `">` +
 		`<meta property="og:type" content="website">` +
 		`<meta property="og:url" content="` + canonical + `">` +
-		`<meta property="og:image" content="https://tools.palv.org/static/p.svg">` +
+		`<meta property="og:image" content="https://static.palv.org/brand/p.svg">` +
 		`<meta name="twitter:card" content="summary">` +
 		`<meta name="twitter:title" content="` + esc(title) + `">` +
 		`<meta name="twitter:description" content="` + esc(desc) + `">` +
@@ -828,7 +828,7 @@ func main() {
 	})
 	mux.HandleFunc("/manifest.webmanifest", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/manifest+json")
-		fmt.Fprint(w, `{"name":"tools.palv.org","short_name":"tools","start_url":"/","display":"standalone","background_color":"#f5f5f5","theme_color":"#1b1b1b","icons":[{"src":"/static/p.svg","sizes":"any","type":"image/svg+xml"}]}`)
+		fmt.Fprint(w, `{"name":"tools.palv.org","short_name":"tools","start_url":"/","display":"standalone","background_color":"#f5f5f5","theme_color":"#1b1b1b","icons":[{"src":"https://static.palv.org/brand/p.svg","sizes":"any","type":"image/svg+xml"}]}`)
 	})
 	llms := func(full bool) string {
 		var b strings.Builder
