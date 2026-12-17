@@ -163,6 +163,7 @@ func footerHTML() string {
 		`<a href="/terms">Terms</a><span aria-hidden="true">·</span>` +
 		`<a href="/ad-choices">Advertising</a><span aria-hidden="true">·</span>` +
 		`<a href="/ad-choices">Ad choices <svg class="adchoices" viewBox="0 0 16 16" width="14" height="14" role="img" aria-label="AdChoices"><path d="M8 1.5 15 14H1z" fill="#2b7cd3"/><path d="m5.4 10.2 1.8 1.8 3.6-4" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a><span aria-hidden="true">·</span>` +
+		`<a href="/privacy-choices">Your Privacy Choices <svg class="privacychoices" viewBox="0 0 30 16" width="28" height="15" role="img" aria-label="Your Privacy Choices"><rect x="0.5" y="0.5" width="29" height="15" rx="7.5" fill="#06f"/><path d="m6 8.2 2.2 2.2L12 5.6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="m18.5 5.5 5 5m0-5-5 5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></a><span aria-hidden="true">·</span>` +
 		`<a href="/cookies">Cookies</a><span aria-hidden="true">·</span>` +
 		`<a href="/about">More</a>` +
 		`<span class="foot-links-gap" aria-hidden="true"></span>` +
@@ -686,7 +687,7 @@ func main() {
 		name := strings.TrimSuffix(strings.TrimPrefix(r.URL.Path, "/sitemaps/"), ".xml")
 		var urls []string
 		if name == "pages" {
-			urls = []string{"/", "/categories", "/about", "/contact", "/privacy", "/terms", "/cookies", "/credits", "/ad-choices"}
+			urls = []string{"/", "/categories", "/about", "/contact", "/privacy", "/terms", "/cookies", "/credits", "/ad-choices", "/privacy-choices"}
 			for _, c := range categories {
 				urls = append(urls, "/category/"+catSlug[c])
 			}
@@ -763,6 +764,14 @@ func main() {
 				`<h3>When advertising is switched on</h3><p>If advertising is enabled, Google AdSense and its partners may use cookies and similar technologies to serve ads, limit how often the same ad is shown, measure performance and, where allowed, personalize ads. Advertising scripts only load after acceptance in the consent banner. Declining keeps every tool fully usable without advertising cookies.</p>` +
 				`<h3>Choices available</h3><p>Consent can be withdrawn at any time by clearing this site's data in the browser. Ad personalization across Google services is managed in <a href="https://adssettings.google.com" rel="noopener">Google Ads settings</a>, and the way Google uses data from partner sites is explained at <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">policies.google.com/technologies/partner-sites</a>. Site-level details are covered by the <a href="/privacy">Privacy Policy</a> and the <a href="/cookies">Cookie Policy</a>.</p>` +
 				`<h3>Tools stay local</h3><p>Advertising choices do not change how the tools work. Text and files opened in the tools are processed in the browser and are not uploaded for advertising purposes.</p></section>`},
+		"privacy-choices": {"Your Privacy Choices — tools.palv.org", "Your privacy choices on tools.palv.org: no sale or sharing of personal data, no active advertising, local-only storage and how to exercise privacy rights.",
+			`<div class="tool-head"><nav class="crumb" aria-label="Breadcrumb"><a href="/">tools</a> / <span aria-current="page">Your Privacy Choices</span></nav><h1>Your Privacy Choices</h1></div><section class="sec desc">` +
+				`<p>Last updated: ` + lastmod + `.</p>` +
+				`<h3>No sale or sharing of personal data</h3><p>tools.palv.org does not sell personal data and does not share personal data for cross-context behavioral advertising. There is no data broker, no audience segment and no profile built from tool use.</p>` +
+				`<h3>No active advertising</h3><p>No advertising is active on this site at the moment, so no advertising network receives data from a visit. If advertising is switched on later, it only loads after consent, and the choices are explained on the <a href="/ad-choices">Ad Choices</a> page.</p>` +
+				`<h3>What stays on the device</h3><p>Almost every tool runs entirely in the browser: text typed and files opened are processed locally and never uploaded. Favorites, recently used tools and any consent choice are kept in the browser's local storage, never sent to a server, and can be cleared at any time in the browser settings. Downloader pages send only the public link pasted, so the backend can fetch the media; pasted links are not kept beyond standard server logs.</p>` +
+				`<h3>Cookies</h3><p>The tools need no cookies. Hosting and CDN logs hold standard technical data such as IP address and requested page, used for security and reliability. Details are covered by the <a href="/privacy">Privacy Policy</a> and the <a href="/cookies">Cookie Policy</a>.</p>` +
+				`<h3>Exercising privacy rights</h3><p>Access, correction and deletion requests, and any privacy question, go to <a href="mailto:contact@palv.org">contact@palv.org</a>. Because tool contents never leave the device, there is usually nothing stored to retrieve or delete beyond technical logs.</p></section>`},
 	}
 	for slug, sp := range staticPages {
 		slug, sp := slug, sp
@@ -824,7 +833,7 @@ func main() {
 			}
 		}
 		b.WriteString("\n## Site\n\n")
-		b.WriteString("- [About](https://tools.palv.org/about)\n- [Contact](https://tools.palv.org/contact)\n- [Privacy](https://tools.palv.org/privacy)\n- [Terms](https://tools.palv.org/terms)\n- [Cookies](https://tools.palv.org/cookies)\n- [Ad Choices](https://tools.palv.org/ad-choices)\n- [Credits](https://tools.palv.org/credits)\n")
+		b.WriteString("- [About](https://tools.palv.org/about)\n- [Contact](https://tools.palv.org/contact)\n- [Privacy](https://tools.palv.org/privacy)\n- [Terms](https://tools.palv.org/terms)\n- [Cookies](https://tools.palv.org/cookies)\n- [Ad Choices](https://tools.palv.org/ad-choices)\n- [Your Privacy Choices](https://tools.palv.org/privacy-choices)\n- [Credits](https://tools.palv.org/credits)\n")
 		b.WriteString("- [Sitemap](https://tools.palv.org/sitemap.xml)\n- [Full tool list for LLMs](https://tools.palv.org/llms-full.txt)\n")
 		b.WriteString("- [Source code](https://github.com/P-A-1111/tools.palv.org): AGPL-3.0 licensed\n")
 		return b.String()
