@@ -3,7 +3,7 @@
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
-const d = require(path.join(__dirname, '..', 'families', 'dev.js'));
+const d = require(path.join(__dirname, '..', 'static', 'families', 'dev.js'));
 
 let passed = 0;
 function eq(actual, expected, msg) { assert.deepStrictEqual(actual, expected, msg); passed++; }

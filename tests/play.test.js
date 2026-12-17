@@ -2,7 +2,7 @@
 const assert = require("assert");
 const fs = require("fs");
 const path = require("path");
-const P = require(path.join(__dirname, "..", "families", "play.js"));
+const P = require(path.join(__dirname, "..", "static", "families", "play.js"));
 
 let passed = 0;
 function t(name, fn) { fn(); passed++; console.log("ok - " + name); }

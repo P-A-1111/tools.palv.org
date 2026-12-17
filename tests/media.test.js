@@ -1,6 +1,6 @@
 "use strict";
 const assert=require("assert");
-const m=require("../families/media.js");
+const m=require("../static/families/media.js");
 const mapping=require("../mappings/media.json");
 const input=require("../mappings/input-media.json");
 let n=0;function eq(a,b,msg){assert.deepStrictEqual(a,b,msg);n++;}

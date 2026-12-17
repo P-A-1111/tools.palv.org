@@ -3,7 +3,7 @@
 const assert = require("assert");
 const fs = require("fs");
 const path = require("path");
-const m = require(path.join(__dirname, "..", "families", "text.js"));
+const m = require(path.join(__dirname, "..", "static", "families", "text.js"));
 
 let passed = 0;
 function eq(actual, expected, label) {
@@ -399,7 +399,7 @@ assert.fail("unknown engine " + entry.engine + " for " + slug);
 }
 
 /* ---- hygiene: no network, no unsafe HTML injection in family file ---- */
-const src = fs.readFileSync(path.join(__dirname, "..", "families", "text.js"), "utf8");
+const src = fs.readFileSync(path.join(__dirname, "..", "static", "families", "text.js"), "utf8");
 ok(!/\bfetch\s*\(|XMLHttpRequest|sendBeacon/.test(src), "no network calls");
 ok(!/\.innerHTML\s*=/.test(src), "no innerHTML assignment");
 ok(src.length < 120 * 1024, "family file under 120 KB (" + src.length + " bytes)");

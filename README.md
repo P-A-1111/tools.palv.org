@@ -27,9 +27,9 @@ there, never from the site domain:
 - `data/descriptions-<family>.json` — detailed per-tool descriptions
   (about, how to use, example, notes, FAQ) rendered below each tool and
   used for meta descriptions and structured data.
-- `families/<family>.js` — tool engines grouped by family (`text`, `dev`,
-  `media`, `play`, `download`), copied to `static/families/`. A tool page loads only
-  its own family's script.
+- `static/families/<family>.js` — tool engines grouped by family (`text`,
+  `dev`, `media`, `play`, `download`). A tool page loads only its own
+  family's script.
 - `mappings/<family>.json` — which engine/config implements each catalog
   entry. `python3 build_catalog.py` regenerates `data/tools.json` and
   `data/pending.json` from the mappings.
@@ -50,7 +50,7 @@ node tests/download.test.js
 
 1. Add an entry to the right `mappings/<family>.json` pointing at an
    existing engine with its config, or implement a new engine in
-   `families/<family>.js` and copy it to `static/families/`.
+   `static/families/<family>.js`.
 2. Run `python3 build_catalog.py` to regenerate the catalog.
 3. Add a description for the slug in `data/descriptions-<family>.json`.
 4. Add or extend tests, then rebuild the Go binary.

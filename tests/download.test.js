@@ -1,7 +1,7 @@
 'use strict';
 const assert = require('assert');
 global.window = {};
-const { hostOk } = require('../families/download.js');
+const { hostOk } = require('../static/families/download.js');
 let n = 0; const ok = (v, m) => { assert.ok(v, m); n++; };
 const tt = { hosts: ['tiktok.com'] };
 ok(hostOk(tt, 'https://www.tiktok.com/@u/video/1'));
