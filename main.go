@@ -553,7 +553,7 @@ func toolPage(w http.ResponseWriter, r *http.Request, t *Tool) {
 		ld = `<meta name="robots" content="noindex,nofollow">` +
 			`<meta name="monetag" content="d19add91b227bb2670044e9b78746fd1">` + ld
 		if target := r.URL.Query().Get("url"); target != "" {
-			if dt, ok := supportedDownloader(target); ok && dt.Slug == t.Slug {
+			if dt, _, ok := supportedDownloader(target); ok && dt.Slug == t.Slug {
 				embed := "https://tools.palv.org/embed/preview.mp4?u=" + url.QueryEscape(target)
 				ld += `<meta property="og:type" content="video.other">` +
 					`<meta property="og:video" content="` + esc(embed) + `">` +
@@ -1465,8 +1465,8 @@ func main() {
 		if r.URL.RawQuery != "" && (strings.HasPrefix(rawTarget, "http://") || strings.HasPrefix(rawTarget, "https://")) {
 			rawTarget += "?" + r.URL.RawQuery
 		}
-		if dt, ok := supportedDownloader(rawTarget); ok {
-			http.Redirect(w, r, "/"+dt.Slug+"?url="+url.QueryEscape(rawTarget), http.StatusFound)
+		if dt, normalized, ok := supportedDownloader(rawTarget); ok {
+			http.Redirect(w, r, "/"+dt.Slug+"?url="+url.QueryEscape(normalized), http.StatusFound)
 			return
 		}
 		slug := strings.Trim(r.URL.Path, "/")
@@ -1506,7 +1506,7 @@ type dlConfig struct {
 // supportedDownloader maps a pasted-in-path media URL to the base
 // downloader for its platform. Host allowlist only: no open
 // redirect and no arbitrary URL ever reaches the resolver here.
-func supportedDownloader(raw string) (*Tool, bool) {
+func supportedDownloader(raw string) (*Tool, string, bool) {
 	target := raw
 	// Go's mux cleans // in paths, so /https://host arrives as
 	// https:/host after its redirect; restore the scheme slashes.
@@ -1519,7 +1519,7 @@ func supportedDownloader(raw string) (*Tool, bool) {
 	}
 	u, err := url.Parse(target)
 	if err != nil || u.Host == "" || u.User != nil {
-		return nil, false
+		return nil, "", false
 	}
 	host := strings.ToLower(u.Hostname())
 	var best *Tool
@@ -1542,13 +1542,13 @@ func supportedDownloader(raw string) (*Tool, bool) {
 			continue
 		}
 		if cfg.Variant == "" {
-			return t, true
+			return t, target, true
 		}
 		if best == nil {
 			best = t
 		}
 	}
-	return best, best != nil
+	return best, target, best != nil
 }
 
 func captchaMAC(exp int64) string {
@@ -1582,7 +1582,7 @@ func validCaptchaCookie(r *http.Request) bool {
 // 60 seconds and 720px, cached briefly by source hash.
 func embedPreview(w http.ResponseWriter, r *http.Request) {
 	target := r.URL.Query().Get("u")
-	if _, ok := supportedDownloader(target); !ok {
+	if _, _, ok := supportedDownloader(target); !ok {
 		w.WriteHeader(404)
 		return
 	}
