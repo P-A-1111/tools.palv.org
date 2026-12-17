@@ -101,16 +101,18 @@ func adRail(side string) string {
 // Global Privacy Control signal is present, so no advertising cookie
 // is set before acceptance. GPC forces ads off / opt-out on and the
 // banner never asks a GPC visitor to accept targeted advertising.
-func consentScript() string {
-	partnerNote := "No advertising partner is active today, so nothing is shared for advertising right now; sharing would only start after you accept and only while a partner is active."
-	loadAds := `function loadAds(){}`
-	if adsenseID != "" {
-		partnerNote = "An advertising partner is configured, but nothing is shared for advertising unless you accept targeted advertising below."
-		loadAds = `function loadAds(){if(adsLoaded||!state.ads||state.optout||gpc)return;adsLoaded=true;` +
-			`var s=document.createElement('script');s.async=true;s.crossOrigin='anonymous';` +
-			`s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+encodeURIComponent(` + fmt.Sprintf("%q", adsenseID) + `);` +
-			`s.onload=function(){document.querySelectorAll('.adsbygoogle').forEach(function(){(window.adsbygoogle=window.adsbygoogle||[]).push({})})};document.head.appendChild(s)}`
+func consentScript(monetag bool) string {
+	partnerNote := "Monetag is active on downloader pages only, and its vignette script loads only after you accept targeted advertising below."
+	loadAds := `function loadAds(){if(adsLoaded||!state.ads||state.optout||gpc)return;adsLoaded=true;`
+	if monetag {
+		loadAds += `(function(s){s.dataset.zone='12514898';s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement,document.body].filter(Boolean).pop().appendChild(document.createElement('script')));`
 	}
+	if adsenseID != "" {
+		loadAds += `var s=document.createElement('script');s.async=true;s.crossOrigin='anonymous';` +
+			`s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+encodeURIComponent(` + fmt.Sprintf("%q", adsenseID) + `);` +
+			`s.onload=function(){document.querySelectorAll('.adsbygoogle').forEach(function(){(window.adsbygoogle=window.adsbygoogle||[]).push({})})};document.head.appendChild(s);`
+	}
+	loadAds += `}`
 	return `<div id="palv-consent-banner" class="consent" role="dialog" aria-modal="false" aria-labelledby="palv-consent-title" aria-describedby="palv-consent-text" tabindex="-1" hidden>` +
 		`<h2 id="palv-consent-title">Your privacy choices</h2>` +
 		`<p id="palv-consent-text">We use cookies for analytics and, only with your consent, targeted advertising &mdash; the sale or sharing of personal information for cross-context behavioral advertising. ` + partnerNote +
@@ -252,7 +254,8 @@ func footerHTML() string {
 		`<button class="foot-top" id="to-top" type="button">Back to top ↑</button></div></footer>`
 }
 
-func page(title, desc, canonical, bodyAttrs, headExtra, body string) string {
+func page(title, desc, canonical, bodyAttrs, headExtra, body string) string { return pageAds(title, desc, canonical, bodyAttrs, headExtra, body, false) }
+func pageAds(title, desc, canonical, bodyAttrs, headExtra, body string, monetag bool) string {
 	return `<!doctype html><html lang="en"><head><meta charset="utf-8">` +
 		`<meta name="viewport" content="width=device-width,initial-scale=1">` +
 		`<title>` + esc(title) + `</title>` +
@@ -291,7 +294,7 @@ func page(title, desc, canonical, bodyAttrs, headExtra, body string) string {
 		`<div class="search-hint"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>` +
 		`</div></div>` +
 		`<div class="content-wrap">` + adRail("l") + `<main id="main" data-pagefind-body>` + body + `</main>` + adRail("r") + `</div>` +
-		footerHTML() + consentScript() +
+		footerHTML() + consentScript(monetag) +
 		prefetchScripts() +
 		`<script src="` + asset("site.js") + `?v=` + assetV + `" defer></script>` +
 		`</body></html>`
@@ -445,8 +448,8 @@ func toolPage(w http.ResponseWriter, r *http.Request, t *Tool) {
 		`<script src="` + asset("base.js") + `?v=` + assetV + `"></script>` +
 		`<script src="` + asset("families/"+t.Family+".js") + `?v=` + assetV + `"></script>` +
 		`<script>ToolFamilies[` + fmt.Sprintf("%q", t.Family) + `].mount(document.getElementById('app'),window.TOOL)</script>`
-	writeHTML(w, page(t.Name+" — Free Online Tool | tools.palv.org", desc, "https://tools.palv.org/"+t.Slug,
-		`data-slug="`+t.Slug+`"`, ld, body))
+	writeHTML(w, pageAds(t.Name+" — Free Online Tool | tools.palv.org", desc, "https://tools.palv.org/"+t.Slug,
+		`data-slug="`+t.Slug+`"`, ld, body, t.Category == "Downloaders"))
 }
 
 var catText = map[string]string{
