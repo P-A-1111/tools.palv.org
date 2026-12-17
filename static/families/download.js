@@ -1,10 +1,11 @@
 'use strict';
 /* Downloader family: one page per service, backed by the owner's Cobalt
-   resolver at resolver.invalid. Public links only; the resolver enforces
-   its own rate limits. No keys in the client. */
+   backend through this site's own endpoint. Public links only.
+   A short-lived JWT issued by the server authorizes each request;
+   no backend address or key exists in the client. */
 window.ToolFamilies = window.ToolFamilies || {};
 (function () {
-  const RESOLVER = 'https://resolver.invalid/';
+  const ENDPOINT = '/api/download';
   const ERRORS = {
     'error.api.link.invalid': 'That does not look like a valid link for this service.',
     'error.api.link.unsupported': 'That link type is not supported. Use a direct post or video link.',
@@ -28,10 +29,29 @@ window.ToolFamilies = window.ToolFamilies || {};
     const urlIn = TB.input('url', cfg.example || ('Paste a ' + label + ' link'));
     urlIn.setAttribute('inputmode', 'url');
     urlIn.setAttribute('autocomplete', 'off');
-    const mode = cfg.audio ? TB.select([
-      { value: 'auto', label: 'Video + audio' },
+    // Format picker: Video only / Video+audio / Audio only, mapped to
+    // Cobalt downloadMode mute/auto/audio. Services flagged audio:false
+    // only return the combined file, so the other two stay disabled
+    // instead of promising a separation the resolver does not deliver.
+    let modeValue = cfg.variant === 'audio' ? 'audio' : 'auto';
+    const formats = [
+      { value: 'mute', label: 'Video only' },
+      { value: 'auto', label: 'Video+audio' },
       { value: 'audio', label: 'Audio only (MP3)' }
-    ]) : null;
+    ];
+    const fmtBtns = formats.map(f => {
+      const b = TB.el('button', { class: 'btn dl-fmt' + (f.value === modeValue ? ' on' : ''), type: 'button', text: f.label });
+      if (!cfg.audio && f.value !== 'auto') {
+        b.disabled = true;
+        b.title = label + ' only returns video with audio here';
+      }
+      b.addEventListener('click', () => {
+        modeValue = f.value;
+        fmtBtns.forEach(x => x.classList.toggle('on', x === b));
+        quality.disabled = modeValue === 'audio';
+      });
+      return b;
+    });
     const quality = TB.select([
       { value: 'max', label: 'Best quality' },
       { value: '1080', label: 'Up to 1080p' },
@@ -39,16 +59,47 @@ window.ToolFamilies = window.ToolFamilies || {};
       { value: '480', label: 'Up to 480p' }
     ]);
     const btn = TB.button('Download', run, true);
-    btn.classList.add('btn-large');
+    btn.classList.add('btn-large', 'dl-go');
     const out = TB.el('div', { class: 'dl-out' });
-    const controls = [TB.field(label + ' link', urlIn)];
-    const opts = [];
-    if (mode) opts.push(TB.field('Format', mode));
-    if (cfg.audio !== false) opts.push(TB.field('Quality', quality));
-    if (opts.length) controls.push(TB.row(...opts));
-    controls.push(TB.row(btn));
-    controls.push(TB.note('Public links only. Only download content that is yours or that you have the right to save. The link you paste goes to our resolver to fetch the file; nothing else is collected.'));
+    urlIn.classList.add('dl-url');
+    const pasteRow = TB.el('div', { class: 'dl-paste' }, [urlIn, btn]);
+    const fmtRow = TB.el('div', { class: 'dl-formats' }, [
+      TB.el('span', { class: 'fld-l', text: 'Format' }),
+      TB.el('div', { class: 'dl-fmt-row' }, fmtBtns),
+      TB.field('Quality', quality)
+    ]);
+    const steps = TB.el('ol', { class: 'dl-steps' }, [
+      TB.el('li', { text: 'Paste a public ' + label + ' link above.' }),
+      TB.el('li', { text: 'Pick Video only, Video+audio or Audio only, plus quality.' }),
+      TB.el('li', { text: 'Hit Download, then save the file from the result.' })
+    ]);
+    const controls = [pasteRow, fmtRow];
+    if (!cfg.audio) controls.push(TB.note(label + ' only returns video with audio on this resolver, so Video only and Audio only are unavailable here.'));
     controls.push(out);
+    controls.push(TB.note('Public links only. Only download content that is yours or that you have the right to save. The link you paste goes to the resolver to fetch the file; nothing else is collected.'));
+    const OWNERS = {
+          "tiktok": "TikTok, Douyin or ByteDance",
+          "instagram": "Instagram or Meta Platforms, Inc.",
+          "facebook": "Facebook or Meta Platforms, Inc.",
+          "twitter": "X or X Corp.",
+          "vimeo": "Vimeo, Inc.",
+          "dailymotion": "Dailymotion",
+          "streamable": "Streamable",
+          "bluesky": "Bluesky Social, PBC",
+          "tumblr": "Tumblr or Automattic Inc.",
+          "twitch-clip": "Twitch or Amazon.com, Inc.",
+          "snapchat": "Snapchat or Snap Inc.",
+          "vk": "VK",
+          "rutube": "Rutube",
+          "ok-ru": "OK.ru"
+    };
+    const owner = OWNERS[cfg.service] || label;
+    const disclaimer = TB.el('div', { class: 'dl-disclaimer' }, [
+      TB.el('h3', { text: 'Disclaimer' }),
+      TB.el('p', { text: 'This tool is not affiliated with, endorsed by, or sponsored by ' + owner + '. All trademarks, logos and brand names belong to their respective owners. This tool only fetches public links and does not bypass DRM, login walls or private content. It is provided for downloading content that belongs to the user or that the user has the right to save. The user is responsible for respecting copyright and the terms of service of ' + label + ' when using downloaded files.' })
+    ]);
+    controls.push(steps);
+    controls.push(disclaimer);
     root.append(...controls);
     urlIn.addEventListener('keydown', e => { if (e.key === 'Enter') run(); });
 
@@ -71,11 +122,12 @@ window.ToolFamilies = window.ToolFamilies || {};
       btn.disabled = true; btn.textContent = 'Fetching…';
       try {
         const body = { url, filenameStyle: 'pretty' };
-        if (mode && mode.value === 'audio') body.downloadMode = 'audio';
-        if (quality.value !== 'max') body.videoQuality = quality.value;
-        const res = await fetch(RESOLVER, {
+        body.downloadMode = modeValue;
+        if (modeValue === 'audio') body.audioFormat = 'mp3';
+        if (modeValue !== 'audio' && quality.value !== 'max') body.videoQuality = quality.value;
+        const res = await fetch(ENDPOINT, {
           method: 'POST',
-          headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+          headers: { 'Accept': 'application/json', 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + (window.TOOLS_JWT || '') },
           body: JSON.stringify(body)
         });
         const data = await res.json().catch(() => null);
@@ -91,7 +143,8 @@ window.ToolFamilies = window.ToolFamilies || {};
     function fileButton(url, name, text) {
       const a = TB.el('a', { class: 'btn btn-p btn-large', href: url, target: '_blank', rel: 'noopener', text: text || 'Save file' });
       const wrap = TB.el('div', { class: 'dl-file' }, [
-        name ? TB.el('p', { class: 'dl-name', text: name }) : null, a,
+        name ? TB.el('p', { class: 'dl-name', text: name }) : null,
+        TB.el('p', { class: 'note', text: 'Format: ' + ({ mute: 'Video only', auto: 'Video+audio', audio: 'Audio only (MP3)' })[modeValue] }), a,
         TB.note('Link expires soon — save it now.')
       ]);
       return wrap;

@@ -4,8 +4,10 @@
 
 Almost every tool runs 100% in the visitor's browser — no uploads, no
 accounts, no tracking. The exception is the downloader pages, which send
-the public link you paste to a self-hosted Cobalt resolver
-(resolver.invalid) that fetches the media file. Public links only; only
+the public link you paste to a self-hosted media backend
+through this site's own endpoint, authorized by a short-lived JWT
+issued server-side. The backend address and keys live only in
+server environment variables, never in this repo or the client. Public links only; only
 download content that is yours or that you have the right to save.
 
 ## Architecture
@@ -46,6 +48,10 @@ node tests/download.test.js
 3. Add a description for the slug in `data/descriptions-<family>.json`.
 4. Add or extend tests, then rebuild the Go binary.
 
+Descriptions are impersonal: describe the tool, never in first person
+(no "I built", "my favorite", "our resolver"). Keep them detailed
+and natural, with a concrete example, honest limits and FAQ.
+
 Tools that cannot run honestly stay out of the published catalog. The
 design recreates the Bootstrap 2.0 classic look in one small stylesheet;
 `/llms.txt` and `/llms-full.txt` describe the catalog for AI crawlers.
@@ -75,7 +81,9 @@ here are original. See https://tools.palv.org/credits
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+AGPL-3.0 — see [LICENSE](LICENSE). Vendored libraries keep their own
+licenses (see the credits page). A separate commercial license is
+available by arrangement: contact@palv.org.
 
 ## Advertising (AdSense)
 

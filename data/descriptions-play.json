@@ -3,7 +3,7 @@
   "meta": "1 Minute Typing Test — a sixty-second typing sprint with words-per-minute and accuracy. A small, free page that does this one job and then gets out of the way.",
   "about": [
    "No account, no upload, no ceremony. Paste, get result, leave.",
-   "One minute, one passage, timer starts on your first keystroke. I like this length because it is short enough to run three times and take the middle score, which is closer to your real speed than one lucky run.",
+   "One minute, one passage, timer starts on your first keystroke. This length works because it is short enough to run three times and take the middle score, which is closer to your real speed than one lucky run.",
    "Only correct characters build your WPM, so mashing fast and sloppy scores worse than steady typing. The passage extends as you go; you will not run out of text."
   ],
   "how": [
@@ -21,11 +21,11 @@
   ],
   "faq": [
    [
-    "Why does my score jump around so much?",
+    "Why does the score jump around so much?",
     "Short tests amplify luck. A familiar word sequence helps, one typo spiral hurts. Average three runs and the number settles down."
    ],
    [
-    "Can I share this with my class or team?",
+    "Can this be shared with a class or team?",
     "Please do. It is just a link, and there is nothing to install at the other end."
    ]
   ]
@@ -33,7 +33,7 @@
  "100-envelope-challenge": {
   "meta": "100 Envelope Challenge — see what the envelope savings challenge adds up to before you start. Free, in your browser, nothing uploaded.",
   "about": [
-   "I made this after doing the same job by hand one time too many. Keep the original around until you have seen the result; trust, but verify.",
+   "One time too many doing this by hand is reason enough for a page that does it. Keep the original around until you have seen the result; trust, but verify.",
    "Label envelopes 1 to 100, draw one each day or week, stash that amount. The calculator totals any envelope count at any unit, so the finish line is visible before you commit to a year of stuffing cash in paper.",
    "At a $1 unit the classic version ends at $5,050, with the biggest single envelope at $100 and an average draw of $50.50."
   ],
@@ -47,7 +47,7 @@
    "output": "$5,050 total, largest envelope $100, average $50.50"
   },
   "notes": [
-   "It assumes every envelope gets filled exactly once. Life, in my experience, has other plans, so the total is a target, not a promise.",
+   "It assumes every envelope gets filled exactly once. Life tends to have other plans, so the total is a target, not a promise.",
    "Print the page if you need a paper copy; it lays out cleanly."
   ],
   "faq": [
@@ -64,8 +64,8 @@
  "3d-print-cost-calculator": {
   "meta": "3D Print Cost Calculator — price a print from filament, electricity, and a failure allowance. Runs entirely on your device, so your input never leaves the tab.",
   "about": [
-   "Slicers tell you grams and hours; this turns those into money. Filament cost from your spool price, electricity from printer wattage and your rate, plus a percentage for the prints that fail at 90 percent done. (We have all been there.)",
-   "Electricity is almost always the small line. A desktop printer draws about as much as a bright bulb, so filament dominates unless your prints run for days. Your input never leaves the browser. I cannot see it, and I do not want to."
+   "Slicers tell you grams and hours; this turns those into money. Filament cost from your spool price, electricity from printer wattage and your rate, plus a percentage for the prints that fail at 90 percent done. (Everyone has been there.)",
+   "Electricity is almost always the small line. A desktop printer draws about as much as a bright bulb, so filament dominates unless your prints run for days. Your input never leaves the browser. There is no server copy to see, and none is kept."
   ],
   "how": [
    "Enter grams and spool price per kilo.",
@@ -82,12 +82,12 @@
   ],
   "faq": [
    [
-    "What failure allowance should I use?",
+    "What failure allowance is reasonable?",
     "Ten percent is a sane start. If you print tricky overhangs or cheap filament, you already know it should be higher."
    ],
    [
     "Why so plain?",
-    "Because plain loads fast and breaks rarely. I spend the effort on the result, not the wallpaper."
+    "Because plain loads fast and breaks rarely. The effort goes on the result, not the wallpaper."
    ]
   ]
  },
@@ -115,11 +115,11 @@
   ],
   "faq": [
    [
-    "Can I run it backwards?",
+    "Is it possible to run it backwards?",
     "Yes, and honestly it is kinder: biggest deposit first, tiny ones at Christmas, same total."
    ],
    [
-    "Do you keep my data?",
+    "Is any data kept?",
     "No. There is nowhere for it to go; the work happens in your tab and dies with it."
    ]
   ]
@@ -127,8 +127,8 @@
  "aft-calculator": {
   "meta": "AFT Calculator — a rough Army fitness estimate from push-ups, plank, and the two-mile run. Free, in your browser, nothing uploaded.",
   "about": [
-   "Enter hand-release push-ups, plank time, and your two-mile run, and each event gets scaled against a strong benchmark, capped at 100, nudged for age, and averaged. The point is seeing which event drags you down. I would rather show a limitation plainly than hide it in fine print. It is the sort of utility that used to live in a drawer of desktop freeware.",
-   "It is a training compass, not a scorecard. I would not quote the number to anyone official."
+   "Enter hand-release push-ups, plank time, and your two-mile run, and each event gets scaled against a strong benchmark, capped at 100, nudged for age, and averaged. The point is seeing which event drags you down. Limitations belong in plain sight here, not hidden in fine print. It is the sort of utility that used to live in a drawer of desktop freeware.",
+   "It is a training compass, not a scorecard. The number is not one to quote to anyone official."
   ],
   "how": [
    "Enter push-ups, plank seconds, and run time.",
@@ -157,7 +157,7 @@
   "about": [
    "Feed in your push-ups, sit-ups, and 1.5-mile run and get a rough composite with the weak spot highlighted. Useful for deciding what to train before the real test sneaks up.",
    "Like the other military estimators here, it scales against strong benchmarks rather than reproducing official tables line by line.",
-   "I have deleted more features from this than I kept. It is better for it. Results update as you change things, so experimenting costs nothing."
+   "More features have been deleted from this than kept. It is better for it. Results update as you change things, so experimenting costs nothing."
   ],
   "how": [
    "Enter push-ups and sit-ups.",
@@ -181,7 +181,7 @@
    ],
    [
     "Why is there no save button?",
-    "Because storing your input would mean keeping it somewhere, and I would rather not. Copy or screenshot the result."
+    "Because storing input would mean keeping it somewhere, and avoiding that is the point. Copy or screenshot the result."
    ]
   ]
  },
@@ -190,7 +190,7 @@
   "about": [
    "Height, neck, and waist (plus hips for women) go into the circumference formula the Army has used for years. No calipers, no scanner, just a tape measure and honesty about where your waist actually is.",
    "Tape placement changes the answer more than people expect. Measure at the navel, snug not squeezing, and take it twice.",
-   "I keep it deliberately boring under the hood, because boring works. The output is plain text or plain numbers, easy to quote in a message."
+   "The implementation stays deliberately boring under the hood, because boring works. The output is plain text or plain numbers, easy to quote in a message."
   ],
   "how": [
    "Pick sex and enter height.",
@@ -208,7 +208,7 @@
   ],
   "faq": [
    [
-    "Why did my result change from yesterday?",
+    "Why did the result change from yesterday?",
     "Probably tape placement or a big lunch. Measure at the same time of day, same spot, for comparisons that mean anything."
    ],
    [
@@ -220,7 +220,7 @@
  "baseball-bat-size-calculator": {
   "meta": "Baseball Bat Size Calculator — a starting bat length and drop from a player's age and height. Runs entirely on your device, so your input never leaves the tab.",
   "about": [
-   "Height suggests a length, age suggests a drop, and together they give a bat size worth trying first. It beats guessing in the shop while a kid swings everything on the rack. Fast enough that the result is ready before you finish reading the label. Settings are labelled in plain words, not jargon, wherever I could manage it.",
+   "Height suggests a length, age suggests a drop, and together they give a bat size worth trying first. It beats guessing in the shop while a kid swings everything on the rack. Fast enough that the result is ready before you finish reading the label. Settings are labelled in plain words, not jargon, wherever the plain term is clear enough.",
    "Drop is length minus weight: a 28-inch, 18-ounce bat is a -10. Younger players usually need more drop so the bat is light enough to control."
   ],
   "how": [
@@ -248,8 +248,8 @@
  "basketball-scoreboard": {
   "meta": "Basketball Scoreboard — keep score, quarters, and clock for a pickup or school game. Free to use in your browser, with nothing to install and nothing uploaded.",
   "about": [
-   "Big tappable scores, 1/2/3 point buttons, quarter tracking, and a game clock you can pause. It is the scoreboard I wish every gym whiteboard could be, minus the squeaky marker.",
-   "Team names are editable, because 'Home' and 'Away' get old fast in a rematch. If the result looks wrong, check the input first. It is usually the input. (Usually.) It will not nag you with popups while you work. I hate that too."
+   "Big tappable scores, 1/2/3 point buttons, quarter tracking, and a game clock you can pause. It is the scoreboard every gym whiteboard wishes it could be, minus the squeaky marker.",
+   "Team names are editable, because 'Home' and 'Away' get old fast in a rematch. If the result looks wrong, check the input first. It is usually the input. (Usually.) It will not nag you with popups while you work. No nagging popups, either."
   ],
   "how": [
    "Name the teams.",
@@ -266,7 +266,7 @@
   ],
   "faq": [
    [
-    "Can I use it on a phone at courtside?",
+    "Can this be used on a phone at courtside?",
     "Yes, buttons are sized for thumbs. Keep the screen awake; most phones let you set that per app or in display settings."
    ],
    [
@@ -278,8 +278,8 @@
  "bingo-card-generator": {
   "meta": "Bingo Card Generator — fresh 75-ball bingo cards with a free centre, ready to print or play. Runs entirely on your device, so your input never leaves the tab.",
   "about": [
-   "Every card is a proper 5x5 with columns in their correct ranges, B 1-15 through O 61-75, and the free space in the middle. Generate one per player and nobody shares a card by accident. I have strong opinions about tools that demand sign-up for arithmetic. This is not one. Copy the output and it pastes cleanly wherever it is headed.",
-   "Regenerate for a new set. For a classroom, I print a batch and let the chaos be the entertainment."
+   "Every card is a proper 5x5 with columns in their correct ranges, B 1-15 through O 61-75, and the free space in the middle. Generate one per player and nobody shares a card by accident. Tools that demand sign-up for arithmetic are hard to defend. This is not one. Copy the output and it pastes cleanly wherever it is headed.",
+   "Regenerate for a new set. For a classroom, printing a batch lets the chaos be the entertainment."
   ],
   "how": [
    "Generate a card.",
@@ -330,7 +330,7 @@
     "To the highest seeds, which is the standard reward for seeding well."
    ],
    [
-    "What happens if I reload?",
+    "What happens if the page is reloaded?",
     "It resets to the sample. Nothing is saved, which is deliberate; copy anything you want to keep."
    ]
   ]
@@ -339,7 +339,7 @@
   "meta": "Breathing Timer — box breathing with timed phases you can follow without counting. A small, free page that does this one job and then gets out of the way.",
   "about": [
    "Four seconds in, four hold, four out, four hold, repeated for as many cycles as you set, with a soft beep at each change. It is the pattern taught to soldiers and athletes, and it works fine at a desk too.",
-   "Close your eyes and follow the beeps. Counting in your head defeats half the purpose, at least for me.",
+   "Close your eyes and follow the beeps. Counting in your head defeats half the purpose.",
    "Built for the moment you need it, not for a demo. The output is plain text or plain numbers, easy to quote in a message."
   ],
   "how": [
@@ -361,7 +361,7 @@
     "Box breathing uses equal phases, and four is the classic count. The rhythm matters more than the exact number."
    ],
    [
-    "Does my input get uploaded?",
+    "Does the input get uploaded?",
     "No. Everything runs in your browser tab, so what you paste stays on your device."
    ]
   ]
@@ -385,7 +385,7 @@
    "Prompts are drawn from a fixed list, so a long game will eventually repeat. Shuffle categories to stretch it.",
    "Reloading resets everything, so copy the result before you wander off.",
    "Most people are done in under a minute, sample included.",
-   "It will not nag you with popups while you work. I hate that too."
+   "It will not nag you with popups while you work. Interruptions like that stay out of it."
   ],
   "faq": [
    [
@@ -393,7 +393,7 @@
     "Animals and food categories are gentle. Jobs gets harder, which adults pretending to be a plumber will confirm."
    ],
    [
-    "What happens if I reload?",
+    "What happens if the page is reloaded?",
     "It resets to the sample. Nothing is saved, which is deliberate; copy anything you want to keep."
    ]
   ]
@@ -403,7 +403,7 @@
   "about": [
    "Set minutes per side and an optional increment, then click your clock after each move, or hit space. First click starts White. It will not survive being slammed like a real clock, so tap like you mean it, gently.",
    "Move counts are tracked, which helps when someone insists the position repeated three times.",
-   "I have strong opinions about tools that demand sign-up for arithmetic. This is not one. No file to install and nothing to configure before the first result."
+   "Tools that demand sign-up for arithmetic are hard to defend. This is not one. No file to install and nothing to configure before the first result."
   ],
   "how": [
    "Set time and increment.",
@@ -426,7 +426,7 @@
     "Yes, seconds added per move, Fischer style. Set it to zero for plain sudden death."
    ],
    [
-    "Can I use it offline?",
+    "Can this be used offline?",
     "Once the page has loaded, yes. Everything after that is local computation."
    ]
   ]
@@ -435,7 +435,7 @@
   "meta": "Class Schedule Maker — build a weekly class timetable you can print and stick on a wall. Runs entirely on your device, so your input never leaves the tab.",
   "about": [
    "Lay out subjects across the school week in a grid, edit the entries, and print it. Teachers and students both end up needing this at the start of term, usually the night before.",
-   "Keep subject names short. A timetable cell is no place for 'Advanced Placement European History, Room 204B' in full. I test these with ugly real-world input, not just the tidy sample."
+   "Keep subject names short. A timetable cell is no place for 'Advanced Placement European History, Room 204B' in full. Ugly real-world input is the real test here, not just the tidy sample."
   ],
   "how": [
    "Fill in the days and periods.",
@@ -452,7 +452,7 @@
   ],
   "faq": [
    [
-    "Can I save it for next term?",
+    "Is it possible to save it for next term?",
     "Print to PDF from the browser and keep that. The page itself does not store your timetable."
    ],
    [
@@ -460,7 +460,7 @@
     "Yes. No account, no trial clock, no watermark on the result. Use it and go."
    ],
    [
-    "Will it work on my phone?",
+    "Will it work on a phone?",
     "Yes. The layout stacks for small screens, though long inputs are easier with a real keyboard."
    ]
   ]
@@ -492,7 +492,7 @@
     "Yes, it is just a web page. Fullscreen it and the browser chrome disappears."
    ],
    [
-    "Is my language supported?",
+    "Is the interface available in other languages?",
     "The interface is English. Input in other languages usually works wherever the underlying task allows it."
    ]
   ]
@@ -501,7 +501,7 @@
   "meta": "Code Typing Test — typing test with real code snippets instead of prose. Free to use in your browser, with nothing to install and nothing uploaded.",
   "about": [
    "Braces, brackets, semicolons, and the occasional template literal. Code typing is a different skill from prose typing, and this measures the one programmers actually use all day.",
-   "Expect your score to drop compared with plain text. Everyone's does. The symbols live in awkward places. I test these with ugly real-world input, not just the tidy sample. It is the sort of utility that used to live in a drawer of desktop freeware."
+   "Expect your score to drop compared with plain text. Everyone's does. The symbols live in awkward places. Ugly real-world input is the real test here, not just the tidy sample. It is the sort of utility that used to live in a drawer of desktop freeware."
   ],
   "how": [
    "Start typing the snippet.",
@@ -519,7 +519,7 @@
   ],
   "faq": [
    [
-    "Why is my code WPM so much lower?",
+    "Why is the code WPM so much lower?",
     "Symbol keys and capitals cost time, and code has far more of both per word than English prose."
    ],
    [
@@ -552,7 +552,7 @@
   ],
   "faq": [
    [
-    "My controller does not show up. Why?",
+    "The controller does not show up. Why?",
     "Press a face button first; browsers hide gamepads until they receive input, for privacy. Wired usually beats Bluetooth for first detection."
    ]
   ]
@@ -562,7 +562,7 @@
   "about": [
    "Index times slope over 113, plus course rating minus par: the World Handicap System formula, done for you. Enter the numbers from the scorecard and get your Course Handicap and the 95 percent Playing Handicap.",
    "Slope and rating change per tee box, so use the tees you are actually playing, not your usual ones.",
-   "I keep it deliberately boring under the hood, because boring works. Copy the output and it pastes cleanly wherever it is headed."
+   "Under the hood, it stays deliberately boring, because boring works. Copy the output and it pastes cleanly wherever it is headed."
   ],
   "how": [
    "Enter your Handicap Index.",
@@ -607,7 +607,7 @@
   },
   "notes": [
    "Mouse, trackpad, and touchscreen give wildly different numbers. Compare like with like, and mind your wrist.",
-   "Settings are labelled in plain words, not jargon, wherever I could manage it.",
+   "Settings are labelled in plain words, not jargon, wherever the plain term is clear enough.",
    "A second run with tweaked input is the fastest way to learn what it does."
   ],
   "faq": [
@@ -616,11 +616,11 @@
     "Around 6 to 8 is typical for normal clicking. Double digits usually means a technique, or a very forgiving mouse."
    ],
    [
-    "Is my language supported?",
+    "Is the interface available in other languages?",
     "The interface is English. Input in other languages usually works wherever the underlying task allows it."
    ],
    [
-    "Can I use the result commercially?",
+    "Can the result be used commercially?",
     "Yes, the output is yours. Just double-check anything that ends up in print or in a contract."
    ]
   ]
@@ -628,7 +628,7 @@
  "cut-list-optimizer": {
   "meta": "Cut List Optimizer — fit board pieces onto stock lengths with as little waste as possible. Free, in your browser, nothing uploaded.",
   "about": [
-   "I keep it deliberately boring under the hood, because boring works. It respects your time by loading light and answering immediately.",
+   "The implementation stays deliberately boring under the hood, because boring works. It respects your time by loading light and answering immediately.",
    "Enter your stock length, blade kerf, and the pieces you need, and it packs them board by board using first-fit decreasing. It is the calculation everyone does on scrap paper, minus the arithmetic errors.",
    "Kerf matters more than people think. A 1/8 inch blade eats real length across many cuts."
   ],
@@ -653,10 +653,10 @@
    ],
    [
     "Why so plain?",
-    "Because plain loads fast and breaks rarely. I spend the effort on the result, not the wallpaper."
+    "Because plain loads fast and breaks rarely. The effort goes on the result, not the wallpaper."
    ],
    [
-    "Is my language supported?",
+    "Is the interface available in other languages?",
     "The interface is English. Input in other languages usually works wherever the underlying task allows it."
    ]
   ]
@@ -684,11 +684,11 @@
   ],
   "faq": [
    [
-    "Can I roll with advantage?",
+    "Is it possible to roll with advantage?",
     "Roll two d20s and take the higher. The individual results are shown for exactly that."
    ],
    [
-    "Do you keep my data?",
+    "Is any data kept?",
     "No. There is nowhere for it to go; the work happens in your tab and dies with it."
    ]
   ]
@@ -698,7 +698,7 @@
   "about": [
    "Enter each visit's score and the remaining total updates, with a suggested finish when you are in checkout range. The checkout maths, which doubles to leave, is the part most casual players get wrong.",
    "Bogey numbers like 159 and 169 have no three-dart finish, and the scorer knows it even if your mate insists otherwise.",
-   "Built for the moment you need it, not for a demo. Most people are done in under a minute, sample included. Settings are labelled in plain words, not jargon, wherever I could manage it."
+   "Built for the moment you need it, not for a demo. Most people are done in under a minute, sample included. Settings are labelled in plain words, not jargon, wherever a plain label says it better."
   ],
   "how": [
    "Enter each three-dart total.",
@@ -712,7 +712,7 @@
   "notes": [
    "It tracks the score, not your darts. Bounce-outs, miscounts, and arguments about the wire remain gloriously manual.",
    "Reloading resets everything, so copy the result before you wander off.",
-   "It will not nag you with popups while you work. I hate that too.",
+   "It will not nag you with popups while you work. No nagging popups, either.",
    "Screenshot it, copy it, print it; the result is yours."
   ],
   "faq": [
@@ -727,7 +727,7 @@
   "about": [
    "No account, no upload, no ceremony. Paste, get result, leave. The output is plain text or plain numbers, easy to quote in a message.",
    "Cycle through full-screen colours and look closely. Dead pixels stay black, stuck ones glow a single colour, and both hide best on busy wallpapers, which is why solid fills exist.",
-   "Clean the screen first. Half of all 'dead pixels' I have been shown were dust."
+   "Clean the screen first. Half of all reported 'dead pixels' turn out to be dust."
   ],
   "how": [
    "Go fullscreen.",
@@ -742,7 +742,7 @@
    "It finds pixel faults; it cannot fix them. Gentle pressure tricks from forums risk making things worse.",
    "Copy the result before switching tabs if your browser is aggressive about discarding them.",
    "Most people are done in under a minute, sample included.",
-   "It will not nag you with popups while you work. I hate that too."
+   "It will not nag you with popups while you work. Popups stay out of the way, full stop."
   ],
   "faq": [
    [
@@ -750,7 +750,7 @@
     "Dead pixels never light up. Stuck pixels are frozen on one colour and occasionally recover on their own."
    ],
    [
-    "What happens if I reload?",
+    "What happens if the page is reloaded?",
     "It resets to the sample. Nothing is saved, which is deliberate; copy anything you want to keep."
    ]
   ]
@@ -760,7 +760,7 @@
   "about": [
    "Two six-siders by default, adjustable count and sides. Board games, classroom probability, settling who does the dishes: dice are a universal decision machine.",
    "Individual results show alongside the total, so doubles and patterns are visible.",
-   "The kind of page you find at 1 a.m. mid-task. Welcome. It will not nag you with popups while you work. I hate that too. A second run with tweaked input is the fastest way to learn what it does."
+   "The kind of page you find at 1 a.m. mid-task. Welcome. It will not nag you with popups while you work. Popups stay out of the way, full stop. A second run with tweaked input is the fastest way to learn what it does."
   ],
   "how": [
    "Set dice count and sides.",
@@ -775,7 +775,7 @@
    "Random is random. A run of ones is not the tool being broken, however personal it feels.",
    "Big inputs are fine, but a desktop keyboard makes them less painful.",
    "Screenshot it, copy it, print it; the result is yours.",
-   "Settings are labelled in plain words, not jargon, wherever I could manage it."
+   "Settings are labelled in plain words, not jargon, wherever plain words can do the job."
   ],
   "faq": [
    [
@@ -783,7 +783,7 @@
     "Each face is equally likely. Short runs look streaky because that is what randomness actually looks like."
    ],
    [
-    "What happens if I reload?",
+    "What happens if the page is reloaded?",
     "It resets to the sample. Nothing is saved, which is deliberate; copy anything you want to keep."
    ]
   ]
@@ -793,7 +793,7 @@
   "about": [
    "The chart every workshop wall has, in browser form: fractional inch sizes with their decimal and metric equivalents. Handy when a plan says 3/8 and your bit set is metric, or the reverse.",
    "Nearest-size thinking matters: a 6.5 mm bit is close to 1/4 inch, not identical, and clearance holes forgive more than threaded ones.",
-   "This is the page I open instead of writing a throwaway script. It respects your time by loading light and answering immediately. Copy the output and it pastes cleanly wherever it is headed. The defaults are the settings most people want; change them only if your case differs."
+   "A throwaway script would work too, but this page is already here. It respects your time by loading light and answering immediately. Copy the output and it pastes cleanly wherever it is headed. The defaults are the settings most people want; change them only if your case differs."
   ],
   "how": [
    "Find your fraction in the table.",
@@ -819,7 +819,7 @@
  "duck-race-simulator": {
   "meta": "Duck Race Simulator — race named ducks down a river to pick a winner fairly. No sign-up, no uploads, just the answer as soon as you type.",
   "about": [
-   "I made this after doing the same job by hand one time too many. Screenshot it, copy it, print it; the result is yours.",
+   "One time too many doing this by hand is reason enough for a page that does it. Screenshot it, copy it, print it; the result is yours.",
    "Give the ducks names, start the race, and watch them wobble to the finish. It is a random picker wearing a costume, and honestly the costume is the point: nobody argues with a duck race result.",
    "Great for classroom picks and giveaway draws where a plain random number feels anticlimactic."
   ],
@@ -834,7 +834,7 @@
   },
   "notes": [
    "The fastest duck is luck, not skill. If the stakes are real money, use a verifiable draw instead.",
-   "Settings are labelled in plain words, not jargon, wherever I could manage it.",
+   "Settings are labelled in plain words, not jargon, wherever a plain label says it better.",
    "A second run with tweaked input is the fastest way to learn what it does."
   ],
   "faq": [
@@ -843,7 +843,7 @@
     "No, positions update live with random surges. The photo finish is genuinely uncertain until the end."
    ],
    [
-    "Can I share this with my class or team?",
+    "Can this be shared with a class or team?",
     "Please do. It is just a link, and there is nothing to install at the other end."
    ]
   ]
@@ -853,7 +853,7 @@
   "about": [
    "Add family members generation by generation and see the shape of the family emerge. It is for the school project and the curious beginner, not for professional genealogy with sources and citations.",
    "Start with yourself and work outward; trees get wide fast, and grandparents are usually where the stories get good.",
-   "Some tools need a manual. This one, I hope, does not. Keep the original around until you have seen the result; trust, but verify. You can run it as many times as you like; there is no quota ticking down."
+   "Some tools need a manual. This one is built not to. Keep the original around until you have seen the result; trust, but verify. You can run it as many times as you like; there is no quota ticking down."
   ],
   "how": [
    "Add people generation by generation.",
@@ -872,7 +872,7 @@
   ],
   "faq": [
    [
-    "Can I add dates and places?",
+    "Is it possible to add dates and places?",
     "Keep those in your notes for now. This tool draws the structure; the details live better in a genealogy app."
    ]
   ]
@@ -880,7 +880,7 @@
  "feet-and-inches-calculator": {
   "meta": "Feet And Inches Calculator — add, subtract, and convert feet-and-inches measurements. Free to use in your browser, with nothing to install and nothing uploaded.",
   "about": [
-   "Imperial measurements refuse to add like decimals, so this handles the carrying for you: 5 ft 9 in plus 2 ft 6 in, differences, centimetre conversion, and area when you multiply. I would rather a tool do one thing plainly than five things cleverly. On a phone it stacks into one column, because horizontal scrolling is nobody's friend.",
+   "Imperial measurements refuse to add like decimals, so this handles the carrying for you: 5 ft 9 in plus 2 ft 6 in, differences, centimetre conversion, and area when you multiply. One thing done plainly beats five things done cleverly. On a phone it stacks into one column, because horizontal scrolling is nobody's friend.",
    "Tape-measure maths at a workbench is where this earns its keep, especially with fractions lurking."
   ],
   "how": [
@@ -904,7 +904,7 @@
    ],
    [
     "Why is there no save button?",
-    "Because storing your input would mean keeping it somewhere, and I would rather not. Copy or screenshot the result."
+    "Because storing input would mean keeping it somewhere, and avoiding that is the point. Copy or screenshot the result."
    ]
   ]
  },
@@ -912,7 +912,7 @@
   "meta": "Fence Calculator — panels and posts for a fence run, with a rough panel cost. Free to use in your browser, with nothing to install and nothing uploaded.",
   "about": [
    "Length divided by panel width, rounded up, plus one more post than panels. Simple maths, but the plus-one post is the bit everyone forgets at the shop.",
-   "Add gates separately; a gate eats panel width and adds hardware this estimate does not pretend to price. I have deleted more features from this than I kept. It is better for it. Settings are labelled in plain words, not jargon, wherever I could manage it."
+   "Add gates separately; a gate eats panel width and adds hardware this estimate does not pretend to price. More features have been deleted from this than kept. It is better for it. Settings are labelled in plain words, not jargon, wherever the plain term is clear enough."
   ],
   "how": [
    "Enter fence length and panel width.",
@@ -959,11 +959,11 @@
   ],
   "faq": [
    [
-    "Can I add a badge or sponsor?",
+    "Is it possible to add a badge or sponsor?",
     "Not here. Screenshot the kit and drop your badge on in any image editor."
    ],
    [
-    "Can I use it offline?",
+    "Can this be used offline?",
     "Once the page has loaded, yes. Everything after that is local computation."
    ]
   ]
@@ -972,7 +972,7 @@
   "meta": "Football Lineup Builder — arrange your starting eleven on a pitch and share the shape. A small, free page that does this one job and then gets out of the way.",
   "about": [
    "Place players in formation, name them, and argue about whether the false nine experiment deserves another week. Coaches, fantasy managers, and armchair tacticians all speak this language.",
-   "Formations are starting points. Players drift, and the best lineup graphic is the one your team actually understands. I would rather show a limitation plainly than hide it in fine print. Most people are done in under a minute, sample included."
+   "Formations are starting points. Players drift, and the best lineup graphic is the one your team actually understands. Limitations belong in plain sight here, not hidden in fine print. Most people are done in under a minute, sample included."
   ],
   "how": [
    "Pick a formation.",
@@ -985,18 +985,18 @@
   },
   "notes": [
    "It draws positions, not instructions. Runs, pressing triggers, and set pieces need the tactics board or a whiteboard.",
-   "It will not nag you with popups while you work. I hate that too.",
+   "It will not nag you with popups while you work. Interruptions like that stay out of it.",
    "Screenshot it, copy it, print it; the result is yours.",
-   "Settings are labelled in plain words, not jargon, wherever I could manage it."
+   "Settings are labelled in plain words, not jargon, wherever the plain term is clear enough."
   ],
   "faq": [
    [
-    "Can I save multiple lineups?",
+    "Is it possible to save multiple lineups?",
     "Screenshot each one. The page holds one lineup at a time, like a tactics board should."
    ],
    [
     "Why is there no save button?",
-    "Because storing your input would mean keeping it somewhere, and I would rather not. Copy or screenshot the result."
+    "Because storing input would mean keeping it somewhere, and avoiding that is the point. Copy or screenshot the result."
    ]
   ]
  },
@@ -1004,7 +1004,7 @@
   "meta": "Football Player Card Maker — make a trading-card style player card with ratings. Runs entirely on your device, so your input never leaves the tab.",
   "about": [
    "Name, position, club colours, and the six-stat radar everyone recognises from games. Kids put themselves at 99 pace. Adults pretend they would not.",
-   "Ratings are yours to invent, which is the fun and also why nobody's card is ever accurate. It answers the question and then shuts up. Refreshing, I know. You can run it as many times as you like; there is no quota ticking down. Screenshot it, copy it, print it; the result is yours. Settings are labelled in plain words, not jargon, wherever I could manage it."
+   "Ratings are yours to invent, which is the fun and also why nobody's card is ever accurate. It answers the question and then shuts up. Refreshing, for a change. You can run it as many times as you like; there is no quota ticking down. Screenshot it, copy it, print it; the result is yours. Settings are labelled in plain words, not jargon, wherever plain words can do the job."
   ],
   "how": [
    "Enter name and position.",
@@ -1019,7 +1019,7 @@
    "It is a novelty card, not affiliated with any game or league. Print quality depends on your screenshot and printer.",
    "The output is plain text or plain numbers, easy to quote in a message.",
    "Most people are done in under a minute, sample included.",
-   "It will not nag you with popups while you work. I hate that too."
+   "It will not nag you with popups while you work. Popups stay out of the way, full stop."
   ],
   "faq": [
    [
@@ -1049,7 +1049,7 @@
   ],
   "faq": [
    [
-    "Can I save the board?",
+    "Is it possible to save the board?",
     "Screenshot it. Coaches have photographed whiteboards forever; this is the same ritual."
    ],
    [
@@ -1057,7 +1057,7 @@
     "Only to load the page. After that the work happens locally, so a dropped connection mid-task changes nothing."
    ],
    [
-    "Is my language supported?",
+    "Is the interface available in other languages?",
     "The interface is English. Input in other languages usually works wherever the underlying task allows it."
    ]
   ]
@@ -1066,7 +1066,7 @@
   "meta": "FPS Test — measure how many frames per second your display actually delivers. Free to use in your browser, with nothing to install and nothing uploaded.",
   "about": [
    "An animation runs and the browser reports the frame rate it can sustain. It tells you whether that 144Hz monitor is really being fed 144 frames, or quietly capped at 60 by a cable or setting.",
-   "Close other heavy tabs first. Browsers share resources, and a video call in another window will steal frames. Simple enough to explain over the phone, which is my bar for these. The output is plain text or plain numbers, easy to quote in a message."
+   "Close other heavy tabs first. Browsers share resources, and a video call in another window will steal frames. Simple enough to explain over the phone — that is the bar for a page like this. The output is plain text or plain numbers, easy to quote in a message."
   ],
   "how": [
    "Let the animation run a few seconds.",
@@ -1081,7 +1081,7 @@
    "It measures the browser's rendering, capped by your display refresh. It is not a GPU benchmark.",
    "Big inputs are fine, but a desktop keyboard makes them less painful.",
    "Most people are done in under a minute, sample included.",
-   "It will not nag you with popups while you work. I hate that too."
+   "It will not nag you with popups while you work. Popups stay out of the way, full stop."
   ],
   "faq": [
    [
@@ -1089,7 +1089,7 @@
     "Your display or browser is likely limited to 60Hz. Check the monitor settings and cable before blaming the computer."
    ],
    [
-    "Do you keep my data?",
+    "Is any data kept?",
     "No. There is nowhere for it to go; the work happens in your tab and dies with it."
    ]
   ]
@@ -1097,7 +1097,7 @@
  "height-comparison": {
   "meta": "Height Comparison — stand two heights side by side and see the difference properly. Free to use in your browser, with nothing to install and nothing uploaded.",
   "about": [
-   "Enter two heights and get silhouettes drawn to scale. Numbers like 5'9 versus 6'1 are abstract; seeing the gap is not. Works for people, doors, and 'could I reach that shelf' disputes. Add a third reference, like a doorway, and arguments end faster. Scale needs an anchor.",
+   "Enter two heights and get silhouettes drawn to scale. Numbers like 5'9 versus 6'1 are abstract; seeing the gap is not. Works for people, doors, and disputes about whether a shelf can be reached. Add a third reference, like a doorway, and arguments end faster. Scale needs an anchor.",
    "The kind of page you find at 1 a.m. mid-task. Welcome. What you see is the whole tool; there is no pro tier hiding the good part. The defaults are the settings most people want; change them only if your case differs."
   ],
   "how": [
@@ -1125,7 +1125,7 @@
     "No. The page is the app, and it works fine from a bookmark."
    ],
    [
-    "Can I use it offline?",
+    "Can this be used offline?",
     "Once the page has loaded, yes. Everything after that is local computation."
    ]
   ]
@@ -1135,7 +1135,7 @@
   "about": [
    "Everyone sees the secret word except the imposter, who must bluff through clues without giving themselves away. One phone, passed around, and suddenly your friends' poker faces matter.",
    "The best clues are specific but not obvious. 'It is wet' for ocean helps nobody, including the imposter, which is rather the point.",
-   "Some tools need a manual. This one, I hope, does not. The defaults are the settings most people want; change them only if your case differs. On a phone it stacks into one column, because horizontal scrolling is nobody's friend."
+   "Some tools need a manual. This one is built not to. The defaults are the settings most people want; change them only if your case differs. On a phone it stacks into one column, because horizontal scrolling is nobody's friend."
   ],
   "how": [
    "Enter player names.",
@@ -1166,7 +1166,7 @@
  "inch-fraction-calculator": {
   "meta": "Inch Fraction Calculator — convert decimal inches to the nearest fraction, and to millimetres. No sign-up, no uploads, just the answer as soon as you type.",
   "about": [
-   "I made this after doing the same job by hand one time too many. Copy the output and it pastes cleanly wherever it is headed. No file to install and nothing to configure before the first result. On a phone it stacks into one column, because horizontal scrolling is nobody's friend. If you are checking someone else's work, this is a quick second opinion.",
+   "One time too many doing this by hand is reason enough for a page that does it. Copy the output and it pastes cleanly wherever it is headed. No file to install and nothing to configure before the first result. On a phone it stacks into one column, because horizontal scrolling is nobody's friend. If you are checking someone else's work, this is a quick second opinion.",
    "0.375 becomes 3/8, the way tape measures and drill bits actually talk. It rounds to the nearest sixteenth and shows millimetres alongside for the metric-curious.",
    "Machinists and woodworkers live in fractions; everyone else meets them at the hardware store."
   ],
@@ -1213,11 +1213,11 @@
   ],
   "faq": [
    [
-    "Can I reuse a board next term?",
+    "Is it possible to reuse a board next term?",
     "Screenshot or note the questions. The page does not save boards between visits."
    ],
    [
-    "Can I share this with my class or team?",
+    "Can this be shared with a class or team?",
     "Please do. It is just a link, and there is nothing to install at the other end."
    ]
   ]
@@ -1225,7 +1225,7 @@
  "jersey-maker": {
   "meta": "Jersey Maker — design a jersey with colours, number, and name. A small, free page that does this one job and then gets out of the way.",
   "about": [
-   "Shirt colour, trim, a big number, your name across the back. It is the kit-design daydream without ordering fifty shirts for a team that may fold by October. I use this myself, which keeps me honest about the rough edges. Screenshot it, copy it, print it; the result is yours.",
+   "Shirt colour, trim, a big number, your name across the back. It is the kit-design daydream without ordering fifty shirts for a team that may fold by October. It gets regular use, so the rough edges stay hard to ignore. Screenshot it, copy it, print it; the result is yours.",
    "Two-digit numbers read better from the stands. There is a reason 10 is iconic and 47 is a statement."
   ],
   "how": [
@@ -1240,16 +1240,16 @@
   "notes": [
    "A design sketch only. Manufacturers need vector files, sizes, and minimum orders this does not handle.",
    "The sample input is safe to overwrite; it comes back on reload.",
-   "Settings are labelled in plain words, not jargon, wherever I could manage it.",
+   "Settings are labelled in plain words, not jargon, wherever a plain label says it better.",
    "A second run with tweaked input is the fastest way to learn what it does."
   ],
   "faq": [
    [
-    "Can I order this jersey?",
+    "Is it possible to order this jersey?",
     "Not from here. Take the design to a kit supplier; they will redraw it to their template."
    ],
    [
-    "Is my language supported?",
+    "Is the interface available in other languages?",
     "The interface is English. Input in other languages usually works wherever the underlying task allows it."
    ]
   ]
@@ -1258,7 +1258,7 @@
   "meta": "Keyboard Tester — press every key and see which ones register, ghost, or stick. Free to use in your browser, with nothing to install and nothing uploaded.",
   "about": [
    "Each press lights its key on the on-screen board, so dead switches, stuck keys, and rollover limits show themselves. It is the first stop when a keyboard starts eating letters. Test the keys you actually use in games together; ghosting appears in combinations, not single presses.",
-   "Everything happens in the tab, so it works on a plane with the wifi off. Settings are labelled in plain words, not jargon, wherever I could manage it."
+   "Everything happens in the tab, so it works on a plane with the wifi off. Settings are labelled in plain words, not jargon, wherever the plain term is clear enough."
   ],
   "how": [
    "Click the tester to focus it.",
@@ -1280,7 +1280,7 @@
     "When pressing several keys makes a phantom extra key register, or blocks a real one. Cheap keyboards do it; gaming boards advertise against it."
    ],
    [
-    "Will it work on my phone?",
+    "Will it work on a phone?",
     "Yes. The layout stacks for small screens, though long inputs are easier with a real keyboard."
    ]
   ]
@@ -1316,7 +1316,7 @@
  "list-randomizer": {
   "meta": "List Randomizer — shuffle a list into a random order, fairly. Free to use in your browser, with nothing to install and nothing uploaded.",
   "about": [
-   "This is the page I open instead of writing a throwaway script. If you are checking someone else's work, this is a quick second opinion.",
+   "This page handles the job without a throwaway script. If you are checking someone else's work, this is a quick second opinion.",
    "Names, tasks, songs, chores: paste the list and get it back shuffled. Drawing order for presentations stops being an argument when a machine did it.",
    "Every item appears once. For picking a single winner, shuffle and take the top, or use a dedicated picker."
   ],
@@ -1349,7 +1349,7 @@
   "meta": "Lottery Number Generator — pick lottery numbers without birthdays or patterns. Free to use in your browser, with nothing to install and nothing uploaded.",
   "about": [
    "Choose how many numbers and the range, and get a clean random draw, bonus ball included if your game has one. Human picks cluster on birthdays and lucky patterns, which is why shared jackpots happen. Random picks do not improve your odds of winning. They improve your odds of not splitting the prize, which is the only edge available.",
-   "Some tools need a manual. This one, I hope, does not. If you are checking someone else's work, this is a quick second opinion."
+   "Some tools need a manual. This one is built not to. If you are checking someone else's work, this is a quick second opinion."
   ],
   "how": [
    "Set count and maximum.",
@@ -1368,11 +1368,11 @@
   ],
   "faq": [
    [
-    "Are quick picks better than my numbers?",
+    "Are quick picks better than chosen numbers?",
     "Statistically identical for winning. Random spreads you away from popular combinations, so a win is less likely to be shared."
    ],
    [
-    "Is my language supported?",
+    "Is the interface available in other languages?",
     "The interface is English. Input in other languages usually works wherever the underlying task allows it."
    ]
   ]
@@ -1404,7 +1404,7 @@
     "Pull-ups score higher at the top end. If you can do them, they are worth training."
    ],
    [
-    "Does my input get uploaded?",
+    "Does the input get uploaded?",
     "No. Everything runs in your browser tab, so what you paste stays on your device."
    ]
   ]
@@ -1433,7 +1433,7 @@
   ],
   "faq": [
    [
-    "Can I make one for young kids?",
+    "Is it possible to make one for young kids?",
     "Yes, small grid, wide paths. Success first, challenge later."
    ],
    [
@@ -1445,7 +1445,7 @@
  "meditation-timer": {
   "meta": "Meditation Timer — a quiet countdown with a gentle bell at the end. Free to use in your browser, with nothing to install and nothing uploaded.",
   "about": [
-   "Set the minutes, sit, and let the bell bring you back. No streaks, no subscription, no voice telling you to notice your breath every forty seconds. Just time, kept. I have strong opinions about tools that demand sign-up for arithmetic. This is not one. It will not nag you with popups while you work. I hate that too. A second run with tweaked input is the fastest way to learn what it does.",
+   "Set the minutes, sit, and let the bell bring you back. No streaks, no subscription, no voice telling you to notice your breath every forty seconds. Just time, kept. Tools that demand sign-up for arithmetic are hard to defend. This is not one. It will not nag you with popups while you work. No nagging popups, either. A second run with tweaked input is the fastest way to learn what it does.",
    "Ten minutes is the default because it is long enough to matter and short enough to actually do daily."
   ],
   "how": [
@@ -1461,7 +1461,7 @@
    "The bell needs sound on and the tab alive. A sleeping laptop meditates longer than you planned.",
    "On mobile, landscape mode gives wide results more room to breathe.",
    "Screenshot it, copy it, print it; the result is yours.",
-   "Settings are labelled in plain words, not jargon, wherever I could manage it."
+   "Settings are labelled in plain words, not jargon, wherever a plain label says it better."
   ],
   "faq": [
    [
@@ -1469,7 +1469,7 @@
     "Plenty of apps do guidance. This is for people who want silence with a trustworthy ending."
    ],
    [
-    "What happens if I reload?",
+    "What happens if the page is reloaded?",
     "It resets to the sample. Nothing is saved, which is deliberate; copy anything you want to keep."
    ]
   ]
@@ -1501,7 +1501,7 @@
     "Zulu, the NATO name for UTC. 1730Z means 17:30 at the prime meridian."
    ],
    [
-    "Can I use the result commercially?",
+    "Can the result be used commercially?",
     "Yes, the output is yours. Just double-check anything that ends up in print or in a contract."
    ]
   ]
@@ -1509,7 +1509,7 @@
  "mouse-tester": {
   "meta": "Mouse Tester — test clicks, scroll, and buttons, and catch double-click faults. Free to use in your browser, with nothing to install and nothing uploaded.",
   "about": [
-   "Click the pad and each button registers with counts and timing. The classic fault it exposes is the double-click you did not do: a worn switch bouncing and ruining drag-and-drop. I test these with ugly real-world input, not just the tidy sample. The defaults are the settings most people want; change them only if your case differs.",
+   "Click the pad and each button registers with counts and timing. The classic fault it exposes is the double-click you did not do: a worn switch bouncing and ruining drag-and-drop. Ugly real-world input is the real test here, not just the tidy sample. The defaults are the settings most people want; change them only if your case differs.",
    "Test each button repeatedly. Intermittent faults hide; twenty clicks tell more truth than two."
   ],
   "how": [
@@ -1527,11 +1527,11 @@
   ],
   "faq": [
    [
-    "My mouse double-clicks on its own. Fixable?",
+    "The mouse double-clicks on its own. Fixable?",
     "Sometimes cleaning helps; usually the switch is worn. The test at least proves it is the mouse, not you."
    ],
    [
-    "Can I use the result commercially?",
+    "Can the result be used commercially?",
     "Yes, the output is yours. Just double-check anything that ends up in print or in a contract."
    ]
   ]
@@ -1564,7 +1564,7 @@
     "It replaced curl-ups in the PRT. This estimator treats it as its own event, as the Navy does."
    ],
    [
-    "What happens if I reload?",
+    "What happens if the page is reloaded?",
     "It resets to the sample. Nothing is saved, which is deliberate; copy anything you want to keep."
    ]
   ]
@@ -1573,7 +1573,7 @@
   "meta": "New Year Countdown — days, hours, minutes, and seconds until the new year. Free to use in your browser, with nothing to install and nothing uploaded.",
   "about": [
    "A live countdown to midnight on 1 January, local time. Put it on a screen at the party and let it do the shouting-at-midnight maths.",
-   "It uses your device's clock and time zone, so it hits zero when your midnight does, wherever you are. This is the page I open instead of writing a throwaway script. It is the sort of utility that used to live in a drawer of desktop freeware."
+   "It uses your device's clock and time zone, so it hits zero when your midnight does, wherever you are. No throwaway script needed; this page handles the job. It is the sort of utility that used to live in a drawer of desktop freeware."
   ],
   "how": [
    "Open the page.",
@@ -1596,7 +1596,7 @@
     "Yours, from your device. Guests in another zone get their own midnight."
    ],
    [
-    "Can I use it offline?",
+    "Can this be used offline?",
     "Once the page has loaded, yes. Everything after that is local computation."
    ]
   ]
@@ -1623,11 +1623,11 @@
   ],
   "faq": [
    [
-    "Can I legally print this on products?",
+    "Is it possible to legally print this on products?",
     "Only if the numbers are accurate and the format meets your country's rules. Treat this as a mockup until verified."
    ],
    [
-    "Does my input get uploaded?",
+    "Does the input get uploaded?",
     "No. Everything runs in your browser tab, so what you paste stays on your device."
    ]
   ]
@@ -1635,7 +1635,7 @@
  "rosary": {
   "meta": "Online Rosary — pray the rosary with beads and prayers tracked on screen. Free to use in your browser, with nothing to install and nothing uploaded.",
   "about": [
-   "Advance bead by bead through the decades, with the prayers shown as you go. It is for the bus, the hospital waiting room, and anywhere a physical rosary is not in your pocket. I use this myself, which keeps me honest about the rough edges. The output is plain text or plain numbers, easy to quote in a message. Settings are labelled in plain words, not jargon, wherever I could manage it.",
+   "Advance bead by bead through the decades, with the prayers shown as you go. It is for the bus, the hospital waiting room, and anywhere a physical rosary is not in your pocket. It gets regular use, so the rough edges stay hard to ignore. The output is plain text or plain numbers, easy to quote in a message. Settings are labelled in plain words, not jargon, wherever the plain term is clear enough.",
    "The mysteries rotate by day, so you start on the right set without checking a chart."
   ],
   "how": [
@@ -1650,7 +1650,7 @@
   "notes": [
    "It is an aid to prayer, not a replacement for the real thing if that matters to you. The screen keeps count; the rest is yours.",
    "Most people are done in under a minute, sample included.",
-   "It will not nag you with popups while you work. I hate that too.",
+   "It will not nag you with popups while you work. Interruptions like that stay out of it.",
    "Screenshot it, copy it, print it; the result is yours."
   ],
   "faq": [
@@ -1668,7 +1668,7 @@
   "meta": "Online Scoreboard — a simple two-team scoreboard with clock and periods. Free to use in your browser, with nothing to install and nothing uploaded.",
   "about": [
    "Names, scores, period, and a clock, big enough to read across a hall. Pub quizzes, school games, and backyard tournaments all need exactly this and nothing fancier.",
-   "Points buttons cover 1, 2, and 3, so basketball scoring works without tapping three times. This is the page I open instead of writing a throwaway script. The defaults are the settings most people want; change them only if your case differs. If you are checking someone else's work, this is a quick second opinion."
+   "Points buttons cover 1, 2, and 3, so basketball scoring works without tapping three times. No throwaway script needed; this page handles the job. The defaults are the settings most people want; change them only if your case differs. If you are checking someone else's work, this is a quick second opinion."
   ],
   "how": [
    "Name the teams.",
@@ -1687,11 +1687,11 @@
   ],
   "faq": [
    [
-    "Can I use it for a quiz?",
+    "Can this be used for a quiz?",
     "Yes, rename the teams and ignore the clock. Points are points."
    ],
    [
-    "What happens if I reload?",
+    "What happens if the page is reloaded?",
     "It resets to the sample. Nothing is saved, which is deliberate; copy anything you want to keep."
    ]
   ]
@@ -1701,7 +1701,7 @@
   "about": [
    "Area divided by paver size, plus a waste percentage for cuts and breakage. The waste allowance is the difference between finishing Saturday and driving back to the yard Sunday.",
    "Ten percent waste is standard; diagonal patterns and curves eat more, so bump it up for fancy layouts.",
-   "Built for the moment you need it, not for a demo. You can run it as many times as you like; there is no quota ticking down. It will not nag you with popups while you work. I hate that too."
+   "Built for the moment you need it, not for a demo. You can run it as many times as you like; there is no quota ticking down. It will not nag you with popups while you work. No nagging popups, either."
   ],
   "how": [
    "Enter area dimensions.",
@@ -1753,7 +1753,7 @@
     "In doubles: serving team's score, receiving team's score, and which server is up. It prevents most arguments."
    ],
    [
-    "What happens if I reload?",
+    "What happens if the page is reloaded?",
     "It resets to the sample. Nothing is saved, which is deliberate; copy anything you want to keep."
    ]
   ]
@@ -1761,8 +1761,8 @@
  "printable-calendar-generator": {
   "meta": "Printable Calendar Generator — a clean month calendar to print and write on. Free to use in your browser, with nothing to install and nothing uploaded.",
   "about": [
-   "Small tool, one job. That is the whole pitch. You can run it as many times as you like; there is no quota ticking down. It will not nag you with popups while you work. I hate that too.",
-   "Pick a month and year, get a tidy grid with room in each cell for actual handwriting. Fridge calendars and classroom walls still beat apps for shared family logistics, in my house at least.",
+   "Small tool, one job. That is the whole pitch. You can run it as many times as you like; there is no quota ticking down. It will not nag you with popups while you work. No nagging popups, either.",
+   "Pick a month and year, get a tidy grid with room in each cell for actual handwriting. Fridge calendars and classroom walls still beat apps for shared family logistics in plenty of houses.",
    "Print landscape for bigger cells. A calendar you cannot write in is just a poster of numbers."
   ],
   "how": [
@@ -1782,7 +1782,7 @@
   ],
   "faq": [
    [
-    "Can I print a whole year?",
+    "Is it possible to print a whole year?",
     "Month by month. Twelve pages, each with writing room, beats one cramped year sheet."
    ],
    [
@@ -1819,7 +1819,7 @@
     "As equal as possible; with 10 people and 3 groups you get 4, 3, 3."
    ],
    [
-    "Can I use it offline?",
+    "Can this be used offline?",
     "Once the page has loaded, yes. Everything after that is local computation."
    ]
   ]
@@ -1828,7 +1828,7 @@
   "meta": "Reaction Time Test — measure how fast you click when the screen changes. No sign-up, no uploads, just the answer as soon as you type.",
   "about": [
    "Wait for green, click as fast as you can, get your milliseconds. Simple, addictive, and humbling: most people land around 250 ms and immediately demand a rematch.",
-   "Anticipation ruins runs. Clicking early restarts the wait, so guessing is punished, as it should be. I use this myself, which keeps me honest about the rough edges. The whole thing is deterministic unless randomness is the point, so the same input gives the same answer. You can run it as many times as you like; there is no quota ticking down."
+   "Anticipation ruins runs. Clicking early restarts the wait, so guessing is punished, as it should be. It gets regular use, so the rough edges stay hard to ignore. The whole thing is deterministic unless randomness is the point, so the same input gives the same answer. You can run it as many times as you like; there is no quota ticking down."
   ],
   "how": [
    "Click to start.",
@@ -1848,7 +1848,7 @@
   "faq": [
    [
     "What is a good reaction time?",
-    "Under 200 ms is sharp. Gamers train to it; the rest of us blame the mouse."
+    "Under 200 ms is sharp. Gamers train to it; everyone else blames the mouse."
    ]
   ]
  },
@@ -1856,7 +1856,7 @@
   "meta": "Refresh Rate Test — check your monitor's real refresh rate from the browser. Free to use in your browser, with nothing to install and nothing uploaded.",
   "about": [
    "The page measures how often the display actually refreshes, exposing the classic case of a 144Hz monitor running at 60 because of a setting or cable. Numbers do not care about marketing. Use the monitor's native resolution and a decent cable; adapters quietly cap refresh rates all the time.",
-   "I would rather a tool do one thing plainly than five things cleverly. Copy the output and it pastes cleanly wherever it is headed. No file to install and nothing to configure before the first result."
+   "One thing done plainly beats five things done cleverly. Copy the output and it pastes cleanly wherever it is headed. No file to install and nothing to configure before the first result."
   ],
   "how": [
    "Let it run a few seconds.",
@@ -1875,7 +1875,7 @@
   ],
   "faq": [
    [
-    "It says 60 but my monitor is 144Hz. Now what?",
+    "It says 60 but the monitor is 144Hz. Now what?",
     "Check display settings first, then the cable. Both cap refresh rates silently."
    ],
    [
@@ -1906,12 +1906,12 @@
   ],
   "faq": [
    [
-    "Which end do I start from?",
+    "Which end does reading start from?",
     "The end where bands cluster closer together, opposite the tolerance band, which sits apart."
    ],
    [
     "Why is there no save button?",
-    "Because storing your input would mean keeping it somewhere, and I would rather not. Copy or screenshot the result."
+    "Because storing input would mean keeping it somewhere, and avoiding that is the point. Copy or screenshot the result."
    ]
   ]
  },
@@ -1936,11 +1936,11 @@
   ],
   "faq": [
    [
-    "What if I only have a ring that fits?",
+    "What if only a ring that fits is available?",
     "Measure its inside diameter, or place it over the on-screen sizer circles to match."
    ],
    [
-    "Is my language supported?",
+    "Is the interface available in other languages?",
     "The interface is English. Input in other languages usually works wherever the underlying task allows it."
    ],
    [
@@ -1982,7 +1982,7 @@
   "meta": "Roof Pitch Calculator — roof pitch as rise over run, angle, and slope percentage. Free to use in your browser, with nothing to install and nothing uploaded.",
   "about": [
    "Enter rise and run and get the pitch in x/12 form, the angle in degrees, and the slope. Roofers talk pitch, engineers talk degrees, and this translates between the tribes.",
-   "A 6/12 roof is about 26.6 degrees, steeper than most people picture. Numbers help before anyone climbs. I keep it deliberately boring under the hood, because boring works. It will not nag you with popups while you work. I hate that too."
+   "A 6/12 roof is about 26.6 degrees, steeper than most people picture. Numbers help before anyone climbs. The implementation stays deliberately boring under the hood, because boring works. It will not nag you with popups while you work. Popups stay out of the way, full stop."
   ],
   "how": [
    "Enter rise and run in the same units.",
@@ -1999,11 +1999,11 @@
   ],
   "faq": [
    [
-    "What pitch can I walk on?",
+    "What pitch is safe to walk on?",
     "Up to about 6/12 most roofers walk carefully. Steeper needs brackets and harnesses, whatever this page says."
    ],
    [
-    "Can I share this with my class or team?",
+    "Can this be shared with a class or team?",
     "Please do. It is just a link, and there is nothing to install at the other end."
    ]
   ]
@@ -2091,11 +2091,11 @@
   ],
   "faq": [
    [
-    "Can I shuffle seats randomly?",
+    "Is it possible to shuffle seats randomly?",
     "Random assignment works for classrooms. For weddings, you will want manual control and strong opinions."
    ],
    [
-    "Can I share this with my class or team?",
+    "Can this be shared with a class or team?",
     "Please do. It is just a link, and there is nothing to install at the other end."
    ]
   ]
@@ -2136,7 +2136,7 @@
   "meta": "Sound Test — play test tones to check speakers, headphones, and ears. Free to use in your browser, with nothing to install and nothing uploaded.",
   "about": [
    "Sweep or play tones across frequencies and confirm both channels work, no buzz, no dead side. It is the quick check before blaming a video, a game, or your hearing. Start at low volume. High-frequency tones at full blast are a special kind of unpleasant.",
-   "It answers the question and then shuts up. Refreshing, I know. Copy the output and it pastes cleanly wherever it is headed. No file to install and nothing to configure before the first result."
+   "It answers the question and then shuts up. Refreshing, for a change. Copy the output and it pastes cleanly wherever it is headed. No file to install and nothing to configure before the first result."
   ],
   "how": [
    "Pick a tone or sweep.",
@@ -2155,7 +2155,7 @@
   ],
   "faq": [
    [
-    "Why can I not hear the highest tones?",
+    "Why are the highest tones inaudible?",
     "Hearing range shrinks with age, and many speakers roll off early. Both are normal; a sudden one-sided loss is not."
    ],
    [
@@ -2167,9 +2167,9 @@
  "spin-the-wheel": {
   "meta": "Spin the Wheel — a decision wheel for names, prizes, and lunch arguments. Runs entirely on your device, so your input never leaves the tab.",
   "about": [
-   "Load the options, spin, and let the wheel choose. It ends the 'I don't mind, you pick' loop that has wasted more group lunches than any queue.",
+   "Load the options, spin, and let the wheel choose. It ends the 'either is fine, you pick' loop that has wasted more group lunches than any queue.",
    "Edit entries between spins; removing the winner each round turns it into a draw without repeats.",
-   "I made this after doing the same job by hand one time too many. Screenshot it, copy it, print it; the result is yours."
+   "The job is tedious by hand; here it takes a moment instead. Screenshot it, copy it, print it; the result is yours."
   ],
   "how": [
    "Enter options, one per segment.",
@@ -2182,16 +2182,16 @@
   },
   "notes": [
    "The wheel is fair, but fairness does not stop anyone demanding best of three. House rules apply.",
-   "Settings are labelled in plain words, not jargon, wherever I could manage it.",
+   "Settings are labelled in plain words, not jargon, wherever the plain term is clear enough.",
    "A second run with tweaked input is the fastest way to learn what it does."
   ],
   "faq": [
    [
-    "Can I weight the odds?",
+    "Is it possible to weight the odds?",
     "Add an option multiple times to give it more segments. Crude, effective."
    ],
    [
-    "Does my input get uploaded?",
+    "Does the input get uploaded?",
     "No. Everything runs in your browser tab, so what you paste stays on your device."
    ],
    [
@@ -2203,7 +2203,7 @@
  "stair-calculator": {
   "meta": "Stair Calculator — risers, tread run, and stringer length for a staircase. Free to use in your browser, with nothing to install and nothing uploaded.",
   "about": [
-   "Total rise in, and out comes riser count and height, total run, and an estimated stringer length. Stair maths punishes guessing because every step must match, or ankles notice. I keep it deliberately boring under the hood, because boring works. Keep the original around until you have seen the result; trust, but verify.",
+   "Total rise in, and out comes riser count and height, total run, and an estimated stringer length. Stair maths punishes guessing because every step must match, or ankles notice. The implementation stays deliberately boring under the hood, because boring works. Keep the original around until you have seen the result; trust, but verify.",
    "Riser height near 7 inches and tread depth near 10 to 11 is the comfortable zone codes aim for."
   ],
   "how": [
@@ -2229,7 +2229,7 @@
     "Check the input first, then the options. If it still looks wrong, the worked example below shows the expected shape."
    ],
    [
-    "What happens if I reload?",
+    "What happens if the page is reloaded?",
     "It resets to the sample. Nothing is saved, which is deliberate; copy anything you want to keep."
    ]
   ]
@@ -2238,7 +2238,7 @@
   "meta": "Stick Drift Test — see if your controller sticks drift at rest. A small, free page that does this one job and then gets out of the way.",
   "about": [
    "Leave the sticks alone and watch their reported positions. A healthy stick sits centred; a drifting one wanders, which is why your character slowly rotates in menus.",
-   "Test after a gentle wiggle and release. Sticks that fail to recentre are telling you something. I keep it deliberately boring under the hood, because boring works. The whole thing is deterministic unless randomness is the point, so the same input gives the same answer. Edge cases exist, and the notes below name the ones that actually bite."
+   "Test after a gentle wiggle and release. Sticks that fail to recentre are telling you something. The implementation stays deliberately boring under the hood, because boring works. The whole thing is deterministic unless randomness is the point, so the same input gives the same answer. Edge cases exist, and the notes below name the ones that actually bite."
   ],
   "how": [
    "Connect the controller.",
@@ -2270,7 +2270,7 @@
   "meta": "Tennis Scoreboard — tennis scoring with games, sets, and deuce handled. Free to use in your browser, with nothing to install and nothing uploaded.",
   "about": [
    "Tap who won the point and the score advances through 15, 30, 40, deuce, advantage, games, and sets. Tennis scoring is a historical accident everyone memorises; the board remembers so you do not have to. At 6-6 the set goes to whoever takes the next game here, a simplification of tiebreak rules for casual matches.",
-   "Some tools need a manual. This one, I hope, does not. It respects your time by loading light and answering immediately."
+   "Some tools need a manual. This one is built not to. It respects your time by loading light and answering immediately."
   ],
   "how": [
    "Tap the point winner.",
@@ -2292,7 +2292,7 @@
     "Nobody knows for certain; clock-face theories abound. The board just applies it."
    ],
    [
-    "Can I share this with my class or team?",
+    "Can this be shared with a class or team?",
     "Please do. It is just a link, and there is nothing to install at the other end."
    ]
   ]
@@ -2315,7 +2315,7 @@
   "notes": [
    "It is opinion with coloured rows. Screenshot it before closing, because the page does not save your rankings.",
    "Big inputs are fine, but a desktop keyboard makes them less painful.",
-   "Settings are labelled in plain words, not jargon, wherever I could manage it.",
+   "Settings are labelled in plain words, not jargon, wherever the plain term is clear enough.",
    "A second run with tweaked input is the fastest way to learn what it does."
   ],
   "faq": [
@@ -2324,7 +2324,7 @@
     "From Japanese grading, above A. In tier lists it means the best of the best."
    ],
    [
-    "Will it work on my phone?",
+    "Will it work on a phone?",
     "Yes. The layout stacks for small screens, though long inputs are easier with a real keyboard."
    ]
   ]
@@ -2334,7 +2334,7 @@
   "about": [
    "Enter both sizes in the 205/55R16 format and see overall diameter, sidewall height, circumference, and how far your speedometer will lie. Plus-sizing wheels without this check is how speedos end up optimistic.",
    "Keep overall diameter within a few percent of stock and gearing, ABS, and the speedometer stay sane.",
-   "Some tools need a manual. This one, I hope, does not. A second run with tweaked input is the fastest way to learn what it does. Copy the output and it pastes cleanly wherever it is headed."
+   "Some tools need a manual. This one is built not to. A second run with tweaked input is the fastest way to learn what it does. Copy the output and it pastes cleanly wherever it is headed."
   ],
   "how": [
    "Enter current and new tyre sizes.",
@@ -2361,7 +2361,7 @@
  "typing-practice": {
   "meta": "Typing Practice — gentle typing practice with easy passages, no pressure. Free to use in your browser, with nothing to install and nothing uploaded.",
   "about": [
-   "Short, simple sentences to build rhythm before speed. It is the warm-up lap: accuracy first, and the speed shows up on its own, eventually, if you stop chasing it. I keep it deliberately boring under the hood, because boring works. Keep the original around until you have seen the result; trust, but verify.",
+   "Short, simple sentences to build rhythm before speed. It is the warm-up lap: accuracy first, and the speed shows up on its own, eventually, if you stop chasing it. The implementation stays deliberately boring under the hood, because boring works. Keep the original around until you have seen the result; trust, but verify.",
    "Easy text exposes your real error patterns. If you fumble 'the', no passage difficulty is to blame."
   ],
   "how": [
@@ -2380,19 +2380,19 @@
   ],
   "faq": [
    [
-    "How often should I practise?",
+    "How often is practice recommended?",
     "Ten focused minutes daily beats an hour once a week. Fingers learn by repetition, not marathons."
    ],
    [
     "Why is there no save button?",
-    "Because storing your input would mean keeping it somewhere, and I would rather not. Copy or screenshot the result."
+    "Because storing input would mean keeping it somewhere, and avoiding that is the point. Copy or screenshot the result."
    ]
   ]
  },
  "ufo-test": {
   "meta": "UFO Test — check motion blur and ghosting on your display. Free to use in your browser, with nothing to install and nothing uploaded.",
   "about": [
-   "I keep it deliberately boring under the hood, because boring works. If you are checking someone else's work, this is a quick second opinion.",
+   "The implementation stays deliberately boring under the hood, because boring works. If you are checking someone else's work, this is a quick second opinion.",
    "A moving object sweeps the screen so trailing and blur become visible. It is the test people run after buying a gaming monitor, hunting for the smearing they paid to avoid.",
    "Compare refresh rates if your monitor offers several. The difference between 60 and 144 is obvious here."
   ],
@@ -2411,11 +2411,11 @@
   ],
   "faq": [
    [
-    "Why does it look blurry on my phone?",
+    "Why does it look blurry on the phone?",
     "Phones use sample-and-hold displays and modest refresh rates. Some blur is inherent to the technology."
    ],
    [
-    "What happens if I reload?",
+    "What happens if the page is reloaded?",
     "It resets to the sample. Nothing is saved, which is deliberate; copy anything you want to keep."
    ]
   ]
@@ -2423,7 +2423,7 @@
  "wallpaper-calculator": {
   "meta": "Wallpaper Calculator — rolls of wallpaper for a room, openings deducted. Free to use in your browser, with nothing to install and nothing uploaded.",
   "about": [
-   "Wall area from room dimensions and height, minus doors and windows, divided by roll coverage, plus ten percent for pattern matching and mistakes. Wallpaper maths is simple; running one roll short mid-wall is the expensive part. This is the page I open instead of writing a throwaway script. Settings are labelled in plain words, not jargon, wherever I could manage it.",
+   "Wall area from room dimensions and height, minus doors and windows, divided by roll coverage, plus ten percent for pattern matching and mistakes. Wallpaper maths is simple; running one roll short mid-wall is the expensive part. This page handles the job without a throwaway script. Settings are labelled in plain words, not jargon, wherever plain words can do the job.",
    "Pattern repeat eats more than people expect. Bold patterns with long repeats deserve a bigger allowance."
   ],
   "how": [
@@ -2445,7 +2445,7 @@
     "Pattern alignment, trimming, and the strip you will inevitably cut wrong. Everyone does."
    ],
    [
-    "Will it work on my phone?",
+    "Will it work on a phone?",
     "Yes. The layout stacks for small screens, though long inputs are easier with a real keyboard."
    ]
   ]
@@ -2471,7 +2471,7 @@
   ],
   "faq": [
    [
-    "How do I measure my wrist?",
+    "How is wrist size measured?",
     "Tape or string around the wrist bone, snug not tight. Measure where the watch will actually sit."
    ],
    [
@@ -2480,7 +2480,7 @@
    ],
    [
     "Why so plain?",
-    "Because plain loads fast and breaks rarely. I spend the effort on the result, not the wallpaper."
+    "Because plain loads fast and breaks rarely. The effort goes on the result, not the wallpaper."
    ]
   ]
  },
@@ -2489,7 +2489,7 @@
   "about": [
    "Your words hide in a letter grid, left to right, top to bottom, and diagonally. Classroom vocabulary, party themes, a proposal hidden in a puzzle: the grid does not care, it just hides things.",
    "Words are not reversed, which keeps it fair for younger solvers. Adults may find it gentle; that is a feature at family gatherings.",
-   "I have strong opinions about tools that demand sign-up for arithmetic. This is not one. Results update as you change things, so experimenting costs nothing."
+   "Tools that demand sign-up for arithmetic are hard to defend. This is not one. Results update as you change things, so experimenting costs nothing."
   ],
   "how": [
    "Enter words, one per line.",
@@ -2539,11 +2539,11 @@
   ],
   "faq": [
    [
-    "Should I fix mistakes or keep going?",
+    "Fix mistakes or keep going?",
     "Fix them. Only correct characters count, and backspacing by feel is what fast typists actually do."
    ],
    [
-    "Do you keep my data?",
+    "Is any data kept?",
     "No. There is nowhere for it to go; the work happens in your tab and dies with it."
    ]
   ]
@@ -2553,7 +2553,7 @@
   "about": [
    "One date-time in, every format out: 12-hour, 24-hour, Zulu UTC, date-time group, Julian date, day of year. Pilots, soldiers, and anyone coordinating across zones live on Zulu and convert constantly.",
    "Zulu is UTC with a military name. Same clock, better branding.",
-   "I keep it deliberately boring under the hood, because boring works. On a phone it stacks into one column, because horizontal scrolling is nobody's friend."
+   "Under the hood, it stays deliberately boring, because boring works. On a phone it stacks into one column, because horizontal scrolling is nobody's friend."
   ],
   "how": [
    "Pick a date and time.",
@@ -2576,7 +2576,7 @@
     "For practical purposes, yes. UTC is the modern atomic-clock standard; GMT is the older name for the same meridian time."
    ],
    [
-    "Does my input get uploaded?",
+    "Does the input get uploaded?",
     "No. Everything runs in your browser tab, so what you paste stays on your device."
    ]
   ]
@@ -2584,7 +2584,7 @@
  "percentage-calculator": {
   "meta": "Percentage Calculator — percent of, percent change, increase and decrease, all at once. Works on phone and desktop, free, with results updating live.",
   "about": [
-   "Two numbers in, five answers out: A percent of B, A as a percentage of B, the change from A to B, and A increased or decreased by B percent. I got tired of picking which percentage question I meant, so it answers all of them. Consider this the opposite of enterprise software. The output is plain text or plain numbers, easy to quote in a message.",
+   "Two numbers in, five answers out: A percent of B, A as a percentage of B, the change from A to B, and A increased or decreased by B percent. Picking which percentage question was meant got old, so it answers all of them. Consider this the opposite of enterprise software. The output is plain text or plain numbers, easy to quote in a message.",
    "The classic trap is percent change: going 80 to 100 is +25 percent, but back down is -20. The base matters, and the table keeps it straight."
   ],
   "how": [
@@ -2600,11 +2600,11 @@
   ],
   "faq": [
    [
-    "How do I work out a tip or discount?",
+    "How to work out a tip or discount?",
     "That is percent-of: 15 percent of 80 is 12. Or use the tip calculator, which splits it too."
    ],
    [
-    "What happens if I reload?",
+    "What happens if the page is reloaded?",
     "It resets to the sample. Nothing is saved, which is deliberate; copy anything you want to keep."
    ]
   ]
@@ -2627,7 +2627,7 @@
   "notes": [
    "Public holidays are not subtracted; they vary too much by place. Weekdays here means Monday to Friday, plain and simple.",
    "If something looks off, compare against the worked example below.",
-   "Settings are labelled in plain words, not jargon, wherever I could manage it."
+   "Settings are labelled in plain words, not jargon, wherever plain words can do the job."
   ],
   "faq": [
    [
@@ -2636,7 +2636,7 @@
    ],
    [
     "Why so plain?",
-    "Because plain loads fast and breaks rarely. I spend the effort on the result, not the wallpaper."
+    "Because plain loads fast and breaks rarely. The effort goes on the result, not the wallpaper."
    ]
   ]
  },
@@ -2696,7 +2696,7 @@
     "It says so plainly. When every value is unique, there is no mode, and inventing one helps nobody."
    ],
    [
-    "Can I share this with my class or team?",
+    "Can this be shared with a class or team?",
     "Please do. It is just a link, and there is nothing to install at the other end."
    ]
   ]
@@ -2717,7 +2717,7 @@
    "output": "one thousand two hundred thirty-four"
   },
   "notes": [
-   "It goes to 999 trillion, which covers most budgets I will ever see. No 'and' after hundred, American style; add it yourself if your house style demands.",
+   "It goes to 999 trillion, which covers most budgets anyone will ever see. No 'and' after hundred, American style; add it yourself if your house style demands.",
    "The sample input is safe to overwrite; it comes back on reload.",
    "The whole thing is deterministic unless randomness is the point, so the same input gives the same answer.",
    "Keep the original around until you have seen the result; trust, but verify."
@@ -2728,7 +2728,7 @@
     "Yes, minus twelve point five and so on. Ordinals are whole numbers only."
    ],
    [
-    "Can I use the result commercially?",
+    "Can the result be used commercially?",
     "Yes, the output is yours. Just double-check anything that ends up in print or in a contract."
    ]
   ]
@@ -2736,7 +2736,7 @@
  "temperature-converter": {
   "meta": "Temperature Converter — Celsius, Fahrenheit, Kelvin, and Rankine, converted together. Private by design: everything happens locally in this tab.",
   "about": [
-   "I keep it deliberately boring under the hood, because boring works. If you are checking someone else's work, this is a quick second opinion. It is the sort of utility that used to live in a drawer of desktop freeware.",
+   "Under the hood, it stays deliberately boring, because boring works. If you are checking someone else's work, this is a quick second opinion. It is the sort of utility that used to live in a drawer of desktop freeware.",
    "Enter a temperature in any scale and read it in all four. Recipes, weather from another continent, and physics homework all stop requiring mental arithmetic with 9/5.",
    "Minus forty is the same in Celsius and Fahrenheit, the one fact everyone remembers and nobody uses."
   ],
@@ -2761,7 +2761,7 @@
     "Engineers in the US still meet it. Leaving it out would make the tool incomplete for exactly the people who need conversions."
    ],
    [
-    "Can I use it offline?",
+    "Can this be used offline?",
     "Once the page has loaded, yes. Everything after that is local computation."
    ]
   ]
@@ -2784,7 +2784,7 @@
   "notes": [
    "Temperature is separate, since it is not a simple multiplier. Everything here is a ratio; temperature has an offset and its own page.",
    "The sample input is safe to overwrite; it comes back on reload.",
-   "It will not nag you with popups while you work. I hate that too.",
+   "It will not nag you with popups while you work. Popups stay out of the way, full stop.",
    "Screenshot it, copy it, print it; the result is yours."
   ],
   "faq": [
@@ -2794,14 +2794,14 @@
    ],
    [
     "Why so plain?",
-    "Because plain loads fast and breaks rarely. I spend the effort on the result, not the wallpaper."
+    "Because plain loads fast and breaks rarely. The effort goes on the result, not the wallpaper."
    ]
   ]
  },
  "stopwatch": {
   "meta": "Stopwatch — a stopwatch with hundredths and lap splits. Free to use in your browser, with nothing to install and nothing uploaded.",
   "about": [
-   "Start, pause, lap, reset. Laps show both the split and the lap time, because runners and swimmers ask for both and arguing mid-session helps nobody. Hundredths of a second, displayed big. Your input never leaves the browser. I cannot see it, and I do not want to. If you are checking someone else's work, this is a quick second opinion.",
+   "Start, pause, lap, reset. Laps show both the split and the lap time, because runners and swimmers ask for both and arguing mid-session helps nobody. Hundredths of a second, displayed big. Your input never leaves the browser. There is no server copy to see, and none is kept. If you are checking someone else's work, this is a quick second opinion.",
    "It runs on the browser clock, so it keeps honest time even if the tab is not focused, though a sleeping laptop pauses everything."
   ],
   "how": [
@@ -2820,19 +2820,19 @@
   ],
   "faq": [
    [
-    "Does it keep running if I switch tabs?",
+    "Does it keep running when switching tabs?",
     "Yes, elapsed time is computed from the clock, not counted in ticks, so background tabs stay accurate."
    ],
    [
     "Why is there no save button?",
-    "Because storing your input would mean keeping it somewhere, and I would rather not. Copy or screenshot the result."
+    "Because storing input would mean keeping it somewhere, and avoiding that is the point. Copy or screenshot the result."
    ]
   ]
  },
  "age-calculator": {
   "meta": "Age Calculator — exact age in years, months, and days, plus next birthday. Free to use in your browser, with nothing to install and nothing uploaded.",
   "about": [
-   "Birth date in, precise age out, with total days lived and the countdown to the next birthday. 'I am 26' is fine for conversation; forms and milestones want the exact figure. I test these with ugly real-world input, not just the tidy sample.",
+   "Birth date in, precise age out, with total days lived and the countdown to the next birthday. A round age in years is fine for conversation; forms and milestones want the exact figure. Ugly real-world input is the real test here, not just the tidy sample.",
    "Total days is the number that surprises people. Ten thousand days arrives in your late twenties, quietly."
   ],
   "how": [
@@ -2850,12 +2850,12 @@
   ],
   "faq": [
    [
-    "Can I check age on a past or future date?",
+    "Is it possible to check age on a past or future date?",
     "Yes, that is what the second date is for: eligibility cutoffs, anniversaries, planning ahead."
    ],
    [
     "Why is there no save button?",
-    "Because storing your input would mean keeping it somewhere, and I would rather not. Copy or screenshot the result."
+    "Because storing input would mean keeping it somewhere, and avoiding that is the point. Copy or screenshot the result."
    ],
    [
     "Who made this?",
@@ -2899,7 +2899,7 @@
   "meta": "Tip Calculator — tip amount and per-person split, rounding optional. Free to use in your browser, with nothing to install and nothing uploaded.",
   "about": [
    "Bill, tip percentage, number of people: out comes the tip, the total, and what each person owes. The rounding option bumps each share to a whole dollar, because nobody wants to Venmo 23.60.",
-   "Eighteen percent on sixty split three ways is 23.60 each. The maths is easy; doing it at a table with everyone watching is the hard part this removes. It answers the question and then shuts up. Refreshing, I know. The whole thing is deterministic unless randomness is the point, so the same input gives the same answer."
+   "Eighteen percent on sixty split three ways is 23.60 each. The maths is easy; doing it at a table with everyone watching is the hard part this removes. It answers the question and then shuts up. Refreshing, for a change. The whole thing is deterministic unless randomness is the point, so the same input gives the same answer."
   ],
   "how": [
    "Enter the bill.",
@@ -2918,11 +2918,11 @@
   ],
   "faq": [
    [
-    "How much should I tip?",
+    "How much is a typical tip?",
     "Depends on country and service. In the US, 15 to 20 percent at restaurants is the norm this defaults near."
    ],
    [
-    "Can I use it offline?",
+    "Can this be used offline?",
     "Once the page has loaded, yes. Everything after that is local computation."
    ]
   ]

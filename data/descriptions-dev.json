@@ -1,16 +1,16 @@
 {
  "aes-encrypt-decrypt": {
   "about": [
-   "Sometimes you need to put a secret in a note, a ticket, or a chat message, and 'trust the platform' isn't good enough. This encrypts with AES-256-GCM, key derived from your password via PBKDF2-HMAC-SHA256 at 210,000 iterations, fresh random salt and IV every time. The output format is documented on the page — aesgcm1: plus base64url of salt, IV and ciphertext — so you're not locked into this tool to decrypt later. That part mattered to me; mystery formats are how data gets lost.",
+   "Sometimes you need to put a secret in a note, a ticket, or a chat message, and 'trust the platform' isn't good enough. This encrypts with AES-256-GCM, key derived from your password via PBKDF2-HMAC-SHA256 at 210,000 iterations, fresh random salt and IV every time. The output format is documented on the page — aesgcm1: plus base64url of salt, IV and ciphertext — so you're not locked into this tool to decrypt later. That openness matters; mystery formats are how data gets lost.",
    "Wrong password or a tampered payload fails cleanly instead of returning garbage, thanks to GCM authentication."
   ],
   "example": {
-   "input": "Encrypt 'Meet me at dawn' with a password",
+   "input": "Encrypt 'Meet at the old dock' with a password",
    "output": "aesgcm1:… (different every time — random salt and IV)"
   },
   "faq": [
    [
-    "Can I decrypt this outside the browser?",
+    "Is it possible to decrypt this outside the browser?",
     "Yes. Split the base64url payload into salt (16 bytes), IV (12), ciphertext; derive the key with PBKDF2-HMAC-SHA256, 210k iterations; AES-256-GCM decrypt. Any crypto library can do it."
    ],
    [
@@ -40,11 +40,11 @@
   },
   "faq": [
    [
-    "Can I invent an EAN-13 for my product?",
+    "Is it possible to invent an EAN-13 for a product?",
     "You can generate the image, but retail EANs come from GS1 registration. Invented numbers collide with real products eventually."
    ],
    [
-    "Why won't my scanner read it off the screen?",
+    "Why won't the scanner read it off the screen?",
     "Some laser scanners can't read screens at all; camera-based ones can. Print it, or raise brightness and bar width."
    ]
   ],
@@ -121,7 +121,7 @@
  },
  "base64-encode-decode": {
   "about": [
-   "Base64 turns bytes into text that survives email, JSON and config files, at a 33% size tax. This encoder is UTF-8 safe — 'héllo ✓' encodes and decodes back to itself, which is not true of the naive btoa approach that throws on anything past Latin-1. I have debugged that exact error in production code more times than I'll admit.",
+   "Base64 turns bytes into text that survives email, JSON and config files, at a 33% size tax. This encoder is UTF-8 safe — 'héllo ✓' encodes and decodes back to itself, which is not true of the naive btoa approach that throws on anything past Latin-1. That exact error has a long history in production code, usually surfacing at the worst moment.",
    "Decode expects valid Base64 and says so when it isn't, rather than returning mojibake with confidence."
   ],
   "example": {
@@ -134,7 +134,7 @@
     "Padding. Base64 works in groups of three bytes to four characters; = fills the last group when the input doesn't divide evenly."
    ],
    [
-    "Can I encode a file here?",
+    "Is it possible to encode a file here?",
     "Text only. For files, your terminal's base64 command or a data-URI tool is the right shape."
    ]
   ],
@@ -151,8 +151,8 @@
  },
  "basic-auth-generator": {
   "about": [
-   "Basic auth is just base64(user:password) in a header, and yet I can never remember whether the colon goes before or after encoding. (Before. It's always before.) Type credentials, get the Authorization header plus the curl -u equivalent. Or paste a header you captured somewhere and see whose credentials those actually are — useful when a config file has a mysterious Basic blob and nobody remembers the account.",
-   "Everything happens in your browser. I'd still not paste production credentials into any website, including this one; use it for test accounts and structure checks."
+   "Basic auth is just base64(user:password) in a header, and yet the colon question comes up every time: before or after encoding? (Before. It is always before.) Type credentials, get the Authorization header plus the curl -u equivalent. Or paste a header you captured somewhere and see whose credentials those actually are — useful when a config file has a mysterious Basic blob and nobody remembers the account.",
+   "Everything happens in your browser. Production credentials still do not belong in any website, including this one; use it for test accounts and structure checks."
   ],
   "example": {
    "input": "ada / s3cret",
@@ -190,7 +190,7 @@
   },
   "faq": [
    [
-    "Can I download all fifty as a zip?",
+    "Is it possible to download all fifty as a zip?",
     "Not currently; it's click-per-code. For hundreds, a script with a QR library is honestly the better tool."
    ],
    [
@@ -220,7 +220,7 @@
   },
   "faq": [
    [
-    "KB or KiB in my documentation?",
+    "KB or KiB in documentation?",
     "If you mean 1024 bytes, write KiB and be correct. If you mean 1000, KB. The ambiguity is why the binary prefixes were invented."
    ],
    [
@@ -271,7 +271,7 @@
  },
  "code-to-image-converter": {
   "about": [
-   "Screenshots of code look bad: uneven cropping, a cursor in the middle, someone's notification. This renders your snippet onto a clean window with title bar and line numbers, in one of four themes, at a size that stays sharp when posted. The text is drawn exactly as typed — no syntax highlighting, which I went back and forth on. Highlighting looks fancier; plain text never mis-colors a string or invents a keyword. For sharing snippets, fidelity won.",
+   "Screenshots of code look bad: uneven cropping, a cursor in the middle, someone's notification. This renders your snippet onto a clean window with title bar and line numbers, in one of four themes, at a size that stays sharp when posted. The text is drawn exactly as typed — no syntax highlighting, a deliberate trade-off. Highlighting looks fancier; plain text never mis-colors a string or invents a keyword. For sharing snippets, fidelity won.",
    "Padding and font size sliders let you frame it for wherever it's going."
   ],
   "example": {
@@ -302,7 +302,7 @@
  "color-converter": {
   "about": [
    "Design hands you #6c5ce7, the CSS wants hsl, the print shop wants CMYK, and somewhere in between a value gets rounded into a slightly different color. Paste any of #hex, rgb() or hsl() — or use the picker — and every format is shown at once, computed from the same source so they agree with each other. Alpha is carried through the hex8 and rgba lines.",
-   "The swatch doubles as a copy button for the hex value, which is the one I grab nine times out of ten. HSL is what I actually edit in, though."
+   "The swatch doubles as a copy button for the hex value, which is the value needed nine times out of ten. HSL is the easier space to edit in, though."
   ],
   "example": {
    "input": "#6c5ce7",
@@ -344,7 +344,7 @@
     "Nine to eleven is the common scale (50-950 in Tailwind terms). Fewer for a simple hover/active pair."
    ],
    [
-    "Can I get tints only, without the dark half?",
+    "Is it possible to get tints only, without the dark half?",
     "Generate the full scale and take the light half. The steps stay consistent if you later need the dark side."
    ]
   ],
@@ -374,7 +374,7 @@
     "At least 18pt (24px), or 14pt (about 18.5px) if bold. Headings usually qualify; body copy doesn't."
    ],
    [
-    "My brand color fails on white. Now what?",
+    "A brand color fails on white. Now what?",
     "Use it for large headings and graphics (3:1), and a darker shade of the same hue for body text. Most palettes survive that compromise."
    ]
   ],
@@ -391,7 +391,7 @@
  },
  "cron-expression-generator": {
   "about": [
-   "Cron expressions are write-only for most of us. 30 9 * * 1-5 is obvious once someone says 'weekdays at 9:30', and opaque before that. Type an expression here and you get both halves of the answer: a plain-English reading, and the next five actual run times computed from right now, shown in your local time and UTC. That second part is what catches the classic mistakes — the job that runs on the 1st AND every Monday, the leap-day schedule, the timezone surprise. Ask me how I know.",
+   "Cron expressions are write-only for most people. 30 9 * * 1-5 is obvious once someone says 'weekdays at 9:30', and opaque before that. Type an expression here and you get both halves of the answer: a plain-English reading, and the next five actual run times computed from right now, shown in your local time and UTC. That second part is what catches the classic mistakes — the job that runs on the 1st AND every Monday, the leap-day schedule, the timezone surprise. Those mistakes are classics for a reason.",
    "Steps (*/15), ranges, lists, JAN/MON names and the @daily-style aliases all work."
   ],
   "example": {
@@ -400,7 +400,7 @@
   },
   "faq": [
    [
-    "Why does my job run more often than I expected?",
+    "Why does the job run more often than expected?",
     "Probably the day-of-month/day-of-week OR rule above. Restrict only one of the two fields if you want a single condition."
    ],
    [
@@ -434,7 +434,7 @@
     "Yes, apply it to body. Add background-attachment: fixed if you don't want it scrolling with content."
    ],
    [
-    "Can I layer two patterns?",
+    "Is it possible to layer two patterns?",
     "Yes — comma-separate two background-image values with matching background-size lists. The generator emits one layer; combine by hand."
    ]
   ],
@@ -451,7 +451,7 @@
  },
  "css-border-radius-generator": {
   "about": [
-   "border-radius accepts four values and most of us only ever type one. This gives each corner its own slider so asymmetric shapes — the leaf, the speech bubble, the one-corner-rounded card — take seconds instead of guess-and-refresh cycles. Percent mode is where blobs come from: push corners past 50% unevenly and a rectangle turns organic.",
+   "border-radius accepts four values and most people only ever type one. This gives each corner its own slider so asymmetric shapes — the leaf, the speech bubble, the one-corner-rounded card — take seconds instead of guess-and-refresh cycles. Percent mode is where blobs come from: push corners past 50% unevenly and a rectangle turns organic.",
    "The preview is a plain block on purpose. If the shape works naked, it works in your layout."
   ],
   "example": {
@@ -460,11 +460,11 @@
   },
   "faq": [
    [
-    "How do I make a perfect circle?",
+    "How to make a perfect circle?",
     "Square element, border-radius: 50%. For a pill, height fixed and radius at half the height or larger."
    ],
    [
-    "Can I do the fancy eight-value blob syntax?",
+    "Is it possible to do the fancy eight-value blob syntax?",
     "Not here — this covers the four-corner form. The slash syntax for elliptical corners is hand-tuning territory."
    ]
   ],
@@ -482,7 +482,7 @@
  "css-box-shadow-generator": {
   "about": [
    "Box shadows are the CSS property everyone tweaks by vibes. Offset, blur, spread, opacity — four numbers interacting, and the difference between 'soft elevation' and 'dirty smudge' is small. Sliders with a live card preview beat editing numbers blind. Inset is there for pressed states and inner glows; background and box colors are adjustable because a shadow that works on white disappears on gray.",
-   "My rule of thumb: blur at least twice the vertical offset, opacity under 0.3, and almost never pure black."
+   "A useful rule of thumb: blur at least twice the vertical offset, opacity under 0.3, and almost never pure black."
   ],
   "example": {
    "input": "0 10px 24px, black at 25%",
@@ -490,7 +490,7 @@
   },
   "faq": [
    [
-    "Why does my shadow look gray and flat?",
+    "Why does the shadow look gray and flat?",
     "Pure black at high opacity. Tint it with a dark version of your background hue and lower the alpha; it reads as depth instead of dirt."
    ],
    [
@@ -520,7 +520,7 @@
   },
   "faq": [
    [
-    "Can I animate between two shapes?",
+    "Is it possible to animate between two shapes?",
     "Yes if both polygons have the same number of points. Different counts jump instead of morphing."
    ],
    [
@@ -551,7 +551,7 @@
   "faq": [
    [
     "What's a good default ease-out?",
-    "cubic-bezier(0.22, 1, 0.36, 1) — fast start, long gentle landing. It's the one I paste most."
+    "cubic-bezier(0.22, 1, 0.36, 1) — fast start, long gentle landing. It is a dependable default for a reason."
    ],
    [
     "Why can't x go below 0 or above 1?",
@@ -580,7 +580,7 @@
   },
   "faq": [
    [
-    "Will it sort my properties?",
+    "Will it sort the properties?",
     "No. Order in CSS is meaning (cascade), so a formatter that reorders is a bug generator."
    ],
    [
@@ -610,7 +610,7 @@
   },
   "faq": [
    [
-    "Why is my glass invisible?",
+    "Why is the glass invisible?",
     "The element needs a translucent background and something behind it. Fully transparent fill plus blur still blurs, but with no tint or border there's nothing to see."
    ],
    [
@@ -640,11 +640,11 @@
   },
   "faq": [
    [
-    "How do I avoid the muddy middle?",
+    "How to avoid the muddy middle?",
     "Add a middle stop in a hue between the two, or move through a brighter intermediate. Or embrace it — some palettes want the swamp."
    ],
    [
-    "Can I animate the gradient?",
+    "Is it possible to animate the gradient?",
     "Animate background-position with an oversized background-size, or transition between two gradients via @property. Plain background-image doesn't transition."
    ]
   ],
@@ -670,11 +670,11 @@
   },
   "faq": [
    [
-    "Why does my spinner wobble?",
+    "Why does the spinner wobble?",
     "Unequal width/height or a border-box issue. The generated CSS sets both dimensions explicitly to avoid it."
    ],
    [
-    "Can I use this in a button?",
+    "Can this be used in a button?",
     "Yes — small size (16-20px), and keep the button's width fixed so it doesn't jump when the loader replaces the label."
    ]
   ],
@@ -730,7 +730,7 @@
   },
   "faq": [
    [
-    "How do I add a border to the triangle?",
+    "How to add a border to the triangle?",
     "You can't, directly — it IS borders. Layer a slightly larger triangle behind in the border color, offset by a pixel or two."
    ],
    [
@@ -760,7 +760,7 @@
   },
   "faq": [
    [
-    "Why did my columns shift halfway down?",
+    "Why did the columns shift halfway down?",
     "A field containing an unquoted delimiter, or a stray quote. Find the first misaligned row; the culprit is there or just above."
    ],
    [
@@ -790,7 +790,7 @@
   },
   "faq": [
    [
-    "Why did my IDs lose leading zeros?",
+    "Why did the IDs lose leading zeros?",
     "Type detection turned 007 into 7. Turn it off for identifier columns, or accept strings everywhere and convert downstream."
    ],
    [
@@ -820,11 +820,11 @@
   },
   "faq": [
    [
-    "Why does my desktop say 'Mobile: no' but the UA mentions Mozilla?",
+    "Why does the desktop say 'Mobile: no' but the UA mentions Mozilla?",
     "Every browser's UA starts with Mozilla/5.0 for historical compatibility reasons. The brands and mobile flag from userAgentData are the modern, honest version."
    ],
    [
-    "Can sites really see my battery level?",
+    "Can sites really see the battery level?",
     "Chrome-based browsers expose it via getBattery; Firefox and Safari removed it over fingerprinting concerns. If it's missing here, your browser declined."
    ]
   ],
@@ -842,7 +842,7 @@
  "extract-domains": {
   "about": [
    "Someone sends a spreadsheet of URLs, a thread full of email addresses, a log with hostnames sprinkled through it, and what you actually need is the list of domains. Paste the lot; get hostnames back, lowercased and deduplicated, subdomains intact. It reads them out of URLs and email addresses as happily as bare text, because in real data all three show up mixed together.",
-   "I use it before writing firewall rules and before checking which third parties a page really talks to."
+   "It earns its keep before writing firewall rules and before checking which third parties a page really talks to."
   ],
   "example": {
    "input": "see https://example.com/a and test.org, mail ada@example.com",
@@ -872,7 +872,7 @@
  "extract-ip-addresses": {
   "about": [
    "Logs are full of addresses buried in sentences, and picking them out by eye is how you miss one. Paste the whole mess — a log excerpt, a config, an email thread — and get back just the addresses, each once, in first-appearance order. IPv4 octets are range-checked, so 999.1.1.1 (a version number, a typo, whatever) doesn't make the list. IPv6 in full and ::-compressed forms is caught too.",
-   "Built for the 'give me every IP that touched this' moment during an incident."
+   "Built for the incident moment when every IP that touched a system needs listing, fast."
   ],
   "example": {
    "input": "from 8.8.8.8 to 192.168.0.1, again 8.8.8.8",
@@ -902,7 +902,7 @@
  "file-hash-calculator": {
   "about": [
    "Downloaded an ISO, a firmware image, a release tarball? The publisher lists a SHA-256 and you're supposed to check it, and almost nobody does because the tooling is three terminal commands away. Drop the file here instead. It's read and hashed in your browser — MD5, the SHA family, SHA3-256, CRC32 — and you can paste the expected checksum to get a plain match/no-match instead of comparing 64 hex characters by eye, which humans are terrible at.",
-   "I check release downloads this way now. It takes ten seconds, which removes my favorite excuse."
+   "Checking release downloads this way takes ten seconds, which removes the usual excuse for skipping it."
   ],
   "example": {
    "input": "A file containing exactly: abc",
@@ -914,7 +914,7 @@
     "SHA-256. MD5 collisions can be manufactured, so an MD5 match is weak evidence. It's included because publishers still list it."
    ],
    [
-    "Is my file uploaded?",
+    "Is the file uploaded?",
     "No. It's read with the File API and hashed locally; closing the tab erases it."
    ]
   ],
@@ -944,7 +944,7 @@
     "Gzip: deflate compression with a header, CRC and size footer. The H4sI prefix in Base64 is the gzip magic number showing through."
    ],
    [
-    "Why did my short string get bigger?",
+    "Why did the short string get bigger?",
     "Gzip has about 18 bytes of overhead. Below a few dozen bytes, compression loses. That's normal, not a bug."
    ]
   ],
@@ -1000,7 +1000,7 @@
   },
   "faq": [
    [
-    "Which hash should I store passwords with?",
+    "Which hash is suitable for storing passwords?",
     "None of these. Passwords want a slow, salted KDF: bcrypt, scrypt or Argon2. Fast hashes are exactly what an attacker wants."
    ],
    [
@@ -1064,7 +1064,7 @@
     "Both are universally supported now. rgba() reads clearer when alpha is the point; hex8 keeps design-token files uniform."
    ],
    [
-    "Why does my translucent color look different on the page?",
+    "Why does the translucent color look different on the page?",
     "Alpha composites over whatever is behind it. The same rgba over white and over black are different final colors."
    ]
   ],
@@ -1082,7 +1082,7 @@
  "hexdump-viewer": {
   "about": [
    "When a file 'looks fine' but the parser disagrees, the answer is usually an invisible byte at the start or a CRLF where an LF should be. A hexdump shows you. Paste text to see its UTF-8 bytes laid out the classic way — offset, sixteen hex bytes, ASCII gutter with dots for the unprintable — or paste hex and get the same view of those bytes. BOMs, null bytes and stray encoding damage stop being invisible.",
-   "I keep this around for the 'works on my machine' files that turn out to start with EF BB BF."
+   "It is kept around for files that work on one machine and fail on another, then turn out to start with EF BB BF."
   ],
   "example": {
    "input": "Hi!",
@@ -1094,7 +1094,7 @@
     "Bytes outside printable ASCII (32-126). Newlines, tabs, nulls and high bytes all become dots so the layout stays aligned."
    ],
    [
-    "How do I spot a UTF-8 BOM?",
+    "How to spot a UTF-8 BOM?",
     "The dump starts with ef bb bf before your actual content. Some parsers choke on exactly that."
    ]
   ],
@@ -1112,7 +1112,7 @@
  "hidden-character-detector": {
   "about": [
    "Text copied from a chat app or a PDF can carry passengers: zero-width spaces that break searches, non-breaking spaces that break parsers, and in the nastier cases bidi override characters that make code display differently from how it executes — the Trojan Source trick. Paste the suspect text and every hidden character is listed with its index, code point and name. The Clean mode strips them out (non-breaking spaces become regular ones) so you can paste the result where it needs to go.",
-   "I run mystery strings through this before debugging anything else. Half the time, this is the bug."
+   "Mystery strings belong here before any other debugging starts. Half the time, this is the bug."
   ],
   "example": {
    "input": "normal\\u200btext (with a zero-width space after 'normal')",
@@ -1120,7 +1120,7 @@
   },
   "faq": [
    [
-    "My code review flagged bidi characters. Serious?",
+    "A code review flagged bidi characters. Serious?",
     "Treat it seriously. U+202E and friends can make source display in a different order than it compiles. Find out how they got there."
    ],
    [
@@ -1150,7 +1150,7 @@
   },
   "faq": [
    [
-    "My signature never matches. Where do I look?",
+    "The signature never matches. What should be checked?",
     "In order: raw body vs re-parsed JSON, secret encoding (hex vs text), and whether the signed content includes a timestamp prefix like Stripe's t=...,v1=... scheme."
    ],
    [
@@ -1175,16 +1175,16 @@
    "Counts for lines, characters, words and bytes sit under the editor."
   ],
   "example": {
-   "input": "<h1>Hello</h1><p>Edit me.</p>",
+   "input": "<h1>Hello</h1><p>Edit this text.</p>",
    "output": "Rendered preview, scripts blocked"
   },
   "faq": [
    [
-    "Why doesn't my JavaScript run in the preview?",
+    "Why doesn't the JavaScript run in the preview?",
     "By design. Sandboxing means pasted markup can't execute code in this page's context."
    ],
    [
-    "Can I preview a full page with head and body?",
+    "Is it possible to preview a full page with head and body?",
     "Yes, paste the whole document; the frame renders it as a page."
    ]
   ],
@@ -1210,7 +1210,7 @@
   },
   "faq": [
    [
-    "Will formatting change how my page renders?",
+    "Will formatting change how the page renders?",
     "Block layout, no. Whitespace between inline elements can become visible spaces — check navs and button rows after formatting."
    ],
    [
@@ -1231,7 +1231,7 @@
  },
  "html-minifier": {
   "about": [
-   "For email HTML with size limits, or a landing page where every kilobyte is argued over, minifying markup is free weight loss. This collapses runs of whitespace, drops comments, and leaves raw-text elements (pre, textarea, script, style) untouched. Attributes are not rewritten, quotes are not stripped, optional tags are not removed — the aggressive tricks save a little more and break a little more, and I'd rather the output be obviously equivalent.",
+   "For email HTML with size limits, or a landing page where every kilobyte is argued over, minifying markup is free weight loss. This collapses runs of whitespace, drops comments, and leaves raw-text elements (pre, textarea, script, style) untouched. Attributes are not rewritten, quotes are not stripped, optional tags are not removed — the aggressive tricks save a little more and break a little more, and obviously equivalent output beats a few saved bytes.",
    "Pair it with gzip on the server; minification helps most where gzip can't, like email."
   ],
   "example": {
@@ -1291,7 +1291,7 @@
  },
  "http-status-codes": {
   "about": [
-   "Everyone knows 404. Fewer people can say, on the spot, whether a failed login should be 401 or 403 (401: who are you? 403: I know who you are, and no), or what 429 is asking the client to do. This is the full IANA list with a search box that matches codes and keywords, grouped by class: informational, success, redirection, client error, server error.",
+   "Everyone knows 404. Fewer people can say, on the spot, whether a failed login should be 401 or 403 (401: who are you? 403: identity known, and no), or what 429 is asking the client to do. This is the full IANA list with a search box that matches codes and keywords, grouped by class: informational, success, redirection, client error, server error.",
    "It's a reference, not a lecture — type, read, get back to work. Yes, 418 is in there."
   ],
   "example": {
@@ -1330,7 +1330,7 @@
   },
   "faq": [
    [
-    "Will it fix my code style?",
+    "Will it fix the code style?",
     "No. It makes code readable, not idiomatic. Linters and Prettier do style; this does shape."
    ],
    [
@@ -1412,7 +1412,7 @@
  "json-editor": {
   "about": [
    "A JSON file that's almost right is worse than one that's obviously broken, because parsers just say no. This editor validates as you type and shows the parser's error, so the trailing comma or unquoted key gets found in seconds. Format for reading, minify for shipping, counts underneath for the 'how big is this payload' question. It's a text editor with opinions about JSON, not a tree widget — for huge documents the tree view is a different tool in this box.",
-   "Nothing is uploaded; config files with secrets can be edited here without a server seeing them. I'd still be careful where you paste secrets generally."
+   "Nothing is uploaded; config files with secrets can be edited here without a server seeing them. Care with where secrets get pasted still applies generally."
   ],
   "example": {
    "input": "{\"name\":\"Ada\",\"skills\":[\"math\",\"code\"]}",
@@ -1441,7 +1441,7 @@
  },
  "json-formatter": {
   "about": [
-   "The JSON tool I reach for most: paste the cramped API response, get it readable. Two or four spaces, your choice; minify when it needs to go back into a payload; sort keys when two documents need to diff cleanly; escape and unescape for the special hell of JSON embedded as a string inside JSON. Parsing is strict — invalid input gets the parser's error, not a best-effort repair that hides the actual bug.",
+   "The JSON tool for the everyday case: paste the cramped API response, get it readable. Two or four spaces, your choice; minify when it needs to go back into a payload; sort keys when two documents need to diff cleanly; escape and unescape for the special hell of JSON embedded as a string inside JSON. Parsing is strict — invalid input gets the parser's error, not a best-effort repair that hides the actual bug.",
    "One box, five modes, no settings page. That's the whole design."
   ],
   "example": {
@@ -1484,7 +1484,7 @@
     "Depends on indentation; deeply nested pretty JSON often shrinks 30-50%. Gzip on top makes the difference mostly moot for transfer, but not for env vars."
    ],
    [
-    "Can I minify JSON5 or JSONC with comments?",
+    "Is it possible to minify JSON5 or JSONC with comments?",
     "No — strict JSON only. Comments and trailing commas are errors here, same as in JSON.parse."
    ]
   ],
@@ -1532,7 +1532,7 @@
  "json-to-yaml": {
   "about": [
    "Kubernetes, GitHub Actions, docker-compose — the config world speaks YAML, and the data often starts life as JSON. This converts with attention to YAML's traps: strings that look like numbers or booleans ('yes', '123', 'null') get quoted so they stay strings, special characters trigger quoting, and nesting indents the standard two spaces. The output parses back to the same data, which is the only definition of correct here.",
-   "I convert, then hand-edit. Generated YAML is a starting point, not a lifestyle."
+   "Convert first, then hand-edit the result. Generated YAML is a starting point, not a lifestyle."
   ],
   "example": {
    "input": "{\"name\":\"Ada\",\"skills\":[\"math\",\"code\"]}",
@@ -1600,11 +1600,11 @@
   },
   "faq": [
    [
-    "Can I trust the payload without verifying?",
+    "Is it possible to trust the payload without verifying?",
     "For debugging, read it. For authorization decisions, never — verify the signature and expiry server-side, every time."
    ],
    [
-    "Why is my token rejected as expired but looks fine?",
+    "Why is the token rejected as expired but looks fine?",
     "exp is seconds since epoch, UTC. Clock skew between issuer and verifier eats tokens near the boundary; a small leeway is standard."
    ]
   ],
@@ -1622,7 +1622,7 @@
  "keycode-info": {
   "about": [
    "Building a keyboard shortcut and not sure what the browser calls that key? Click the pad, press it, and read off event.key (what the key means, layout-dependent), event.code (where it physically sits), the legacy keyCode/which numbers old code still checks, and which modifiers were held. It even writes the comparison you'd paste into a handler.",
-   "This settles the eternal questions: is it ' ' or 'Spacebar' (it's ' '), what does the numpad report, and why does my AZERTY user get different keys than my QWERTY user."
+   "This settles the eternal questions: is it ' ' or 'Spacebar' (it's ' '), what does the numpad report, and why AZERTY and QWERTY users get different keys."
   ],
   "example": {
    "input": "Pressing A",
@@ -1720,11 +1720,11 @@
   },
   "faq": [
    [
-    "How do I align one column differently?",
+    "How to align one column differently?",
     "Edit its separator cell: :--- left, :---: center, ---: right. The generator sets the starting point."
    ],
    [
-    "Commas inside my data?",
+    "Commas inside the data?",
     "Quote the field in the CSV, standard style, and it stays one cell."
    ]
   ],
@@ -1750,7 +1750,7 @@
   },
   "faq": [
    [
-    "Why did my raw HTML show up as text?",
+    "Why did the raw HTML show up as text?",
     "Escaped on purpose. If you need embedded HTML honored, that's a different, riskier converter setting."
    ],
    [
@@ -1775,8 +1775,8 @@
    "What it won't do is write your description for you. 150-odd characters, plain language, what the page actually offers. That part's still on you."
   ],
   "example": {
-   "input": "Title 'My Page', description 'About my page.', URL https://example.com/",
-   "output": "<title>My Page</title>\n<meta name=\"description\" content=\"About my page.\">\n… plus Open Graph and Twitter tags"
+   "input": "Title 'Example Page', description 'About this page.', URL https://example.com/",
+   "output": "<title>Example Page</title>\n<meta name=\"description\" content=\"About this page.\">\n… plus Open Graph and Twitter tags"
   },
   "faq": [
    [
@@ -1784,7 +1784,7 @@
     "Around 150-160 characters displays fully in most search results. Longer gets truncated mid-thought, which reads badly."
    ],
    [
-    "Do I need both Open Graph and Twitter tags?",
+    "Are both Open Graph and Twitter tags needed?",
     "Twitter falls back to Open Graph for most fields, but the card type is Twitter-specific. Keeping both costs four lines."
    ]
   ],
@@ -1802,7 +1802,7 @@
  "mime-types": {
   "about": [
    "Serving a .woff2 font as application/octet-stream, or uploading a CSV the server rejects because the browser guessed the type wrong — small mismatches, annoying debugging. Search by extension to get the type, or by type fragment (image/, font/) to see the family. The list covers the formats people actually ship: documents, images, audio, video, fonts, archives, code files and the office formats with the absurdly long names.",
-   "I keep it open when writing accept attributes and server config blocks, which is more often than the topic deserves."
+   "It stays open while writing accept attributes and server config blocks, which happens more often than the topic deserves."
   ],
   "example": {
    "input": "woff2",
@@ -1810,11 +1810,11 @@
   },
   "faq": [
    [
-    "What type should I serve for .md or .txt downloads?",
+    "What type should be served for .md or .txt downloads?",
     "text/markdown and text/plain. Add charset=utf-8 if the content isn't pure ASCII."
    ],
    [
-    "Why does my SVG not render when served as octet-stream?",
+    "Why does the SVG not render when served as octet-stream?",
     "Browsers refuse to treat it as an image without image/svg+xml. Fix the Content-Type and it appears."
    ]
   ],
@@ -1831,7 +1831,7 @@
  },
  "nato-alphabet-converter": {
   "about": [
-   "I made this after spelling a confirmation code over the phone for the third time in a week. Type the word, get the spelling; paste a spelling, get the word back. The official forms are used even where they look wrong: Alfa not Alpha, Juliett with the double t. Those spellings exist because they read correctly in more languages, which is the whole point of the alphabet.",
+   "Spelling a confirmation code over the phone for the third time in a week is exactly the job this page takes over. Type the word, get the spelling; paste a spelling, get the word back. The official forms are used even where they look wrong: Alfa not Alpha, Juliett with the double t. Those spellings exist because they read correctly in more languages, which is the whole point of the alphabet.",
    "Digits use the aviation forms too, so 9 comes out as Niner — it doesn't rhyme with 'five' over a bad radio, which apparently mattered enough to change."
   ],
   "example": {
@@ -1934,7 +1934,7 @@
     "SVG for print and design tools, PNG for slides and chat. Both encode identical data."
    ],
    [
-    "How small can I print it?",
+    "How small can it be printed?",
     "About 2cm square for a short URL in good light. Denser codes and dim rooms both demand bigger."
    ]
   ],
@@ -2011,12 +2011,12 @@
  },
  "slug-generator": {
   "about": [
-   "'My Awesome Blog Post! 2026' is a title; my-awesome-blog-post-2026 is a URL. This converts between them: lowercase, accents stripped via Unicode normalization (é becomes e, not a percent-encoded mystery), anything that isn't a letter or number becomes a hyphen, runs of hyphens collapse. One slug per line, so a list of titles becomes a list of slugs in one paste — the bulk case is the one that actually hurts by hand.",
+   "'An Awesome Blog Post! 2026' is a title; an-awesome-blog-post-2026 is a URL. This converts between them: lowercase, accents stripped via Unicode normalization (é becomes e, not a percent-encoded mystery), anything that isn't a letter or number becomes a hyphen, runs of hyphens collapse. One slug per line, so a list of titles becomes a list of slugs in one paste — the bulk case is the one that actually hurts by hand.",
    "Good slugs are short, readable and stable. Generate once, then leave them alone; changing URLs breaks links."
   ],
   "example": {
-   "input": "My Awesome Blog Post! 2026",
-   "output": "my-awesome-blog-post-2026"
+   "input": "An Awesome Blog Post! 2026",
+   "output": "an-awesome-blog-post-2026"
   },
   "faq": [
    [
@@ -2041,7 +2041,7 @@
  },
  "sort-json-keys": {
   "about": [
-   "Two JSON files with the same data and different key order produce a diff full of noise. Sorting keys at every level makes the comparison honest again. I reach for this before committing config files and before snapshot tests, anywhere a human or a test will compare versions later. Arrays keep their order — array order is data, key order isn't — and nested objects sort recursively, not just the top level.",
+   "Two JSON files with the same data and different key order produce a diff full of noise. Sorting keys at every level makes the comparison honest again. It earns a run before committing config files and before snapshot tests, anywhere a human or a test will compare versions later. Arrays keep their order — array order is data, key order isn't — and nested objects sort recursively, not just the top level.",
    "Pretty output for reading, minified for hashing or storing."
   ],
   "example": {
@@ -2054,7 +2054,7 @@
     "Semantically no. Practically, some signature schemes hash the raw bytes, so sorting changes the signature input. Know which world you're in."
    ],
    [
-    "Will this fix my flaky snapshot test?",
+    "Will this fix the flaky snapshot test?",
     "If the flakiness is key order from a map or dict, yes. If it's timestamps or random IDs, that's a different fire."
    ]
   ],
@@ -2101,7 +2101,7 @@
  },
  "sql-formatter": {
   "about": [
-   "One-line SQL from an ORM log is unreadable, and hand-formatting it is nobody's idea of a good time. This breaks the query at clause boundaries, puts each selected column on its own line, and uppercases the keywords so the structure pops. String literals, quoted identifiers and comments are stashed away before formatting and restored after — a WHERE note = 'a, from b' won't get split at the comma inside the string. I learned that requirement the obvious way.",
+   "One-line SQL from an ORM log is unreadable, and hand-formatting it is nobody's idea of a good time. This breaks the query at clause boundaries, puts each selected column on its own line, and uppercases the keywords so the structure pops. String literals, quoted identifiers and comments are stashed away before formatting and restored after — a WHERE note = 'a, from b' won't get split at the comma inside the string. That requirement was learned the obvious way.",
    "It's a layout tool, not a parser. It won't validate your SQL or tell you the join is wrong."
   ],
   "example": {
@@ -2110,11 +2110,11 @@
   },
   "faq": [
    [
-    "Will it format my stored procedure?",
+    "Will it format the stored procedure?",
     "Partially. SELECT/INSERT/UPDATE/DELETE and joins format well; procedural blocks (BEGIN, DECLARE, cursors) get basic spacing at best."
    ],
    [
-    "Does it change my query's meaning?",
+    "Does it change the query's meaning?",
     "No. Only whitespace and keyword case change, and literals are preserved byte for byte."
    ]
   ],
@@ -2161,7 +2161,7 @@
  },
  "text-to-unicode": {
   "about": [
-   "An emoji broke a database insert once and I spent an hour figuring out which character it was. This is the tool I wanted then. Paste text and every character gets a line: the glyph itself, its U+ code point, the JavaScript escape, the HTML entity, and the raw UTF-8 bytes. The é that looks like one character but is secretly e plus a combining accent? It shows up as two lines, which is the moment the bug makes sense.",
+   "An emoji breaking a database insert can eat an hour of figuring out which character did it. This is the tool for that hour. Paste text and every character gets a line: the glyph itself, its U+ code point, the JavaScript escape, the HTML entity, and the raw UTF-8 bytes. The é that looks like one character but is secretly e plus a combining accent? It shows up as two lines, which is the moment the bug makes sense.",
    "The other two modes are the boring useful ones: turn text into \\u{...} escapes for source code, or decode escapes and entities someone pasted at you."
   ],
   "example": {
@@ -2170,7 +2170,7 @@
   },
   "faq": [
    [
-    "Why does my string length not match the character count?",
+    "Why does the string length not match the character count?",
     "JavaScript counts UTF-16 code units. Anything past the basic plane (most emoji) counts as two. The lines here count real code points."
    ],
    [
@@ -2192,7 +2192,7 @@
  "token-generator": {
   "about": [
    "Tokens are just randomness wearing a format. Pick the alphabet your system accepts — hex for the classic API-key look, Base64URL when the token travels in URLs, alphanumeric when a human might have to retype it — set a length, and take as many as you need. The generator uses crypto.getRandomValues with rejection sampling, which is the boring-but-correct way to avoid modulo bias skewing some characters to appear more often than others.",
-   "Hex is my default for API keys — it reads as \"secret\" at a glance. The entropy note under the results tells you what you're actually getting. A 32-character hex token is 128 bits; that's plenty for almost anything."
+   "Hex is a sensible default for API keys — it reads as \"secret\" at a glance. The entropy note under the results tells you what you're actually getting. A 32-character hex token is 128 bits; that's plenty for almost anything."
   ],
   "example": {
    "input": "Hex, length 8",
@@ -2264,7 +2264,7 @@
     "Both sort by time. ULID is shorter and URL-friendlier; UUID v7 fits systems that already expect UUID columns and types."
    ],
    [
-    "Why is my decoded time slightly off?",
+    "Why is the decoded time slightly off?",
     "It isn't — it shows the millisecond the ID was minted, in UTC. Your local clock reading will differ by your timezone."
    ]
   ],
@@ -2282,7 +2282,7 @@
  "unix-timestamp-converter": {
   "about": [
    "1700000000 means nothing to a human; 2023-11-14T22:13:20Z means something. Paste a timestamp and get the date in ISO 8601, UTC, your local timezone, and relative terms ('2 years ago'). Milliseconds, microseconds and nanoseconds are detected from the digit count — or pick the unit yourself when a value could be read two ways. Going the other direction works too: type a date and get its timestamp.",
-   "I check log timestamps with this more than I'd like to admit. The current-time button covers the other classic job: stamping something right now."
+   "Log timestamps end up checked here more often than anyone would like to admit. The current-time button covers the other classic job: stamping something right now."
   ],
   "example": {
    "input": "1700000000",
@@ -2290,11 +2290,11 @@
   },
   "faq": [
    [
-    "Seconds or milliseconds — how do I tell?",
+    "Seconds or milliseconds — how can they be told apart?",
     "Count digits: current-era seconds are 10 digits, milliseconds 13, microseconds 16, nanoseconds 19."
    ],
    [
-    "Why is my local time different from UTC here?",
+    "Why is the local time different from UTC here?",
     "The timestamp is one instant; the page shows it in both frames. Your offset is whatever your device's timezone says."
    ]
   ],
@@ -2324,7 +2324,7 @@
     "Component for values you're inserting into a URL. Full-URL encoding for a complete address you're transporting. Mixing them up is the classic bug."
    ],
    [
-    "Why did my + become a space on decode?",
+    "Why did the + become a space on decode?",
     "In application/x-www-form-urlencoded data, + means space. If your plus was literal, it should have been encoded as %2B."
    ]
   ],
@@ -2342,7 +2342,7 @@
  "url-parser": {
   "about": [
    "Query strings are where URLs go to hide things. Paste one here and it gets taken apart properly: protocol, host, hostname, port, path, fragment, origin, and each query parameter on its own line with percent-encoding and + spaces already decoded. It uses the browser's own URL parser, so the normalization you see is the normalization your address bar would do — no second-guessing about edge cases.",
-   "I use it mostly to check redirect URLs and OAuth callbacks, where one wrong parameter costs twenty minutes."
+   "Redirect URLs and OAuth callbacks are the main things checked here, where one wrong parameter costs twenty minutes."
   ],
   "example": {
    "input": "https://example.com:8080/p?q=1#top",
@@ -2350,7 +2350,7 @@
   },
   "faq": [
    [
-    "Why did my URL change when parsed?",
+    "Why did the URL change when parsed?",
     "The parser normalizes: default ports vanish, spaces become %20, the host lowercases. That's the canonical form browsers actually request."
    ],
    [
@@ -2372,7 +2372,7 @@
  "uuid-generator": {
   "about": [
    "Need a handful of IDs for a seed file, a test fixture, or that migration you keep putting off? This makes them on the spot. Version 4 is the classic: 122 bits of randomness from crypto.getRandomValues, formatted as the familiar 8-4-4-4-12 hex groups. Version 7 is the newer trick — the current millisecond timestamp sits in the first bits, so IDs generated later sort after earlier ones. That matters more than it sounds: database indexes like inserts that land at the end instead of scattering everywhere.",
-   "I generate up to a hundred at once for seed data and move on with my day. Nothing is sent anywhere; the randomness comes from your own browser."
+   "Up to a hundred at once covers seed data, and then the day can move on. Nothing is sent anywhere; the randomness comes from your own browser."
   ],
   "example": {
    "input": "Version 7, count 1",
@@ -2380,7 +2380,7 @@
   },
   "faq": [
    [
-    "v4 or v7, which should I use?",
+    "v4 or v7 — which one fits?",
     "If the ID goes into a database index, v7. If it goes into a URL or anything a stranger might see and you don't want timestamps exposed, v4."
    ],
    [
@@ -2431,7 +2431,7 @@
  },
  "xml-formatter": {
   "about": [
-   "XML from an API or a config file usually arrives as one long line. This indents it into a tree you can actually read, keeps elements like <title>Emma</title> on a single line instead of exploding them across three, and — the part I care about — checks that tags nest correctly. A mismatched closing tag gets named in the error instead of producing pretty output that's quietly wrong.",
+   "XML from an API or a config file usually arrives as one long line. This indents it into a tree you can actually read, keeps elements like <title>Emma</title> on a single line instead of exploding them across three, and — the part that matters most — checks that tags nest correctly. A mismatched closing tag gets named in the error instead of producing pretty output that's quietly wrong.",
    "Attributes are left exactly as written, including values containing > characters, which break naive formatters."
   ],
   "example": {
@@ -2461,7 +2461,7 @@
  },
  "yaml-to-json": {
   "about": [
-   "Config in YAML, code that wants JSON — the conversion is routine until YAML's full spec shows up. This handles the subset real configs use: nested maps, lists, lists of maps, inline [a, b] and {k: v} flow style, quoted and plain scalars with type detection, and block scalars (| and >). What it doesn't do — anchors, tags, multi-document files — produces a clear error naming the unsupported feature, instead of a wrong conversion you discover in production. I prefer a tool that refuses to one that improvises.",
+   "Config in YAML, code that wants JSON — the conversion is routine until YAML's full spec shows up. This handles the subset real configs use: nested maps, lists, lists of maps, inline [a, b] and {k: v} flow style, quoted and plain scalars with type detection, and block scalars (| and >). What it doesn't do — anchors, tags, multi-document files — produces a clear error naming the unsupported feature, instead of a wrong conversion you discover in production. A tool that refuses beats a tool that improvises.",
    "Tabs for indentation error too, as they should; YAML forbids them and every editor knows it."
   ],
   "example": {
@@ -2474,7 +2474,7 @@
     "YAML 1.1 boolean words: yes/no/on/off all parse as booleans unquoted. Quote them in the source if they're strings."
    ],
    [
-    "My file has anchors everywhere. Now what?",
+    "A file with anchors everywhere. Now what?",
     "Use a full YAML parser (your language's library) to load and re-dump as JSON. This subset is for everyday configs."
    ]
   ],

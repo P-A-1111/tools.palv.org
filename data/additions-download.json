@@ -230,5 +230,377 @@
    "audio": true,
    "example": "https://ok.ru/video/123456789012"
   }
+ },
+ {
+  "name": "Instagram Reel Downloader",
+  "slug": "instagram-reel-downloader",
+  "category": "Downloaders",
+  "family": "download",
+  "engine": "downloader",
+  "config": {
+   "service": "instagram",
+   "label": "Instagram",
+   "hosts": [
+    "instagram.com",
+    "instagr.am"
+   ],
+   "audio": true,
+   "example": "https://www.instagram.com/reel/ABC123xyz/",
+   "variant": "reel"
+  }
+ },
+ {
+  "name": "Instagram Photo Downloader",
+  "slug": "instagram-photo-downloader",
+  "category": "Downloaders",
+  "family": "download",
+  "engine": "downloader",
+  "config": {
+   "service": "instagram",
+   "label": "Instagram",
+   "hosts": [
+    "instagram.com",
+    "instagr.am"
+   ],
+   "audio": true,
+   "example": "https://www.instagram.com/reel/ABC123xyz/",
+   "variant": "photo"
+  }
+ },
+ {
+  "name": "Instagram Carousel Downloader",
+  "slug": "instagram-carousel-downloader",
+  "category": "Downloaders",
+  "family": "download",
+  "engine": "downloader",
+  "config": {
+   "service": "instagram",
+   "label": "Instagram",
+   "hosts": [
+    "instagram.com",
+    "instagr.am"
+   ],
+   "audio": true,
+   "example": "https://www.instagram.com/reel/ABC123xyz/",
+   "variant": "carousel"
+  }
+ },
+ {
+  "name": "Instagram Audio Downloader",
+  "slug": "instagram-audio-downloader",
+  "category": "Downloaders",
+  "family": "download",
+  "engine": "downloader",
+  "config": {
+   "service": "instagram",
+   "label": "Instagram",
+   "hosts": [
+    "instagram.com",
+    "instagr.am"
+   ],
+   "audio": true,
+   "example": "https://www.instagram.com/reel/ABC123xyz/",
+   "variant": "audio"
+  }
+ },
+ {
+  "name": "TikTok Audio Downloader",
+  "slug": "tiktok-audio-downloader",
+  "category": "Downloaders",
+  "family": "download",
+  "engine": "downloader",
+  "config": {
+   "service": "tiktok",
+   "label": "TikTok",
+   "hosts": [
+    "tiktok.com"
+   ],
+   "audio": true,
+   "example": "https://www.tiktok.com/@user/video/1234567890",
+   "variant": "audio"
+  }
+ },
+ {
+  "name": "TikTok Slideshow Downloader",
+  "slug": "tiktok-slideshow-downloader",
+  "category": "Downloaders",
+  "family": "download",
+  "engine": "downloader",
+  "config": {
+   "service": "tiktok",
+   "label": "TikTok",
+   "hosts": [
+    "tiktok.com"
+   ],
+   "audio": true,
+   "example": "https://www.tiktok.com/@user/video/1234567890",
+   "variant": "slideshow"
+  }
+ },
+ {
+  "name": "Facebook Reel Downloader",
+  "slug": "facebook-reel-downloader",
+  "category": "Downloaders",
+  "family": "download",
+  "engine": "downloader",
+  "config": {
+   "service": "facebook",
+   "label": "Facebook",
+   "hosts": [
+    "facebook.com",
+    "fb.watch",
+    "fb.com"
+   ],
+   "audio": false,
+   "example": "https://www.facebook.com/reel/1234567890",
+   "variant": "reel"
+  }
+ },
+ {
+  "name": "Facebook Video Downloader",
+  "slug": "facebook-video-downloader",
+  "category": "Downloaders",
+  "family": "download",
+  "engine": "downloader",
+  "config": {
+   "service": "facebook",
+   "label": "Facebook",
+   "hosts": [
+    "facebook.com",
+    "fb.watch",
+    "fb.com"
+   ],
+   "audio": false,
+   "example": "https://www.facebook.com/reel/1234567890",
+   "variant": "video"
+  }
+ },
+ {
+  "name": "X Video Downloader",
+  "slug": "twitter-video-downloader",
+  "category": "Downloaders",
+  "family": "download",
+  "engine": "downloader",
+  "config": {
+   "service": "twitter",
+   "label": "X",
+   "hosts": [
+    "x.com",
+    "twitter.com"
+   ],
+   "audio": true,
+   "example": "https://x.com/user/status/1234567890",
+   "variant": "video"
+  }
+ },
+ {
+  "name": "X GIF Downloader",
+  "slug": "twitter-gif-downloader",
+  "category": "Downloaders",
+  "family": "download",
+  "engine": "downloader",
+  "config": {
+   "service": "twitter",
+   "label": "X",
+   "hosts": [
+    "x.com",
+    "twitter.com"
+   ],
+   "audio": true,
+   "example": "https://x.com/user/status/1234567890",
+   "variant": "GIF"
+  }
+ },
+ {
+  "name": "X Audio Downloader",
+  "slug": "twitter-audio-downloader",
+  "category": "Downloaders",
+  "family": "download",
+  "engine": "downloader",
+  "config": {
+   "service": "twitter",
+   "label": "X",
+   "hosts": [
+    "x.com",
+    "twitter.com"
+   ],
+   "audio": true,
+   "example": "https://x.com/user/status/1234567890",
+   "variant": "audio"
+  }
+ },
+ {
+  "name": "Snapchat Spotlight Downloader",
+  "slug": "snapchat-spotlight-downloader",
+  "category": "Downloaders",
+  "family": "download",
+  "engine": "downloader",
+  "config": {
+   "service": "snapchat",
+   "label": "Snapchat",
+   "hosts": [
+    "snapchat.com"
+   ],
+   "audio": false,
+   "example": "https://www.snapchat.com/spotlight/abc123",
+   "variant": "Spotlight video"
+  }
+ },
+ {
+  "name": "Tumblr Video Downloader",
+  "slug": "tumblr-video-downloader",
+  "category": "Downloaders",
+  "family": "download",
+  "engine": "downloader",
+  "config": {
+   "service": "tumblr",
+   "label": "Tumblr",
+   "hosts": [
+    "tumblr.com"
+   ],
+   "audio": true,
+   "example": "https://www.tumblr.com/blogname/123456789/post",
+   "variant": "video"
+  }
+ },
+ {
+  "name": "Bluesky Video Downloader",
+  "slug": "bluesky-video-downloader",
+  "category": "Downloaders",
+  "family": "download",
+  "engine": "downloader",
+  "config": {
+   "service": "bluesky",
+   "label": "Bluesky",
+   "hosts": [
+    "bsky.app"
+   ],
+   "audio": true,
+   "example": "https://bsky.app/profile/user.bsky.social/post/abc123",
+   "variant": "video"
+  }
+ },
+ {
+  "name": "Vimeo Audio Downloader",
+  "slug": "vimeo-audio-downloader",
+  "category": "Downloaders",
+  "family": "download",
+  "engine": "downloader",
+  "config": {
+   "service": "vimeo",
+   "label": "Vimeo",
+   "hosts": [
+    "vimeo.com"
+   ],
+   "audio": true,
+   "example": "https://vimeo.com/123456789",
+   "variant": "audio"
+  }
+ },
+ {
+  "name": "Dailymotion Audio Downloader",
+  "slug": "dailymotion-audio-downloader",
+  "category": "Downloaders",
+  "family": "download",
+  "engine": "downloader",
+  "config": {
+   "service": "dailymotion",
+   "label": "Dailymotion",
+   "hosts": [
+    "dailymotion.com",
+    "dai.ly"
+   ],
+   "audio": true,
+   "example": "https://www.dailymotion.com/video/x123abc",
+   "variant": "audio"
+  }
+ },
+ {
+  "name": "Streamable Audio Downloader",
+  "slug": "streamable-audio-downloader",
+  "category": "Downloaders",
+  "family": "download",
+  "engine": "downloader",
+  "config": {
+   "service": "streamable",
+   "label": "Streamable",
+   "hosts": [
+    "streamable.com"
+   ],
+   "audio": true,
+   "example": "https://streamable.com/abc12",
+   "variant": "audio"
+  }
+ },
+ {
+  "name": "VK Audio Downloader",
+  "slug": "vk-audio-downloader",
+  "category": "Downloaders",
+  "family": "download",
+  "engine": "downloader",
+  "config": {
+   "service": "vk",
+   "label": "VK",
+   "hosts": [
+    "vk.com",
+    "vkvideo.ru"
+   ],
+   "audio": true,
+   "example": "https://vk.com/video-123456_789012",
+   "variant": "audio"
+  }
+ },
+ {
+  "name": "Rutube Audio Downloader",
+  "slug": "rutube-audio-downloader",
+  "category": "Downloaders",
+  "family": "download",
+  "engine": "downloader",
+  "config": {
+   "service": "rutube",
+   "label": "Rutube",
+   "hosts": [
+    "rutube.ru"
+   ],
+   "audio": true,
+   "example": "https://rutube.ru/video/0123456789abcdef0123456789abcdef/",
+   "variant": "audio"
+  }
+ },
+ {
+  "name": "OK.ru Audio Downloader",
+  "slug": "ok-ru-audio-downloader",
+  "category": "Downloaders",
+  "family": "download",
+  "engine": "downloader",
+  "config": {
+   "service": "ok-ru",
+   "label": "OK.ru",
+   "hosts": [
+    "ok.ru",
+    "odnoklassniki.ru"
+   ],
+   "audio": true,
+   "example": "https://ok.ru/video/123456789012",
+   "variant": "audio"
+  }
+ },
+ {
+  "name": "Twitch Clip Audio Downloader",
+  "slug": "twitch-clip-audio-downloader",
+  "category": "Downloaders",
+  "family": "download",
+  "engine": "downloader",
+  "config": {
+   "service": "twitch-clip",
+   "label": "Twitch",
+   "hosts": [
+    "clips.twitch.tv",
+    "twitch.tv"
+   ],
+   "audio": true,
+   "example": "https://clips.twitch.tv/ClipNameHere",
+   "variant": "audio"
+  }
  }
 ]

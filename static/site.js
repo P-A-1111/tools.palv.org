@@ -15,3 +15,10 @@ document.addEventListener('keydown',e=>{const tag=(e.target.tagName||'').toLower
   const q=document.getElementById('q')||document.getElementById('top-q');
   if(q){e.preventDefault();q.focus();q.select&&q.select();}}});
 })();
+(()=>{const b=document.getElementById('burger'),m=document.getElementById('top-menu');
+if(!b||!m)return;
+function set(open){m.hidden=!open;b.setAttribute('aria-expanded',open?'true':'false');b.setAttribute('aria-label',open?'Close menu':'Open menu');}
+b.addEventListener('click',e=>{e.stopPropagation();set(m.hidden);});
+document.addEventListener('click',e=>{if(!m.hidden&&!m.contains(e.target))set(false);});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden){set(false);b.focus();}});
+m.addEventListener('click',e=>{if(e.target.closest('a'))set(false);});})();

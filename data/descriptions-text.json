@@ -11,8 +11,8 @@
    "Copy the preview at the top, or tap any other style if you change your mind."
   ],
   "example": {
-   "input": "The quick brown fox jumps over the lazy dog.\nPack my box with five dozen liquor jugs.",
-   "output": "T̶h̶e̶ q̶u̶i̶c̶k̶ b̶r̶o̶w̶n̶ f̶o̶x̶ j̶u̶m̶p̶s̶ o̶v̶e̶r̶ t̶h̶e̶ l̶a̶z̶y̶ d̶o̶g̶.̶\nP̶a̶c̶k̶ m̶y̶ b̶o̶x̶ w̶i̶t̶h̶ f̶i̶v̶e̶ d̶o̶z̶e̶n̶ l̶i̶q̶u̶o̶r̶ j̶u̶g̶s̶.̶"
+   "input": "The quick brown fox jumps over the lazy dog.\nPack the box with five dozen liquor jugs.",
+   "output": "T̶h̶e̶ q̶u̶i̶c̶k̶ b̶r̶o̶w̶n̶ f̶o̶x̶ j̶u̶m̶p̶s̶ o̶v̶e̶r̶ t̶h̶e̶ l̶a̶z̶y̶ d̶o̶g̶.̶\nP̶a̶c̶k̶ t̶h̶e̶ b̶o̶x̶ w̶i̶t̶h̶ f̶i̶v̶e̶ d̶o̶z̶e̶n̶ l̶i̶q̶u̶o̶r̶ j̶u̶g̶s̶.̶"
   },
   "notes": [
    "Screen readers may stumble over the extra marks, so do not hide essential information in crossed-out text alone.",
@@ -20,15 +20,15 @@
   ],
   "faq": [
    [
-    "Can I undo it later?",
+    "Can it be undone later?",
     "Yes. Paste the result into a fancy-text remover, or just retype the words; the underlying letters never changed."
    ],
    [
-    "Can I share this with my class or team?",
+    "Can this be shared with a class or team?",
     "Please do. It is just a link, and there is nothing to install at the other end."
    ],
    [
-    "Do you keep my data?",
+    "Is any data kept?",
     "No. There is nowhere for it to go; the work happens in your tab and dies with it."
    ]
   ]
@@ -37,7 +37,7 @@
   "meta": "Add an Underline to Text — underline plain text with a mark that pastes into apps lacking rich text. Private by design: everything happens locally in this tab.",
   "about": [
    "Each character gets a combining underline, which means the line travels with the words instead of depending on a formatting toolbar. It suits headings in plain-text posts, usernames, and short labels where bold or italics are not available. There is also a mode that draws a row of dashes under each line, handy for monospace notes and README-style headings.",
-   "I use this myself, which keeps me honest about the rough edges. Most people are done in under a minute, sample included."
+   "It gets regular use, so the rough edges stay hard to ignore. Most people are done in under a minute, sample included."
   ],
   "how": [
    "Paste your text.",
@@ -51,7 +51,7 @@
   "notes": [
    "Long underlined paragraphs are hard to read and some apps clip the mark, so keep it to short phrases.",
    "If a number looks surprising, sanity-check it against a rough mental estimate.",
-   "It will not nag you with popups while you work. I hate that too.",
+   "It will not nag you with popups while you work. Popups stay out of the way, full stop.",
    "Screenshot it, copy it, print it; the result is yours."
   ],
   "faq": [
@@ -60,7 +60,7 @@
     "The mark sits below the letter and tight line spacing can clip it. A different font usually fixes the gaps."
    ],
    [
-    "Can I use it offline?",
+    "Can this be used offline?",
     "Once the page has loaded, yes. Everything after that is local computation."
    ]
   ]
@@ -130,7 +130,7 @@
   "meta": "Add Line Numbers — number every line with a template you control, starting from any number. No sign-up, no uploads, just the answer as soon as you type.",
   "about": [
    "It prefixes each line with a counter, 1. 2. 3. by default, and the template can be anything with {n} where the number goes, like [1] or Step 1:. Start the count wherever your list actually starts. Handy for instructions, track listings, and turning a rough list into something you can refer to by number in a message.",
-   "I have strong opinions about tools that demand sign-up for arithmetic. This is not one."
+   "Tools that demand sign-up for arithmetic are hard to defend. This is not one."
   ],
   "how": [
    "Paste one item per line.",
@@ -147,7 +147,7 @@
   ],
   "faq": [
    [
-    "Can I start at a number other than 1?",
+    "Is it possible to start at a number other than 1?",
     "Yes, set the start value. Useful when a list continues from a previous page or section."
    ],
    [
@@ -164,7 +164,7 @@
   "meta": "Add Prefix & Suffix — wrap every line with the same opening and closing characters in one pass. No account needed, answer in seconds.",
   "about": [
    "Give it a prefix and a suffix and each line gets both: brackets around items, quotes around names, dashes and semicolons for a quick list. It saves the repetitive typing when a file or config wants every entry wrapped the same way.",
-   "The sample starts with square brackets, but SQL value lists, Markdown checkboxes, and HTML tags all work the same way. Some tools need a manual. This one, I hope, does not. On a phone it stacks into one column, because horizontal scrolling is nobody's friend."
+   "The sample starts with square brackets, but SQL value lists, Markdown checkboxes, and HTML tags all work the same way. Some tools need a manual. This one is built not to. On a phone it stacks into one column, because horizontal scrolling is nobody's friend."
   ],
   "how": [
    "Paste one item per line.",
@@ -185,7 +185,7 @@
     "Yes, whole words work too, like 'Item: ' before and ' (done)' after each line."
    ],
    [
-    "What happens if I reload?",
+    "What happens if the page is reloaded?",
     "It resets to the sample. Nothing is saved, which is deliberate; copy anything you want to keep."
    ]
   ]
@@ -194,7 +194,7 @@
   "meta": "Add Quotes to Lines — put quotes around each line, ready for code, spreadsheets, or a quoted list. Quick answer, no registration wall.",
   "about": [
    "Every line comes back wrapped in double quotes by default, with single quotes, backticks, and angle quotes on offer. That is the shape most code arrays and CSV-ish lists want, without typing each pair by hand. Pair it with a column-to-comma conversion and a plain list becomes a paste-ready array in two steps.",
-   "I would rather show a limitation plainly than hide it in fine print. A second run with tweaked input is the fastest way to learn what it does."
+   "Limitations belong in plain sight here, not hidden in fine print. A second run with tweaked input is the fastest way to learn what it does."
   ],
   "how": [
    "Paste one item per line.",
@@ -210,7 +210,7 @@
   ],
   "faq": [
    [
-    "Which quote style should I use for code?",
+    "Which quote style suits code?",
     "Double quotes for most languages, backticks for JavaScript template strings, single quotes for Python or SQL strings."
    ],
    [
@@ -223,7 +223,7 @@
   "meta": "Bionic Reading Converter — bold the first part of each word so your eyes have anchor points while reading. Runs in your browser, no sign-up.",
   "about": [
    "The converter bolds roughly the first 40 percent of every word using Unicode bold letters, which gives your eyes fixed points to land on as they move along the line. Some readers find long passages less tiring this way; others notice no difference, and both reactions are normal. The bold ratio is adjustable, so short words can stay mostly plain while long ones get a stronger anchor.",
-   "Some tools need a manual. This one, I hope, does not. No file to install and nothing to configure before the first result."
+   "Some tools need a manual. This one is built not to. No file to install and nothing to configure before the first result."
   ],
   "how": [
    "Paste the passage.",
@@ -261,8 +261,8 @@
    "Copy the converted version."
   ],
   "example": {
-   "input": "The quick brown fox jumps over the lazy dog.\nPack my box with five dozen liquor jugs.",
-   "output": "THE QUICK BROWN FOX JUMPS OVER THE LAZY DOG.\nPACK MY BOX WITH FIVE DOZEN LIQUOR JUGS."
+   "input": "The quick brown fox jumps over the lazy dog.\nPack the box with five dozen liquor jugs.",
+   "output": "THE QUICK BROWN FOX JUMPS OVER THE LAZY DOG.\nPACK THE BOX WITH FIVE DOZEN LIQUOR JUGS."
   },
   "notes": [
    "Acronyms get flattened like everything else, so NASA in sentence case becomes Nasa. Fix names by hand afterwards.",
@@ -310,7 +310,7 @@
    ],
    [
     "Why so plain?",
-    "Because plain loads fast and breaks rarely. I spend the effort on the result, not the wallpaper."
+    "Because plain loads fast and breaks rarely. The effort goes on the result, not the wallpaper."
    ]
   ]
  },
@@ -341,7 +341,7 @@
     "Eight, one byte. Plain English letters fit in one byte; many other characters need two to four."
    ],
    [
-    "Will it work on my phone?",
+    "Will it work on a phone?",
     "Yes. The layout stacks for small screens, though long inputs are easier with a real keyboard."
    ]
   ]
@@ -369,11 +369,11 @@
   ],
   "faq": [
    [
-    "Can I join with something other than commas?",
+    "Is it possible to join with something other than commas?",
     "Yes, type any separator, including a tab or newline written as \\t or \\n."
    ],
    [
-    "Does my input get uploaded?",
+    "Does the input get uploaded?",
     "No. Everything runs in your browser tab, so what you paste stays on your device."
    ]
   ]
@@ -404,7 +404,7 @@
     "They are dropped, so 'a,,b' gives you two lines, not three with a blank in the middle."
    ],
    [
-    "Can I share this with my class or team?",
+    "Can this be shared with a class or team?",
     "Please do. It is just a link, and there is nothing to install at the other end."
    ]
   ]
@@ -445,7 +445,7 @@
  "convert-morse-code-to-text": {
   "meta": "Convert Morse Code to Text — translate dots and dashes back into letters and words. Free to use in your browser, with nothing to install and nothing uploaded.",
   "about": [
-   "Paste Morse with spaces between letters and a slash between words, and it returns plain text in lowercase. The standard international alphabet is covered, letters, digits, and common punctuation. I keep it deliberately boring under the hood, because boring works.",
+   "Paste Morse with spaces between letters and a slash between words, and it returns plain text in lowercase. The standard international alphabet is covered, letters, digits, and common punctuation. Under the hood, it stays deliberately boring, because boring works.",
    "It settles arguments about what a blinking light, a game puzzle, or a sample in a song is actually saying."
   ],
   "how": [
@@ -463,11 +463,11 @@
   ],
   "faq": [
    [
-    "What if my Morse has no word separators?",
+    "What if the Morse has no word separators?",
     "You still get the letters, just run together as one long word. Add slashes where words should break."
    ],
    [
-    "What happens if I reload?",
+    "What happens if the page is reloaded?",
     "It resets to the sample. Nothing is saved, which is deliberate; copy anything you want to keep."
    ],
    [
@@ -480,7 +480,7 @@
   "meta": "Convert Newlines to Spaces — flatten multi-line text into one line with spaces between the pieces. In-browser and private by design.",
   "about": [
    "Line breaks become single spaces and each line is trimmed first, so a copied address, a poem, or a wrapped paragraph turns into one flowing line. That is the shape search boxes and single-line fields want.",
-   "Blank lines disappear instead of leaving double spaces behind. No tracking pixels judging your inputs, either. The output is plain text or plain numbers, easy to quote in a message. Screenshot it, copy it, print it; the result is yours. Settings are labelled in plain words, not jargon, wherever I could manage it. A second run with tweaked input is the fastest way to learn what it does."
+   "Blank lines disappear instead of leaving double spaces behind. No tracking pixels judging your inputs, either. The output is plain text or plain numbers, easy to quote in a message. Screenshot it, copy it, print it; the result is yours. Settings are labelled in plain words, not jargon, wherever the plain term is clear enough. A second run with tweaked input is the fastest way to learn what it does."
   ],
   "how": [
    "Paste the multi-line text.",
@@ -494,7 +494,7 @@
    "Paragraph structure is lost in the flattening. If the breaks carried meaning, keep a copy of the original.",
    "Big inputs are fine, but a desktop keyboard makes them less painful.",
    "Most people are done in under a minute, sample included.",
-   "It will not nag you with popups while you work. I hate that too."
+   "It will not nag you with popups while you work. Interruptions like that stay out of it."
   ],
   "faq": [
    [
@@ -503,7 +503,7 @@
    ],
    [
     "Why so plain?",
-    "Because plain loads fast and breaks rarely. I spend the effort on the result, not the wallpaper."
+    "Because plain loads fast and breaks rarely. The effort goes on the result, not the wallpaper."
    ]
   ]
  },
@@ -512,7 +512,7 @@
   "about": [
    "Every run of whitespace becomes a line break, turning a sentence or a space-separated list into a column. From there you can sort the words, count them, or remove duplicates with the other list tools.",
    "Tabs and multiple spaces count as one separator, so messy spacing does not create blank lines.",
-   "I test these with ugly real-world input, not just the tidy sample. It is the sort of utility that used to live in a drawer of desktop freeware."
+   "Ugly real-world input is the real test here, not just the tidy sample. It is the sort of utility that used to live in a drawer of desktop freeware."
   ],
   "how": [
    "Paste the text.",
@@ -530,11 +530,11 @@
   ],
   "faq": [
    [
-    "Can I split on commas instead?",
+    "Is it possible to split on commas instead?",
     "Use the split text tool for a custom separator; this one is specifically for whitespace."
    ],
    [
-    "Will it work on my phone?",
+    "Will it work on a phone?",
     "Yes. The layout stacks for small screens, though long inputs are easier with a real keyboard."
    ]
   ]
@@ -562,11 +562,11 @@
   ],
   "faq": [
    [
-    "How many spaces should I use?",
+    "How many spaces are standard?",
     "Four is the common convention for code, two for some languages and config files. Match whatever the destination expects."
    ],
    [
-    "What happens if I reload?",
+    "What happens if the page is reloaded?",
     "It resets to the sample. Nothing is saved, which is deliberate; copy anything you want to keep."
    ]
   ]
@@ -596,7 +596,7 @@
     "UTF-8 uses multiple bytes for characters outside plain English, and each byte gets its own eight bits."
    ],
    [
-    "Can I use the result commercially?",
+    "Can the result be used commercially?",
     "Yes, the output is yours. Just double-check anything that ends up in print or in a contract."
    ],
    [
@@ -609,7 +609,7 @@
   "meta": "Convert Text to Hex — write text as hexadecimal bytes, the form debuggers and protocols use. No account needed, answer in seconds.",
   "about": [
    "Characters become UTF-8 bytes and each byte becomes two hex digits, space-separated by default. It is how you check what a string looks like on the wire or inside a file. The separator is yours to set, so you can produce a continuous hex string for a hash input or a spaced dump for reading.",
-   "Your input never leaves the browser. I cannot see it, and I do not want to. Copy the output and it pastes cleanly wherever it is headed."
+   "Your input never leaves the browser. There is no server copy to see, and none is kept. Copy the output and it pastes cleanly wherever it is headed."
   ],
   "how": [
    "Paste your text.",
@@ -632,10 +632,10 @@
    ],
    [
     "Why is there no save button?",
-    "Because storing your input would mean keeping it somewhere, and I would rather not. Copy or screenshot the result."
+    "Because storing input would mean keeping it somewhere, and avoiding that is the point. Copy or screenshot the result."
    ],
    [
-    "Does my input get uploaded?",
+    "Does the input get uploaded?",
     "No. Everything runs in your browser tab, so what you paste stays on your device."
    ]
   ]
@@ -662,7 +662,7 @@
   ],
   "faq": [
    [
-    "How do I signal word breaks?",
+    "How to signal word breaks?",
     "The tool inserts ' / ' between words automatically, the standard written convention."
    ],
    [
@@ -696,7 +696,7 @@
     "Lines are the unit, but when a line is replaced the changed stretch inside it is highlighted so you can see the edit."
    ],
    [
-    "Does my input get uploaded?",
+    "Does the input get uploaded?",
     "No. Everything runs in your browser tab, so what you paste stays on your device."
    ],
    [
@@ -709,7 +709,7 @@
   "meta": "Extract Column from Text — pull one column out of comma or tab separated rows. No sign-up, no uploads, just the answer as soon as you type.",
   "about": [
    "Give it rows like a small CSV and a column number, and it returns just that column, one value per line. Extracting the email column from an export or the names from a roster takes seconds instead of spreadsheet surgery.",
-   "The delimiter is selectable, so tab-separated pastes from spreadsheets work too. Your input never leaves the browser. I cannot see it, and I do not want to. Settings are labelled in plain words, not jargon, wherever I could manage it."
+   "The delimiter is selectable, so tab-separated pastes from spreadsheets work too. Your input never leaves the browser. There is no server copy to see, and none is kept. Settings are labelled in plain words, not jargon, wherever plain words can do the job."
   ],
   "how": [
    "Paste the rows.",
@@ -731,7 +731,7 @@
     "From one, the way people count. Column 1 is the first field on each line."
    ],
    [
-    "What happens if I reload?",
+    "What happens if the page is reloaded?",
     "It resets to the sample. Nothing is saved, which is deliberate; copy anything you want to keep."
    ],
    [
@@ -743,7 +743,7 @@
  "extract-emails": {
   "meta": "Extract Emails — find every email address buried in a block of text. Free to use in your browser, with nothing to install and nothing uploaded.",
   "about": [
-   "I keep it deliberately boring under the hood, because boring works. Results update as you change things, so experimenting costs nothing. It handles the ordinary case well and says so when input falls outside it.",
+   "The implementation stays deliberately boring under the hood, because boring works. Results update as you change things, so experimenting costs nothing. It handles the ordinary case well and says so when input falls outside it.",
    "Paste a page, a signature dump, or a messy document and it pulls out the addresses, lowercased and deduplicated, one per line. The list is ready to paste into a mail client or a spreadsheet.",
    "Duplicates collapse by default, so an address repeated in every quoted reply appears once."
   ],
@@ -771,7 +771,7 @@
  "extract-urls": {
   "meta": "Extract URLs — collect every link from a block of text into a clean list. A small, free page that does this one job and then gets out of the way.",
   "about": [
-   "Consider this the opposite of enterprise software. It will not nag you with popups while you work. I hate that too. A second run with tweaked input is the fastest way to learn what it does.",
+   "Consider this the opposite of enterprise software. It will not nag you with popups while you work. Interruptions like that stay out of it. A second run with tweaked input is the fastest way to learn what it does.",
    "It finds http and https addresses plus bare www. links, trims trailing punctuation that belongs to the sentence rather than the URL, and removes duplicates. Handy for harvesting references from notes or a chat log.",
    "The result is one link per line, ready for a link checker or a reading list."
   ],
@@ -787,7 +787,7 @@
    "Links split across lines or hidden behind markdown syntax may come out partial. It reads plain text, not rendered pages.",
    "The example below is real output, not a mockup.",
    "Screenshot it, copy it, print it; the result is yours.",
-   "Settings are labelled in plain words, not jargon, wherever I could manage it."
+   "Settings are labelled in plain words, not jargon, wherever the plain term is clear enough."
   ],
   "faq": [
    [
@@ -805,7 +805,7 @@
   "about": [
    "Describe what you are looking for, contains, starts with, ends with, longer than, or a full regex, and only matching lines survive, in their original order. It is grep for people who do not feel like opening a terminal.",
    "Case-insensitive matching is one checkbox away, useful when tags were typed inconsistently.",
-   "I would rather a tool do one thing plainly than five things cleverly. The whole thing is deterministic unless randomness is the point, so the same input gives the same answer. Edge cases exist, and the notes below name the ones that actually bite."
+   "One thing done plainly beats five things done cleverly. The whole thing is deterministic unless randomness is the point, so the same input gives the same answer. Edge cases exist, and the notes below name the ones that actually bite."
   ],
   "how": [
    "Paste your lines.",
@@ -843,8 +843,8 @@
    "Copy the result."
   ],
   "example": {
-   "input": "The quick brown fox jumps over the lazy dog.\nPack my box with five dozen liquor jugs.",
-   "output": "The quick brown wolf jumps over the lazy dog.\nPack my box with five dozen liquor jugs."
+   "input": "The quick brown fox jumps over the lazy dog.\nPack the box with five dozen liquor jugs.",
+   "output": "The quick brown wolf jumps over the lazy dog.\nPack the box with five dozen liquor jugs."
   },
   "notes": [
    "Plain mode replaces inside larger words too: replacing 'cat' also hits 'catalog'. Use regex with \\b boundaries for whole words.",
@@ -857,7 +857,7 @@
    ],
    [
     "Why is there no save button?",
-    "Because storing your input would mean keeping it somewhere, and I would rather not. Copy or screenshot the result."
+    "Because storing input would mean keeping it somewhere, and avoiding that is the point. Copy or screenshot the result."
    ]
   ]
  },
@@ -885,11 +885,11 @@
     "Rotating a page reverses the order too. Without reversing, the flipped words would read back to front."
    ],
    [
-    "Is my language supported?",
+    "Is the interface available in other languages?",
     "The interface is English. Input in other languages usually works wherever the underlying task allows it."
    ],
    [
-    "Will it work on my phone?",
+    "Will it work on a phone?",
     "Yes. The layout stacks for small screens, though long inputs are easier with a real keyboard."
    ]
   ]
@@ -898,7 +898,7 @@
   "meta": "Generate Glitch Text — add random combining marks and case flips for a corrupted-text effect. Runs entirely on your device, so your input never leaves the tab.",
   "about": [
    "It sprinkles combining accents over your letters and randomly flips some cases, producing that broken-terminal look used in horror posters, usernames, and album art. Every regeneration rolls the dice again, so keep clicking until the damage looks right. Intensity controls how heavy the corruption gets, from a light shimmer to nearly unreadable.",
-   "I have strong opinions about tools that demand sign-up for arithmetic. This is not one. No file to install and nothing to configure before the first result. The whole thing is deterministic unless randomness is the point, so the same input gives the same answer."
+   "Tools that demand sign-up for arithmetic are hard to defend. This is not one. No file to install and nothing to configure before the first result. The whole thing is deterministic unless randomness is the point, so the same input gives the same answer."
   ],
   "how": [
    "Type your text.",
@@ -948,11 +948,11 @@
   ],
   "faq": [
    [
-    "Can I remove zalgo from text I received?",
+    "Is it possible to remove zalgo from received text?",
     "Yes, a fancy-text remover strips the combining marks and leaves the base letters."
    ],
    [
-    "Is my language supported?",
+    "Is the interface available in other languages?",
     "The interface is English. Input in other languages usually works wherever the underlying task allows it."
    ],
    [
@@ -984,11 +984,11 @@
   ],
   "faq": [
    [
-    "When do I need to encode?",
+    "When is encoding needed?",
     "Whenever text containing < or & is shown inside HTML and should be read literally, not interpreted as tags."
    ],
    [
-    "Can I share this with my class or team?",
+    "Can this be shared with a class or team?",
     "Please do. It is just a link, and there is nothing to install at the other end."
    ]
   ]
@@ -1043,7 +1043,7 @@
   ],
   "faq": [
    [
-    "Why did my newline become \\n?",
+    "Why did the newline become \\n?",
     "JSON strings cannot contain literal line breaks, so they are stored as the two characters \\n and restored when parsed."
    ],
    [
@@ -1061,7 +1061,7 @@
   "about": [
    "Paste anything and get the full census: total characters, with and without spaces, letters, digits, words, sentences, and lines. It answers the 'how long is this, exactly' question that word processors bury in menus.",
    "Writers checking a limit, students watching a character cap, and anyone trimming a bio all end up here eventually.",
-   "I use this myself, which keeps me honest about the rough edges. A second run with tweaked input is the fastest way to learn what it does."
+   "It gets regular use, so the rough edges stay hard to ignore. A second run with tweaked input is the fastest way to learn what it does."
   ],
   "how": [
    "Paste your text.",
@@ -1069,8 +1069,8 @@
    "Trim until you are under your limit."
   ],
   "example": {
-   "input": "The quick brown fox jumps over the lazy dog.\nPack my box with five dozen liquor jugs.",
-   "output": "Characters: 85\nCharacters (no spaces): 69\nLetters: 67\nDigits: 0\nWords: 17\nLines: 2"
+   "input": "The quick brown fox jumps over the lazy dog.\nPack the box with five dozen liquor jugs.",
+   "output": "Characters: 86\nCharacters (no spaces): 70\nLetters: 68\nDigits: 0\nWords: 17\nLines: 2"
   },
   "notes": [
    "Counts follow Unicode characters, so an emoji counts as one even though some systems store it as two units. Platforms that count differently may disagree by a little.",
@@ -1090,7 +1090,7 @@
  "lorem-ipsum-generator": {
   "meta": "Lorem Ipsum Generator — generate placeholder paragraphs, sentences, or words for layouts. Free, in your browser, nothing uploaded.",
   "about": [
-   "This is the page I open instead of writing a throwaway script. Results update as you change things, so experimenting costs nothing.",
+   "No throwaway script needed; this page handles the job. Results update as you change things, so experimenting costs nothing.",
    "Classic dummy text in the amount you need, so a design can be judged on spacing and rhythm before the real copy exists. Choose paragraphs for article mockups, sentences for cards, or words for tight spots.",
    "The words are the traditional Latin-ish filler, meaningless on purpose so nobody mistakes it for final content."
   ],
@@ -1113,7 +1113,7 @@
     "Real copy pulls attention to wording. Filler keeps the focus on layout, which is the point at that stage."
    ],
    [
-    "Can I use it offline?",
+    "Can this be used offline?",
     "Once the page has loaded, yes. Everything after that is local computation."
    ]
   ]
@@ -1145,7 +1145,7 @@
     "No. Mirroring reverses left-to-right; flipping rotates 180 degrees and also swaps letter shapes."
    ],
    [
-    "Can I use the result commercially?",
+    "Can the result be used commercially?",
     "Yes, the output is yours. Just double-check anything that ends up in print or in a contract."
    ]
   ]
@@ -1154,7 +1154,7 @@
   "meta": "Old English Text Generator — set text in blackletter fraktur, the old newspaper masthead style. No account needed, answer in seconds.",
   "about": [
    "Letters are swapped for Unicode fraktur characters, the dense blackletter look of old books, certificates, and metal band logos. It pastes into bios and usernames where no font choice exists.",
-   "Capitals get the full ornate treatment, which is where fraktur really shows off. Honestly, half the value is not opening a spreadsheet for a ten-second question. You can run it as many times as you like; there is no quota ticking down. It will not nag you with popups while you work. I hate that too."
+   "Capitals get the full ornate treatment, which is where fraktur really shows off. Honestly, half the value is not opening a spreadsheet for a ten-second question. You can run it as many times as you like; there is no quota ticking down. It will not nag you with popups while you work. Popups stay out of the way, full stop."
   ],
   "how": [
    "Type your text.",
@@ -1176,7 +1176,7 @@
     "Blackletter shapes differ from modern ones; the long s and ornate capitals are historically accurate, just unfamiliar."
    ],
    [
-    "Is my language supported?",
+    "Is the interface available in other languages?",
     "The interface is English. Input in other languages usually works wherever the underlying task allows it."
    ]
   ]
@@ -1184,7 +1184,7 @@
  "randomize-text-case": {
   "meta": "Randomize Text Case — give every letter a coin flip between upper and lower case. Free to use in your browser, with nothing to install and nothing uploaded.",
   "about": [
-   "This is the page I open instead of writing a throwaway script. It respects your time by loading light and answering immediately. Copy the output and it pastes cleanly wherever it is headed.",
+   "No throwaway script needed; this page handles the job. It respects your time by loading light and answering immediately. Copy the output and it pastes cleanly wherever it is headed.",
    "Each letter independently lands uppercase or lowercase, producing the mocking, chaotic casing of memes and joke posts. Regenerate until the randomness looks suitably unhinged, then copy it wherever it will do the most good.",
    "Numbers, spaces, and punctuation stay put, so the words remain readable under the chaos."
   ],
@@ -1205,11 +1205,11 @@
   ],
   "faq": [
    [
-    "Can I control how random it is?",
+    "Is it possible to control how random it is?",
     "Not directly. Regenerating a few times and picking a favourite is the practical way to steer it."
    ],
    [
-    "Will it work on my phone?",
+    "Will it work on a phone?",
     "Yes. The layout stacks for small screens, though long inputs are easier with a real keyboard."
    ]
   ]
@@ -1217,7 +1217,7 @@
  "regex-tester": {
   "meta": "Regex Tester — test a regular expression live, with matches and capture groups highlighted. Runs entirely on your device, so your input never leaves the tab.",
   "about": [
-   "This is the page I open instead of writing a throwaway script. The output is plain text or plain numbers, easy to quote in a message.",
+   "A throwaway script would work too, but this page is already here. The output is plain text or plain numbers, easy to quote in a message.",
    "Type a pattern and some text, and every match lights up in place while the list below shows each match, its position, and what every capture group caught, named groups included. Building a pattern stops being guesswork when you can see exactly what it grabs.",
    "Flags are editable, so case-insensitive, multiline, and dot-all behaviour can be tried without rewriting the pattern. The syntax is JavaScript's, the same engine your browser runs."
   ],
@@ -1295,7 +1295,7 @@
   ],
   "faq": [
    [
-    "Can I keep one blank line between paragraphs?",
+    "Is it possible to keep one blank line between paragraphs?",
     "That is the whitespace cleaner's job. This tool removes every blank line without exception."
    ],
    [
@@ -1325,7 +1325,7 @@
   },
   "notes": [
    "Apostrophes vanish as well, turning don't into dont, and decimal points disappear from numbers. Check anything numeric afterwards.",
-   "It will not nag you with popups while you work. I hate that too.",
+   "It will not nag you with popups while you work. Interruptions like that stay out of it.",
    "Screenshot it, copy it, print it; the result is yours."
   ],
   "faq": [
@@ -1334,11 +1334,11 @@
     "Those are symbols rather than punctuation in Unicode terms, so they stay. A symbol remover handles them."
    ],
    [
-    "Can I share this with my class or team?",
+    "Can this be shared with a class or team?",
     "Please do. It is just a link, and there is nothing to install at the other end."
    ],
    [
-    "Does my input get uploaded?",
+    "Does the input get uploaded?",
     "No. Everything runs in your browser tab, so what you paste stays on your device."
    ]
   ]
@@ -1347,7 +1347,7 @@
   "meta": "Remove Duplicate Lines — keep the first copy of each line and drop every repeat. No sign-up, no uploads, just the answer as soon as you type.",
   "about": [
    "Lines are compared, optionally ignoring case and surrounding spaces, and only the first occurrence survives, in the original position. Merged mailing lists, combined logs, and pasted-together inventories get sane again. The sample shows the case-insensitive mode collapsing Apple and apple into one entry.",
-   "I have strong opinions about tools that demand sign-up for arithmetic. This is not one. You can run it as many times as you like; there is no quota ticking down."
+   "Tools that demand sign-up for arithmetic are hard to defend. This is not one. You can run it as many times as you like; there is no quota ticking down."
   ],
   "how": [
    "Paste your lines.",
@@ -1370,7 +1370,7 @@
     "No. Survivors keep their original order; only later repeats are removed."
    ],
    [
-    "Does my input get uploaded?",
+    "Does the input get uploaded?",
     "No. Everything runs in your browser tab, so what you paste stays on your device."
    ]
   ]
@@ -1378,7 +1378,7 @@
  "remove-duplicate-words-from-text": {
   "meta": "Remove Duplicate Words from Text — drop repeated words so each word appears once. Runs entirely on your device, so your input never leaves the tab.",
   "about": [
-   "The first occurrence of every word stays and later repeats are removed, case-insensitively by default. It turns a paragraph into a vocabulary list, or cleans a keyword string that accumulated repeats. Simple enough to explain over the phone, which is my bar for these. The output is plain text or plain numbers, easy to quote in a message.",
+   "The first occurrence of every word stays and later repeats are removed, case-insensitively by default. It turns a paragraph into a vocabulary list, or cleans a keyword string that accumulated repeats. Simple enough to explain over the phone — that is the bar for a page like this. The output is plain text or plain numbers, easy to quote in a message.",
    "Output can be space-separated prose or one word per line, depending on what consumes it next."
   ],
   "how": [
@@ -1393,7 +1393,7 @@
   "notes": [
    "Removing repeats destroys grammar, obviously. This is for word lists and analysis, not for editing sentences.",
    "Most people are done in under a minute, sample included.",
-   "It will not nag you with popups while you work. I hate that too.",
+   "It will not nag you with popups while you work. No nagging popups, either.",
    "Screenshot it, copy it, print it; the result is yours."
   ],
   "faq": [
@@ -1410,7 +1410,7 @@
  "remove-emojis-from-text": {
   "meta": "Remove Emojis from Text — take emoji out of text and leave the words behind. Free to use in your browser, with nothing to install and nothing uploaded.",
   "about": [
-   "This is the page I open instead of writing a throwaway script. Edge cases exist, and the notes below name the ones that actually bite.",
+   "No throwaway script needed; this page handles the job. Edge cases exist, and the notes below name the ones that actually bite.",
    "Emoji and their modifiers, skin tones, variation selectors, and joiners, are stripped while letters, numbers, and ordinary punctuation stay. Useful when a system rejects emoji or a document needs to look serious.",
    "Lines are tidied afterwards so you do not end up with double spaces where an emoji used to sit."
   ],
@@ -1434,7 +1434,7 @@
     "No, those are plain punctuation characters. This targets actual emoji code points."
    ],
    [
-    "Can I share this with my class or team?",
+    "Can this be shared with a class or team?",
     "Please do. It is just a link, and there is nothing to install at the other end."
    ]
   ]
@@ -1456,7 +1456,7 @@
   "notes": [
    "A few decorative characters have no plain equivalent and may survive or vanish oddly. The result is for reading, not for perfect reconstruction.",
    "Nothing you enter is stored or sent anywhere.",
-   "Settings are labelled in plain words, not jargon, wherever I could manage it.",
+   "Settings are labelled in plain words, not jargon, wherever a plain label says it better.",
    "A second run with tweaked input is the fastest way to learn what it does."
   ],
   "faq": [
@@ -1493,7 +1493,7 @@
     "No, they are letters too and are removed along with plain A to Z."
    ],
    [
-    "Can I use it offline?",
+    "Can this be used offline?",
     "Once the page has loaded, yes. Everything after that is local computation."
    ]
   ]
@@ -1502,7 +1502,7 @@
   "meta": "Remove Line Breaks — join all lines into one, with a separator you choose. Free to use in your browser, with nothing to install and nothing uploaded.",
   "about": [
    "Every line break is replaced, by a space by default, turning a column or wrapped paragraph into a single line. The separator can be a comma, a pipe, or nothing at all for joining split codes.",
-   "Unlike the newline-to-spaces tool, you control exactly what goes between the pieces. Simple enough to explain over the phone, which is my bar for these. On a phone it stacks into one column, because horizontal scrolling is nobody's friend. It is the sort of utility that used to live in a drawer of desktop freeware."
+   "Unlike the newline-to-spaces tool, you control exactly what goes between the pieces. Simple enough to explain over the phone — that is the bar for a page like this. On a phone it stacks into one column, because horizontal scrolling is nobody's friend. It is the sort of utility that used to live in a drawer of desktop freeware."
   ],
   "how": [
    "Paste the multi-line text.",
@@ -1521,7 +1521,7 @@
   ],
   "faq": [
    [
-    "Can I join with a comma and space?",
+    "Is it possible to join with a comma and space?",
     "Yes, type ', ' as the separator and each break becomes comma-space."
    ]
   ]
@@ -1552,7 +1552,7 @@
     "No, only the numbering pattern at the very start of each line."
    ],
    [
-    "Can I share this with my class or team?",
+    "Can this be shared with a class or team?",
     "Please do. It is just a link, and there is nothing to install at the other end."
    ]
   ]
@@ -1561,7 +1561,7 @@
   "meta": "Remove Quotes from Lines — unquote each line by removing its surrounding quote marks. Free to use in your browser, with nothing to install and nothing uploaded.",
   "about": [
    "Lines wrapped in double, single, backtick, or angle quotes come back bare. It is the undo button for a quoted list, and the cleanup step when data arrives over-quoted from another system.",
-   "Only matching pairs at the edges are removed; quotes inside the line stay where they belong. Your input never leaves the browser. I cannot see it, and I do not want to. Settings are labelled in plain words, not jargon, wherever I could manage it."
+   "Only matching pairs at the edges are removed; quotes inside the line stay where they belong. Your input never leaves the browser. There is no server copy to see, and none is kept. Settings are labelled in plain words, not jargon, wherever a plain label says it better."
   ],
   "how": [
    "Paste the quoted lines.",
@@ -1583,7 +1583,7 @@
     "Angle quotes pair as «text». Mismatched pairs like \"text' are not touched."
    ],
    [
-    "Will it work on my phone?",
+    "Will it work on a phone?",
     "Yes. The layout stacks for small screens, though long inputs are easier with a real keyboard."
    ]
   ]
@@ -1614,7 +1614,7 @@
     "Yes, backticks are included in the set of quote characters removed."
    ],
    [
-    "Can I share this with my class or team?",
+    "Can this be shared with a class or team?",
     "Please do. It is just a link, and there is nothing to install at the other end."
    ]
   ]
@@ -1642,12 +1642,12 @@
   ],
   "faq": [
    [
-    "Can I repeat whole sentences?",
+    "Is it possible to repeat whole sentences?",
     "Yes, the input can be any length, including multiple lines, and it repeats as a block."
    ],
    [
     "Why so plain?",
-    "Because plain loads fast and breaks rarely. I spend the effort on the result, not the wallpaper."
+    "Because plain loads fast and breaks rarely. The effort goes on the result, not the wallpaper."
    ]
   ]
  },
@@ -1662,8 +1662,8 @@
    "Copy the spelled-out version."
   ],
   "example": {
-   "input": "I have 3 cats and 42 books, costing 19.99 total.",
-   "output": "I have three cats and forty-two books, costing nineteen point nine nine total."
+   "input": "There are 3 cats and 42 books, costing 19.99 total.",
+   "output": "There are three cats and forty-two books, costing nineteen point nine nine total."
   },
   "notes": [
    "Very large numbers beyond the billions are left as digits rather than spelled wrongly. Dates and codes may read oddly once spelled.",
@@ -1677,7 +1677,7 @@
     "The minus sign stays and the number after it is spelled, giving '-forty-two'."
    ],
    [
-    "Can I use the result commercially?",
+    "Can the result be used commercially?",
     "Yes, the output is yours. Just double-check anything that ends up in print or in a contract."
    ]
   ]
@@ -1717,7 +1717,7 @@
  "replace-smart-quotes": {
   "meta": "Replace Smart Quotes — convert curly quotes and fancy dashes to plain ASCII equivalents. Runs entirely on your device, so your input never leaves the tab.",
   "about": [
-   "Word processors love typographic punctuation; code, terminals, and some databases do not. Curly quotes become straight ones, ellipses become three dots, and em dashes become double hyphens, so pasted text stops breaking parsers. The sample is there so you can poke it before trusting it with real input. It will not nag you with popups while you work. I hate that too. A second run with tweaked input is the fastest way to learn what it does. It respects your time by loading light and answering immediately.",
+   "Word processors love typographic punctuation; code, terminals, and some databases do not. Curly quotes become straight ones, ellipses become three dots, and em dashes become double hyphens, so pasted text stops breaking parsers. The sample is there so you can poke it before trusting it with real input. It will not nag you with popups while you work. No nagging popups, either. A second run with tweaked input is the fastest way to learn what it does. It respects your time by loading light and answering immediately.",
    "It is the standard cleanup for text copied out of documents into config files, scripts, or plain-text email."
   ],
   "how": [
@@ -1732,7 +1732,7 @@
    "The conversion is one-way and loses typographic niceness. Keep the styled original if the document will be published as prose.",
    "It all runs locally; closing the tab clears your input.",
    "Screenshot it, copy it, print it; the result is yours.",
-   "Settings are labelled in plain words, not jargon, wherever I could manage it."
+   "Settings are labelled in plain words, not jargon, wherever a plain label says it better."
   ],
   "faq": [
    [
@@ -1748,7 +1748,7 @@
  "reverse-text": {
   "meta": "Reverse Text — flip a string end to end, character by character. Free to use in your browser, with nothing to install and nothing uploaded.",
   "about": [
-   "The last character becomes the first and so on, the classic reversal used in puzzles, palindrome checks, and quick data tricks. Emoji and accented characters are treated as whole characters, not torn apart. There is no step two. That is a feature. Most people are done in under a minute, sample included. Settings are labelled in plain words, not jargon, wherever I could manage it. A second run with tweaked input is the fastest way to learn what it does.",
+   "The last character becomes the first and so on, the classic reversal used in puzzles, palindrome checks, and quick data tricks. Emoji and accented characters are treated as whole characters, not torn apart. There is no step two. That is a feature. Most people are done in under a minute, sample included. Settings are labelled in plain words, not jargon, wherever a plain label says it better. A second run with tweaked input is the fastest way to learn what it does.",
    "Reversing twice returns the original, which makes it a tidy way to hide a spoiler in plain sight."
   ],
   "how": [
@@ -1762,7 +1762,7 @@
   "notes": [
    "Combining marks can end up attached to the wrong letter after reversal, so heavily accented or zalgo text may look odd.",
    "If a number looks surprising, sanity-check it against a rough mental estimate.",
-   "It will not nag you with popups while you work. I hate that too.",
+   "It will not nag you with popups while you work. No nagging popups, either.",
    "Screenshot it, copy it, print it; the result is yours."
   ],
   "faq": [
@@ -1771,7 +1771,7 @@
     "Letters, the whole string. Word-order reversal is a different tool."
    ],
    [
-    "Will it work on my phone?",
+    "Will it work on a phone?",
     "Yes. The layout stacks for small screens, though long inputs are easier with a real keyboard."
    ]
   ]
@@ -1779,7 +1779,7 @@
  "rot13-text": {
   "meta": "ROT13 Text — apply ROT13, the letter rotation that is its own decoder. Free to use in your browser, with nothing to install and nothing uploaded.",
   "about": [
-   "I made this after doing the same job by hand one time too many. Copy the output and it pastes cleanly wherever it is headed. On a phone it stacks into one column, because horizontal scrolling is nobody's friend.",
+   "One time too many doing this by hand is reason enough for a page that does it. Copy the output and it pastes cleanly wherever it is headed. On a phone it stacks into one column, because horizontal scrolling is nobody's friend.",
    "Every letter shifts thirteen places, so A becomes N and N becomes A. Run it again and the original returns, which made ROT13 the classic spoiler-hider of forums and puzzle hunts.",
    "Numbers and punctuation pass through unchanged, so formatting survives the trip."
   ],
@@ -1804,7 +1804,7 @@
    ],
    [
     "Why is there no save button?",
-    "Because storing your input would mean keeping it somewhere, and I would rather not. Copy or screenshot the result."
+    "Because storing input would mean keeping it somewhere, and avoiding that is the point. Copy or screenshot the result."
    ]
   ]
  },
@@ -1813,7 +1813,7 @@
   "about": [
    "Each line is an entry and the order gets properly shuffled, useful for drawing winners from a list, randomising quiz questions, or breaking the alphabetical rut in a playlist. Regenerate for a fresh shuffle.",
    "Every line appears exactly once in the output; nothing is dropped or duplicated in the shuffle.",
-   "I made this after doing the same job by hand one time too many. Results update as you change things, so experimenting costs nothing."
+   "Doing the same job by hand one time too many is exactly the problem this page removes. Results update as you change things, so experimenting costs nothing."
   ],
   "how": [
    "Paste one entry per line.",
@@ -1841,7 +1841,7 @@
    ],
    [
     "Why so plain?",
-    "Because plain loads fast and breaks rarely. I spend the effort on the result, not the wallpaper."
+    "Because plain loads fast and breaks rarely. The effort goes on the result, not the wallpaper."
    ]
   ]
  },
@@ -1849,7 +1849,7 @@
   "meta": "Sort Lines — sort lines alphabetically, numerically, or by length, either direction. Free to use in your browser, with nothing to install and nothing uploaded.",
   "about": [
    "A jumbled list becomes ordered in one pass. Alphabetical is the default, numeric sorts 2 before 10 the way humans expect, and length sort groups short entries before long ones. Reverse direction is one toggle away. Case handling follows locale rules, so accented letters sort near their base letters rather than at the end.",
-   "I keep it deliberately boring under the hood, because boring works. The whole thing is deterministic unless randomness is the point, so the same input gives the same answer. You can run it as many times as you like; there is no quota ticking down."
+   "Under the hood, it stays deliberately boring, because boring works. The whole thing is deterministic unless randomness is the point, so the same input gives the same answer. You can run it as many times as you like; there is no quota ticking down."
   ],
   "how": [
    "Paste your lines.",
@@ -1878,7 +1878,7 @@
   "about": [
    "Words are extracted and sorted, ignoring the punctuation and spacing that surrounded them. It turns a sentence into a vocabulary check, or a tag cloud into an ordered list.",
    "Output can be space-separated or one word per line, depending on what you do next.",
-   "Simple enough to explain over the phone, which is my bar for these. The output is plain text or plain numbers, easy to quote in a message."
+   "Simple enough to explain over the phone — that is the bar for a page like this. The output is plain text or plain numbers, easy to quote in a message."
   ],
   "how": [
    "Paste your text.",
@@ -1893,7 +1893,7 @@
    "Capitalisation is preserved per word but sorting ignores case, so Apple and banana order the way you would expect.",
    "The sample input is safe to overwrite; it comes back on reload.",
    "Most people are done in under a minute, sample included.",
-   "It will not nag you with popups while you work. I hate that too."
+   "It will not nag you with popups while you work. Interruptions like that stay out of it."
   ],
   "faq": [
    [
@@ -1901,7 +1901,7 @@
     "Yes, sorting does not deduplicate. Run a duplicate remover afterwards if you want each word once."
    ],
    [
-    "What happens if I reload?",
+    "What happens if the page is reloaded?",
     "It resets to the sample. Nothing is saved, which is deliberate; copy anything you want to keep."
    ]
   ]
@@ -1927,11 +1927,11 @@
   ],
   "faq": [
    [
-    "What speed should I start at?",
+    "What starting speed works well?",
     "Most adults read 200 to 300 wpm on paper. Start there and raise it in small steps."
    ],
    [
-    "Will it work on my phone?",
+    "Will it work on a phone?",
     "Yes. The layout stacks for small screens, though long inputs are easier with a real keyboard."
    ]
   ]
@@ -1940,7 +1940,7 @@
   "meta": "Split Text — cut text into pieces at a separator and list them one per line. Free to use in your browser, with nothing to install and nothing uploaded.",
   "about": [
    "Give it a separator, a comma by default, and every piece lands on its own line. It generalises the comma-to-column trick to pipes, semicolons, slashes, or any string your data uses as a divider.",
-   "Escape sequences like \\t and \\n work as separators, so tab-separated data splits cleanly too. I have deleted more features from this than I kept. It is better for it. The defaults are the settings most people want; change them only if your case differs."
+   "Escape sequences like \\t and \\n work as separators, so tab-separated data splits cleanly too. More features have been deleted from this than kept. It is better for it. The defaults are the settings most people want; change them only if your case differs."
   ],
   "how": [
    "Paste the text.",
@@ -1963,7 +1963,7 @@
     "Consecutive separators produce blank lines, preserving the structure so you can see where data was missing."
    ],
    [
-    "Does my input get uploaded?",
+    "Does the input get uploaded?",
     "No. Everything runs in your browser tab, so what you paste stays on your device."
    ]
   ]
@@ -2004,7 +2004,7 @@
  "truncate-text": {
   "meta": "Truncate Text — shorten text to a maximum length with an ellipsis marking the cut. Works offline once loaded, on phone or desktop.",
   "about": [
-   "This is the page I open instead of writing a throwaway script. What you see is the whole tool; there is no pro tier hiding the good part.",
+   "No throwaway script needed; this page handles the job. What you see is the whole tool; there is no pro tier hiding the good part.",
    "Set a character budget and anything longer is cut to fit, ellipsis included in the count. With word-boundary mode on, the cut retreats to the last full word so you do not end mid-syllable.",
    "It is made for previews, meta descriptions, card titles, and anywhere a layout has a hard character limit."
   ],
@@ -2027,7 +2027,7 @@
     "Yes, the total length including the ellipsis stays within your maximum."
    ],
    [
-    "Is my language supported?",
+    "Is the interface available in other languages?",
     "The interface is English. Input in other languages usually works wherever the underlying task allows it."
    ],
    [
@@ -2054,7 +2054,7 @@
   "notes": [
    "Styled text hurts accessibility and search: screen readers and find-in-page often fail on it. Keep important words plain.",
    "The example below is real output, not a mockup.",
-   "It will not nag you with popups while you work. I hate that too."
+   "It will not nag you with popups while you work. No nagging popups, either."
   ],
   "faq": [
    [
@@ -2071,7 +2071,7 @@
   "meta": "Whitespace Cleaner — normalise messy spacing: collapse doubles, trim lines, tame blank rows. No account needed, answer in seconds.",
   "about": [
    "Runs of spaces become one, line ends get trimmed, and stacks of blank lines shrink to a limit you set. Text copied from PDFs and web pages, with its random gaps and padding, comes out looking typed by a human.",
-   "One blank line between paragraphs is the default, preserving structure without the caverns. Small tool, one job. That is the whole pitch. It will not nag you with popups while you work. I hate that too. It respects your time by loading light and answering immediately."
+   "One blank line between paragraphs is the default, preserving structure without the caverns. Small tool, one job. That is the whole pitch. It will not nag you with popups while you work. No nagging popups, either. It respects your time by loading light and answering immediately."
   ],
   "how": [
    "Paste the messy text.",
@@ -2085,7 +2085,7 @@
   "notes": [
    "It will also collapse intentional spacing in code or ASCII art. Clean prose with it, not formatted layouts.",
    "Screenshot it, copy it, print it; the result is yours.",
-   "Settings are labelled in plain words, not jargon, wherever I could manage it.",
+   "Settings are labelled in plain words, not jargon, wherever a plain label says it better.",
    "A second run with tweaked input is the fastest way to learn what it does."
   ],
   "faq": [
@@ -2112,8 +2112,8 @@
    "Edit until the numbers fit."
   ],
   "example": {
-   "input": "The quick brown fox jumps over the lazy dog.\nPack my box with five dozen liquor jugs.",
-   "output": "Words: 17\nUnique words: 16\nCharacters: 85\nSentences: 2"
+   "input": "The quick brown fox jumps over the lazy dog.\nPack the box with five dozen liquor jugs.",
+   "output": "Words: 17\nUnique words: 15\nCharacters: 86\nSentences: 2"
   },
   "notes": [
    "Reading time assumes an average pace around 200 words per minute. Dense material takes longer, whatever the counter says.",
@@ -2127,7 +2127,7 @@
     "As one word, the usual convention. Numbers count as words too."
    ],
    [
-    "Can I share this with my class or team?",
+    "Can this be shared with a class or team?",
     "Please do. It is just a link, and there is nothing to install at the other end."
    ]
   ]
@@ -2136,7 +2136,7 @@
   "meta": "Word Frequency Counter — rank every word by how often it appears in your text. Free to use in your browser, with nothing to install and nothing uploaded.",
   "about": [
    "The counter lists words from most to least frequent, which exposes overused terms in writing, dominant topics in a document, and the vocabulary of a text at a glance. Case is folded, so The and the count together. It is a quick diagnostic for keyword stuffing, repetitive drafts, and corpus curiosity.",
-   "I would rather show a limitation plainly than hide it in fine print. It will not nag you with popups while you work. I hate that too."
+   "Limitations belong in plain sight here, not hidden in fine print. It will not nag you with popups while you work. No nagging popups, either."
   ],
   "how": [
    "Paste your text.",
@@ -2144,8 +2144,8 @@
    "Copy it if you need the table."
   ],
   "example": {
-   "input": "The quick brown fox jumps over the lazy dog.\nPack my box with five dozen liquor jugs.",
-   "output": "the: 2 (11.76%)\nbox: 1 (5.88%)\nbrown: 1 (5.88%)\ndog: 1 (5.88%)\ndozen: 1 (5.88%)\nfive: 1 (5.88%)\nfox: 1 (5.88%)\n…"
+   "input": "The quick brown fox jumps over the lazy dog.\nPack the box with five dozen liquor jugs.",
+   "output": "the: 3 (17.65%)\nbox: 1 (5.88%)\nbrown: 1 (5.88%)\ndog: 1 (5.88%)\ndozen: 1 (5.88%)\nfive: 1 (5.88%)\nfox: 1 (5.88%)\n…"
   },
   "notes": [
    "Common words like 'the' and 'and' will top any English list. The interesting signal starts below them.",
@@ -2157,7 +2157,7 @@
     "No, words are extracted cleanly, so 'end.' and 'end' count as the same word."
    ],
    [
-    "What happens if I reload?",
+    "What happens if the page is reloaded?",
     "It resets to the sample. Nothing is saved, which is deliberate; copy anything you want to keep."
    ]
   ]
@@ -2189,10 +2189,10 @@
    ],
    [
     "Why so plain?",
-    "Because plain loads fast and breaks rarely. I spend the effort on the result, not the wallpaper."
+    "Because plain loads fast and breaks rarely. The effort goes on the result, not the wallpaper."
    ],
    [
-    "Can I use the result commercially?",
+    "Can the result be used commercially?",
     "Yes, the output is yours. Just double-check anything that ends up in print or in a contract."
    ]
   ]
@@ -2200,7 +2200,7 @@
  "bold-text-generator": {
   "meta": "Write Text in Bold — make text bold with Unicode characters that paste anywhere. Free to use in your browser, with nothing to install and nothing uploaded.",
   "about": [
-   "This is the page I open instead of writing a throwaway script. A second run with tweaked input is the fastest way to learn what it does.",
+   "A throwaway script would work too, but this page is already here. A second run with tweaked input is the fastest way to learn what it does.",
    "Letters become mathematical bold characters, so the emphasis survives in bios, usernames, and chats without formatting buttons. It reads as bold everywhere Unicode does, which is nearly everywhere.",
    "Digits have bold forms too, so numbers match the letters around them."
   ],
@@ -2255,11 +2255,11 @@
     "Unicode lacks a script small e in the main block, so a lookalike symbol fills in. It is the standard workaround."
    ],
    [
-    "Does my input get uploaded?",
+    "Does the input get uploaded?",
     "No. Everything runs in your browser tab, so what you paste stays on your device."
    ],
    [
-    "Can I use the result commercially?",
+    "Can the result be used commercially?",
     "Yes, the output is yours. Just double-check anything that ends up in print or in a contract."
    ]
   ]
@@ -2299,7 +2299,7 @@
  "write-text-in-subscript": {
   "meta": "Write Text in Subscript — drop characters below the line for formulas like H₂O. A small, free page that does this one job and then gets out of the way.",
   "about": [
-   "Digits and many letters have subscript forms in Unicode, so chemical formulas, footnote-style markers, and maths notation can be written in plain text. H2O becomes H₂O without any formatting support. This is the page I open instead of writing a throwaway script. Screenshot it, copy it, print it; the result is yours.",
+   "Digits and many letters have subscript forms in Unicode, so chemical formulas, footnote-style markers, and maths notation can be written in plain text. H2O becomes H₂O without any formatting support. No throwaway script needed; this page handles the job. Screenshot it, copy it, print it; the result is yours.",
    "Letters without subscript forms, like most capitals, stay at normal height, which is why formulas work better than whole words."
   ],
   "how": [
@@ -2313,7 +2313,7 @@
   "notes": [
    "Subscript coverage is patchy. If a character refuses to drop, Unicode probably has no small version of it.",
    "Copy the result before switching tabs if your browser is aggressive about discarding them.",
-   "Settings are labelled in plain words, not jargon, wherever I could manage it."
+   "Settings are labelled in plain words, not jargon, wherever the plain term is clear enough."
   ],
   "faq": [
    [
@@ -2322,11 +2322,11 @@
    ],
    [
     "Why is there no save button?",
-    "Because storing your input would mean keeping it somewhere, and I would rather not. Copy or screenshot the result."
+    "Because storing input would mean keeping it somewhere, and avoiding that is the point. Copy or screenshot the result."
    ],
    [
     "Why so plain?",
-    "Because plain loads fast and breaks rarely. I spend the effort on the result, not the wallpaper."
+    "Because plain loads fast and breaks rarely. The effort goes on the result, not the wallpaper."
    ]
   ]
  },
@@ -2335,7 +2335,7 @@
   "about": [
    "Superscript Unicode characters turn mc2 into mc² and let footnote markers and powers live in plain text. Digits and most letters have raised forms.",
    "It is the quick fix for maths in chat messages, where x^2 looks clunky and real formatting is unavailable.",
-   "Works on a phone, though big inputs are kinder on a keyboard. You can run it as many times as you like; there is no quota ticking down. It will not nag you with popups while you work. I hate that too. Screenshot it, copy it, print it; the result is yours."
+   "Works on a phone, though big inputs are kinder on a keyboard. You can run it as many times as you like; there is no quota ticking down. It will not nag you with popups while you work. Interruptions like that stay out of it. Screenshot it, copy it, print it; the result is yours."
   ],
   "how": [
    "Type your text.",
@@ -2353,15 +2353,15 @@
   ],
   "faq": [
    [
-    "Can I write negative exponents?",
+    "Is it possible to write negative exponents?",
     "The minus sign has a superscript form too, so x⁻² works as expected."
    ],
    [
-    "Can I use it offline?",
+    "Can this be used offline?",
     "Once the page has loaded, yes. Everything after that is local computation."
    ],
    [
-    "Can I use the result commercially?",
+    "Can the result be used commercially?",
     "Yes, the output is yours. Just double-check anything that ends up in print or in a contract."
    ]
   ]
@@ -2369,7 +2369,7 @@
  "list-intersection": {
   "meta": "List Intersection — find the items that appear in both of two lists. Free to use in your browser, with nothing to install and nothing uploaded.",
   "about": [
-   "Paste two lists, one item per line, and only the entries present in both come back, in the order they first appeared. Comparing attendee lists, tag sets, or inventory exports stops being an eyeball exercise. I made this after doing the same job by hand one time too many. What you see is the whole tool; there is no pro tier hiding the good part.",
+   "Paste two lists, one item per line, and only the entries present in both come back, in the order they first appeared. Comparing attendee lists, tag sets, or inventory exports stops being an eyeball exercise. Doing the same job by hand one time too many is exactly the problem this page removes. What you see is the whole tool; there is no pro tier hiding the good part.",
    "Case-insensitive matching and space trimming are optional, because real lists are rarely typed consistently. Duplicates within a list collapse to one."
   ],
   "how": [
@@ -2424,7 +2424,7 @@
     "No, order is preserved. Run the output through sort lines if you want it alphabetical."
    ],
    [
-    "Can I use it offline?",
+    "Can this be used offline?",
     "Once the page has loaded, yes. Everything after that is local computation."
    ]
   ]
@@ -2433,7 +2433,7 @@
   "meta": "List Difference — see what is in one list but missing from the other. Free to use in your browser, with nothing to install and nothing uploaded.",
   "about": [
    "It subtracts the second list from the first and shows the leftovers: who has not replied, which files are missing, what changed between exports. Flip the direction to ask the question the other way around. Case and surrounding spaces can be ignored, so formatting drift does not create phantom differences.",
-   "Nothing is sent anywhere. Close the tab and it forgets you existed. Settings are labelled in plain words, not jargon, wherever I could manage it. What you see is the whole tool; there is no pro tier hiding the good part."
+   "Nothing is sent anywhere. Close the tab and it forgets you existed. Settings are labelled in plain words, not jargon, wherever the plain term is clear enough. What you see is the whole tool; there is no pro tier hiding the good part."
   ],
   "how": [
    "Paste the first list.",
@@ -2453,7 +2453,7 @@
   ],
   "faq": [
    [
-    "How do I see differences both ways?",
+    "How to see differences both ways?",
     "Run it once each direction, or use the diff checker for a line-by-line view of both."
    ]
   ]
@@ -2484,7 +2484,7 @@
     "Yes, stray control bytes are dropped too, while tabs and newlines, the useful ones, stay."
    ],
    [
-    "Can I use it offline?",
+    "Can this be used offline?",
     "Once the page has loaded, yes. Everything after that is local computation."
    ]
   ]
@@ -2516,11 +2516,11 @@
     "No, only letters move. Digits and punctuation stay put, which leaks word shapes but keeps formatting readable."
    ],
    [
-    "Can I use it offline?",
+    "Can this be used offline?",
     "Once the page has loaded, yes. Everything after that is local computation."
    ],
    [
-    "Do you keep my data?",
+    "Is any data kept?",
     "No. There is nowhere for it to go; the work happens in your tab and dies with it."
    ]
   ]
@@ -2529,7 +2529,7 @@
   "meta": "Vigenère Cipher — encode with a keyword so the same letter never maps the same way twice. No sign-up, no uploads, just the answer as soon as you type.",
   "about": [
    "A repeating key shifts each letter by a different amount, which broke simple frequency analysis for centuries and earned the cipher a reputation as unbreakable. Attack at dawn with the key lemon becomes lxfopvefrnhr, the textbook example. Case is preserved and the key only advances on letters, so spaces and punctuation do not throw the alignment off.",
-   "I use this myself, which keeps me honest about the rough edges. If you are checking someone else's work, this is a quick second opinion."
+   "It gets regular use, so the rough edges stay hard to ignore. If you are checking someone else's work, this is a quick second opinion."
   ],
   "how": [
    "Type your message.",
@@ -2553,7 +2553,7 @@
     "Longer and less guessable is better. A single repeated word is the classic weakness."
    ],
    [
-    "Can I share this with my class or team?",
+    "Can this be shared with a class or team?",
     "Please do. It is just a link, and there is nothing to install at the other end."
    ]
   ]
@@ -2561,7 +2561,7 @@
  "xor-cipher": {
   "meta": "XOR Cipher — XOR text with a repeating key and get hex or base64 back. A small, free page that does this one job and then gets out of the way.",
   "about": [
-   "I made this after doing the same job by hand one time too many. No file to install and nothing to configure before the first result.",
+   "One time too many doing this by hand is reason enough for a page that does it. No file to install and nothing to configure before the first result.",
    "Each byte of your text is XORed with the key bytes in turn, the operation at the heart of stream ciphers and a staple of CTF challenges. Output is hex or base64, since raw XOR bytes are rarely printable.",
    "Decoding is the same operation with the same key, and UTF-8 text round-trips cleanly through either encoding."
   ],

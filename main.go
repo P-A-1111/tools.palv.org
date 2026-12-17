@@ -1,7 +1,12 @@
 package main
 
 import (
+	"bytes"
 	"compress/gzip"
+	"crypto/hmac"
+	"crypto/sha256"
+	"encoding/base64"
+	"io"
 	"embed"
 	"encoding/json"
 	"fmt"
@@ -35,7 +40,7 @@ var slugCat = map[string]string{} // slug -> category name
 
 const lastmod = "2026-12-16"
 const githubURL = "https://github.com/P-A-1111/tools.palv.org"
-const assetV = "20261216d"
+const assetV = "20261216e"
 
 // Assets (CSS/JS/libs/Pagefind index) are served from R2 via
 // static.palv.org under a versioned path when ASSET_BASE is set,
@@ -144,8 +149,8 @@ func footerHTML() string {
 		}
 	}
 	return `<footer data-pagefind-ignore><div class="foot-grid">` +
-		`<div class="foot-brand"><a class="brand" href="/"><img src="` + asset("p.svg") + `" alt="">tools<em>.palv.org</em></a>` +
-		`<p>` + fmt.Sprint(len(tools)) + ` free tools. Most run entirely in your browser; downloaders fetch public media through our resolver. No sign-up.</p>` +
+		`<div class="foot-brand"><a class="brand" href="/"><img src="` + asset("p.svg") + `" alt="">tools</a>` +
+		`<p>` + fmt.Sprint(len(tools)) + ` free tools. Most run entirely in your browser; downloaders fetch public media through the backend. No sign-up.</p>` +
 		`<p class="foot-note">Open source on <a href="` + githubURL + `" rel="noopener">GitHub</a>.</p></div>` +
 		`<nav class="foot-col" aria-label="Popular tools"><h2>Popular tools</h2>` + pop.String() + `</nav>` +
 		`<nav class="foot-col" aria-label="Categories"><h2>Categories</h2>` + cats.String() +
@@ -154,7 +159,7 @@ func footerHTML() string {
 		`<a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a>` +
 		`<a href="/terms">Terms</a><a href="/cookies">Cookies</a><a href="/credits">Credits</a><a href="` + githubURL + `" rel="noopener">GitHub</a></nav>` +
 		`</div><div class="foot-bar"><span>© ` + fmt.Sprint(time.Now().Year()) + ` tools.palv.org</span>` +
-		`<span>Most tools run in your browser · downloaders use our resolver</span>` +
+		`<span>Most tools run in your browser · downloaders use the backend</span>` +
 		`<button class="foot-top" id="to-top" type="button">Back to top ↑</button></div></footer>`
 }
 
@@ -174,13 +179,19 @@ func page(title, desc, canonical, bodyAttrs, headExtra, body string) string {
 		`<meta name="twitter:description" content="` + esc(desc) + `">` +
 		`<link rel="icon" href="` + asset("p.svg") + `" type="image/svg+xml">` +
 		`<link rel="manifest" href="/manifest.webmanifest">` +
+		`<link rel="stylesheet" href="` + asset("vendor/bootstrap-2.3.2.css") + `?v=` + assetV + `">` +
+		`<link rel="stylesheet" href="` + asset("vendor/bootstrap-responsive-2.3.2.css") + `?v=` + assetV + `">` +
 		`<link rel="stylesheet" href="` + asset("style.css") + `?v=` + assetV + `">` + headExtra + `</head>` +
 		`<body ` + bodyAttrs + `>` +
 		`<a class="skip" href="#main">Skip to content</a>` +
-		`<header class="top" data-pagefind-ignore><a class="brand" href="/"><img src="` + asset("p.svg") + `" alt="">tools<em>.palv.org</em></a>` +
+		`<header class="top navbar navbar-inverse" data-pagefind-ignore><a class="brand" href="/" aria-label="tools home"><img src="` + asset("p.svg") + `" alt=""><span>tools</span></a>` +
 		`<form class="top-search" action="/" method="get" role="search">` +
 		`<input id="top-q" type="search" name="q" aria-label="Search tools" placeholder="Search tools…  ( / )" autocomplete="off"></form>` +
-		`<nav class="top-nav" aria-label="Main"><a href="/categories">Categories</a><a href="/?saved=1">Saved</a></nav></header>` +
+		`<button class="burger btn btn-navbar" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="top-menu"><span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"></span></button>` +
+		`<nav class="top-menu" id="top-menu" aria-label="Main" hidden>` +
+		`<a href="/#featured">Featured</a><a href="/category/downloaders">Downloaders</a><a href="/categories">Categories</a><a href="/?saved=1">Saved</a>` +
+		`<a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/credits">Credits</a>` +
+		`<a href="` + githubURL + `" rel="noopener">GitHub</a></nav></header>` +
 		`<main id="main" data-pagefind-body>` + body + `</main>` +
 		footerHTML() + consentScript() +
 		prefetchScripts() +
@@ -225,7 +236,7 @@ func hub(w http.ResponseWriter, r *http.Request) {
 	}
 	featuredHTML := `<section class="sec" id="featured"><h2>Featured tools</h2><div class="grid">` + strings.Join(featCards, "") + `</div>` +
 		`<p class="note" style="margin-top:12px">Downloaders save public media you own or have the right to keep — <a href="/category/downloaders">see all downloaders</a>.</p></section>`
-	body := fmt.Sprintf(`<section class="hero"><h1>Free online tools</h1>`+
+	body := fmt.Sprintf(`<section class="hero hero-unit"><h1>Free online tools</h1>`+
 		`<p>%d tools, picked to be worth using. Downloaders for the platforms you actually use, plus text, image, code and PDF tools that run in your browser. No sign-up.</p>`+
 		`<div class="search"><input id="q" type="search" aria-label="Search tools" placeholder="Search %d tools…" autocomplete="off" autofocus></div>`+
 		`<div class="chips" id="chips"></div><p class="note" id="count" style="margin-top:16px"></p></section>`+
@@ -320,13 +331,13 @@ func toolPage(w http.ResponseWriter, r *http.Request, t *Tool) {
 	}
 	ldJSON, _ := json.Marshal(ldObj)
 	ld = `<script type="application/ld+json">` + string(ldJSON) + `</script>`
-	body := `<div class="tool-head"><div class="crumb"><a href="/">tools</a> / <a href="/category/` + catSlug[t.Category] + `">` + esc(t.Category) + `</a></div>` +
+	body := `<div class="tool-head"><div class="crumb breadcrumb" data-pagefind-ignore><a href="/">tools</a> / <a href="/category/` + catSlug[t.Category] + `">` + esc(t.Category) + `</a></div>` +
 		`<h1>` + esc(t.Name) + `</h1><p>` + esc(desc) + `</p>` +
-		`<div class="row"><button class="btn" id="fav" type="button">☆ Save</button>` +
+		`<div class="row" data-pagefind-ignore><button class="btn" id="fav" type="button">☆ Save</button>` +
 		`<button class="btn" id="share" type="button">Copy link</button></div></div>` +
-		`<div class="panel" id="app"></div>` +
+		`<div class="panel well" id="app"></div>` +
 		adSlot() + aboutHTML + rel +
-		`<script>window.TOOL=` + string(toolJSON) + `</script>` +
+		`<script>window.TOOL=` + string(toolJSON) + `;window.TOOLS_JWT=` + fmt.Sprintf("%q", issueJWT()) + `</script>` +
 		`<script src="` + asset("base.js") + `?v=` + assetV + `"></script>` +
 		`<script src="` + asset("families/"+t.Family+".js") + `?v=` + assetV + `"></script>` +
 		`<script>ToolFamilies[` + fmt.Sprintf("%q", t.Family) + `].mount(document.getElementById('app'),window.TOOL)</script>`
@@ -335,7 +346,7 @@ func toolPage(w http.ResponseWriter, r *http.Request, t *Tool) {
 }
 
 var catText = map[string]string{
-	"Downloaders":               "Save public media you own or have the right to keep: TikTok, Instagram, X, Facebook, Pinterest, SoundCloud and more, one page per platform. Paste a public link, get the file. No sign-up, no watermark added by us, and nothing private — if a post needs a login to view, these tools cannot see it either.",
+	"Downloaders":               "Save public media you own or have the right to keep: TikTok, Instagram, X, Facebook, Vimeo, Dailymotion, Bluesky, Tumblr, Twitch, Snapchat, VK, Rutube, OK.ru and Streamable, one page per platform. Paste a public link, pick Video only, Video+audio or Audio only, and get the file. No sign-up, no watermark added, and nothing private — if a post needs a login to view, these tools cannot see it either.",
 	"Text":                      "Style, reshape and clean up text: fancy Unicode fonts you can copy anywhere, case conversion, reversing, repeating and wrapping. Paste, tap a result, copy — it all happens in your browser.",
 	"Clean & Extract":           "Pull the useful parts out of messy text and strip the rest: emails, URLs, duplicates, accents, extra spaces and markup. Nothing you paste is uploaded.",
 	"Color & CSS":               "Colors and CSS you can see before you copy: converters, contrast checks, gradients, shadows and generators with live previews and ready-to-paste code.",
@@ -389,7 +400,7 @@ func categoryPage(w http.ResponseWriter, r *http.Request, cat string) {
 	if len(desc) > 160 {
 		desc = desc[:157] + "…"
 	}
-	body := `<div class="tool-head"><div class="crumb"><a href="/">tools</a> / ` + esc(cat) + `</div>` +
+	body := `<div class="tool-head"><div class="crumb breadcrumb" data-pagefind-ignore><a href="/">tools</a> / ` + esc(cat) + `</div>` +
 		`<h1>` + esc(cat) + ` tools</h1><p>` + esc(intro) + `</p></div>` +
 		`<section class="sec"><h2>` + fmt.Sprint(len(items)) + ` tools</h2><div class="grid">` + strings.Join(items, "") + `</div></section>`
 	ld := `<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":` +
@@ -492,6 +503,110 @@ var toolKeywords = map[string]string{
 	"spin-the-wheel":            "random picker name wheel",
 }
 
+
+// Downloader backend access: the client never sees the backend address
+// or its API key. Downloader pages carry a short-lived HS256 JWT
+// signed with TOOLS_JWT_SECRET (server env only); /api/download
+// validates it, checks the Origin, then calls the backend configured
+// in RESOLVER_URL with COBALT_API_KEY, both server env only.
+var jwtSecret = os.Getenv("TOOLS_JWT_SECRET")
+var resolverURL = os.Getenv("RESOLVER_URL")
+var cobaltKey = os.Getenv("COBALT_API_KEY")
+
+func b64(b []byte) string { return base64.RawURLEncoding.EncodeToString(b) }
+
+func issueJWT() string {
+	if jwtSecret == "" {
+		return ""
+	}
+	header := b64([]byte(`{"alg":"HS256","typ":"JWT"}`))
+	claims := b64([]byte(fmt.Sprintf(`{"iss":"tools.palv.org","aud":"download","exp":%d}`,
+		time.Now().Add(10*time.Minute).Unix())))
+	mac := hmac.New(sha256.New, []byte(jwtSecret))
+	mac.Write([]byte(header + "." + claims))
+	return header + "." + claims + "." + b64(mac.Sum(nil))
+}
+
+func validJWT(tok string) bool {
+	if jwtSecret == "" {
+		return false
+	}
+	parts := strings.Split(tok, ".")
+	if len(parts) != 3 {
+		return false
+	}
+	mac := hmac.New(sha256.New, []byte(jwtSecret))
+	mac.Write([]byte(parts[0] + "." + parts[1]))
+	if !hmac.Equal([]byte(b64(mac.Sum(nil))), []byte(parts[2])) {
+		return false
+	}
+	raw, err := base64.RawURLEncoding.DecodeString(parts[1])
+	if err != nil {
+		return false
+	}
+	var claims struct {
+		Aud string `json:"aud"`
+		Exp int64  `json:"exp"`
+	}
+	if json.Unmarshal(raw, &claims) != nil {
+		return false
+	}
+	return claims.Aud == "download" && claims.Exp > time.Now().Unix()
+}
+
+func downloadProxy(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Content-Type", "application/json")
+	if r.Method != http.MethodPost {
+		w.WriteHeader(405)
+		fmt.Fprint(w, `{"status":"error","error":{"code":"error.api.method"}}`)
+		return
+	}
+	if origin := r.Header.Get("Origin"); origin != "" &&
+		origin != "https://tools.palv.org" &&
+		!strings.HasPrefix(origin, "http://127.0.0.1") &&
+		!strings.HasPrefix(origin, "http://localhost") {
+		w.WriteHeader(403)
+		fmt.Fprint(w, `{"status":"error","error":{"code":"error.api.origin"}}`)
+		return
+	}
+	if !validJWT(strings.TrimPrefix(r.Header.Get("Authorization"), "Bearer ")) {
+		w.WriteHeader(401)
+		fmt.Fprint(w, `{"status":"error","error":{"code":"error.api.auth.jwt"}}`)
+		return
+	}
+	if resolverURL == "" {
+		w.WriteHeader(503)
+		fmt.Fprint(w, `{"status":"error","error":{"code":"error.api.auth.key.missing"}}`)
+		return
+	}
+	body, err := io.ReadAll(io.LimitReader(r.Body, 8192))
+	if err != nil {
+		w.WriteHeader(400)
+		return
+	}
+	req, err := http.NewRequest(http.MethodPost, resolverURL, bytes.NewReader(body))
+	if err != nil {
+		w.WriteHeader(502)
+		return
+	}
+	req.Header.Set("Accept", "application/json")
+	req.Header.Set("Content-Type", "application/json")
+	if cobaltKey != "" {
+		req.Header.Set("Authorization", "Api-Key "+cobaltKey)
+	}
+	client := &http.Client{Timeout: 60 * time.Second}
+	res, err := client.Do(req)
+	if err != nil {
+		w.WriteHeader(502)
+		fmt.Fprint(w, `{"status":"error","error":{"code":"error.api.fetch.fail"}}`)
+		return
+	}
+	defer res.Body.Close()
+	w.WriteHeader(res.StatusCode)
+	io.Copy(w, io.LimitReader(res.Body, 1<<20))
+}
+
+
 func main() {
 	raw, err := assets.ReadFile("data/tools.json")
 	if err != nil {
@@ -589,7 +704,7 @@ func main() {
 		"about": {"About — tools.palv.org", "What tools.palv.org is: hundreds of free tools that run entirely in your browser, with no uploads and no sign-up.",
 			`<div class="tool-head"><nav class="crumb" aria-label="Breadcrumb"><a href="/">tools</a> / <span aria-current="page">About</span></nav><h1>About</h1></div><section class="sec desc">` +
 				`<p>tools.palv.org is a collection of free everyday tools — text, image, code, color, calculators, games and more — built to be fast, private and usable without an account.</p>` +
-				`<p>Almost every tool runs entirely in your browser: text you type and files you open are processed on your own device and never uploaded. The exception is the downloader pages, where the public link you paste is sent to our resolver so it can fetch the media file for you.</p>` +
+				`<p>Almost every tool runs entirely in your browser: text you type and files you open are processed on your own device and never uploaded. The exception is the downloader pages, where the public link you paste is sent to the backend so it can fetch the media file for you.</p>` +
 				`<p>The site is open source. You can read how each tool works, report a bug or suggest a new tool on <a href="` + githubURL + `" rel="noopener">GitHub</a>.</p></section>`},
 		"credits": {"Credits — tools.palv.org", "Open source credits for tools.palv.org: the projects that inspired this toolbox and their licenses.",
 			`<div class="tool-head"><nav class="crumb" aria-label="Breadcrumb"><a href="/">tools</a> / <span aria-current="page">Credits</span></nav><h1>Credits</h1></div><section class="sec desc">` +
@@ -602,8 +717,8 @@ func main() {
 				`<li><a href="https://github.com/twbs/bootstrap" rel="noopener">Bootstrap 2.3.2</a> (Apache-2.0) — the classic design language this site recreates in its own small stylesheet. No framework files shipped.</li>` +
 				`<li><a href="https://github.com/GoogleChromeLabs/quicklink" rel="noopener">quicklink</a> (Apache-2.0) — prefetches visible links in idle time on browsers without Speculation Rules, respecting data saver and slow connections. Navigation itself uses the native Speculation Rules API (prerender on hover, downloaders excluded).</li>` +
 				`<li><a href="https://github.com/Pagefind/pagefind" rel="noopener">Pagefind</a> (MIT) — the static search index behind the search box. The index is built from the published pages and served from this site; queries never leave your browser.</li>` +
-				`<li><a href="https://github.com/imputnet/cobalt" rel="noopener">Cobalt</a> (AGPL-3.0) — the open source media resolver behind the downloader pages, self-hosted at resolver.invalid.</li></ul>` +
-				`<p>Where an implementation follows a standard algorithm (QR codes, hashes, ciphers), it was written from the specification for this site. This site's own source is MIT licensed on <a href="` + githubURL + `" rel="noopener">GitHub</a>.</p></section>`},
+				`<li><a href="https://github.com/imputnet/cobalt" rel="noopener">Cobalt</a> (AGPL-3.0) — the open source media resolver behind the downloader pages, self-hosted behind this site.</li></ul>` +
+				`<p>Where an implementation follows a standard algorithm (QR codes, hashes, ciphers), it was written from the specification for this site. This site's own source is AGPL-3.0 licensed on <a href="` + githubURL + `" rel="noopener">GitHub</a>.</p></section>`},
 		"contact": {"Contact — tools.palv.org", "How to contact tools.palv.org: email for questions, bug reports and tool requests.",
 			`<div class="tool-head"><nav class="crumb" aria-label="Breadcrumb"><a href="/">tools</a> / <span aria-current="page">Contact</span></nav><h1>Contact</h1></div><section class="sec desc">` +
 				`<p>Questions, bug reports and tool requests are welcome by email: <a href="mailto:contact@palv.org">contact@palv.org</a>.</p>` +
@@ -612,7 +727,7 @@ func main() {
 		"privacy": {"Privacy Policy — tools.palv.org", "Privacy policy for tools.palv.org: tools run locally in your browser, what is stored, cookies and advertising.",
 			`<div class="tool-head"><nav class="crumb" aria-label="Breadcrumb"><a href="/">tools</a> / <span aria-current="page">Privacy Policy</span></nav><h1>Privacy Policy</h1></div><section class="sec desc">` +
 				`<p>Last updated: ` + lastmod + `.</p><h3>Your data stays on your device</h3>` +
-				`<p>Almost all tools on this site run in your browser. Text you type and files you open are processed locally and are not uploaded, stored or seen by us. The exception is the downloader pages: the public link you paste is sent to our resolver (resolver.invalid), which fetches the media and returns a temporary download link. Pasted links are not stored by us beyond standard server logs.</p>` +
+				`<p>Almost all tools on this site run in your browser. Text you type and files you open are processed locally and are not uploaded, stored or seen by us. The exception is the downloader pages: the public link you paste is sent to the backend, which fetches the media and returns a temporary download link. Pasted links are not stored by us beyond standard server logs.</p>` +
 				`<h3>What is stored in your browser</h3><p>Favorites and recently used tools are saved in your browser's local storage so the hub can show them back to you. This data never leaves your device and you can clear it any time in your browser settings. If advertising is enabled and you accept cookies, your consent choice is also stored locally.</p>` +
 				`<h3>Cookies and advertising</h3><p>When advertising is active, Google AdSense may set cookies to serve and measure ads, including personalized ads where allowed. You can decline in the consent banner, manage choices in your <a href="https://adssettings.google.com" rel="noopener">Google Ads settings</a>, and read how Google uses data at <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">policies.google.com/technologies/partner-sites</a>. See also our <a href="/cookies">Cookie Policy</a>.</p>` +
 				`<h3>Server logs</h3><p>Like most websites, our hosting and CDN (Cloudflare) keep standard technical logs such as IP address, browser type and requested page, used for security, abuse prevention and reliability. Logs are not used to profile tool contents, which we never receive.</p>` +
@@ -620,9 +735,9 @@ func main() {
 		"terms": {"Terms of Use — tools.palv.org", "Terms of use for tools.palv.org: free browser tools provided as-is, acceptable use and liability.",
 			`<div class="tool-head"><nav class="crumb" aria-label="Breadcrumb"><a href="/">tools</a> / <span aria-current="page">Terms of Use</span></nav><h1>Terms of Use</h1></div><section class="sec desc">` +
 				`<p>Last updated: ` + lastmod + `.</p>` +
-				`<p>tools.palv.org provides free tools, most running in your browser and downloaders fetching public media through our resolver, provided "as is". Only download content that is yours or that you have the right to save; you are responsible for how you use downloaded files. The tools are provided "as is" without warranties of any kind. Results — calculations, conversions, generated files — should be checked before you rely on them for legal, medical, financial or safety-critical decisions; estimators on this site are not official measurements.</p>` +
+				`<p>tools.palv.org provides free tools, most running in your browser and downloaders fetching public media through the backend, provided "as is". Only download content that is yours or that you have the right to save; you are responsible for how you use downloaded files. The tools are provided "as is" without warranties of any kind. Results — calculations, conversions, generated files — should be checked before you rely on them for legal, medical, financial or safety-critical decisions; estimators on this site are not official measurements.</p>` +
 				`<p>You may use the tools for personal and commercial work and use their output freely. You agree not to use the site to break the law, infringe others' rights, impersonate real people, or attack, scrape abusively or disrupt the service.</p>` +
-				`<p>To the maximum extent permitted by law, we are not liable for damages arising from use of the tools or their output. The source code is available under the MIT license on <a href="` + githubURL + `" rel="noopener">GitHub</a>.</p>` +
+				`<p>To the maximum extent permitted by law, we are not liable for damages arising from use of the tools or their output. The source code is available under the AGPL-3.0 license on <a href="` + githubURL + `" rel="noopener">GitHub</a>.</p>` +
 				`<p>Questions about these terms: <a href="mailto:contact@palv.org">contact@palv.org</a>.</p></section>`},
 		"cookies": {"Cookie Policy — tools.palv.org", "Cookie policy for tools.palv.org: local storage, consent and advertising cookies.",
 			`<div class="tool-head"><nav class="crumb" aria-label="Breadcrumb"><a href="/">tools</a> / <span aria-current="page">Cookie Policy</span></nav><h1>Cookie Policy</h1></div><section class="sec desc">` +
@@ -693,9 +808,10 @@ func main() {
 		b.WriteString("\n## Site\n\n")
 		b.WriteString("- [About](https://tools.palv.org/about)\n- [Contact](https://tools.palv.org/contact)\n- [Privacy](https://tools.palv.org/privacy)\n- [Terms](https://tools.palv.org/terms)\n- [Credits](https://tools.palv.org/credits)\n")
 		b.WriteString("- [Sitemap](https://tools.palv.org/sitemap.xml)\n- [Full tool list for LLMs](https://tools.palv.org/llms-full.txt)\n")
-		b.WriteString("- [Source code](https://github.com/P-A-1111/tools.palv.org): MIT licensed\n")
+		b.WriteString("- [Source code](https://github.com/P-A-1111/tools.palv.org): AGPL-3.0 licensed\n")
 		return b.String()
 	}
+	mux.HandleFunc("/api/download", downloadProxy)
 	mux.HandleFunc("/llms.txt", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
 		w.Header().Set("Cache-Control", "public, max-age=3600")
@@ -745,7 +861,7 @@ func main() {
 			if dest == "410" {
 				w.WriteHeader(410)
 				writeHTML(w, page("Removed — tools.palv.org", "This tool was removed in a quality cleanup.", "https://tools.palv.org/",
-					"", `<meta name="robots" content="noindex">`, `<section class="hero"><h1>Removed</h1><p>That tool did not make the quality cut and was removed.</p><a class="btn btn-p" href="/">Browse the tools that stayed</a></section>`))
+					"", `<meta name="robots" content="noindex">`, `<section class="hero hero-unit"><h1>Removed</h1><p>That tool did not make the quality cut and was removed.</p><a class="btn btn-p" href="/">Browse the tools that stayed</a></section>`))
 				return
 			}
 			http.Redirect(w, r, dest, http.StatusMovedPermanently)
@@ -753,7 +869,7 @@ func main() {
 		}
 		w.WriteHeader(404)
 		writeHTML(w, page("Not found — tools.palv.org", "Tool not found.", "https://tools.palv.org/",
-			"", `<meta name="robots" content="noindex">`, `<section class="hero"><h1>Not found</h1><p>That tool does not exist yet.</p><a class="btn btn-p" href="/">Browse all tools</a></section>`))
+			"", `<meta name="robots" content="noindex">`, `<section class="hero hero-unit"><h1>Not found</h1><p>That tool does not exist yet.</p><a class="btn btn-p" href="/">Browse all tools</a></section>`))
 	})
 
 	port := os.Getenv("PORT")

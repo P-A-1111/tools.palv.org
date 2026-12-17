@@ -3,7 +3,7 @@
   "meta": "Design a square album cover in your browser: your photo or a gradient background, album title and artist name over a dark band. 1000×1000 PNG, no upload needed.",
   "about": [
    "Releasing a track and the distributor wants artwork before anything else. This maker gives you a 1000×1000 square — the shape every streaming service expects — with your photo filling the frame, or a dark gradient if you don't have one, and the title and artist name set over a shaded band at the bottom.",
-   "It's deliberately simple: two lines of text, one image, done. That constraint is also its honesty — for layered collages and custom lettering you still want a real design tool. For a demo, a single, or a placeholder that doesn't look like one, this is enough. I release music too, and artwork deadlines have made me cry exactly once. Never again."
+   "It's deliberately simple: two lines of text, one image, done. That constraint is also its honesty — for layered collages and custom lettering you still want a real design tool. For a demo, a single, or a placeholder that doesn't look like one, this is enough. Artwork deadlines have a way of arriving before the artwork does. This page is the quick way out."
   ],
   "how": [
    "Type the album title and artist name.",
@@ -24,7 +24,7 @@
     "No, it never leaves your device."
    ],
    [
-    "Can I move the text?",
+    "Is it possible to move the text?",
     "No, the title block sits at the bottom. That fixed layout is what keeps it quick."
    ]
   ]
@@ -32,7 +32,7 @@
  "audio-trimmer": {
   "meta": "Trim an audio file to the exact seconds you want and download the cut as WAV, all in your browser. Waveform preview included, and the file never gets uploaded.",
   "about": [
-   "Voice notes with ten seconds of silence at the start, a song intro you want gone, a ringtone hiding inside a longer track — trimming is a small job that shouldn't need a full audio editor or an upload to some converter site. Voice notes from my family start with 'hello? hello?' for six seconds. Every time. This is why.",
+   "Voice notes with ten seconds of silence at the start, a song intro you want gone, a ringtone hiding inside a longer track — trimming is a small job that shouldn't need a full audio editor or an upload to some converter site. Plenty of voice notes start with 'hello? hello?' for six seconds. Every time. That dead air is what this trims.",
    "Load the file, look at the waveform, type start and end in seconds, play the selection to check your cut, then download. The output is uncompressed WAV, cut sample-accurately at the times you set. MP3, WAV, OGG and M4A usually decode fine, depending on your browser."
   ],
   "how": [
@@ -50,7 +50,7 @@
   ],
   "faq": [
    [
-    "Can I trim an MP3 and keep it MP3?",
+    "Is it possible to trim an MP3 and keep it MP3?",
     "The download is WAV. Keeping MP3 would mean re-encoding, which this lightweight tool doesn't do."
    ],
    [
@@ -63,7 +63,7 @@
   "meta": "Paste a base64 string or a full data URI and see the image it encodes, then download it as a file. Decoded in your browser, so the string stays on your device.",
   "about": [
    "Base64 images turn up in API responses, database dumps, CSS files and log output — a wall of letters where a picture should be. Paste that wall here and you'll see the actual image, its format, its dimensions and its size, with a download button.",
-   "I once stared at a base64 blob in a database wondering if it was a receipt or a cat. It was a cat.",
+   "A base64 blob in a database could be a receipt or a cat. Decoding it here settles the question; sometimes it really is a cat.",
    "Both forms work: a full data:image/png;base64,… URI, or the raw string with no prefix, in which case the format is sniffed from the first bytes. Line breaks and spaces in the pasted text are fine. If the string is truncated or isn't an image, the page says so instead of showing a broken icon."
   ],
   "how": [
@@ -93,7 +93,7 @@
  "bass-booster": {
   "meta": "Boost the bass of a song in your browser with a low-shelf filter, preview it live, and export the result as WAV. Your audio file is never uploaded anywhere.",
   "about": [
-   "Cheap earbuds and laptop speakers swallow the low end, and sometimes a track you love just sounds thin. Load it here, push the bass gain slider, and listen to the difference in real time before committing to anything. My car speakers are tragic. This is how I preview whether a track will survive them.",
+   "Cheap earbuds and laptop speakers swallow the low end, and sometimes a track you love just sounds thin. Load it here, push the bass gain slider, and listen to the difference in real time before committing to anything. Weak car speakers and cheap earbuds are the real test. This previews whether a track survives them.",
    "Under the hood it's a low-shelf EQ filter centered around 180 Hz, the same basic move a mixing engineer would make, plus pitch, speed and reverb sliders if you want to mess around further. Export renders the whole thing to a WAV file on your device."
   ],
   "how": [
@@ -111,7 +111,7 @@
   ],
   "faq": [
    [
-    "Will this damage my speakers?",
+    "Will this damage speakers?",
     "At sane levels, no. Cranked bass at full volume is hard on small drivers, so preview at moderate volume."
    ],
    [
@@ -124,7 +124,7 @@
   "meta": "Sketch a beat on a 16-step grid in your browser: kick, snare, hat and clap, tempo you control, sounds synthesized live. No samples, nothing to install.",
   "about": [
    "Every beat starts as a loop. This grid gives you four drum sounds across sixteen steps — one bar of sixteenths — and a tempo slider, which is enough to test whether an idea in your head actually grooves before you open a DAW.",
-   "I still tap patterns on tables. This is the table, but with better sounds.",
+   "Patterns get tapped on tables anyway. This is the table, but with better sounds.",
    "The sounds are synthesized with oscillators and filtered noise, not samples, so there's nothing to load and it works offline once the page is open. A starter pattern is loaded so you hear something immediately; clear it and build your own."
   ],
   "how": [
@@ -142,7 +142,7 @@
   ],
   "faq": [
    [
-    "Can I record the beat?",
+    "Is it possible to record the beat?",
     "Not from this page. Use it to find the pattern, then rebuild it where you produce."
    ],
    [
@@ -155,7 +155,7 @@
   "meta": "Find harmonically compatible keys for DJ mixing with the Camelot wheel: pick a key and see the codes that blend with it, plus the key names behind each code.",
   "about": [
    "Mixing two tracks in clashing keys sounds wrong even when the beatmatching is perfect. The Camelot system turns music theory into clock arithmetic: tracks with the same code, one number either side, or the same number with the other letter will generally blend.",
-   "I learned mixing the hard way: two great tracks, one horrible key clash, a room full of wincing.",
+   "Mixing gets learned the hard way: two great tracks, one horrible key clash, a room full of wincing.",
    "Click any key and the compatible codes light up, with names spelled out so you don't have to memorize that 8A is A minor. It covers all 24 major and minor keys, which is the whole wheel."
   ],
   "how": [
@@ -177,7 +177,7 @@
     "A is minor, B is major. Same number, different letter is the relative major or minor."
    ],
    [
-    "Can I jump more than one number?",
+    "Is it possible to jump more than one number?",
     "A is minor, B is major. That's the whole code."
    ]
   ]
@@ -186,7 +186,7 @@
   "meta": "Compress an image to a target size in KB for upload limits, at full resolution, in your browser. JPEG or WebP, and it tells you the final size it reached.",
   "about": [
    "Plenty of forms still say 'maximum 200 KB' and mean it. Instead of guessing quality percentages and checking the file size five times, tell this tool the target and it binary-searches the quality until the file fits under it.",
-   "A form once told me 'max 200 KB' after I'd uploaded 201. I have not forgiven it.",
+   "Forms that announce 'max 200 KB' only after a 201 KB upload are a special kind of rude. This page gets under the limit first.",
    "It works at your image's full resolution — there's no silent shrink to 1600 pixels like many compressors do. Only if the target is unreachable at full size does it step the dimensions down, and the result line says exactly what happened: final KB, quality used, and final dimensions. There's also a batch mode that applies the same target to several images at once."
   ],
   "how": [
@@ -204,11 +204,11 @@
   ],
   "faq": [
    [
-    "Will it shrink my dimensions without telling me?",
+    "Will it shrink dimensions without warning?",
     "No. Dimensions drop only if quality alone can't reach the target, and the result line says so. Over 40 megapixels starts reduced, with a warning."
    ],
    [
-    "Can I compress several at once?",
+    "Is it possible to compress several at once?",
     "Yes — batch mode, same target for each."
    ]
   ]
@@ -217,7 +217,7 @@
   "meta": "Convert PNG, JPG or other images to WebP in your browser and shrink them for the web, with a quality slider and no upload. Same pixels, far fewer kilobytes.",
   "about": [
    "WebP is what most big sites quietly serve you, because at the same visual quality it tends to land 25–35% smaller than JPEG and far smaller than PNG. If you're putting images on a site, a blog or a store page, converting them first is free page speed.",
-   "Drop in a PNG, JPG, GIF still or BMP, set the quality, and download. Transparency survives, unlike JPEG. The conversion runs on a canvas in your browser, so the original never travels anywhere. I convert everything on my own sites now. The page-weight difference is not subtle."
+   "Drop in a PNG, JPG, GIF still or BMP, set the quality, and download. Transparency survives, unlike JPEG. The conversion runs on a canvas in your browser, so the original never travels anywhere. Converting site images this way is an easy habit to pick up. The page-weight difference is not subtle."
   ],
   "how": [
    "Choose the image you want to convert.",
@@ -247,7 +247,7 @@
   "meta": "Make a round tabletop token from any portrait: crop, zoom and frame it with a metal, solid, double or dashed ring, transparent corners, up to 1024 pixels.",
   "about": [
    "Virtual tabletops want round tokens with transparent corners, and cropping a character portrait into a clean circle by hand is fiddly. Load the artwork, zoom and nudge it until the face sits right, pick a ring style and color, and download.",
-   "Our party's tokens used to be squares with circles drawn on. It looked exactly as bad as it sounds.",
+   "Hand-drawn tokens tend to end up as squares with circles on them. It looks exactly as bad as it sounds.",
    "The ring options cover the usual looks — a metal gradient for heroes, plain solid for NPCs, dashed for something summoned or temporary. Output sizes run 256 to 1024 pixels; 512 is a good default for most VTTs."
   ],
   "how": [
@@ -269,7 +269,7 @@
     "So the token reads as a circle on the map instead of a square with a circle drawn on it."
    ],
    [
-    "What size should I export?",
+    "What export size works best?",
     "512 for most VTTs. 1024 if you zoom a lot."
    ]
   ]
@@ -278,7 +278,7 @@
   "meta": "Generate colored Discord text using ANSI code blocks: pick text color, background and bold, then copy the ready-to-paste block. Works in chats that render ANSI.",
   "about": [
    "Discord doesn't have a color picker, but it does render ANSI escape codes inside code blocks marked with the ansi language. Writing those codes by hand means remembering that green is 32 and bold is 1, which nobody does.",
-   "I can never remember if green is 32 or 33. Now I don't have to.",
+   "Whether green is 32 or 33 never sticks in memory. With this page, it does not have to.",
    "Type your message, choose colors from plain-English lists, and copy the finished block. Paste it into Discord and it renders in color for everyone whose client supports it. The preview of what you'll get is the settings themselves — colors are named, not swatched, so what you pick is what the code says."
   ],
   "how": [
@@ -296,11 +296,11 @@
   ],
   "faq": [
    [
-    "Why does it look like gibberish when I paste it?",
+    "Why does it look like gibberish when pasted?",
     "If the backticks or the word ansi got trimmed, Discord shows raw text. Paste the whole block untouched."
    ],
    [
-    "Can I color single words differently?",
+    "Is it possible to color single words differently?",
     "One color scheme per block, sorry."
    ]
   ]
@@ -309,7 +309,7 @@
   "meta": "Turn a picture into a 512×512 sticker with a white border and rounded corners, zoom and positioning included, ready to upload. Made in your browser, no upload.",
   "about": [
    "Stickers read best as a bold shape with a clean outline. This maker crops your image into a 512×512 square, rounds the corners, and adds the thick white border that makes a sticker pop against any chat background.",
-   "Our server stickers were mostly my cat. They still are, just better cropped now.",
+   "Server sticker packs have a way of ending up mostly cat. At least the cropping can be better now.",
    "Zoom and move controls let you frame the subject instead of accepting whatever the center crop gives you, and border thickness is adjustable from none to chunky. The corners outside the rounded shape stay transparent."
   ],
   "how": [
@@ -339,7 +339,7 @@
  "discord-timestamp-generator": {
   "meta": "Create Discord timestamp codes that show every reader the time in their own timezone — full date, relative 'in 2 hours', and five other styles. Copy and paste.",
   "about": [
-   "Announcing an event to a server spread across timezones usually ends with someone converting wrong and showing up an hour late. Discord's timestamp codes solve it: you paste a code, and each reader sees the moment in their own local time. I announced a stream in my timezone once. Half the server showed up an hour late. Once.",
+   "Announcing an event to a server spread across timezones usually ends with someone converting wrong and showing up an hour late. Discord's timestamp codes solve it: you paste a code, and each reader sees the moment in their own local time. Announcing a stream in a single timezone once is enough: half the server shows up an hour late.",
    "Pick the date and time in your timezone, choose a style — full date and time, short forms, or relative like 'in 2 hours' that counts down on its own — and copy the code. A preview line confirms the moment you picked before you send it."
   ],
   "how": [
@@ -370,7 +370,7 @@
   "meta": "A 16-step drum machine in your browser: kick, snare, hat and clap on a clickable grid, adjustable tempo, synthesized sounds. Sketch a groove in seconds, free.",
   "about": [
    "Before a groove deserves a DAW session, it has to survive being tapped out simply. This machine gives you the classic four sounds on a sixteen-step bar — the same layout as the hardware boxes that invented half of modern music — with a tempo control and instant playback.",
-   "Sounds are synthesized live, so there's no sample pack to fetch and no account to make. A starter pattern plays the moment you press play, which makes it easy to hear how the grid maps to rhythm before you start toggling steps. Sixteen steps, four sounds. I keep coming back to how much groove fits in that."
+   "Sounds are synthesized live, so there's no sample pack to fetch and no account to make. A starter pattern plays the moment you press play, which makes it easy to hear how the grid maps to rhythm before you start toggling steps. Sixteen steps, four sounds. A surprising amount of groove fits in that."
   ],
   "how": [
    "Press Play / Stop and listen to the starter groove.",
@@ -391,7 +391,7 @@
     "One bar, no sync. A sketchpad, proudly."
    ],
    [
-    "Can I use it live?",
+    "Can this be used live?",
     "For fun, yes. There's no MIDI or sync, so it won't lock to other gear."
    ]
   ]
@@ -400,7 +400,7 @@
   "meta": "Train your ear on intervals: hear two notes, name the distance between them, and keep score. Twelve intervals, generated fresh each round, in your browser.",
   "about": [
    "Recognizing intervals — the jump from one note to another — is the core skill behind playing by ear, transcribing melodies and singing in tune. This trainer plays two notes in sequence and asks you to name the gap, from minor 2nd up to the octave.",
-   "The starting note changes every round so you can't cheat by memorizing pitches; you have to hear the relationship, which is the actual skill. Score is tracked as you go, and wrong answers tell you what the interval was, so each miss teaches something. My interval recognition was embarrassing for someone who makes music. Ten minutes a day fixed more than I expected."
+   "The starting note changes every round so you can't cheat by memorizing pitches; you have to hear the relationship, which is the actual skill. Score is tracked as you go, and wrong answers tell you what the interval was, so each miss teaches something. Interval recognition can be embarrassing even for people who make music. Ten minutes a day fixes more than expected."
   ],
   "how": [
    "Press Play and listen to the two notes.",
@@ -421,7 +421,7 @@
     "Song associations. Everyone says it because it works."
    ],
    [
-    "How often should I practice?",
+    "How often is practice recommended?",
     "Ten focused minutes a day beats an hour once a week. Intervals stick through repetition."
    ]
   ]
@@ -430,7 +430,7 @@
   "meta": "Work out your eDPI — mouse DPI times in-game sensitivity — the number FPS players actually compare. One multiplication, instant, with a plain explanation.",
   "about": [
    "Sensitivity numbers mean nothing across different mouse settings: 1.0 in-game at 400 DPI is half the speed of 1.0 at 800 DPI. eDPI fixes the comparison by multiplying the two, giving one number that describes how fast your aim really moves.",
-   "Type your DPI and your in-game sensitivity and the result appears as you type. Pros in tactical shooters often sit somewhere in the 600–1200 eDPI range, which gives you a sanity check on your own setup — though comfort beats copying anyone's numbers. I copied a pro's sensitivity without copying their DPI once. Spun like a top for a week."
+   "Type your DPI and your in-game sensitivity and the result appears as you type. Pros in tactical shooters often sit somewhere in the 600–1200 eDPI range, which gives you a sanity check on your own setup — though comfort beats copying anyone's numbers. Copying a pro's sensitivity without copying their DPI ends in spinning like a top for a week."
   ],
   "how": [
    "Enter your mouse DPI.",
@@ -460,7 +460,7 @@
   "meta": "Make a favicon set from one image: PNGs at 16, 32, 48, 180, 192 and 512 pixels, a real multi-size favicon.ico, and the HTML snippet to paste into your head.",
   "about": [
    "A site without a favicon looks unfinished in every tab bar and bookmark list. This generator takes one image, center-crops it to a square, and produces the sizes that actually matter: small PNGs for tabs, 180 for Apple touch icons, 192 and 512 for Android and install prompts.",
-   "Every site I ship gets its favicon from here now, including this one. Dogfooding, or laziness. Both.",
+   "Favicons for shipped sites can come straight from here, this site included. Dogfooding, or laziness. Both.",
    "The .ico is a genuine ICO container with 16, 32 and 48 pixel PNGs packed inside, the format modern browsers expect. You also get the link tags ready to paste. Start from a square image of at least 512×512 if you can — the page warns you when your source is too small and the big icon would come out soft."
   ],
   "how": [
@@ -478,11 +478,11 @@
   ],
   "faq": [
    [
-    "Do I need every size?",
+    "Is every size needed?",
     "For a basic site, favicon.ico plus the 180 Apple icon covers most cases. The 192 and 512 matter for installable web apps."
    ],
    [
-    "Why does my icon look blurry?",
+    "Why does the icon look blurry?",
     "Small source stretched up. Feed it 512+."
    ]
   ]
@@ -490,7 +490,7 @@
  "fire-stylish-name": {
   "meta": "Stylize your gaming name with Unicode fonts and decorations — bold, script, fraktur, circled and more — then copy the version you like. No ads, no spam.",
   "about": [
-   "Plain names blend into a lobby. Unicode has whole alphabets of mathematical and decorative letters, and games that accept them let you stand out without a single image. Type your name and see it in ten styles at once, with optional decorations like stars, brackets or a crown. Some of these styles make my eyes hurt. People keep asking for them, so here they are.",
+   "Plain names blend into a lobby. Unicode has whole alphabets of mathematical and decorative letters, and games that accept them let you stand out without a single image. Type your name and see it in ten styles at once, with optional decorations like stars, brackets or a crown. Some of these styles are hard on the eyes. People keep asking for them, so here they are.",
    "Each row has its own copy button, so you grab exactly the version you want. One honest caveat: whether a given game accepts these characters is up to that game. Some filter them, some show boxes. Try it in a display name first before committing anywhere permanent."
   ],
   "how": [
@@ -508,11 +508,11 @@
   ],
   "faq": [
    [
-    "Will it work in my game?",
+    "Will it work in a game?",
     "Often in display names, less often in usernames. If it shows as boxes, that game doesn't support the characters."
    ],
    [
-    "Can I use it on social media?",
+    "Can this be used on social media?",
     "Usually yes, in display names."
    ]
   ]
@@ -520,7 +520,7 @@
  "flip-image": {
   "meta": "Flip or mirror an image horizontally, vertically, or both, right in your browser at full resolution. Fix mirrored selfies or make a reflection for a design.",
   "about": [
-   "Front cameras save selfies mirrored, so text on your shirt reads backwards and the parting in your hair is on the wrong side. A horizontal flip puts it right. Vertical flips turn a photo upside down, and flipping both ways is the same as rotating 180°. The backwards hoodie logo thing? That was me, in a profile photo, for months.",
+   "Front cameras save selfies mirrored, so text on your shirt reads backwards and the parting in your hair is on the wrong side. A horizontal flip puts it right. Vertical flips turn a photo upside down, and flipping both ways is the same as rotating 180°. A backwards hoodie logo in a profile photo can go unnoticed for months. This fixes it in one click.",
    "It's a lossless rearrangement of the pixels — no resampling, no quality loss — done on a canvas on your device. The download is a PNG at the original dimensions."
   ],
   "how": [
@@ -551,7 +551,7 @@
   "meta": "Generate fresh gaming usernames from word combinations, with optional clan tag and symbols. Twelve at a time, copy the one you like, generate more as needed.",
   "about": [
    "Staring at a 'username taken' error is a rite of passage. This generator combines evocative words — Shadow, Neon, Velvet — with creatures and roles — Fox, Viper, Pilot — and sometimes a number, producing names that sound like a person chose them rather than a keyboard mash.",
-   "You control how many appear, whether they carry your clan tag in brackets, and whether they're decorated with symbols. Every name has a copy button. What it can't do is check whether a name is free on your platform; that part is still on you. Every name I actually wanted was taken in 2014. This is my revenge: volume."
+   "You control how many appear, whether they carry your clan tag in brackets, and whether they're decorated with symbols. Every name has a copy button. What it can't do is check whether a name is free on your platform; that part is still on you. Every good name was taken in 2014. The answer is volume."
   ],
   "how": [
    "Choose how many names to generate.",
@@ -572,7 +572,7 @@
     "Random combos, so no promises. Still better than xX...Xx."
    ],
    [
-    "Can I get names without numbers?",
+    "Is it possible to get names without numbers?",
     "Numbers appear only sometimes. Generate another batch and pick a clean one."
    ]
   ]
@@ -581,7 +581,7 @@
   "meta": "Print your own graph paper: A4-ratio sheet with adjustable grid spacing, major lines, and your choice of line and paper colors. Download the PNG and print it.",
   "about": [
    "Running out of graph paper mid-project is a small, specific annoyance — especially when you need a particular grid size for knitting charts, pixel art planning, math homework or a dungeon map. This generator draws an A4-proportioned sheet at 1240×1754 pixels with the spacing you set.",
-   "Major lines every N squares give you the bolder reference grid that real graph paper has, and both line and paper colors are yours — pale blue on white is classic, but a dark sheet with light lines works for screen use. Download, print at 100% scale, and you're stocked. I needed dot... no, square grid, at 11pm, for a dungeon map. The printer was right there."
+   "Major lines every N squares give you the bolder reference grid that real graph paper has, and both line and paper colors are yours — pale blue on white is classic, but a dark sheet with light lines works for screen use. Download, print at 100% scale, and you're stocked. Square grid needed at 11pm for a dungeon map, with a printer right there, is exactly the situation this covers."
   ],
   "how": [
    "Set the grid spacing in pixels and how often major lines appear.",
@@ -602,7 +602,7 @@
     "Square only. Major/minor lines, that's the deal."
    ],
    [
-    "Can I get isometric or dot grid?",
+    "Is it possible to get isometric or dot grid?",
     "Not here — this is square grid only, with major/minor lines."
    ]
   ]
@@ -610,7 +610,7 @@
  "image-color-extractor": {
   "meta": "Extract the dominant colors from any image as copyable hex swatches — the palette hiding in a photo or screenshot, found in your browser without uploading.",
   "about": [
-   "Designers steal palettes from photos all the time; the trick is doing it quickly. Load an image and this extractor samples it, groups similar colors, and shows the eight most dominant ones as swatches you can click to copy as hex codes. I steal palettes from my own photos constantly. This is the crowbar.",
+   "Designers steal palettes from photos all the time; the trick is doing it quickly. Load an image and this extractor samples it, groups similar colors, and shows the eight most dominant ones as swatches you can click to copy as hex codes. Palettes get stolen from photos constantly. This extractor is the crowbar.",
    "It's a frequency contest, not an aesthetic judgment: the colors covering the most pixels win. That makes it great for matching a background to a photo or pulling brand-ish colors out of a screenshot, and occasionally surprising when a color you barely noticed turns out to cover half the frame."
   ],
   "how": [
@@ -628,11 +628,11 @@
   ],
   "faq": [
    [
-    "How many colors do I get?",
+    "How many colors are shown?",
     "Eight dominant ones. Fewer if the image is very simple."
    ],
    [
-    "Can I get RGB or HSL instead?",
+    "Is it possible to get RGB or HSL instead?",
     "Eight. Fewer if the image is simple."
    ]
   ]
@@ -641,7 +641,7 @@
   "meta": "Pick the exact color of any pixel in an image: click the spot, get the hex code, copy it. An eyedropper for photos and screenshots, entirely in your browser.",
   "about": [
    "You need the exact blue from a screenshot, the skin tone from a photo, the red from a logo someone sent as a JPEG. Load the image, click the pixel, and the hex code is yours — no design software, no upload.",
-   "The preview is scaled to fit your screen, but the click maps back to real image coordinates, and the picked position is reported so you know where you sampled. For JPEGs, remember neighboring pixels vary a little; click a few spots in a flat area and you'll see the family of values. CSS colors from screenshots: my whole design process, if I'm honest."
+   "The preview is scaled to fit your screen, but the click maps back to real image coordinates, and the picked position is reported so you know where you sampled. For JPEGs, remember neighboring pixels vary a little; click a few spots in a flat area and you'll see the family of values. CSS colors lifted from screenshots are a whole design process, honestly."
   ],
   "how": [
    "Choose the image.",
@@ -662,7 +662,7 @@
     "Hex only — the RGB is inside those six digits."
    ],
    [
-    "Can I pick from a screenshot I just took?",
+    "Is it possible to pick from a screenshot just taken?",
     "Yes, save it and load the file here. Pasting directly isn't supported."
    ]
   ]
@@ -671,7 +671,7 @@
   "meta": "Crop an image with percentage sliders for left, top, width and height, at full original resolution, in your browser. Simple, exact, photo stays on your device.",
   "about": [
    "Sometimes you just need the middle of a photo, or the top half of a screenshot without the taskbar. This cropper uses four sliders — left, top, width, height, all in percent — so the crop scales to any image size and you can dial in exact proportions like 'the left 60%'.",
-   "The cut is made from the original pixels at full resolution, not from the preview. It's a deliberately plain tool: no aspect-ratio presets, no rotation, no fancy handles. For straight rectangular crops, plain is fast. Sliders in percent sounded odd until I used them. Now pixel fields feel fussy."
+   "The cut is made from the original pixels at full resolution, not from the preview. It's a deliberately plain tool: no aspect-ratio presets, no rotation, no fancy handles. For straight rectangular crops, plain is fast. Sliders in percent sound odd until they get used. After that, pixel fields feel fussy."
   ],
   "how": [
    "Choose the image.",
@@ -692,7 +692,7 @@
     "No quality loss. Pixel-for-pixel, saved as PNG."
    ],
    [
-    "Can I crop to a square for a profile picture?",
+    "Is it possible to crop to a square for a profile picture?",
     "Yes, set width and height percentages to match your image's proportions, or use the profile picture maker which does it for you."
    ]
   ]
@@ -701,7 +701,7 @@
   "meta": "Apply photo filters with real sliders — brightness, contrast, saturation, sepia, hue, blur, invert — plus presets like vivid, mono and noir. Edited locally.",
   "about": [
    "Most filter apps give you named looks and no control. This one gives you both: presets (vivid, mono, warm, cool, fade, noir, invert) that set the sliders, and the sliders themselves so you can pull a preset back when it's too much.",
-   "Presets that can't be adjusted annoy me. Every preset here just moves the sliders, then they're yours.",
+   "Presets that can't be adjusted are a dead end. Every preset here just moves the sliders, then they're yours.",
    "Eight adjustments cover the everyday fixes — a dull photo wants saturation and contrast, a harsh one wants fade, a screenshot wants invert for dark mode. The preview updates as you drag, and the download is a PNG of what you see."
   ],
   "how": [
@@ -719,11 +719,11 @@
   ],
   "faq": [
    [
-    "Can I undo?",
+    "Can changes be undone?",
     "Move the sliders back, or pick the None preset to reset everything at once."
    ],
    [
-    "Are my photos uploaded for processing?",
+    "Are photos uploaded for processing?",
     "Pick None. Everything resets."
    ]
   ]
@@ -731,7 +731,7 @@
  "image-metadata-viewer": {
   "meta": "See what's inside an image file: format, dimensions, PNG chunks, JPEG segments and basic EXIF like camera make, model and date. Read locally, never uploaded.",
   "about": [
-   "An image file carries more than pixels. JPEGs from cameras embed EXIF — make, model, orientation, sometimes the date and the photographer's name — and PNGs carry text chunks and structural details. This viewer opens the file up and lists what's actually in there. Extensions lie. I have a 'photo.png' that is absolutely a JPEG and I refuse to rename it.",
+   "An image file carries more than pixels. JPEGs from cameras embed EXIF — make, model, orientation, sometimes the date and the photographer's name — and PNGs carry text chunks and structural details. This viewer opens the file up and lists what's actually in there. Extensions lie. A 'photo.png' can absolutely be a JPEG, whatever the name claims.",
    "It detects the real format from the bytes rather than trusting the extension, reports dimensions and bit depth, walks the PNG chunks or JPEG segments, and pulls the common EXIF fields when present. Useful before sharing a photo, and for figuring out why a file behaves oddly."
   ],
   "how": [
@@ -779,7 +779,7 @@
   ],
   "faq": [
    [
-    "Which format should I pick?",
+    "Which format is the right pick?",
     "JPEG for photos, PNG for transparency, WebP for web."
    ],
    [
@@ -792,7 +792,7 @@
   "meta": "Convert an image to a base64 data URI you can paste into HTML, CSS or JSON. Encoded in your browser as PNG, with copy and download buttons for the string.",
   "about": [
    "Embedding a small image directly in a page or stylesheet avoids an extra file request, and base64 is how you do it. Load the image and this page produces the full data:image/png;base64,… string, ready to copy into an img src or a CSS background.",
-   "Single-file HTML demos are a guilty pleasure of mine. This feeds the habit.",
+   "Single-file HTML demos are a guilty pleasure. This feeds the habit.",
    "It makes sense for tiny icons, placeholders and single-file demos. It makes no sense for photographs: base64 inflates data by about a third, and a megabyte of text in your HTML helps nobody. The image is re-encoded as PNG on a canvas, so what you embed is a clean copy."
   ],
   "how": [
@@ -814,7 +814,7 @@
     "Every 3 bytes of image become 4 characters of text. Small images stay manageable; photos don't."
    ],
    [
-    "Can I embed it in an email?",
+    "Is it possible to embed it in an email?",
     "Attach the file. Mail clients block data URIs."
    ]
   ]
@@ -823,7 +823,7 @@
   "meta": "Combine several images into one PDF, one page per image, in your browser. A4, Letter or page-fits-image, with margin and quality controls. Nothing is uploaded.",
   "about": [
    "Scanned receipts, photographed documents, a set of slides exported as pictures — sooner or later someone asks for them as a single PDF. Pick the images, and each becomes a page, in the order you selected them.",
-   "Choose A4 or Letter with margins for documents, or let each page match its image exactly for photos and slides. Images are stored in the PDF as JPEG, which keeps the file reasonable; anything over 4 megapixels is scaled down first so a stack of phone photos doesn't produce a 90 MB monster. Receipts. It's always receipts. Tax season made me build this."
+   "Choose A4 or Letter with margins for documents, or let each page match its image exactly for photos and slides. Images are stored in the PDF as JPEG, which keeps the file reasonable; anything over 4 megapixels is scaled down first so a stack of phone photos doesn't produce a 90 MB monster. Receipts. It's always receipts, especially at tax season."
   ],
   "how": [
    "Choose the images, in the order they should appear.",
@@ -840,11 +840,11 @@
   ],
   "faq": [
    [
-    "Why did my huge photo shrink?",
+    "Why did the huge photo shrink?",
     "Over 4 megapixels gets scaled down first, on purpose."
    ],
    [
-    "Can I add text or a title page?",
+    "Is it possible to add text or a title page?",
     "No. This is images only, one per page. For text, build the document elsewhere and export."
    ]
   ]
@@ -852,7 +852,7 @@
  "instagram-grid-maker": {
   "meta": "Split one photo into a grid of tiles for a profile mosaic — 3×3 by default, up to 10×10 — with each tile downloadable at full resolution, made in your browser.",
   "about": [
-   "The profile-grid trick — one big image spread across nine posts — needs the picture cut into equal tiles and posted in reverse order. This maker draws the grid over your photo so you can see where the cuts fall, then gives you a download button per tile. I posted my first grid in the wrong order. The picture was upside down for a day. Learn from me.",
+   "The profile-grid trick — one big image spread across nine posts — needs the picture cut into equal tiles and posted in reverse order. This maker draws the grid over your photo so you can see where the cuts fall, then gives you a download button per tile. Posting a first grid in the wrong order leaves the picture upside down for a day. The tile order here avoids that.",
    "Tiles are cut from the original at full resolution, not from the preview. Rows and columns go up to ten each, though 3×3 is the classic and anything beyond 3 columns stops matching how profile grids actually display."
   ],
   "how": [
@@ -870,7 +870,7 @@
   ],
   "faq": [
    [
-    "Does it post for me?",
+    "Does it post automatically?",
     "No. It makes the tiles; uploading them is your job, in reverse order."
    ],
    [
@@ -882,7 +882,7 @@
  "instagram-highlight-cover-maker": {
   "meta": "Make a highlight cover: your image in a circle with a colored ring and an optional label, exported at 800×800. Matches the round covers on a profile, no upload.",
   "about": [
-   "Highlight covers are the little circles under a bio, and a matching set makes a profile look deliberate instead of accidental. This maker puts your image inside a circle, adds a ring in your chosen color, and optionally sets a short label under it. Matching covers are the cheapest way to look like you have a brand. I say this as a user.",
+   "Highlight covers are the little circles under a bio, and a matching set makes a profile look deliberate instead of accidental. This maker puts your image inside a circle, adds a ring in your chosen color, and optionally sets a short label under it. Matching covers are the cheapest way to look like a brand with a plan.",
    "Zoom and move controls frame the subject, which matters because the circle crop is unforgiving. Export is 800×800 PNG — bigger than the display size, so it stays crisp. Make a set with the same ring color and they read as a family."
   ],
   "how": [
@@ -904,7 +904,7 @@
     "Uploads get compressed and cropped; starting bigger keeps the result sharp."
    ],
    [
-    "Can I make a matching set?",
+    "Is it possible to make a matching set?",
     "Reuse the same ring color. Instant family."
    ]
   ]
@@ -913,7 +913,7 @@
   "meta": "Frame a profile picture in a circle at 800×800: zoom, reposition, choose the background, download. See exactly how the round crop looks before uploading.",
   "about": [
    "Profile pictures display as circles, but most photos are rectangles, so the crop decides whether your face survives. This maker shows the circular crop live while you zoom and drag the framing into place with the move sliders.",
-   "The background color fills any area the photo doesn't cover, which is handy for logos and illustrations with transparency. Export is 800×800 PNG, comfortably above display size so platforms have clean pixels to compress. My face was half out of frame in my profile pic for an embarrassingly long time."
+   "The background color fills any area the photo doesn't cover, which is handy for logos and illustrations with transparency. Export is 800×800 PNG, comfortably above display size so platforms have clean pixels to compress. A face half out of frame in a profile pic can go unnoticed for an embarrassingly long time."
   ],
   "how": [
    "Choose the photo.",
@@ -930,11 +930,11 @@
   ],
   "faq": [
    [
-    "Can I use a logo instead of a photo?",
+    "Is it possible to use a logo instead of a photo?",
     "Yes — that's what the background color is for."
    ],
    [
-    "Why does my uploaded picture look blurry on the platform?",
+    "Why does the uploaded picture look blurry on the platform?",
     "Platforms compress hard. Starting from a sharp 800×800 gives them the best material."
    ]
   ]
@@ -942,7 +942,7 @@
  "jpg-to-png-converter": {
   "meta": "Convert a JPG photo to PNG right in your browser, at the same pixel size, with no upload and no account. Handy when a form or editor refuses JPEG files.",
   "about": [
-   "Some upload forms, game engines and design tools only accept PNG, and converting through a random website means handing your photo to a stranger's server. This page does the job locally: pick the JPG, the browser decodes it, redraws it on a canvas at full size and hands you a PNG download. I built this after a government form rejected a perfectly good JPG three times in a row. Three.",
+   "Some upload forms, game engines and design tools only accept PNG, and converting through a random website means handing your photo to a stranger's server. This page does the job locally: pick the JPG, the browser decodes it, redraws it on a canvas at full size and hands you a PNG download. A government form rejecting a perfectly good JPG three times in a row is reason enough for a local converter. Three times.",
    "Be clear on what PNG does and doesn't do here. It stops any further quality loss from that point on, but it cannot bring back detail the JPEG already threw away. The file will also usually get much bigger, because PNG is a poor fit for photographs."
   ],
   "how": [
@@ -964,7 +964,7 @@
     "No. It will look the same, just stored losslessly from now on. Any blur or artifacts already in the JPG stay."
    ],
    [
-    "Is my photo uploaded anywhere?",
+    "Is the photo uploaded anywhere?",
     "No. It never leaves the device."
    ]
   ]
@@ -973,7 +973,7 @@
   "meta": "Shift a song's key up or down by semitones in your browser and export the result as WAV. Preview live, file stays on your device — honest about how it works.",
   "about": [
    "Singers need songs in their range, and DJs sometimes need a track a semitone over. This tool shifts pitch by up to an octave either way, with a live preview so you can sing along and check the new key actually fits your voice.",
-   "Honesty about the method: the shift is done by changing playback speed, the classic way. That means tempo moves with pitch — up two semitones is also about 12% faster. For practice tracks and quick transpositions that's usually fine; for a finished production you'd want proper pitch-shifting in a DAW. I sing, badly, in a narrow range. Every backing track gets dragged down two semitones first."
+   "Honesty about the method: the shift is done by changing playback speed, the classic way. That means tempo moves with pitch — up two semitones is also about 12% faster. For practice tracks and quick transpositions that's usually fine; for a finished production you'd want proper pitch-shifting in a DAW. Plenty of singers work in a narrow range. Backing tracks dragged down two semitones fit it better."
   ],
   "how": [
    "Choose the audio file.",
@@ -1003,7 +1003,7 @@
   "meta": "Turn a lyric line into a shareable card: big bold text over a gradient or your photo, artist and song underneath, exported as a 1000×700 PNG in your browser.",
   "about": [
    "A good lyric deserves better than a screenshot of a notes app. Type the line, add the artist and song, and this card sets it in large type over a purple-pink gradient — or over your own photo if you load one.",
-   "The layout is fixed and that's the point: text anchored low, credit underneath, nothing to fiddle with. It suits story posts, fan accounts and lyric threads. Keep the quote short; two lines at big type hit harder than a whole verse at small type. Fan accounts run on these cards. I made the layout fixed because I kept fiddling instead of posting."
+   "The layout is fixed and that's the point: text anchored low, credit underneath, nothing to fiddle with. It suits story posts, fan accounts and lyric threads. Keep the quote short; two lines at big type hit harder than a whole verse at small type. Fan accounts run on these cards. The layout stays fixed so posting wins over fiddling."
   ],
   "how": [
    "Type the lyric line as the main text.",
@@ -1011,7 +1011,7 @@
    "Optionally load a photo background, then download."
   ],
   "example": {
-   "input": "'we were golden in the summer light' with credit 'Artist — Song'.",
+   "input": "'the summer light was golden' with credit 'Artist — Song'.",
    "output": "A 1000×700 card with the line in bold white over the gradient."
   },
   "notes": [
@@ -1024,7 +1024,7 @@
     "1000×700 PNG."
    ],
    [
-    "Can I change the gradient colors?",
+    "Is it possible to change the gradient colors?",
     "Not directly — load a photo background instead if you want a different mood."
    ]
   ]
@@ -1033,7 +1033,7 @@
   "meta": "Play a MIDI file in your browser with simple synthesized instruments, and see its tracks, tempo and notes listed. No plugin, no upload — parsed locally.",
   "about": [
    "MIDI files are just note instructions, so without a player they're silent. This page parses the file, reports its format, track count, tempo and note count, lists the notes, and plays them back with lightweight synthesized tones.",
-   "Piano-ish triangle waves carry the melody and the drum channel gets a square-wave blip, so a full arrangement is recognizable even if it won't fool anyone into thinking it's a studio recording. It's ideal for checking what a .mid actually contains before importing it into a DAW. I download .mid files and immediately forget what they are. This is the 'oh, that one' button."
+   "Piano-ish triangle waves carry the melody and the drum channel gets a square-wave blip, so a full arrangement is recognizable even if it won't fool anyone into thinking it's a studio recording. It's ideal for checking what a .mid actually contains before importing it into a DAW. Downloaded .mid files get forgotten immediately. This is the 'oh, that one' button."
   ],
   "how": [
    "Choose a .mid file.",
@@ -1054,7 +1054,7 @@
     "Channel 10 gets a blip, not real drums. Sorry."
    ],
    [
-    "Can I convert MIDI to MP3 here?",
+    "Is it possible to convert MIDI to MP3 here?",
     "No export — it plays and inspects. Rendering audio needs a DAW or converter."
    ]
   ]
@@ -1063,7 +1063,7 @@
   "meta": "Plan a Minecraft circle or tower footprint: enter the diameter, get the block-by-block grid and the exact block count. Pure grid math, drawn in your browser.",
   "about": [
    "Building a round tower by eye ends with a lopsided oval and a lot of scaffolding. Enter the diameter you want and this generator draws the filled circle on a grid, with the exact number of blocks it takes, so you can gather materials before you start.",
-   "My first tower was an oval. We don't talk about the oval.",
+   "A first tower built without a circle guide tends to come out as an oval. The oval does not get talked about.",
    "The pattern is also given as text rows of # and . characters, which is handy for copying into notes or sharing a build plan. Diameters up to 101 blocks are supported — beyond that, you're building a city wall, not a tower."
   ],
   "how": [
@@ -1085,7 +1085,7 @@
     "Odd gives you a true center block, which most towers want. Even suits paired doors."
    ],
    [
-    "Can I build a dome with this?",
+    "Is it possible to build a dome with this?",
     "Odd. A true center block matters more than you'd think."
    ]
   ]
@@ -1112,7 +1112,7 @@
   ],
   "faq": [
    [
-    "How do I build a dome instead?",
+    "How to build a dome instead?",
     "Use only the top half of the layer list, from the equator up."
    ],
    [
@@ -1146,7 +1146,7 @@
     "1000 px wide — clean at invitation size."
    ],
    [
-    "Can I add a date or names under it?",
+    "Is it possible to add a date or names under it?",
     "Yes — the details field prints a line under the ring, good for a wedding date."
    ]
   ]
@@ -1155,7 +1155,7 @@
   "meta": "Watch your music as live frequency bars while it plays in your browser, with pitch, bass, speed and reverb controls and a WAV export. File never uploaded.",
   "about": [
    "Load a track and the bars dance to its actual frequency content — bass on the left, treble on the right — computed live by the Web Audio analyser. It's the classic visualizer, honest and immediate.",
-   "Because it shares an engine with the audio effects tools, you also get pitch, bass, speed and reverb sliders to play with while it visualizes, and an export button that renders your tweaked version to WAV. What it doesn't do is record video of the bars; for that you'd screen-record. Frequency bars are hypnotic and I will not be taking questions."
+   "Because it shares an engine with the audio effects tools, you also get pitch, bass, speed and reverb sliders to play with while it visualizes, and an export button that renders your tweaked version to WAV. What it doesn't do is record video of the bars; for that you'd screen-record. Frequency bars are hypnotic. No further questions."
   ],
   "how": [
    "Choose the audio file.",
@@ -1172,7 +1172,7 @@
   ],
   "faq": [
    [
-    "Why do the bars lag on my phone?",
+    "Why do the bars lag on the phone?",
     "Older phones struggle. Close some tabs."
    ],
    [
@@ -1185,7 +1185,7 @@
   "meta": "Convert coordinates between the Overworld and the Nether: divide by 8 going in, multiply by 8 coming out, rounding handled for negatives. Instant results.",
   "about": [
    "The Nether is eight times smaller than the Overworld, so a portal's position there decides where you emerge — and getting the math wrong means a long walk or a lava bath. Enter X and Z, pick the direction, and get the matching coordinates.",
-   "I once built the Nether portal 200 blocks from where it should link. The walk back was educational.",
+   "A Nether portal built 200 blocks from where it should link makes for an educational walk back.",
    "Rounding is handled the way the game does it, flooring toward negative infinity, which matters more than people expect with negative coordinates. Build your Nether portal at the converted spot and the link will be exact instead of approximate."
   ],
   "how": [
@@ -1216,7 +1216,7 @@
   "meta": "Make a nightcore edit in your browser: speed and pitch up together, a touch of bass, live preview, WAV export. The classic sped-up sound, no upload required.",
   "about": [
    "Nightcore is a simple recipe — take a track, play it faster so the pitch rises with it, and suddenly it's bright, urgent and three minutes become two and a half. This maker starts you at 128% speed, the traditional neighborhood, and lets you push further or pull back.",
-   "Pitch and speed are linked here because that's what nightcore is; separate pitch and speed sliders are there if you want to bend the recipe. Preview as you adjust, then export the whole edit as WAV. 128% is the sweet spot and I will die on this hill. 140% is chipmunk territory."
+   "Pitch and speed are linked here because that's what nightcore is; separate pitch and speed sliders are there if you want to bend the recipe. Preview as you adjust, then export the whole edit as WAV. 128% is the sweet spot, full stop. 140% is chipmunk territory."
   ],
   "how": [
    "Choose the audio file.",
@@ -1233,7 +1233,7 @@
   ],
   "faq": [
    [
-    "Can I slow a song down instead?",
+    "Is it possible to slow a song down instead?",
     "The slowed tool. Mirror image of this one."
    ],
    [
@@ -1246,7 +1246,7 @@
   "meta": "Generate Open Graph meta tags for link previews — title, description, URL, image — properly escaped, ready to paste into your head. Twitter card line included.",
   "about": [
    "When someone shares your page, the preview card comes from Open Graph tags. Without them, platforms guess, and they guess badly — wrong image, truncated text, or nothing. Fill in four fields and this generator writes the tags for you.",
-   "My own links previewed as grey boxes for months before I bothered. Don't be me.",
+   "Links can preview as grey boxes for months before anyone bothers to fix them. This is the fix.",
    "Values are HTML-escaped, so quotes and angle brackets in your title won't break the markup. A twitter:card line is included so the same preview works on X. Paste the block into your page's head, then test with a platform's debugger, because caches are stubborn."
   ],
   "how": [
@@ -1268,7 +1268,7 @@
     "1200×630 is the widely accepted sweet spot for preview cards."
    ],
    [
-    "Do I need all four fields?",
+    "Are all four fields needed?",
     "1200×630. The widely accepted sweet spot."
    ]
   ]
@@ -1277,7 +1277,7 @@
   "meta": "Read a PDF's metadata — title, author, creator, dates, pages, encryption — straight from the file in your browser, without uploading a private document.",
   "about": [
    "Before you send a PDF anywhere, it's worth knowing what it says about you. Documents often carry the author's name, the software that made them, and creation dates, tucked into an info dictionary most people never see. This viewer reads that dictionary and the trailer directly from the file bytes.",
-   "I checked a contract I'd exported and found my full name and machine username sitting in it. Fun surprise.",
+   "An exported contract can carry a full name and machine username inside it. Fun surprise, and worth checking for.",
    "You get the PDF version, a page count, whether it's encrypted, and whatever title, author, subject, keywords, creator, producer and dates are stored. It all happens locally — the document never leaves your device, which is rather the point when you're checking it for private details."
   ],
   "how": [
@@ -1307,7 +1307,7 @@
  "perfect-pitch-test": {
   "meta": "Test your perfect pitch: hear a single note with no reference and name it. Twelve possible notes, score tracked, new note every round. Harder than it sounds.",
   "about": [
-   "Perfect pitch — naming a note cold, with no reference tone — is rare, and most people who think they have it have strong relative pitch instead. This test settles it: one note plays, you name it from the twelve possibilities, and your score keeps count. I do not have perfect pitch. This test confirmed it with data. Humbling.",
+   "Perfect pitch — naming a note cold, with no reference tone — is rare, and most people who think they have it have strong relative pitch instead. This test settles it: one note plays, you name it from the twelve possibilities, and your score keeps count. Most people do not have perfect pitch. This test confirms it with data. Humbling.",
    "Notes are drawn from a single octave around middle C, generated fresh each round, so memorizing the sequence won't help. Random guessing scores about one in twelve; consistently beating that means your ear is doing something real."
   ],
   "how": [
@@ -1369,7 +1369,7 @@
   "meta": "Hide part of a photo before sharing: drag a box over faces, plates or documents and pixelate, blur or black it out. Processed in your browser, never uploaded.",
   "about": [
    "Before a screenshot or photo goes public, something in it often shouldn't: a face, a license plate, an address on a parcel, a balance in a banking app. Drag over the area — or set it with sliders — and choose pixelate, blur or a solid black box.",
-   "Black box for documents. I learned the blur-can-be-reversed thing and it changed my habits.",
+   "Black box for documents. Blur can sometimes be reversed, and knowing that changes habits.",
    "For anything truly sensitive, the black box is the only honest choice. Pixelation and blur look nicer but can sometimes be partially reversed, especially on text. The result downloads as PNG, and the original never leaves your device."
   ],
   "how": [
@@ -1399,7 +1399,7 @@
  "pitch-changer": {
   "meta": "Raise or lower a song's pitch by semitones in your browser, preview the result, and export it as WAV. Speed moves with pitch, and the page says so up front.",
   "about": [
-   "Karaoke track too high, sample that needs to match your beat's key, voice memo you want deeper for a joke — pitch shifting by semitones is the tool. The slider runs a full octave each way, with bass, speed and reverb alongside if you want them. Four semitones up is my personal limit before vocals go cartoon. Your mileage may vary.",
+   "Karaoke track too high, sample that needs to match your beat's key, voice memo you want deeper for a joke — pitch shifting by semitones is the tool. The slider runs a full octave each way, with bass, speed and reverb alongside if you want them. Four semitones up is about the limit before vocals go cartoon. Mileage may vary.",
    "The method is playback-speed based, so tempo follows pitch: up four semitones is about 26% faster. That's the classic turntable behavior and it sounds natural for small moves. For tempo-locked pitch work you need a DAW; for quick fixes and fun, this is faster."
   ],
   "how": [
@@ -1417,7 +1417,7 @@
   ],
   "faq": [
    [
-    "Can I change pitch without speed?",
+    "Is it possible to change pitch without speed?",
     "Not here. The two are linked, which the tool states rather than hides."
    ],
    [
@@ -1429,7 +1429,7 @@
  "png-to-jpg-converter": {
   "meta": "Turn a PNG into a much smaller JPG in your browser, with a quality slider and your choice of background color where the PNG was transparent. No uploads.",
   "about": [
-   "PNG screenshots and exports can be several megabytes, which is fine on your disk and painful in an email or a chat upload limit. Converting to JPG usually cuts that to a tenth, and this tool does it locally with a quality slider so you decide where the trade-off sits. My own screenshots were the problem, honestly. 4 MB to show someone a button.",
+   "PNG screenshots and exports can be several megabytes, which is fine on your disk and painful in an email or a chat upload limit. Converting to JPG usually cuts that to a tenth, and this tool does it locally with a quality slider so you decide where the trade-off sits. Screenshots are usually the problem, honestly. 4 MB to show someone a button.",
    "One thing JPG cannot do is transparency. Any see-through areas get filled with the background color you pick — white by default, but black or a brand color sometimes looks better behind a logo or a cut-out."
   ],
   "how": [
@@ -1451,7 +1451,7 @@
     "They're painted with the background color you selected, because JPG has no alpha channel."
    ],
    [
-    "Which quality should I use?",
+    "Which quality setting works best?",
     "88% for photos. 92%+ if there's text."
    ]
   ]
@@ -1459,7 +1459,7 @@
  "remove-metadata-from-image": {
   "meta": "Strip EXIF and other metadata from an image by re-encoding it in your browser: camera, dates and tags gone, pixels kept. Choose PNG, JPEG or WebP output.",
   "about": [
-   "Photos carry baggage: camera model, timestamps, sometimes GPS coordinates and your name, all embedded by default. Before posting a picture publicly, re-encoding it through a canvas drops that metadata while keeping the image itself. I check my own photos before posting now. The GPS tag thing is real and it's on by default.",
+   "Photos carry baggage: camera model, timestamps, sometimes GPS coordinates and your name, all embedded by default. Before posting a picture publicly, re-encoding it through a canvas drops that metadata while keeping the image itself. Checking photos before posting is worth the habit. The GPS tag thing is real and it's on by default.",
    "Pick the output format — PNG for a lossless copy, JPEG or WebP for size — and download. The result line confirms the re-encode and the new file size. Run the result through the metadata viewer if you want to verify the cupboard is bare."
   ],
   "how": [
@@ -1490,7 +1490,7 @@
   "meta": "Generate username ideas in a gaming style — word combos with optional numbers and symbols — twelve at a time with copy buttons. Availability is yours to check.",
   "about": [
    "Every good username feels taken, and the fallback of adding your birth year is how you end up as xXShadowFox2009Xx. This generator mixes strong words — Neon, Rogue, Cosmic — with creatures and roles, sometimes a number, sometimes symbols, and deals you a fresh hand whenever you ask.",
-   "Kids in my family treat username creation as a boss fight. This is their cheat sheet.",
+   "Kids treat username creation as a boss fight. This is the cheat sheet.",
    "Add a clan tag if your group uses one. What it can't do is check the game's database, so treat these as candidates, not promises. If your favorite is taken, a small twist — a different number, an underscore — usually gets you there."
   ],
   "how": [
@@ -1508,11 +1508,11 @@
   ],
   "faq": [
    [
-    "What if my pick is taken?",
+    "What if the chosen name is taken?",
     "Generate another batch or tweak the number. The combinations are plentiful."
    ],
    [
-    "Can I get shorter names?",
+    "Is it possible to get shorter names?",
     "Short single words are claimed everywhere. Two-word combos are the way."
    ]
   ]
@@ -1521,7 +1521,7 @@
   "meta": "Rotate an image by any angle in your browser, at full resolution, with transparent or colored corners. Fix sideways phone photos or straighten a tilted scan.",
   "about": [
    "Phone photos that come out sideways, scans that lean a degree or two, a horizon that isn't level — rotation fixes all three. The slider goes from -180° to 180°, so a quarter turn for a sideways shot and a small nudge for a crooked scan are both covered.",
-   "Half my camera roll is sideways because I shoot video and photos in the same breath. This is my fix.",
+   "Half a camera roll can end up sideways when video and photos happen in the same breath. This is the fix.",
    "The canvas grows to fit the rotated picture, so nothing gets cropped off the corners. Those new corner areas can stay transparent in the PNG, or you can fill them with a color. Everything happens at the image's full resolution, locally."
   ],
   "how": [
@@ -1539,11 +1539,11 @@
   ],
   "faq": [
    [
-    "Can I straighten a slightly tilted photo?",
+    "Is it possible to straighten a slightly tilted photo?",
     "Yes — small angles like 1.5° work. You'll get small empty corners, which the fill color can hide."
    ],
    [
-    "Does rotating shrink my image?",
+    "Does rotating shrink the image?",
     "No, full size out."
    ]
   ]
@@ -1552,7 +1552,7 @@
   "meta": "Make a screenshot presentable: padding, background color, rounded corners, soft shadow, optional caption, exported as PNG. Edited locally in your browser.",
   "about": [
    "Raw screenshots look raw. Put one on a colored backdrop with breathing room around it and rounded corners, and suddenly it's a slide, a post, a product shot. This editor does exactly that framing job, plus an optional caption underneath.",
-   "Padding, background color and corner radius are sliders and a picker; the caption is a text field. The screenshot itself is untouched — no cropping, no annotation arrows. It's presentation, not markup. A framed screenshot in a deck just looks like you tried. Low effort, high return — my favorite ratio."
+   "Padding, background color and corner radius are sliders and a picker; the caption is a text field. The screenshot itself is untouched — no cropping, no annotation arrows. It's presentation, not markup. A framed screenshot in a deck just looks like you tried. Low effort, high return — a hard ratio to beat."
   ],
   "how": [
    "Choose the screenshot.",
@@ -1566,7 +1566,7 @@
   "notes": [
    "Working width caps at 1400 px, so huge retina screenshots are scaled down before framing.",
    "Arrows, highlights and redactions aren't included — censor first if the shot shows private data.",
-   "My usual recipe: 48 px padding, near-black background, radius 18. Works for almost everything."
+   "A reliable recipe: 48 px padding, near-black background, radius 18. Works for almost everything."
   ],
   "faq": [
    [
@@ -1574,7 +1574,7 @@
     "Crop first, then frame it here."
    ],
    [
-    "Can I crop the screenshot here?",
+    "Is it possible to crop the screenshot here?",
     "No, crop first with the image cropper, then frame it here."
    ]
   ]
@@ -1612,7 +1612,7 @@
  "sensitivity-converter": {
   "meta": "Convert mouse sensitivity between games — Counter-Strike, Valorant, Overwatch, Apex styles — so your aim feels the same after switching. Yaw-based, instant.",
   "about": [
-   "Every game scales mouse sensitivity differently, so copying your number across means relearning your aim. The conversion that actually preserves feel is based on each game's yaw value: how many degrees one mouse count turns you. Switching games used to cost me a week of aim. The yaw math gave it back.",
+   "Every game scales mouse sensitivity differently, so copying your number across means relearning your aim. The conversion that actually preserves feel is based on each game's yaw value: how many degrees one mouse count turns you. Switching games used to cost a week of aim. The yaw math gives it back.",
    "Enter your current sensitivity, pick the game you're coming from and the one you're going to, and the equivalent appears. Your physical mouse movement per turn stays identical. Field of view differences can still make it feel slightly different, which the result notes rather than hides."
   ],
   "how": [
@@ -1643,7 +1643,7 @@
   "meta": "Create a signature image two ways: type your name in a cursive style or draw it with mouse or finger, your ink color, transparent background. PNG download.",
   "about": [
    "Forms and documents keep asking for a signature image, and photographing ink on paper gives you shadows and grey backgrounds. Here you can type your name and have it set in a cursive face, or draw it directly on the canvas with a mouse, trackpad or finger.",
-   "The background is transparent, so the signature drops cleanly onto a document. Ink color is adjustable — dark blue reads as pen, black as formal. One quirk to know: typing redraws the canvas, so decide which method you're using before you start, not after. I sign PDFs with the drawn version. My mouse signature is ugly but it's mine."
+   "The background is transparent, so the signature drops cleanly onto a document. Ink color is adjustable — dark blue reads as pen, black as formal. One quirk to know: typing redraws the canvas, so decide which method you're using before you start, not after. The drawn version suits signing PDFs. A mouse signature may be ugly, but it reads as handwritten."
   ],
   "how": [
    "Type your name for the cursive version, or draw on the canvas.",
@@ -1664,7 +1664,7 @@
     "An image, not crypto. Acceptance depends on the document."
    ],
    [
-    "Can I draw and type together?",
+    "Is it possible to draw and type together?",
     "No — typing clears the canvas. Pick one method per signature."
    ]
   ]
@@ -1673,7 +1673,7 @@
   "meta": "Find slime chunks for your Minecraft seed: enter seed and chunk coordinates, see if slimes spawn there, plus a map of surrounding chunks. The game's own math.",
   "about": [
    "Slime farms need a slime chunk, and slime chunks are decided by a formula involving the world seed and chunk coordinates — roughly one chunk in ten qualifies. Guessing wastes hours; this finder runs the game's own random-number logic and tells you yes or no.",
-   "Enter the seed and the chunk X/Z you're standing in, and you also get a 17×17 map of surrounding chunks with slime chunks marked, so you can spot clusters worth building under. Chunk coordinates are block coordinates divided by 16, rounded down. Hours. I spent hours digging in the wrong chunk before checking the formula existed."
+   "Enter the seed and the chunk X/Z you're standing in, and you also get a 17×17 map of surrounding chunks with slime chunks marked, so you can spot clusters worth building under. Chunk coordinates are block coordinates divided by 16, rounded down. Hours can go into digging in the wrong chunk before anyone checks that a formula exists."
   ],
   "how": [
    "Enter your world seed.",
@@ -1694,7 +1694,7 @@
     "About 10% of chunks. The map shows clusters."
    ],
    [
-    "How do I find my chunk coordinates?",
+    "How are chunk coordinates found?",
     "Divide your block X and Z by 16 and round down, or check the debug screen in Java Edition."
    ]
   ]
@@ -1703,7 +1703,7 @@
   "meta": "Make a slowed and reverb edit in your browser: tempo and pitch drop together, generated reverb over it, live preview and WAV export. No upload, no account.",
   "about": [
    "The slowed-and-reverb sound is a whole mood: a song at 82% speed, pitch sinking with it, reverb turning it into something dreamy and underwater. This maker starts at that recipe and lets you push the sliders further — slower, wetter, bassier.",
-   "82% speed, reverb at half. That's my preset and I'm not apologizing for it.",
+   "82% speed, reverb at half. That preset needs no apology.",
    "The reverb is a generated impulse response, a synthetic hall your track plays inside. Preview while you adjust, then export the full edit as WAV. The tail of the reverb is included in the export, so the ending decays naturally instead of cutting off."
   ],
   "how": [
@@ -1721,7 +1721,7 @@
   ],
   "faq": [
    [
-    "Can I get reverb without slowing down?",
+    "Is it possible to get reverb without slowing down?",
     "Yes, set speed back to 100% and keep the reverb slider up."
    ],
    [
@@ -1755,7 +1755,7 @@
     "Yes — good second-screen timer."
    ],
    [
-    "Can it compare against my personal best?",
+    "Can it compare against a personal best?",
     "No. It records this run's splits; comparison is up to you."
    ]
   ]
@@ -1764,7 +1764,7 @@
   "meta": "Split one image into a grid of tiles — rows and columns you choose — and download each piece at full resolution, in your browser with nothing uploaded.",
   "about": [
    "Splitting is how you turn one big picture into a multi-post grid, a set of printable panels, or pieces for a puzzle or a collage. Set the rows and columns, check the red guide lines on the preview, then download each tile.",
-   "The tiles are cut from the original at full resolution and butt together exactly — odd dimensions are handled so no pixel row goes missing or repeats. The preview is scaled down for your screen, but the downloads are not. Made for my own grid post, then kept it because the tile math annoyed me enough to automate."
+   "The tiles are cut from the original at full resolution and butt together exactly — odd dimensions are handled so no pixel row goes missing or repeats. The preview is scaled down for your screen, but the downloads are not. Grid posts are the obvious use, and the tile math is annoying enough to automate."
   ],
   "how": [
    "Choose the image.",
@@ -1785,7 +1785,7 @@
     "PNG, full resolution."
    ],
    [
-    "In what order do I post grid tiles?",
+    "In what order are grid tiles posted?",
     "Most feeds show newest first, so post the last tile first and work backwards to tile 1."
    ]
   ]
@@ -1794,7 +1794,7 @@
   "meta": "Generate an organic blob shape as SVG and PNG: choose the number of points and fill color, reroll until one looks right, copy the code or download the file.",
   "about": [
    "Blobs are the friendly amorphous shapes behind half the landing pages on the internet — backgrounds for illustrations, masks for photos, soft decoration. This generator draws a smooth closed curve through random points, so every blob is a little different.",
-   "Control the point count (fewer is rounder, more is wobblier) and the fill color, then reroll with the New random blob button until one fits your layout. You get the SVG code in a copyable box and both SVG and PNG downloads. I reroll blobs like slot machines. Seven points, purple, every time. Creature of habit."
+   "Control the point count (fewer is rounder, more is wobblier) and the fill color, then reroll with the New random blob button until one fits your layout. You get the SVG code in a copyable box and both SVG and PNG downloads. Blobs get rerolled like slot machines. Seven points, purple, every time. Creature of habit."
   ],
   "how": [
    "Set the number of points and the fill color.",
@@ -1815,7 +1815,7 @@
     "Generated for you on the page. Use it."
    ],
    [
-    "Can I use it as a photo mask?",
+    "Can this be used as a photo mask?",
     "Yes — the path works with CSS clip-path or as an SVG mask in your own code."
    ]
   ]
@@ -1841,11 +1841,11 @@
   ],
   "faq": [
    [
-    "What size should I render?",
+    "What render size works best?",
     "Twice the display size is a good rule for screens; print wants 300 pixels per inch."
    ],
    [
-    "Why does my SVG look different here?",
+    "Why does the SVG look different here?",
     "Transparency survives. Yes."
    ]
   ]
@@ -1854,7 +1854,7 @@
   "meta": "Find a song's BPM by tapping along: tap the button in time with the beat and read the tempo, averaged over your last taps. Simple, instant, in your browser.",
   "about": [
    "DJs, producers and musicians constantly need a tempo they can hear but don't know. Tap along with the beat — spacebar-style clicking on the big button — and the page averages your recent taps into a BPM reading that settles as you keep going.",
-   "It uses the last sixteen taps, so early sloppy ones wash out, and pausing for more than a couple of seconds resets the count for the next song. Tap on the beat, not the offbeat, and give it eight taps before trusting the number. I tap on steering wheels, desks, my own leg. Might as well get a number out of it."
+   "It uses the last sixteen taps, so early sloppy ones wash out, and pausing for more than a couple of seconds resets the count for the next song. Tap on the beat, not the offbeat, and give it eight taps before trusting the number. Tapping happens on steering wheels, desks, legs. Might as well get a number out of it."
   ],
   "how": [
    "Play the song in your head or out loud.",
@@ -1901,11 +1901,11 @@
   ],
   "faq": [
    [
-    "Can I paste a link and get the post?",
+    "Is it possible to paste a link and get the post?",
     "No. You type the content; nothing is retrieved from any platform."
    ],
    [
-    "Can I change the avatar?",
+    "Is it possible to change the avatar?",
     "The avatar is just an initial. No custom images."
    ]
   ]
@@ -1932,7 +1932,7 @@
   ],
   "faq": [
    [
-    "Is my voice recorded?",
+    "Is the voice recorded?",
     "No. Pitch is analyzed live in the page and discarded."
    ],
    [
@@ -1945,7 +1945,7 @@
   "meta": "Stamp a text watermark on a photo in your browser — corner, center or tiled across the whole image — with size, color and opacity controls. No upload needed.",
   "about": [
    "If you post work-in-progress shots, product photos or artwork previews, a watermark at least makes casual reuse obvious and gives credit a chance to travel with the image. Type your name or handle, place it, set how faint it should be, and download.",
-   "I watermark previews because I've seen my own work reposted with the credit cropped off. Once is enough.",
+   "Previews get watermarked because work gets reposted with the credit cropped off. Once is enough.",
    "Honesty first: a corner watermark can be cropped off in seconds, and even a tiled one can be painted over by someone determined. It deters lazy copying and marks previews as previews; it is not copy protection. For anything valuable, post a smaller version too."
   ],
   "how": [
@@ -1967,7 +1967,7 @@
     "A corner one, easily, by cropping. A tiled one takes real effort. Neither stops a determined person."
    ],
    [
-    "Can I use my logo image instead of text?",
+    "Is it possible to use a logo image instead of text?",
     "A corner one, easily. Tiled takes effort."
    ]
   ]
@@ -2007,7 +2007,7 @@
   "meta": "Make a 512×512 sticker with a white border and rounded corners from any photo, zoom and framing included, ready to send. In your browser, nothing uploaded.",
   "about": [
    "The best stickers are your own photos — the cat's face, a friend's reaction — cropped bold with a clean outline. This maker frames your image into a 512×512 square, rounds the corners and adds the white border that separates a sticker from the chat background.",
-   "My sticker pack is 80% my own photos now. The border makes them read instantly.",
+   "A sticker pack can easily end up 80% personal photos. The border makes them read instantly.",
    "Zoom and shift controls put the subject where it belongs instead of accepting a blind center crop, and border thickness is adjustable. The export is a PNG with transparent corners, the shape sticker packs expect."
   ],
   "how": [
@@ -2029,7 +2029,7 @@
     "It makes the sticker read as a sticker on any chat background, light or dark."
    ],
    [
-    "Can I make a whole pack?",
+    "Is it possible to make a whole pack?",
     "One at a time. Assemble the pack in your app."
    ]
   ]
@@ -2038,7 +2038,7 @@
   "meta": "Preview a video thumbnail the way viewers see it: your image at 1280×720 with a title band, plus a small-size check to see if it still reads in a crowded feed.",
   "about": [
    "Thumbnails live or die at small sizes in a feed full of competitors. This preview puts your image into a 1280×720 frame with a title over a dark band, then shows a 320×180 version underneath — roughly how it appears in browse — so you can judge whether the idea survives shrinking.",
-   "The small preview has killed more of my thumbnail ideas than any analytics ever did.",
+   "The small preview kills more thumbnail ideas than any analytics ever did.",
    "If the small version is mush, the fix is usually fewer words, bigger type, one clear subject. The download is the full 1280×720 PNG, ready to upload as the actual thumbnail if you're happy with it."
   ],
   "how": [
@@ -2047,7 +2047,7 @@
    "Check the small preview; if it reads, download the full-size PNG."
   ],
   "example": {
-   "input": "A surprised face photo with the title 'I tried it for 30 days'.",
+   "input": "A surprised face photo with the title 'Tried it for 30 days'.",
    "output": "A 1280×720 thumbnail plus a small preview showing whether the text survives."
   },
   "notes": [
@@ -2060,7 +2060,7 @@
     "One subject, three or four big words, strong contrast. The small preview is the judge."
    ],
    [
-    "Can I upload the result as my thumbnail?",
+    "Is it possible to upload the result as a thumbnail?",
     "Yes — standard 1280×720 PNG."
    ]
   ]
