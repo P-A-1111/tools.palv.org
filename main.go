@@ -431,6 +431,9 @@ func toolPage(w http.ResponseWriter, r *http.Request, t *Tool) {
 	}
 	ldJSON, _ := json.Marshal(ldObj)
 	ld = `<script type="application/ld+json">` + string(ldJSON) + `</script>`
+	if t.Category == "Downloaders" {
+		ld = `<meta name="monetag" content="d19add91b227bb2670044e9b78746fd1">` + ld
+	}
 	body := `<div class="tool-head"><div class="crumb breadcrumb" data-pagefind-ignore><a href="/">tools</a> / <a href="/category/` + catSlug[t.Category] + `">` + esc(t.Category) + `</a></div>` +
 		`<h1>` + esc(t.Name) + `</h1><p>` + esc(desc) + `</p>` +
 		`<div class="row" data-pagefind-ignore><button class="btn" id="fav" type="button">☆ Save</button>` +
