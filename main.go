@@ -40,7 +40,7 @@ var slugCat = map[string]string{} // slug -> category name
 
 const lastmod = "2026-12-17"
 const githubURL = "https://github.com/P-A-1111/tools.palv.org"
-const assetV = "20261217m"
+const assetV = "20261217n"
 
 // Assets (CSS/JS/libs/Pagefind index) are served from R2 via
 // static.palv.org under a versioned path when ASSET_BASE is set,
@@ -74,12 +74,19 @@ func prefetchScripts() string {
 var adsenseID = os.Getenv("ADSENSE_PUBLISHER_ID")
 var adsTxtLine = os.Getenv("ADS_TXT_LINE")
 
+// Advertica banners: the ins elements are inert markup. The
+// responsive.js loader is injected by loadAds() only after
+// affirmative targeted-advertising consent, no opt-out, no GPC.
 func adSlot() string {
-	if adsenseID == "" {
-		return `<div class="ad-slot ad-reserved" aria-label="Advertisement placeholder"><span>Advertisement</span><small>Reserved ad space</small></div>`
-	}
-	return `<div class="ad-slot" aria-label="Advertisement"><ins class="adsbygoogle" style="display:block" data-ad-client="` +
-		esc(adsenseID) + `" data-ad-format="auto" data-full-width-responsive="true"></ins></div>`
+	return `<div class="ad-slot advertica advertica-leaderboard" aria-label="Advertisement"><span class="ad-label">Advertisement</span>` +
+		`<ins style="width:728px;height:90px" data-width="728" data-height="90" class="j54b0dd76d7" data-domain="//data527.click" data-affquery="/1d568e6386c86f008ef7/54b0dd76d7/?placementName=tools_palv_org"></ins>` +
+		`<small class="ad-reserved-note">Reserved ad space</small></div>`
+}
+
+func adBox() string {
+	return `<div class="ad-slot advertica advertica-box" aria-label="Advertisement"><span class="ad-label">Advertisement</span>` +
+		`<ins style="width:300px;height:250px" data-width="300" data-height="250" class="w6e1aab1709" data-domain="//data527.click" data-affquery="/bb69b4479b70dc3658f7/6e1aab1709/?placementName=tools_palv_org"></ins>` +
+		`<small class="ad-reserved-note">Reserved ad space</small></div>`
 }
 
 // Side rails are placeholders only (AdSense off). They live inside
@@ -102,8 +109,8 @@ func adRail(side string) string {
 // is set before acceptance. GPC forces ads off / opt-out on and the
 // banner never asks a GPC visitor to accept targeted advertising.
 func consentScript(monetag bool) string {
-	partnerNote := "Monetag is active on downloader pages only, and its vignette script loads only after you accept targeted advertising below."
-	loadAds := `function loadAds(){if(adsLoaded||!state.ads||state.optout||gpc)return;adsLoaded=true;`
+	partnerNote := "Advertica banners run on tools pages and Monetag vignette runs on downloader pages only; both load only after you accept targeted advertising below."
+	loadAds := `function loadAds(){if(adsLoaded||!state.ads||state.optout||gpc)return;adsLoaded=true;var a=document.createElement('script');a.async=true;a.src='//data527.click/js/responsive.js';document.body.appendChild(a);`
 	if monetag {
 		loadAds += `(function(s){s.dataset.zone='12514898';s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement,document.body].filter(Boolean).pop().appendChild(document.createElement('script')));`
 	}
@@ -344,7 +351,7 @@ func hub(w http.ResponseWriter, r *http.Request) {
 		`<div class="home-tools"><div class="chips" id="chips" aria-label="Filter by category"></div>`+
 		`<p class="note" id="count" aria-live="polite"></p></div>`+
 		`<input id="q" type="hidden" value="">`+
-		featuredHTML+adSlot()+`<div id="results"></div>`+
+		featuredHTML+adSlot()+`<div id="results"></div>`+adBox()+
 		`<section class="sec"><div class="sec-head"><h2>Categories</h2><a class="sec-link" href="/categories">View all</a></div><div class="grid cat-grid">`+strings.Join(catLinks, "")+`</div></section>`+
 		`<script src="`+asset("hub.js")+`?v=`+assetV+`" defer></script>`, len(tools))
 	writeHTML(w, page("tools.palv.org — free browser tools",
@@ -442,7 +449,7 @@ func toolPage(w http.ResponseWriter, r *http.Request, t *Tool) {
 		`<h1>` + esc(t.Name) + `</h1><p>` + esc(desc) + `</p>` +
 		`<div class="row" data-pagefind-ignore><button class="btn" id="fav" type="button">☆ Save</button>` +
 		`<button class="btn" id="share" type="button">Copy link</button></div></div>` +
-		adSlot() + `<div class="panel well" id="app"></div>` +
+		adSlot() + `<div class="panel well" id="app"></div>` + adBox() +
 		aboutHTML + rel +
 		`<script>window.TOOL=` + string(toolJSON) + `;window.TOOLS_JWT=` + fmt.Sprintf("%q", issueJWT()) + `</script>` +
 		`<script src="` + asset("base.js") + `?v=` + assetV + `"></script>` +

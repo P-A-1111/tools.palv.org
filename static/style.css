@@ -332,3 +332,11 @@ main{padding-top:30px}
 @keyframes dlspin{to{transform:rotate(360deg)}}
 @media(max-width:640px){.dl-card{flex-direction:column}.dl-preview{flex:none;min-height:300px}.dl-body{padding:18px}.dl-author{font-size:22px}}
 @media(prefers-reduced-motion:reduce){.dl-spin{animation:none}.dl-bar{transition:none}}
+/* Advertica banners: labeled, consent-gated loader, responsive. */
+.advertica{display:flex;flex-direction:column;align-items:center;gap:4px;box-sizing:border-box;max-width:100%;overflow:hidden;border:1px dashed #4a4a4a;border-radius:4px;background:#1a1a1a;padding:8px}
+.advertica .ad-label{font-size:11px;font-weight:bold;letter-spacing:.14em;text-transform:uppercase;color:#8a8a8a}
+.advertica ins{display:block;max-width:100%;margin:0 auto;overflow:hidden}
+.advertica-leaderboard{width:min(760px,100%);min-height:90px}
+.advertica-box{width:min(332px,100%);min-height:250px;margin:30px auto 0}
+.ad-reserved-note{font-size:12px;color:#777}
+@media(max-width:640px){.advertica-leaderboard ins{width:100%!important;height:auto!important;min-height:90px}.advertica-box ins{width:min(300px,100%)!important}}
