@@ -88,7 +88,10 @@ window.ToolFamilies = window.ToolFamilies || {};
       TB.el('li', { text: 'Hit Download and wait for the preview card.' }),
       TB.el('li', { text: 'Pick video, video only or MP3 in the card, then save the file.' })
     ]);
-    const controls = [pasteRow];
+    const captchaBox = TB.el('div', { class: 'dl-captcha dl-captcha-main' });
+    const controls = [pasteRow, captchaBox];
+    const prefill = new URLSearchParams(location.search).get('url');
+    if (prefill) urlIn.value = prefill;
     if (!cfg.audio) controls.push(TB.note(label + ' only returns video with audio on this resolver, so the result card will not offer separate video-only or MP3 files here.'));
     controls.push(out);
     controls.push(TB.note('Public links only. Only download content that is yours or that you have the right to save. The link you paste goes to the resolver to fetch the file; nothing else is collected.'));
@@ -116,6 +119,15 @@ window.ToolFamilies = window.ToolFamilies || {};
     controls.push(steps);
     controls.push(disclaimer);
     root.append(...controls);
+    if (window.TOOLS_TURNSTILE_SITE_KEY) {
+      btn.disabled = true; btn.textContent = 'Complete captcha';
+      loadTurnstile(captchaBox).then(t => {
+        btn.disabled = false; btn.textContent = 'Download';
+        if (t && prefill) run();
+      });
+    } else if (prefill) {
+      setTimeout(run, 50);
+    }
     urlIn.addEventListener('keydown', e => { if (e.key === 'Enter') run(); });
 
     let busy = false, last = 0;
@@ -138,7 +150,7 @@ window.ToolFamilies = window.ToolFamilies || {};
       ]);
       const overlay = TB.el('div', { class: 'dl-modal', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Loading' }, [card]);
       document.body.appendChild(overlay);
-      loadTurnstile(captcha);
+      
       const t0 = Date.now();
       const tick = setInterval(() => {
         const e = Date.now() - t0;
@@ -161,7 +173,7 @@ window.ToolFamilies = window.ToolFamilies || {};
     }
     async function fetchMode(url, mode, quality) {
       const body = { url, filenameStyle: 'pretty', downloadMode: mode };
-      if (turnstileToken) body.turnstileToken = turnstileToken;
+      if (turnstileToken) { body.turnstileToken = turnstileToken; turnstileToken = ''; }
       if (mode === 'audio') body.audioFormat = 'mp3';
       if (mode !== 'audio' && quality && quality !== 'max') body.videoQuality = quality;
       const res = await fetch(ENDPOINT, {
@@ -194,16 +206,19 @@ window.ToolFamilies = window.ToolFamilies || {};
         // Standard video is capped at 720p. A separate max-quality
         // probe runs beside it only to prove whether a genuinely
         // distinct HD file exists before any rewarded button shows.
+        // First request carries the single-use Turnstile token and
+        // earns the server captcha cookie; the rest reuse it.
         const standard = fetchMode(url, modeValue, modeValue === 'audio' ? undefined : '720');
-        const hdProbe = modeValue === 'auto'
+        const hdProbe = standard.catch(() => null).then(() => modeValue === 'auto'
           ? fetchMode(url, 'auto', 'max').catch(() => null)
-          : Promise.resolve(null);
+          : null);
         // Preload everything during the modal: other formats and
         // the Vidstack player, so the card opens ready.
         const preloaded = {};
         if (cfg.audio) {
           ['mute', 'audio'].forEach(m => {
-            preloaded[m] = fetchMode(url, m, m === 'audio' ? undefined : '720').catch(() => null);
+            preloaded[m] = standard.catch(() => null).then(() =>
+              fetchMode(url, m, m === 'audio' ? undefined : '720').catch(() => null));
           });
         }
         loadVidstack();
@@ -275,6 +290,26 @@ window.ToolFamilies = window.ToolFamilies || {};
         v.src = url;
       });
     }
+    function timedSave(labelText, href, className, icon) {
+      const b = TB.el('button', { class: className, type: 'button' }, [
+        TB.el('span', { class: 'dl-save-ico', text: icon || '↓' }),
+        TB.el('span', { text: labelText })
+      ]);
+      b.addEventListener('click', async () => {
+        if (b.disabled) return;
+        b.disabled = true;
+        for (let left = 5; left > 0; left--) {
+          b.children[1].textContent = 'Your download starts in ' + left + 's…';
+          await sleep(1000);
+        }
+        const a = TB.el('a', { class: className, href, target: '_blank', rel: 'noopener' }, [
+          TB.el('span', { class: 'dl-save-ico', text: icon || '↓' }),
+          TB.el('span', { text: labelText + ' — ready, tap to save' })
+        ]);
+        b.replaceWith(a);
+      });
+      return b;
+    }
     function resultCard(data, sourceUrl, hdData, preloaded, previewPromise) {
       const info = parseName(data.filename, sourceUrl);
       const isAudio = modeValue === 'audio';
@@ -345,10 +380,7 @@ window.ToolFamilies = window.ToolFamilies || {};
         });
       }
       const buttons = [];
-      const main = TB.el('a', { class: 'dl-save dl-save-main', href: data.url, target: '_blank', rel: 'noopener' }, [
-        TB.el('span', { class: 'dl-save-ico', text: '↓' }),
-        TB.el('span', { text: MODE_LABEL[modeValue] })
-      ]);
+      const main = timedSave(MODE_LABEL[modeValue], data.url, 'dl-save dl-save-main');
       buttons.push(main);
       const hdSlot = TB.el('div', { class: 'dl-hd-slot' });
       if (modeValue === 'auto' && hdData && (hdData.status === 'tunnel' || hdData.status === 'redirect')) {
@@ -357,14 +389,18 @@ window.ToolFamilies = window.ToolFamilies || {};
         Promise.all([videoMeta(data.url), videoMeta(hdData.url)]).then(([stdMeta, hdMeta]) => {
           const standard = Object.assign({ quality: qualityFromName(data.filename) }, stdMeta || {});
           const hd = Object.assign({ quality: qualityFromName(hdData.filename) }, hdMeta || {});
+          const hdRes = hd.height && hd.width ? Math.min(hd.width, hd.height) : hd.quality;
+          const stdRes = standard.height && standard.width ? Math.min(standard.width, standard.height) : standard.quality;
           if (!isDistinctHD(standard, hd)) {
-            checking.remove();
+            checking.textContent = hdRes ? 'Max quality available is ' + hdRes + 'p — that is the free download above. No higher file exists for this post.' : '';
+            if (!hdRes) checking.remove();
             return;
           }
-          const note = TB.el('p', { class: 'dl-hd-note', text: 'A distinct higher-resolution file is available. The standard download above stays free either way.' });
+          const hdLabel = hdRes >= 1080 ? 'HD ' + hdRes + 'p' : 'Max quality ' + hdRes + 'p';
+          const note = TB.el('p', { class: 'dl-hd-note', text: 'A distinct ' + hdLabel + ' file is available (free download is ' + (stdRes || 720) + 'p). The standard download above stays free either way.' });
           const unlock = TB.el('button', { class: 'dl-save dl-save-hd', type: 'button' }, [
             TB.el('span', { class: 'dl-save-ico', text: '▶' }),
-            TB.el('span', { text: 'Watch ad to unlock HD' }),
+            TB.el('span', { text: 'Watch ad to unlock ' + hdLabel }),
             TB.el('span', { class: 'dl-ad-badge', text: 'AD' })
           ]);
           unlock.addEventListener('click', async () => {
@@ -382,15 +418,12 @@ window.ToolFamilies = window.ToolFamilies || {};
             unlock.children[1].textContent = 'Opening ad…';
             try {
               await showAd('pop');
-              const ready = TB.el('a', { class: 'dl-save dl-save-hd', href: hdData.url, target: '_blank', rel: 'noopener' }, [
-                TB.el('span', { class: 'dl-save-ico', text: '↓' }),
-                TB.el('span', { text: 'Save HD video + audio — ready' })
-              ]);
+              const ready = timedSave('Save ' + hdLabel + ' video + audio', hdData.url, 'dl-save dl-save-hd');
               unlock.replaceWith(ready);
               note.textContent = 'HD unlocked.';
             } catch (e) {
               unlock.disabled = false;
-              unlock.children[1].textContent = 'Watch ad to unlock HD';
+              unlock.children[1].textContent = 'Watch ad to unlock ' + hdLabel;
               note.textContent = 'The ad did not complete, so HD was not unlocked. The standard download above is unaffected.';
             }
           });
@@ -411,10 +444,7 @@ window.ToolFamilies = window.ToolFamilies || {};
             try {
               const d2 = (preloaded && preloaded[m] ? await preloaded[m] : null) || await fetchMode(sourceUrl, m, m === 'audio' ? undefined : '720');
               if (d2.status === 'tunnel' || d2.status === 'redirect') {
-                const a = TB.el('a', { class: b.className, href: d2.url, target: '_blank', rel: 'noopener' }, [
-                  TB.el('span', { class: 'dl-save-ico', text: m === 'audio' ? '♪' : '↓' }),
-                  TB.el('span', { text: MODE_LABEL[m] + ' — ready' })
-                ]);
+                const a = timedSave(MODE_LABEL[m], d2.url, b.className, m === 'audio' ? '♪' : '↓');
                 b.replaceWith(a);
               } else {
                 b.disabled = false; b.lastChild.textContent = MODE_LABEL[m] + ' unavailable';
