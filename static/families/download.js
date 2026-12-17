@@ -29,52 +29,21 @@ window.ToolFamilies = window.ToolFamilies || {};
     const urlIn = TB.input('url', cfg.example || ('Paste a ' + label + ' link'));
     urlIn.setAttribute('inputmode', 'url');
     urlIn.setAttribute('autocomplete', 'off');
-    // Format picker: Video only / Video+audio / Audio only, mapped to
-    // Cobalt downloadMode mute/auto/audio. Services flagged audio:false
-    // only return the combined file, so the other two stay disabled
-    // instead of promising a separation the resolver does not deliver.
+    // Format selection lives in the result card, after the link
+    // resolves, so the page starts with one clear action: paste.
     let modeValue = cfg.variant === 'audio' ? 'audio' : 'auto';
-    const formats = [
-      { value: 'mute', label: 'Video only' },
-      { value: 'auto', label: 'Video+audio' },
-      { value: 'audio', label: 'Audio only (MP3)' }
-    ];
-    const fmtBtns = formats.map(f => {
-      const b = TB.el('button', { class: 'btn dl-fmt' + (f.value === modeValue ? ' on' : ''), type: 'button', text: f.label });
-      if (!cfg.audio && f.value !== 'auto') {
-        b.disabled = true;
-        b.title = label + ' only returns video with audio here';
-      }
-      b.addEventListener('click', () => {
-        modeValue = f.value;
-        fmtBtns.forEach(x => x.classList.toggle('on', x === b));
-        quality.disabled = modeValue === 'audio';
-      });
-      return b;
-    });
-    const quality = TB.select([
-      { value: 'max', label: 'Best quality' },
-      { value: '1080', label: 'Up to 1080p' },
-      { value: '720', label: 'Up to 720p' },
-      { value: '480', label: 'Up to 480p' }
-    ]);
     const btn = TB.button('Download', run, true);
     btn.classList.add('btn-large', 'dl-go');
     const out = TB.el('div', { class: 'dl-out' });
     urlIn.classList.add('dl-url');
     const pasteRow = TB.el('div', { class: 'dl-paste' }, [urlIn, btn]);
-    const fmtRow = TB.el('div', { class: 'dl-formats' }, [
-      TB.el('span', { class: 'fld-l', text: 'Format' }),
-      TB.el('div', { class: 'dl-fmt-row' }, fmtBtns),
-      TB.field('Quality', quality)
-    ]);
     const steps = TB.el('ol', { class: 'dl-steps' }, [
       TB.el('li', { text: 'Paste a public ' + label + ' link above.' }),
-      TB.el('li', { text: 'Pick Video only, Video+audio or Audio only, plus quality.' }),
-      TB.el('li', { text: 'Hit Download, then save the file from the result.' })
+      TB.el('li', { text: 'Hit Download and wait for the preview card.' }),
+      TB.el('li', { text: 'Pick video, video only or MP3 in the card, then save the file.' })
     ]);
-    const controls = [pasteRow, fmtRow];
-    if (!cfg.audio) controls.push(TB.note(label + ' only returns video with audio on this resolver, so Video only and Audio only are unavailable here.'));
+    const controls = [pasteRow];
+    if (!cfg.audio) controls.push(TB.note(label + ' only returns video with audio on this resolver, so the result card will not offer separate video-only or MP3 files here.'));
     controls.push(out);
     controls.push(TB.note('Public links only. Only download content that is yours or that you have the right to save. The link you paste goes to the resolver to fetch the file; nothing else is collected.'));
     const OWNERS = {
@@ -104,10 +73,9 @@ window.ToolFamilies = window.ToolFamilies || {};
     urlIn.addEventListener('keydown', e => { if (e.key === 'Enter') run(); });
 
     let busy = false, last = 0;
-    // Deliberate minimum: the staged progress stays visible long
-    // enough to read (fetching -> preparing -> ready) instead of
-    // flashing. 2.4s total, never holding a ready file longer.
-    const MIN_PROGRESS_MS = 2400;
+    // Deliberate minimum: staged progress stays visible long enough
+    // to read each step instead of flashing. 5s total.
+    const MIN_PROGRESS_MS = 5000;
     const sleep = ms => new Promise(r => setTimeout(r, ms));
     function progressCard() {
       const bar = TB.el('div', { class: 'dl-bar' });
@@ -126,9 +94,9 @@ window.ToolFamilies = window.ToolFamilies || {};
       const t0 = Date.now();
       const tick = setInterval(() => {
         const e = Date.now() - t0;
-        const v = Math.min(92, Math.round(92 * (1 - Math.exp(-e / 900))));
+        const v = Math.min(92, Math.round(92 * (1 - Math.exp(-e / 1800))));
         bar.style.width = v + '%'; pct.textContent = v + '%';
-        stage.textContent = e < 900 ? 'Fetching from ' + label + '…' : 'Preparing your file…';
+        stage.textContent = e < 1800 ? 'Fetching from ' + label + '…' : e < 3400 ? 'Checking available formats…' : 'Preparing your file…';
       }, 90);
       return {
         async finish() {
@@ -142,10 +110,10 @@ window.ToolFamilies = window.ToolFamilies || {};
         stop() { clearInterval(tick); }
       };
     }
-    async function fetchMode(url, mode) {
+    async function fetchMode(url, mode, quality) {
       const body = { url, filenameStyle: 'pretty', downloadMode: mode };
       if (mode === 'audio') body.audioFormat = 'mp3';
-      if (mode !== 'audio' && quality.value !== 'max') body.videoQuality = quality.value;
+      if (mode !== 'audio' && quality && quality !== 'max') body.videoQuality = quality;
       const res = await fetch(ENDPOINT, {
         method: 'POST',
         headers: { 'Accept': 'application/json', 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + (window.TOOLS_JWT || '') },
@@ -250,9 +218,16 @@ window.ToolFamilies = window.ToolFamilies || {};
       return TB.el('div', { class: 'dl-card' }, [
         preview,
         TB.el('div', { class: 'dl-body' }, [
-          TB.el('p', { class: 'dl-author', text: info.author }),
+          TB.el('div', { class: 'dl-head' }, [
+            TB.el('span', { class: 'dl-avatar', text: (info.author || label).slice(0, 1).toUpperCase() }),
+            TB.el('div', { class: 'dl-head-text' }, [
+              TB.el('p', { class: 'dl-author', text: info.author }),
+              TB.el('p', { class: 'dl-source', text: label + ' · public post' })
+            ])
+          ]),
           TB.el('p', { class: 'dl-title', text: info.title }),
           TB.el('p', { class: 'dl-meta', text: data.filename || '' }),
+          TB.el('p', { class: 'dl-choose', text: 'Choose a format' }),
           ...buttons,
           TB.el('p', { class: 'dl-expire', text: 'Link expires soon — save it now.' })
         ])

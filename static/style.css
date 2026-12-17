@@ -159,16 +159,8 @@ footer{border-top:1px solid #333;background:#181818;margin-top:14px}
 .dl-url{flex:1;min-width:220px;height:52px!important;font-size:17px!important;padding:12px 16px!important;border-radius:0!important}
 .dl-go{height:52px;padding:12px 34px;font-size:18px;font-weight:bold;color:#fff;text-shadow:0 -1px 0 rgba(0,0,0,.35);background-color:#5bb75b;background-image:linear-gradient(#62c462,#51a351);border-color:#51a351 #51a351 #387038}
 .dl-go:hover{color:#fff;background-color:#51a351;background-image:linear-gradient(#51a351,#449d44)}
-.dl-formats{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-end;margin-bottom:14px}
-.dl-formats>.fld{margin-bottom:0;min-width:170px}
-.dl-fmt-row{display:flex;gap:0;flex-wrap:wrap}
-.dl-fmt{border-radius:0;margin-left:-1px;min-height:38px}
-.dl-fmt:first-child{border-radius:4px 0 0 4px;margin-left:0}
-.dl-fmt:last-child{border-radius:0 4px 4px 0}
-.dl-fmt.on{color:#fff;text-shadow:0 -1px 0 rgba(0,0,0,.35);background-color:#006dcc;background-image:linear-gradient(#0088cc,#0044cc);border-color:#0044cc;position:relative;z-index:1}
-.dl-fmt[disabled]{opacity:.45;cursor:not-allowed}
 .dl-steps{color:#b8b8b8;line-height:1.7;padding-left:22px;margin:18px 0 4px;font-size:14px}
-@media(max-width:640px){.dl-paste{flex-direction:column}.dl-go{width:100%}.dl-fmt{flex:1;padding:6px 8px}}
+@media(max-width:640px){.dl-paste{flex-direction:column}.dl-go{width:100%}}
 .dl-disclaimer{margin-top:22px;padding:16px 18px;background:#191919;border:1px solid #383838;border-radius:4px}
 .dl-disclaimer h3{margin:0 0 8px;font-size:15px;color:#fff}
 .dl-disclaimer p{margin:0;color:#a8a8a8;font-size:13px;line-height:1.65}
@@ -349,3 +341,9 @@ main{padding-top:30px}
  .ad-rail{display:flex;flex-direction:column;gap:16px;position:sticky;top:24px;flex:0 0 316px;width:316px;height:auto;margin-top:24px}
  .advertica-rail-box{width:316px;min-height:250px;margin:0}
 }
+
+.dl-head{display:flex;align-items:center;gap:14px;min-width:0}
+.dl-avatar{flex:0 0 52px;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;font-size:24px;font-weight:bold;border:2px solid rgba(255,255,255,.35)}
+.dl-head-text{min-width:0}
+.dl-source{margin:3px 0 0;color:#b8b2dc;font-size:13px}
+.dl-choose{margin:8px 0 0;color:#fff;font-size:13px;font-weight:bold;letter-spacing:.08em;text-transform:uppercase}
