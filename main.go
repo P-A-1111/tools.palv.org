@@ -5,12 +5,12 @@ import (
 	"compress/gzip"
 	"crypto/hmac"
 	"crypto/sha256"
-	"encoding/base64"
-	"io"
 	"embed"
+	"encoding/base64"
 	"encoding/json"
 	"fmt"
 	"html"
+	"io"
 	"io/fs"
 	"log"
 	"net/http"
@@ -40,7 +40,7 @@ var slugCat = map[string]string{} // slug -> category name
 
 const lastmod = "2026-12-17"
 const githubURL = "https://github.com/P-A-1111/tools.palv.org"
-const assetV = "20261217a"
+const assetV = "20261217b"
 
 // Assets (CSS/JS/libs/Pagefind index) are served from R2 via
 // static.palv.org under a versioned path when ASSET_BASE is set,
@@ -155,21 +155,13 @@ func footerHTML() string {
 		`<nav class="foot-col" aria-label="Popular tools"><h2>Popular tools</h2>` + pop.String() + `</nav>` +
 		`<nav class="foot-col" aria-label="Categories"><h2>Categories</h2>` + cats.String() +
 		`<a href="/categories">All categories</a></nav>` +
-		`<nav class="foot-col" aria-label="Site"><h2>Site</h2>` +
+		`<nav class="foot-col foot-site" aria-label="Site"><h2>Site</h2><div class="foot-site-row"><img class="foot-logo" src="` + asset("p.svg") + `" alt="palv" width="30" height="30"><div class="foot-site-cols"><div>` +
 		`<a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a>` +
-		`<a href="/terms">Terms</a><a href="/cookies">Cookies</a><a href="/credits">Credits</a><a href="` + githubURL + `" rel="noopener">GitHub</a></nav>` +
-		`</div><nav class="foot-links" aria-label="Legal and Google links">` +
-		`<a href="/privacy">Privacy</a><span aria-hidden="true">·</span>` +
-		`<a href="/terms">Terms</a><span aria-hidden="true">·</span>` +
-		`<a href="/ad-choices">Advertising</a><span aria-hidden="true">·</span>` +
-		`<a href="/ad-choices">Ad choices <svg class="adchoices" viewBox="0 0 16 16" width="14" height="14" role="img" aria-label="AdChoices"><path d="M8 1.5 15 14H1z" fill="#2b7cd3"/><path d="m5.4 10.2 1.8 1.8 3.6-4" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a><span aria-hidden="true">·</span>` +
-		`<a href="/privacy-choices">Your Privacy Choices <svg class="privacychoices" viewBox="0 0 30 16" width="28" height="15" role="img" aria-label="Your Privacy Choices"><rect x="0.5" y="0.5" width="29" height="15" rx="7.5" fill="#06f"/><path d="m6 8.2 2.2 2.2L12 5.6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="m18.5 5.5 5 5m0-5-5 5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></a><span aria-hidden="true">·</span>` +
-		`<a href="/cookies">Cookies</a><span aria-hidden="true">·</span>` +
-		`<a href="/about">More</a>` +
-		`<span class="foot-links-gap" aria-hidden="true"></span>` +
-		`<a href="https://sustainability.google/?utm_source=about&amp;utm_medium=referral&amp;utm_campaign=footer-link" target="_blank" rel="noopener noreferrer">Sustainability</a><span aria-hidden="true">·</span>` +
-		`<a href="https://www.google.com/accessibility/?utm_source=about.google&amp;utm_medium=referral&amp;utm_campaign=footer" target="_blank" rel="noopener noreferrer">Accessibility</a><span aria-hidden="true">·</span>` +
-		`<a href="https://blog.google/image-library/" target="_blank" rel="noopener noreferrer">Image library</a></nav>` +
+		`<a href="/terms">Terms</a><a href="/cookies">Cookies</a><a href="/credits">Credits</a></div><div>` +
+		`<a href="/ad-choices">Ad choices <svg class="adchoices" viewBox="0 0 24 24" width="15" height="15" role="img" aria-label="AdChoices"><path d="M5.2 3.6c-.9-.5-2 .1-2 1.2v14.4c0 1 .9 1.7 1.9 1.3l13.7-7.2c.9-.5.9-1.8 0-2.3z" fill="#00adef"/><circle cx="8.6" cy="8.2" r="1.55" fill="#fff"/><path d="M7.3 11h2.6v6.1c0 .7-.6 1.3-1.3 1.3s-1.3-.6-1.3-1.3z" fill="#fff"/></svg></a>` +
+		`<a href="/privacy-choices">Your Privacy Choices <svg class="privacychoices" viewBox="0 0 36 18" width="30" height="15" role="img" aria-label="Your Privacy Choices"><rect x="1" y="1" width="34" height="16" rx="8" fill="#fff" stroke="#0066ff" stroke-width="2"/><path d="M18 1h9a8 8 0 0 1 0 16h-9z" fill="#0066ff"/><path d="m5.2 9.4 2.6 2.6 4.6-5.2" fill="none" stroke="#0066ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="m23.4 6.4 5.2 5.2m0-5.2-5.2 5.2" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></a>` +
+		`<a href="/sustainability">Sustainability</a>` +
+		`<a href="/accessibility">Accessibility</a></div></div></div></nav></div>` +
 		`<div class="foot-bar"><span>© ` + fmt.Sprint(time.Now().Year()) + ` tools.palv.org</span>` +
 		`<span>Most tools run in your browser · downloaders use the backend</span>` +
 		`<button class="foot-top" id="to-top" type="button">Back to top ↑</button></div></footer>`
@@ -515,7 +507,6 @@ var toolKeywords = map[string]string{
 	"spin-the-wheel":            "random picker name wheel",
 }
 
-
 // Downloader backend access: the client never sees the backend address
 // or its API key. Downloader pages carry a short-lived HS256 JWT
 // signed with TOOLS_JWT_SECRET (server env only); /api/download
@@ -618,7 +609,6 @@ func downloadProxy(w http.ResponseWriter, r *http.Request) {
 	io.Copy(w, io.LimitReader(res.Body, 1<<20))
 }
 
-
 func main() {
 	raw, err := assets.ReadFile("data/tools.json")
 	if err != nil {
@@ -687,7 +677,7 @@ func main() {
 		name := strings.TrimSuffix(strings.TrimPrefix(r.URL.Path, "/sitemaps/"), ".xml")
 		var urls []string
 		if name == "pages" {
-			urls = []string{"/", "/categories", "/about", "/contact", "/privacy", "/terms", "/cookies", "/credits", "/ad-choices", "/privacy-choices"}
+			urls = []string{"/", "/categories", "/about", "/contact", "/privacy", "/terms", "/cookies", "/credits", "/ad-choices", "/privacy-choices", "/sustainability", "/accessibility"}
 			for _, c := range categories {
 				urls = append(urls, "/category/"+catSlug[c])
 			}
@@ -772,6 +762,24 @@ func main() {
 				`<h3>What stays on the device</h3><p>Almost every tool runs entirely in the browser: text typed and files opened are processed locally and never uploaded. Favorites, recently used tools and any consent choice are kept in the browser's local storage, never sent to a server, and can be cleared at any time in the browser settings. Downloader pages send only the public link pasted, so the backend can fetch the media; pasted links are not kept beyond standard server logs.</p>` +
 				`<h3>Cookies</h3><p>The tools need no cookies. Hosting and CDN logs hold standard technical data such as IP address and requested page, used for security and reliability. Details are covered by the <a href="/privacy">Privacy Policy</a> and the <a href="/cookies">Cookie Policy</a>.</p>` +
 				`<h3>Exercising privacy rights</h3><p>Access, correction and deletion requests, and any privacy question, go to <a href="mailto:contact@palv.org">contact@palv.org</a>. Because tool contents never leave the device, there is usually nothing stored to retrieve or delete beyond technical logs.</p></section>`},
+		"sustainability": {"Sustainability — tools.palv.org", "How tools.palv.org is built to stay light: tools run in the browser, a small Go server, CDN-cached assets and no uploads.",
+			`<div class="tool-head"><nav class="crumb" aria-label="Breadcrumb"><a href="/">tools</a> / <span aria-current="page">Sustainability</span></nav><h1>Sustainability</h1></div><section class="sec desc">` +
+				`<p>Last updated: ` + lastmod + `.</p>` +
+				`<p>tools.palv.org is designed to do as little server work as possible. That is the whole sustainability approach here: fewer requests, smaller pages and no heavy processing per visit. No certification is claimed and no carbon figure is published, because none has been measured or audited.</p>` +
+				`<h3>Tools run on the device</h3><p>Almost every tool runs entirely in the browser. Text typed and files opened are processed locally, so there is no upload, no server-side conversion job and no storage of user files. The exception is the downloader pages, where the backend fetches a public media file for the pasted link; nothing is kept after the download.</p>` +
+				`<h3>A small server</h3><p>The site itself is a single lightweight Go program serving server-rendered pages from a small container, instead of a stack of application servers and databases. There is no database behind the tools: favorites and recent tools live in the browser's local storage.</p>` +
+				`<h3>Light pages, cached assets</h3><p>Pages are plain HTML with a small shared stylesheet and script, no web fonts and no framework runtime shipped to the browser. Static assets are versioned and served through a CDN with long cache lifetimes, so repeat visits download very little. Search runs against a static index in the browser instead of querying a server.</p>` +
+				`<h3>What is not claimed</h3><p>The hosting and CDN providers publish their own energy and emissions reporting; this site does not repeat those numbers as its own and holds no green certification. If a measured footprint is ever published here, it will state how it was measured.</p>` +
+				`<h3>Contact</h3><p>Questions about how the site is built: <a href="mailto:contact@palv.org">contact@palv.org</a>. The source code is open on <a href="` + githubURL + `" rel="noopener">GitHub</a>.</p></section>`},
+		"accessibility": {"Accessibility — tools.palv.org", "Accessibility on tools.palv.org: keyboard use, visible focus, contrast, screen readers, known limitations and how to report a barrier.",
+			`<div class="tool-head"><nav class="crumb" aria-label="Breadcrumb"><a href="/">tools</a> / <span aria-current="page">Accessibility</span></nav><h1>Accessibility</h1></div><section class="sec desc">` +
+				`<p>Last updated: ` + lastmod + `.</p>` +
+				`<p>tools.palv.org aims to be usable with a keyboard, a screen reader, browser zoom and touch, on small and large screens. Accessibility is treated as part of whether a tool works, not as decoration. This page states what is in place and what is known to fall short; no formal conformance certification is claimed.</p>` +
+				`<h3>Keyboard</h3><p>Every tool can be reached and operated with the keyboard: links, inputs and buttons follow the visual order, a skip-to-content link is the first stop on each page, and the search box has a keyboard shortcut. Focus is shown with a visible outline instead of being removed.</p>` +
+				`<h3>Screen readers and structure</h3><p>Pages use real headings, landmarks, labels on inputs and buttons, and breadcrumb navigation, so assistive technology can announce where things are. Decorative icons are hidden from screen readers and informative ones carry a text label. Tool results are plain text that can be selected and copied.</p>` +
+				`<h3>Contrast, motion and zoom</h3><p>Text is set in light colors on a dark background with contrast kept readable for body text and links, and layout survives browser zoom and narrow screens without horizontal scrolling. Animation is minimal, and the site respects the reduced-motion setting of the operating system.</p>` +
+				`<h3>Known limitations</h3><p>Some tools are visual by nature — color pickers, image editors, games and drawing tools — and cannot offer an equivalent non-visual experience; their numeric inputs and text outputs remain usable. A few third-party embeds and downloaded files are outside this site's control. Older assistive technology may not handle every modern browser feature the search and prefetch use, though the tools themselves stay plain HTML forms.</p>` +
+				`<h3>Reporting a barrier</h3><p>If a tool cannot be used with assistive technology, the barrier can be reported to <a href="mailto:contact@palv.org">contact@palv.org</a> with the tool name, the device and assistive technology used, and what blocked the task. Code-level reports can also be opened on <a href="` + githubURL + `" rel="noopener">GitHub</a>.</p></section>`},
 	}
 	for slug, sp := range staticPages {
 		slug, sp := slug, sp
@@ -833,7 +841,7 @@ func main() {
 			}
 		}
 		b.WriteString("\n## Site\n\n")
-		b.WriteString("- [About](https://tools.palv.org/about)\n- [Contact](https://tools.palv.org/contact)\n- [Privacy](https://tools.palv.org/privacy)\n- [Terms](https://tools.palv.org/terms)\n- [Cookies](https://tools.palv.org/cookies)\n- [Ad Choices](https://tools.palv.org/ad-choices)\n- [Your Privacy Choices](https://tools.palv.org/privacy-choices)\n- [Credits](https://tools.palv.org/credits)\n")
+		b.WriteString("- [About](https://tools.palv.org/about)\n- [Contact](https://tools.palv.org/contact)\n- [Privacy](https://tools.palv.org/privacy)\n- [Terms](https://tools.palv.org/terms)\n- [Cookies](https://tools.palv.org/cookies)\n- [Ad Choices](https://tools.palv.org/ad-choices)\n- [Your Privacy Choices](https://tools.palv.org/privacy-choices)\n- [Credits](https://tools.palv.org/credits)\n- [Sustainability](https://tools.palv.org/sustainability)\n- [Accessibility](https://tools.palv.org/accessibility)\n")
 		b.WriteString("- [Sitemap](https://tools.palv.org/sitemap.xml)\n- [Full tool list for LLMs](https://tools.palv.org/llms-full.txt)\n")
 		b.WriteString("- [Source code](https://github.com/P-A-1111/tools.palv.org): AGPL-3.0 licensed\n")
 		return b.String()
