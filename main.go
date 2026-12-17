@@ -109,7 +109,7 @@ func adRail(side string) string {
 // banner never asks a GPC visitor to accept targeted advertising.
 func consentScript(monetag bool) string {
 	partnerNote := "Advertica banners run on tools pages and Monetag vignette runs on downloader pages only; both load only after you accept targeted advertising below."
-	loadAds := `function loadAds(){if(adsLoaded||!state.ads||state.optout||gpc)return;adsLoaded=true;var a=document.createElement('script');a.async=true;a.src='//data527.click/js/responsive.js';document.body.appendChild(a);`
+	loadAds := `function loadAds(){if(adsLoaded||!state.ads||state.optout||gpc)return;adsLoaded=true;var a=document.createElement('script');a.async=true;a.src='https://data527.click/js/responsive.js';a.onload=function(){if(window.affilistStart)window.affilistStart()};document.body.appendChild(a);`
 	if monetag {
 		loadAds += `(function(s){s.dataset.zone='12514898';s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement,document.body].filter(Boolean).pop().appendChild(document.createElement('script')));`
 	}
