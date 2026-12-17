@@ -10,6 +10,13 @@ issued server-side. The backend address and keys live only in
 server environment variables, never in this repo or the client. Public links only; only
 download content that is yours or that you have the right to save.
 
+## Brand assets
+
+The palv logo and p symbol always load from static.palv.org, cached
+there, never from the site domain:
+`https://static.palv.org/brand/palv.svg` and
+`https://static.palv.org/brand/p.svg`. Same rule on palv.org.
+
 ## Architecture
 
 - `main.go` — Go standard library server. Server-renders the hub, one page

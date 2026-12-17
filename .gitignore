@@ -1,3 +1,5 @@
 tools-palv
 *.tar.gz
 .DS_Store
+.agents/
+skills-lock.json

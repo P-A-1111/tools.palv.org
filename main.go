@@ -40,7 +40,7 @@ var slugCat = map[string]string{} // slug -> category name
 
 const lastmod = "2026-12-17"
 const githubURL = "https://github.com/P-A-1111/tools.palv.org"
-const assetV = "20261217h"
+const assetV = "20261217j"
 
 // Assets (CSS/JS/libs/Pagefind index) are served from R2 via
 // static.palv.org under a versioned path when ASSET_BASE is set,
@@ -159,15 +159,15 @@ func footerHTML() string {
 		}
 	}
 	return `<footer data-pagefind-ignore><div class="foot-grid">` +
-		`<div class="foot-brand"><a class="brand" href="/"><img src="` + asset("p.svg") + `" alt="">tools</a>` +
+		`<div class="foot-brand"><a class="brand" href="/"><img src="` + `"https://static.palv.org/brand/p.svg"` + `" alt="">tools</a>` +
 		`<p>` + fmt.Sprint(len(tools)) + ` free tools. Most run entirely in your browser; downloaders fetch public media through the backend. No sign-up.</p>` +
 		`<p class="foot-note">Open source on <a href="` + githubURL + `" rel="noopener">GitHub</a>.</p></div>` +
 		`<nav class="foot-col" aria-label="Popular tools"><h2>Popular tools</h2>` + pop.String() + `</nav>` +
 		`<nav class="foot-col" aria-label="Categories"><h2>Categories</h2>` + cats.String() +
 		`<a href="/categories">All categories</a></nav>` +
-		`</div><nav class="foot-legal" aria-label="Site"><a class="foot-palv" href="https://palv.org" aria-label="palv"><img src="` + asset("palv.svg") + `" alt="palv" height="26"></a>` +
+		`</div><nav class="foot-legal" aria-label="Site"><a class="foot-palv" href="https://palv.org" aria-label="palv"><img src="` + `"https://static.palv.org/brand/palv.svg"` + `" alt="palv" height="26"></a>` +
 		`<a href="https://palv.org/about"><svg class="foot-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".6" fill="currentColor"/></svg>About</a><a href="https://palv.org/contact"><svg class="foot-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Contact</a><a href="https://palv.org/privacy"><svg class="foot-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>Privacy</a>` +
-		`<a href="https://palv.org/terms"><svg class="foot-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></svg>Terms</a><a href="https://palv.org/cookies"><svg class="foot-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12.2A8.5 8.5 0 1 1 11.8 3.5a3.2 3.2 0 0 0 3.4 3.4 3.2 3.2 0 0 0 5.3 5.3z"/><circle cx="8.5" cy="10" r=".7" fill="currentColor"/><circle cx="12" cy="15.5" r=".7" fill="currentColor"/><circle cx="16" cy="13" r=".7" fill="currentColor"/></svg>Cookies</a><a href="https://palv.org/credits"><svg class="foot-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="m8.8 13.2-1.6 7 4.8-2.7 4.8 2.7-1.6-7"/><path d="m12 6.2 1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z" fill="currentColor" stroke="none"/></svg>Credits</a>` +
+		`<a href="https://palv.org/terms"><svg class="foot-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></svg>Terms</a><a href="https://palv.org/cookies"><svg class="foot-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12.2A8.5 8.5 0 1 1 11.8 3.5a3.2 3.2 0 0 0 3.4 3.4 3.2 3.2 0 0 0 5.3 5.3z"/><circle cx="8.5" cy="10" r=".7" fill="currentColor"/><circle cx="12" cy="15.5" r=".7" fill="currentColor"/><circle cx="16" cy="13" r=".7" fill="currentColor"/></svg>Cookies</a><a href="https://palv.org/credits#tools.palv.org"><svg class="foot-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="m8.8 13.2-1.6 7 4.8-2.7 4.8 2.7-1.6-7"/><path d="m12 6.2 1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z" fill="currentColor" stroke="none"/></svg>Credits</a>` +
 		`<a href="https://palv.org/ad-choices">AdChoices <img class="adchoices" src="` + asset("adchoices.png") + `" alt="AdChoices" width="14" height="15"></a>` +
 		`<a href="https://palv.org/privacy-choices">Your Privacy Choices <img class="privacychoices" src="` + asset("privacy-choices.svg") + `" alt="Your Privacy Choices" width="32" height="15"></a>` +
 		`<a href="https://palv.org/sustainability"><svg class="foot-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19C5 10 12 4 20 4c0 8-5 15-14 15"/><path d="M5 19c3-6 7-10 12-12"/></svg>Sustainability</a>` +
@@ -177,7 +177,7 @@ func footerHTML() string {
 		`<a href="/llms-full.txt"><svg class="foot-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>llms-full.txt</a>` +
 		`</nav><div class="foot-trees"><div data-widget-type="tree-counter" data-tree-nation-code="c8d9a132bdca5534" data-lang="en" data-theme="dark"></div></div>` +
 		`<script src="https://widgets.tree-nation.com/js/widgets/v3/widgets.min.js" defer></script>` +
-		`<div class="foot-bar"><p class="foot-copy">© ` + fmt.Sprint(time.Now().Year()) + ` P.A. LLC. The <img class="inline-logo" src="` + asset("palv.svg") + `" alt="palv"> logo, the <img class="inline-p" src="` + asset("p.svg") + `" alt="p"> symbol and the <img class="inline-logo" src="` + asset("palv.svg") + `" alt="palv"> name are trademarks of P.A. LLC. They may not be used, copied, modified or presented in a way that suggests endorsement by <img class="inline-logo" src="` + asset("palv.svg") + `" alt="palv"> without prior written authorization. The source code of this site is licensed under AGPL-3.0, but that license does not grant any right to use the <img class="inline-logo" src="` + asset("palv.svg") + `" alt="palv"> logo, the <img class="inline-p" src="` + asset("p.svg") + `" alt="p"> symbol or any other <img class="inline-logo" src="` + asset("palv.svg") + `" alt="palv"> brand asset. <a href="https://palv.org/trademarks">Learn more</a>.</p>` +
+		`<div class="foot-bar"><p class="foot-copy">© ` + fmt.Sprint(time.Now().Year()) + ` P.A. LLC. The <img class="inline-logo" src="` + `"https://static.palv.org/brand/palv.svg"` + `" alt="palv"> logo, the <img class="inline-p" src="` + `"https://static.palv.org/brand/p.svg"` + `" alt="p"> symbol and the <img class="inline-logo" src="` + `"https://static.palv.org/brand/palv.svg"` + `" alt="palv"> name are trademarks of P.A. LLC. They may not be used, copied, modified or presented in a way that suggests endorsement by <img class="inline-logo" src="` + `"https://static.palv.org/brand/palv.svg"` + `" alt="palv"> without prior written authorization. The source code of this site is licensed under AGPL-3.0, but that license does not grant any right to use the <img class="inline-logo" src="` + `"https://static.palv.org/brand/palv.svg"` + `" alt="palv"> logo, the <img class="inline-p" src="` + `"https://static.palv.org/brand/p.svg"` + `" alt="p"> symbol or any other <img class="inline-logo" src="` + `"https://static.palv.org/brand/palv.svg"` + `" alt="palv"> brand asset. <a href="https://palv.org/trademarks">Learn more</a>.</p>` +
 		`<span>Most tools run in your browser · downloaders use the backend</span>` +
 		`<button class="foot-top" id="to-top" type="button">Back to top ↑</button></div></footer>`
 }
@@ -196,22 +196,30 @@ func page(title, desc, canonical, bodyAttrs, headExtra, body string) string {
 		`<meta name="twitter:card" content="summary">` +
 		`<meta name="twitter:title" content="` + esc(title) + `">` +
 		`<meta name="twitter:description" content="` + esc(desc) + `">` +
-		`<link rel="icon" href="` + asset("p.svg") + `" type="image/svg+xml">` +
+		`<link rel="icon" href="` + `"https://static.palv.org/brand/p.svg"` + `" type="image/svg+xml">` +
 		`<link rel="manifest" href="/manifest.webmanifest">` +
 		`<link rel="stylesheet" href="` + asset("vendor/bootstrap-2.3.2.css") + `?v=` + assetV + `">` +
 		`<link rel="stylesheet" href="` + asset("vendor/bootstrap-responsive-2.3.2.css") + `?v=` + assetV + `">` +
 		`<link rel="stylesheet" href="` + asset("style.css") + `?v=` + assetV + `">` + headExtra + `</head>` +
 		`<body ` + bodyAttrs + `>` +
 		`<a class="skip" href="#main">Skip to content</a>` +
-		`<header class="top navbar navbar-inverse" data-pagefind-ignore><a class="brand" href="/" aria-label="tools home"><img src="` + asset("p.svg") + `" alt=""><span>tools</span></a>` +
+		`<header class="top navbar navbar-inverse" data-pagefind-ignore><div class="top-inner"><a class="brand" href="/" aria-label="tools home"><img src="` + `"https://static.palv.org/brand/p.svg"` + `" alt=""><span>tools</span></a>` +
 		`<nav class="top-nav" aria-label="Main"><a href="/#featured">Featured</a><a href="/category/downloaders">Downloaders</a><a href="/categories">Categories</a><a href="/?saved=1">Saved</a></nav>` +
 		`<form class="top-search" action="/" method="get" role="search">` +
-		`<input id="top-q" type="search" name="q" aria-label="Search tools" placeholder="Search tools…  ( / )" autocomplete="off"></form>` +
+		`<svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>` +
+		`<input id="top-q" type="search" name="q" aria-label="Search tools" placeholder="Search tools" autocomplete="off" aria-haspopup="dialog" aria-controls="search-popup"><kbd aria-hidden="true">/</kbd></form>` +
 		`<button class="burger btn btn-navbar" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="top-menu"><span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"></span></button>` +
 		`<nav class="top-menu" id="top-menu" aria-label="Main" hidden>` +
 		`<a href="/#featured">Featured</a><a href="/category/downloaders">Downloaders</a><a href="/categories">Categories</a><a href="/?saved=1">Saved</a>` +
-		`<a href="https://palv.org/about"><svg class="foot-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".6" fill="currentColor"/></svg>About</a><a href="https://palv.org/contact"><svg class="foot-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Contact</a><a href="https://palv.org/privacy"><svg class="foot-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>Privacy</a><a href="https://palv.org/terms"><svg class="foot-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></svg>Terms</a><a href="https://palv.org/credits"><svg class="foot-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="m8.8 13.2-1.6 7 4.8-2.7 4.8 2.7-1.6-7"/><path d="m12 6.2 1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z" fill="currentColor" stroke="none"/></svg>Credits</a>` +
-		`<a href="` + githubURL + `" rel="noopener">GitHub</a></nav></header>` +
+		`<a href="https://palv.org/about"><svg class="foot-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".6" fill="currentColor"/></svg>About</a><a href="https://palv.org/contact"><svg class="foot-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Contact</a><a href="https://palv.org/privacy"><svg class="foot-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>Privacy</a><a href="https://palv.org/terms"><svg class="foot-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></svg>Terms</a><a href="https://palv.org/credits#tools.palv.org"><svg class="foot-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="m8.8 13.2-1.6 7 4.8-2.7 4.8 2.7-1.6-7"/><path d="m12 6.2 1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z" fill="currentColor" stroke="none"/></svg>Credits</a>` +
+		`<a href="` + githubURL + `" rel="noopener">GitHub</a></nav></div></header>` +
+		`<div class="search-overlay" id="search-overlay" hidden><div class="search-popup" id="search-popup" role="dialog" aria-modal="true" aria-label="Search tools">` +
+		`<div class="search-popup-head"><svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>` +
+		`<input id="popup-q" type="search" aria-label="Search tools" placeholder="Search tools" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="search-results" aria-activedescendant="">` +
+		`<button class="search-close" id="search-close" type="button" aria-label="Close search">Esc</button></div>` +
+		`<div class="search-results" id="search-results" role="listbox" aria-label="Search results"></div>` +
+		`<div class="search-hint"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>` +
+		`</div></div>` +
 		`<div class="content-wrap">` + adRail("l") + `<main id="main" data-pagefind-body>` + body + `</main>` + adRail("r") + `</div>` +
 		footerHTML() + consentScript() +
 		prefetchScripts() +
@@ -254,15 +262,17 @@ func hub(w http.ResponseWriter, r *http.Request) {
 			featCards = append(featCards, `<a class="card" href="/`+f.slug+`"><span class="label `+f.cls+`">`+f.label+`</span><b>`+esc(t.Name)+`</b><span>`+esc(t.Category)+`</span></a>`)
 		}
 	}
-	featuredHTML := `<section class="sec" id="featured"><h2>Featured tools</h2><div class="grid">` + strings.Join(featCards, "") + `</div>` +
-		`<p class="note" style="margin-top:12px">Downloaders save public media you own or have the right to keep — <a href="/category/downloaders">see all downloaders</a>.</p></section>`
-	body := fmt.Sprintf(`<section class="hero hero-unit"><h1>Free online tools</h1>`+
-		`<p>%d tools, picked to be worth using. Downloaders for the platforms you actually use, plus text, image, code and PDF tools that run in your browser. No sign-up.</p>`+
-		`<div class="search"><input id="q" type="search" aria-label="Search tools" placeholder="Search %d tools…" autocomplete="off" autofocus></div>`+
-		`<div class="chips" id="chips"></div><p class="note" id="count" style="margin-top:16px"></p></section>`+
-		adSlot()+featuredHTML+`<div id="results"></div>`+
-		`<section class="sec"><h2>Browse by category</h2><div class="grid">`+strings.Join(catLinks, "")+`</div></section>`+
-		`<script src="`+asset("hub.js")+`?v=`+assetV+`" defer></script>`, len(tools), len(tools))
+	featuredHTML := `<section class="sec" id="featured"><div class="sec-head"><h2>Featured</h2><a class="sec-link" href="/category/downloaders">All downloaders</a></div><div class="grid">` + strings.Join(featCards, "") + `</div>` +
+		`<p class="note sec-note">Downloaders save public media you own or have the right to keep.</p></section>`
+	body := fmt.Sprintf(`<section class="home-head"><div class="home-title"><h1>Free online tools</h1>`+
+		`<p>Downloaders, text, image, code and PDF tools. Most run in your browser. No sign-up.</p></div>`+
+		`<p class="home-meta"><b>%d</b><span>tools</span></p></section>`+
+		`<div class="home-tools"><div class="chips" id="chips" aria-label="Filter by category"></div>`+
+		`<p class="note" id="count" aria-live="polite"></p></div>`+
+		`<input id="q" type="hidden" value="">`+
+		featuredHTML+adSlot()+`<div id="results"></div>`+
+		`<section class="sec"><div class="sec-head"><h2>Categories</h2><a class="sec-link" href="/categories">View all</a></div><div class="grid cat-grid">`+strings.Join(catLinks, "")+`</div></section>`+
+		`<script src="`+asset("hub.js")+`?v=`+assetV+`" defer></script>`, len(tools))
 	writeHTML(w, page("tools.palv.org — free browser tools",
 		fmt.Sprintf("%d free online tools that run in your browser: text, image, code, color, games and more. Nothing is uploaded.", len(tools)),
 		"https://tools.palv.org/", "", ld, body))
@@ -725,7 +735,9 @@ func main() {
 		slug := slug
 		redirect := func(w http.ResponseWriter, r *http.Request) {
 			dest := "https://palv.org/" + slug
-			if r.URL.RawQuery != "" {
+			if slug == "credits" {
+				dest += "#tools.palv.org"
+			} else if r.URL.RawQuery != "" {
 				dest += "?" + r.URL.RawQuery
 			}
 			http.Redirect(w, r, dest, http.StatusMovedPermanently)
@@ -787,7 +799,7 @@ func main() {
 			}
 		}
 		b.WriteString("\n## Site\n\n")
-		b.WriteString("- [About](https://palv.org/about)\n- [Contact](https://palv.org/contact)\n- [Privacy](https://palv.org/privacy)\n- [Terms](https://palv.org/terms)\n- [Cookies](https://palv.org/cookies)\n- [Ad Choices](https://palv.org/ad-choices)\n- [Your Privacy Choices](https://palv.org/privacy-choices)\n- [Credits](https://palv.org/credits)\n- [Sustainability](https://palv.org/sustainability)\n- [Accessibility](https://palv.org/accessibility)\n- [Trademarks](https://palv.org/trademarks)\n")
+		b.WriteString("- [About](https://palv.org/about)\n- [Contact](https://palv.org/contact)\n- [Privacy](https://palv.org/privacy)\n- [Terms](https://palv.org/terms)\n- [Cookies](https://palv.org/cookies)\n- [Ad Choices](https://palv.org/ad-choices)\n- [Your Privacy Choices](https://palv.org/privacy-choices)\n- [Credits](https://palv.org/credits#tools.palv.org)\n- [Sustainability](https://palv.org/sustainability)\n- [Accessibility](https://palv.org/accessibility)\n- [Trademarks](https://palv.org/trademarks)\n")
 		b.WriteString("- [Sitemap](https://tools.palv.org/sitemap.xml)\n- [Full tool list for LLMs](https://tools.palv.org/llms-full.txt)\n")
 		b.WriteString("- [Source code](https://github.com/P-A-1111/tools.palv.org): AGPL-3.0 licensed\n")
 		return b.String()
