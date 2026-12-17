@@ -244,7 +244,7 @@ func footerHTML() string {
 		}
 	}
 	return `<footer data-pagefind-ignore><div class="foot-grid">` +
-		`<div class="foot-brand"><a class="brand" href="/"><img src="https://static.palv.org/brand/p.svg" alt="">tools</a>` +
+		`<div class="foot-brand"><a class="brand" href="/"><img src="https://static.palv.org/brand/p.svg" alt="palv logo">tools</a>` +
 		`<p>` + fmt.Sprint(len(tools)) + ` free tools. Most run entirely in your browser; downloaders fetch public media through the backend. No sign-up.</p>` +
 		`<p class="foot-note">Open source on <a href="` + githubURL + `" rel="noopener">GitHub</a>.</p></div>` +
 		`<nav class="foot-col" aria-label="Popular tools"><h2>Popular tools</h2>` + pop.String() + `</nav>` +
@@ -292,7 +292,7 @@ func pageAds(title, desc, canonical, bodyAttrs, headExtra, body string, monetag,
 		`<link rel="stylesheet" href="` + asset("style.css") + `?v=` + assetV + `">` + headExtra + `</head>` +
 		`<body ` + bodyAttrs + `>` +
 		`<a class="skip" href="#main">Skip to content</a>` +
-		`<header class="top navbar navbar-inverse" data-pagefind-ignore><div class="top-inner"><a class="brand" href="/" aria-label="tools home"><img src="https://static.palv.org/brand/p.svg" alt=""><span>tools</span></a>` +
+		`<header class="top navbar navbar-inverse" data-pagefind-ignore><div class="top-inner"><a class="brand" href="/" aria-label="tools home"><img src="https://static.palv.org/brand/p.svg" alt="palv logo"><span>tools</span></a>` +
 		`<nav class="top-nav" aria-label="Main"><a href="/#featured">Featured</a><a href="/category/downloaders">Downloaders</a><a href="/categories">Categories</a><a href="/?saved=1">Saved</a></nav>` +
 		`<form class="top-search" action="/" method="get" role="search">` +
 		`<svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>` +
@@ -328,7 +328,7 @@ func hub(w http.ResponseWriter, r *http.Request) {
 		catLinks = append(catLinks, fmt.Sprintf(`<a class="card" href="/category/%s"><b>%s</b><span>%d tools</span></a>`, catSlug[c], esc(c), n))
 	}
 	ld := `<meta name="monetag" content="d19add91b227bb2670044e9b78746fd1">` +
-		`<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"tools.palv.org","url":"https://tools.palv.org/","description":"Free browser tools that run entirely on your device."}</script>`
+		`<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"tools.palv.org","url":"https://tools.palv.org/","description":"Free browser tools that run entirely on your device.","sameAs":["https://github.com/P-A-1111/tools.palv.org"]}</script>`
 	featured := []struct{ slug, label, cls string }{
 		{"tiktok-downloader", "Downloader", "label-important"},
 		{"instagram-downloader", "Downloader", "label-important"},
