@@ -1169,7 +1169,7 @@ func writeXML(w http.ResponseWriter, body string, gz bool) {
 	zw, _ := gzip.NewWriterLevel(&buf, gzip.BestCompression)
 	_, _ = zw.Write([]byte(body))
 	_ = zw.Close()
-	w.Header().Set("Content-Encoding", "gzip")
+	w.Header().Set("Content-Type", "application/gzip")
 	w.Header().Set("Content-Length", fmt.Sprint(buf.Len()))
 	_, _ = w.Write(buf.Bytes())
 }
