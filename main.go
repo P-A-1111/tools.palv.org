@@ -41,7 +41,7 @@ var slugCat = map[string]string{} // slug -> category name
 
 const lastmod = "2026-12-17"
 const githubURL = "https://github.com/P-A-1111/tools.palv.org"
-const assetV = "20261217s"
+const assetV = "20261217t"
 
 // Assets (CSS/JS/libs/Pagefind index) are served from R2 via
 // static.palv.org under a versioned path when ASSET_BASE is set,
@@ -110,24 +110,8 @@ func adRail(side string) string {
 // banner never asks a GPC visitor to accept targeted advertising.
 func consentScript(monetag, libtl bool) string {
 	partnerNote := "Advertica banners run on tools pages, Monetag vignette runs on downloader pages, and the Monetag rewarded SDK runs on the home and downloader pages; all load only after you accept targeted advertising below."
-	loadAds := `function loadAds(){if(adsLoaded||!state.ads||state.optout||gpc)return;adsLoaded=true;var a=document.createElement('script');a.async=true;a.src='https://data527.click/js/responsive.js';a.onload=function(){if(window.affilistStart)window.affilistStart()};document.body.appendChild(a);`
-	if monetag {
-		loadAds += `(function(s){s.dataset.zone='12514898';s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement,document.body].filter(Boolean).pop().appendChild(document.createElement('script')));`
-	}
-	if libtl {
-		// Rewarded SDK: inert until loadAds runs after affirmative
-		// targeted-advertising consent, no opt-out and no GPC.
-		// The CSP allows third-party HTTPS scripts, so libtl.com
-		// needs no separate allowlist entry.
-		loadAds += `var r=document.createElement('script');r.src='//libtl.com/sdk.js';r.dataset.zone='12514938';r.dataset.sdk='show_12514938';document.body.appendChild(r);`
-	}
-	if adsenseID != "" {
-		loadAds += `var s=document.createElement('script');s.async=true;s.crossOrigin='anonymous';` +
-			`s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+encodeURIComponent(` + fmt.Sprintf("%q", adsenseID) + `);` +
-			`s.onload=function(){document.querySelectorAll('.adsbygoogle').forEach(function(){(window.adsbygoogle=window.adsbygoogle||[]).push({})})};document.head.appendChild(s);`
-	}
-	loadAds += `}`
-	return `<div id="palv-consent-banner" class="consent cookie-consent" data-cookie-consent="true" role="dialog" aria-modal="false" aria-label="Cookie consent" aria-labelledby="palv-consent-title" aria-describedby="palv-consent-text" tabindex="-1">` +
+	flag := func(on bool) string { if on { return "1" }; return "0" }
+	return `<div id="palv-consent-banner" class="consent cookie-consent" data-cookie-consent="true" data-monetag="` + flag(monetag) + `" data-libtl="` + flag(libtl) + `" data-adsense-id="` + esc(adsenseID) + `" role="dialog" aria-modal="false" aria-label="Cookie consent" aria-labelledby="palv-consent-title" aria-describedby="palv-consent-text" tabindex="-1">` +
 		`<h2 id="palv-consent-title">Cookie consent and privacy choices</h2>` +
 		`<p id="palv-consent-text">We use cookies for analytics and, only with your consent, targeted advertising &mdash; the sale or sharing of personal information for cross-context behavioral advertising. ` + partnerNote +
 		` Content you enter into a tool is never shared for advertising. <a href="https://palv.org/privacy">Privacy</a> &middot; <a href="https://palv.org/cookies">Cookies</a> &middot; <a href="https://palv.org/privacy-choices">Your Privacy Choices</a></p>` +
@@ -142,56 +126,7 @@ func consentScript(monetag, libtl bool) string {
 		`<button class="btn" id="palv-consent-customize" type="button" aria-expanded="false" aria-controls="palv-consent-custom">Customize</button>` +
 		`<button class="btn" id="palv-consent-save" type="button" hidden>Save choices</button>` +
 		`</div></div>` +
-		`<script data-cfasync="false">(function(){` +
-		`var KEY='palv-consent';` +
-		`var gpc=navigator.globalPrivacyControl===true;` +
-		`var adsLoaded=false;` +
-		`function parse(raw){if(!raw)return null;var o=null;try{o=JSON.parse(raw)}catch(e){try{o=JSON.parse(decodeURIComponent(raw))}catch(e2){return null}}` +
-		`if(!o||o.v!==1||typeof o.analytics!=='boolean'||typeof o.ads!=='boolean'||typeof o.optout!=='boolean')return null;` +
-		`return{v:1,analytics:o.analytics,ads:o.ads,optout:o.optout,ts:typeof o.ts==='number'?o.ts:0}}` +
-		`function readCookie(){var parts=document.cookie?document.cookie.split(';'):[];for(var i=0;i<parts.length;i++){var p=parts[i].replace(/^\s+/,'');if(p.indexOf(KEY+'=')===0)return parse(p.slice(KEY.length+1))}return null}` +
-		`function readLocal(){try{return parse(localStorage.getItem(KEY))}catch(e){return null}}` +
-		`function persist(){var val=encodeURIComponent(JSON.stringify({v:1,analytics:state.analytics,ads:state.ads,optout:state.optout,ts:state.ts}));` +
-		`document.cookie=KEY+'='+val+'; Domain=.palv.org; Path=/; Max-Age=15552000; Secure; SameSite=Lax';` +
-		`try{localStorage.setItem(KEY,val)}catch(e){}}` +
-		`var cookieState=readCookie(),localState=readLocal();` +
-		`var stored=cookieState||localState;` +
-		`var decided=!!stored;` +
-		`var state=stored?{v:1,analytics:stored.analytics,ads:stored.ads,optout:stored.optout,ts:stored.ts}:{v:1,analytics:false,ads:false,optout:true,ts:0};` +
-		`if(state.optout)state.ads=false;` +
-		`state.optout=!state.ads;` +
-		`if(gpc){state.ads=false;state.optout=true}` +
-		`if(gpc&&(!stored||stored.ads||!stored.optout)){state.ts=Date.now();persist()}` +
-		`else if(stored&&(!cookieState||!localState||cookieState.ts!==localState.ts||stored.ads!==state.ads||stored.optout!==state.optout)){persist()}` +
-		`var banner=document.getElementById('palv-consent-banner');` +
-		`var custom=document.getElementById('palv-consent-custom');` +
-		`var analyticsToggle=document.getElementById('palv-consent-analytics');` +
-		`var adsToggle=document.getElementById('palv-consent-ads');` +
-		`var acceptBtn=document.getElementById('palv-consent-accept');` +
-		`var rejectBtn=document.getElementById('palv-consent-reject');` +
-		`var customizeBtn=document.getElementById('palv-consent-customize');` +
-		`var saveBtn=document.getElementById('palv-consent-save');` +
-		`function syncToggles(){analyticsToggle.checked=state.analytics;adsToggle.checked=state.ads&&!gpc;adsToggle.disabled=gpc}` +
-		`function setCustom(open){custom.hidden=!open;saveBtn.hidden=!open;customizeBtn.setAttribute('aria-expanded',open?'true':'false')}` +
-		`function openBanner(){syncToggles();setCustom(true);banner.hidden=false;banner.focus()}` +
-		`var api={v:1,analytics:state.analytics,ads:state.ads,optout:state.optout,ts:state.ts,gpc:gpc,decided:decided,open:openBanner};` +
-		`window.palvConsent=api;` +
-		`function syncApi(){api.analytics=state.analytics;api.ads=state.ads;api.optout=state.optout;api.ts=state.ts;api.decided=decided}` +
-		loadAds + `;` +
-		`function apply(analytics,ads){if(gpc)ads=false;var reload=adsLoaded&&!ads;` +
-		`state={v:1,analytics:!!analytics,ads:!!ads,optout:!ads,ts:Date.now()};decided=true;persist();syncApi();syncToggles();banner.hidden=true;` +
-		`try{document.dispatchEvent(new CustomEvent('palv-consent',{detail:{v:1,analytics:state.analytics,ads:state.ads,optout:state.optout,ts:state.ts,gpc:gpc}}))}catch(e){}` +
-		`if(reload){location.reload();return}if(state.ads)loadAds()}` +
-		`acceptBtn.onclick=function(){apply(true,true)};` +
-		`rejectBtn.onclick=function(){apply(false,false)};` +
-		`customizeBtn.onclick=function(){syncToggles();setCustom(custom.hidden)};` +
-		`saveBtn.onclick=function(){apply(analyticsToggle.checked,adsToggle.checked)};` +
-		`banner.addEventListener('keydown',function(e){if(e.key==='Escape'&&decided)banner.hidden=true});` +
-		`var prefs=document.getElementById('cookie-preferences');if(prefs)prefs.onclick=function(){openBanner()};` +
-		`if(gpc){document.getElementById('palv-consent-gpc').hidden=false;document.getElementById('palv-consent-ads-gpc').hidden=false;acceptBtn.hidden=true}` +
-		`syncToggles();` +
-		`if(decided){banner.hidden=true;if(state.ads&&!state.optout&&!gpc)loadAds()}else{banner.hidden=false}` +
-		`})()</script>`
+		`<script data-cfasync="false" src="` + asset("consent.js") + `?v=` + assetV + `"></script>`
 }
 
 type Description struct {
@@ -461,11 +396,36 @@ func toolPage(w http.ResponseWriter, r *http.Request, t *Tool) {
 		adSlot() + `<div class="panel well" id="app"></div>` + adBox() +
 		aboutHTML + rel +
 		`<script>window.TOOL=` + string(toolJSON) + `;window.TOOLS_JWT=` + fmt.Sprintf("%q", issueJWT()) + `;window.TOOLS_TURNSTILE_SITE_KEY=` + fmt.Sprintf("%q", os.Getenv("TURNSTILE_SITE_KEY")) + `</script>` +
-		`<script src="` + asset("base.js") + `?v=` + assetV + `"></script>` +
-		`<script src="` + asset("families/"+t.Family+".js") + `?v=` + assetV + `"></script>` +
-		`<script>ToolFamilies[` + fmt.Sprintf("%q", t.Family) + `].mount(document.getElementById('app'),window.TOOL)</script>`
+		toolScripts(t)
 	writeHTML(w, pageAds(t.Name+" — Free Online Tool | tools.palv.org", desc, "https://tools.palv.org/"+t.Slug,
 		`data-slug="`+t.Slug+`"`, ld, body, t.Category == "Downloaders", t.Category == "Downloaders"))
+}
+
+// toolScripts: every downloader page loads the same single global
+// bundle (base helpers + downloader family + auto-mount), cached
+// immutably under its versioned URL, instead of per-page scripts.
+// Only the small inline TOOL/JWT/Turnstile config differs per page.
+func toolScripts(t *Tool) string {
+	if t.Family == "download" {
+		return `<script src="/static/downloaders.js?v=` + assetV + `"></script>`
+	}
+	return `<script src="` + asset("base.js") + `?v=` + assetV + `"></script>` +
+		`<script src="` + asset("families/"+t.Family+".js") + `?v=` + assetV + `"></script>` +
+		`<script>ToolFamilies[` + fmt.Sprintf("%q", t.Family) + `].mount(document.getElementById('app'),window.TOOL)</script>`
+}
+
+var downloaderBundle []byte
+
+func serveDownloaderBundle(w http.ResponseWriter, r *http.Request) {
+	if downloaderBundle == nil {
+		base, _ := assets.ReadFile("static/base.js")
+		dl, _ := assets.ReadFile("static/families/download.js")
+		downloaderBundle = append(append(append(base, '\n'), dl...),
+			[]byte("\nToolFamilies.download.mount(document.getElementById('app'),window.TOOL);\n")...)
+	}
+	w.Header().Set("Content-Type", "text/javascript; charset=utf-8")
+	w.Header().Set("Cache-Control", "public, max-age=31536000, immutable")
+	w.Write(downloaderBundle)
 }
 
 var catText = map[string]string{
@@ -805,8 +765,15 @@ func main() {
 
 	staticFS, _ := fs.Sub(assets, "static")
 	mux := http.NewServeMux()
+	mux.HandleFunc("/static/downloaders.js", serveDownloaderBundle)
 	mux.Handle("/static/", http.StripPrefix("/static/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		w.Header().Set("Cache-Control", "public, max-age=86400")
+		// Versioned asset URLs (?v=) never change content, so they
+		// cache immutably; unversioned requests stay short-lived.
+		if r.URL.Query().Get("v") != "" {
+			w.Header().Set("Cache-Control", "public, max-age=31536000, immutable")
+		} else {
+			w.Header().Set("Cache-Control", "public, max-age=86400")
+		}
 		http.FileServer(http.FS(staticFS)).ServeHTTP(w, r)
 	})))
 	mux.HandleFunc("/healthz", func(w http.ResponseWriter, r *http.Request) { fmt.Fprint(w, "ok") })
