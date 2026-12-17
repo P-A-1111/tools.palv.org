@@ -155,13 +155,13 @@ func footerHTML() string {
 		`<nav class="foot-col" aria-label="Popular tools"><h2>Popular tools</h2>` + pop.String() + `</nav>` +
 		`<nav class="foot-col" aria-label="Categories"><h2>Categories</h2>` + cats.String() +
 		`<a href="/categories">All categories</a></nav>` +
-		`<nav class="foot-col foot-site" aria-label="Site"><h2>Site</h2><div class="foot-site-row"><img class="foot-logo" src="` + asset("p.svg") + `" alt="palv" width="30" height="30"><div class="foot-site-cols"><div>` +
+		`</div><nav class="foot-legal" aria-label="Site"><a class="foot-palv" href="https://palv.org" aria-label="palv"><img src="` + asset("palv.svg") + `" alt="palv" height="26"></a>` +
 		`<a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a>` +
-		`<a href="/terms">Terms</a><a href="/cookies">Cookies</a><a href="/credits">Credits</a></div><div>` +
+		`<a href="/terms">Terms</a><a href="/cookies">Cookies</a><a href="/credits">Credits</a>` +
 		`<a href="/ad-choices">Ad choices <svg class="adchoices" viewBox="0 0 24 24" width="15" height="15" role="img" aria-label="AdChoices"><path d="M5.2 3.6c-.9-.5-2 .1-2 1.2v14.4c0 1 .9 1.7 1.9 1.3l13.7-7.2c.9-.5.9-1.8 0-2.3z" fill="#00adef"/><circle cx="8.6" cy="8.2" r="1.55" fill="#fff"/><path d="M7.3 11h2.6v6.1c0 .7-.6 1.3-1.3 1.3s-1.3-.6-1.3-1.3z" fill="#fff"/></svg></a>` +
 		`<a href="/privacy-choices">Your Privacy Choices <svg class="privacychoices" viewBox="0 0 36 18" width="30" height="15" role="img" aria-label="Your Privacy Choices"><rect x="1" y="1" width="34" height="16" rx="8" fill="#fff" stroke="#0066ff" stroke-width="2"/><path d="M18 1h9a8 8 0 0 1 0 16h-9z" fill="#0066ff"/><path d="m5.2 9.4 2.6 2.6 4.6-5.2" fill="none" stroke="#0066ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="m23.4 6.4 5.2 5.2m0-5.2-5.2 5.2" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></a>` +
 		`<a href="/sustainability">Sustainability</a>` +
-		`<a href="/accessibility">Accessibility</a></div></div></div></nav></div>` +
+		`<a href="/accessibility">Accessibility</a></nav>` +
 		`<div class="foot-bar"><span>© ` + fmt.Sprint(time.Now().Year()) + ` tools.palv.org</span>` +
 		`<span>Most tools run in your browser · downloaders use the backend</span>` +
 		`<button class="foot-top" id="to-top" type="button">Back to top ↑</button></div></footer>`
