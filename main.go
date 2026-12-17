@@ -40,7 +40,7 @@ var slugCat = map[string]string{} // slug -> category name
 
 const lastmod = "2026-12-17"
 const githubURL = "https://github.com/P-A-1111/tools.palv.org"
-const assetV = "20261217n"
+const assetV = "20261217o"
 
 // Assets (CSS/JS/libs/Pagefind index) are served from R2 via
 // static.palv.org under a versioned path when ASSET_BASE is set,
@@ -89,14 +89,13 @@ func adBox() string {
 		`<small class="ad-reserved-note">Reserved ad space</small></div>`
 }
 
-// Side rails are placeholders only (AdSense off). They live inside
-// .content-wrap next to <main>, so sticky positioning is contained
-// by the content area and can never reach the footer.
+// Side rails: Advertica 300x250 boxes stacked two high on very
+// wide screens only, inert until consent loads responsive.js.
 func adRail(side string) string {
-	if adsenseID != "" {
-		return ""
-	}
-	return `<aside class="ad-rail ad-rail-` + side + ` ad-reserved" aria-label="Advertisement placeholder"><span>Advertisement</span><small>Reserved ad space</small></aside>`
+	box := `<div class="advertica advertica-rail-box" aria-label="Advertisement"><span class="ad-label">Advertisement</span>` +
+		`<ins style="width:300px;height:250px" data-width="300" data-height="250" class="w6e1aab1709" data-domain="//data527.click" data-affquery="/bb69b4479b70dc3658f7/6e1aab1709/?placementName=tools_palv_org"></ins>` +
+		`<small class="ad-reserved-note">Reserved ad space</small></div>`
+	return `<aside class="ad-rail ad-rail-` + side + `" aria-label="Advertisement">` + box + box + `</aside>`
 }
 
 // Consent banner: always shown to undecided visitors, even while no

@@ -340,3 +340,12 @@ main{padding-top:30px}
 .advertica-box{width:min(332px,100%);min-height:250px;margin:30px auto 0}
 .ad-reserved-note{font-size:12px;color:#777}
 @media(max-width:640px){.advertica-leaderboard ins{width:100%!important;height:auto!important;min-height:90px}.advertica-box ins{width:min(300px,100%)!important}}
+
+/* Side rails fill with stacked Advertica 300x250 boxes, wide only. */
+.ad-rail{display:none}
+@media(min-width:1600px){
+ .content-wrap{gap:20px}
+ .content-wrap main{max-width:900px}
+ .ad-rail{display:flex;flex-direction:column;gap:16px;position:sticky;top:24px;flex:0 0 316px;width:316px;height:auto;margin-top:24px}
+ .advertica-rail-box{width:316px;min-height:250px;margin:0}
+}
