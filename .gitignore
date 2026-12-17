@@ -3,3 +3,7 @@ tools-palv
 .DS_Store
 .agents/
 skills-lock.json
+
+.env
+.env.*
+!.env.example
