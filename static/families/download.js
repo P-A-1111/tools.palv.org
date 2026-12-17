@@ -209,11 +209,24 @@ window.ToolFamilies = window.ToolFamilies || {};
         loadVidstack();
         // HLS preview segments server-side; the player never
         // receives the single-file download URL.
+        // The resolver tunnel can 403 when several resolves race;
+        // start after the standard resolve and retry with backoff
+        // instead of showing Preview unavailable on a transient.
+        const fetchPreview = async () => {
+          for (let attempt = 0; attempt < 3; attempt++) {
+            if (attempt) await sleep(attempt * 1500);
+            try {
+              const r = await fetch('/api/preview', { method: 'POST',
+                headers: { 'Accept': 'application/json', 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + (window.TOOLS_JWT || '') },
+                body: JSON.stringify({ url }) });
+              const d = await r.json().catch(() => null);
+              if (r.ok && d && d.playlist) return d.playlist;
+            } catch (e) { /* retry below */ }
+          }
+          return null;
+        };
         const previewPromise = modeValue === 'audio' ? Promise.resolve(null)
-          : fetch('/api/preview', { method: 'POST',
-              headers: { 'Accept': 'application/json', 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + (window.TOOLS_JWT || '') },
-              body: JSON.stringify({ url }) })
-            .then(r => r.json()).then(d => d.playlist || null).catch(() => null);
+          : standard.catch(() => null).then(fetchPreview);
         const [data, hdData] = await Promise.all([standard, hdProbe]);
         if (data && data.url) videoMeta(data.url);
         await prog.finish();
