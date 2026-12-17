@@ -2,7 +2,7 @@
 """Build the Pagefind search index from the published pages.
 
 Snapshots every page the Go server renders (tools, categories,
-downloaders, institutional pages) into a temp static site, then runs
+downloaders) into a temp static site, then runs
 the Pagefind CLI over it. Output lands in static/pagefind/ and is
 served like any other asset (R2 via ASSET_BASE in production).
 
@@ -30,8 +30,9 @@ def main():
     def slug(c):
         import re
         return re.sub(r"[^a-z0-9]+", "-", c.lower()).strip("-")
-    paths = ["/", "/categories", "/about", "/contact", "/privacy",
-             "/terms", "/cookies", "/credits"]
+    # Institutional pages live on palv.org (301 from here); indexing
+    # them would pull palv.org content into the tools search.
+    paths = ["/", "/categories"]
     paths += ["/category/" + slug(c) for c in cats]
     paths += ["/" + t["slug"] for t in tools]
 

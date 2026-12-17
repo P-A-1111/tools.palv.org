@@ -77,7 +77,7 @@ design recreates the Bootstrap 2.0 classic look in one small stylesheet;
 Tool selection and UX were informed by IT-Tools (GPL-3.0, reference only, no
 code copied), OmniTools (MIT), CyberChef (Apache-2.0), Stirling-PDF
 (open-core; no proprietary code used) and delphitools (0BSD). Implementations
-here are original. See https://tools.palv.org/credits
+here are original. See https://palv.org/credits
 
 ## License
 
