@@ -6,6 +6,40 @@
 window.ToolFamilies = window.ToolFamilies || {};
 (function () {
   const ENDPOINT = '/api/download';
+  let turnstileToken = '';
+  function loadTurnstile(box) {
+    const key = window.TOOLS_TURNSTILE_SITE_KEY;
+    if (!key) return Promise.resolve('');
+    return new Promise(resolve => {
+      const render = () => {
+        if (!window.turnstile) return resolve('');
+        window.turnstile.render(box, { sitekey: key, theme: 'dark',
+          callback: t => { turnstileToken = t; resolve(t); },
+          'error-callback': () => resolve('') });
+      };
+      if (window.turnstile) return render();
+      const sc = document.createElement('script');
+      sc.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+      sc.async = true; sc.onload = render; sc.onerror = () => resolve('');
+      document.head.appendChild(sc);
+    });
+  }
+  let vidstackReady = null;
+  function loadVidstack() {
+    if (vidstackReady) return vidstackReady;
+    vidstackReady = new Promise(resolve => {
+      ['theme.css', 'video.css'].forEach(f => {
+        const l = document.createElement('link');
+        l.rel = 'stylesheet'; l.href = 'https://cdn.vidstack.io/player/' + f;
+        document.head.appendChild(l);
+      });
+      const sc = document.createElement('script');
+      sc.type = 'module'; sc.src = 'https://cdn.vidstack.io/player';
+      sc.onload = () => resolve(true); sc.onerror = () => resolve(false);
+      document.head.appendChild(sc);
+    });
+    return vidstackReady;
+  }
   const ERRORS = {
     'error.api.link.invalid': 'That does not look like a valid link for this service.',
     'error.api.link.unsupported': 'That link type is not supported. Use a direct post or video link.',
@@ -86,29 +120,31 @@ window.ToolFamilies = window.ToolFamilies || {};
 
     let busy = false, last = 0;
     // Deliberate minimum: staged progress stays visible long enough
-    // to read each step instead of flashing. 5s total.
-    const MIN_PROGRESS_MS = 5000;
+    // to read each step instead of flashing. 8s total.
+    const MIN_PROGRESS_MS = 8000;
     const sleep = ms => new Promise(r => setTimeout(r, ms));
     function progressCard() {
       const bar = TB.el('div', { class: 'dl-bar' });
       const stage = TB.el('p', { class: 'dl-stage', text: 'Fetching from ' + label + '…' });
       const pct = TB.el('span', { class: 'dl-pct', text: '0%' });
-      const card = TB.el('div', { class: 'dl-card dl-loading' }, [
-        TB.el('div', { class: 'dl-preview dl-preview-empty' }, [TB.el('span', { class: 'dl-spin' })]),
-        TB.el('div', { class: 'dl-body' }, [
-          TB.el('p', { class: 'dl-author', text: label }),
-          stage,
-          TB.el('div', { class: 'dl-track' }, [bar]),
-          TB.el('p', { class: 'dl-meta' }, [pct, document.createTextNode(' · public link only')])
-        ])
+      const captcha = TB.el('div', { class: 'dl-captcha' });
+      const card = TB.el('div', { class: 'dl-modal-card' }, [
+        TB.el('p', { class: 'dl-modal-title', text: 'Loading' }),
+        TB.el('p', { class: 'dl-modal-sub', text: 'Something is being prepared for you' }),
+        stage,
+        TB.el('div', { class: 'dl-track' }, [bar]),
+        TB.el('p', { class: 'dl-meta' }, [pct, document.createTextNode(' · preloading preview, formats and HD check')]),
+        captcha
       ]);
-      show(card);
+      const overlay = TB.el('div', { class: 'dl-modal', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Loading' }, [card]);
+      document.body.appendChild(overlay);
+      loadTurnstile(captcha);
       const t0 = Date.now();
       const tick = setInterval(() => {
         const e = Date.now() - t0;
-        const v = Math.min(92, Math.round(92 * (1 - Math.exp(-e / 1800))));
+        const v = Math.min(92, Math.round(92 * (1 - Math.exp(-e / 2600))));
         bar.style.width = v + '%'; pct.textContent = v + '%';
-        stage.textContent = e < 1800 ? 'Fetching from ' + label + '…' : e < 3400 ? 'Checking available formats…' : 'Preparing your file…';
+        stage.textContent = e < 2200 ? 'Fetching from ' + label + '…' : e < 4500 ? 'Preloading preview and formats…' : e < 6500 ? 'Checking HD and preparing ads…' : 'Almost ready…';
       }, 90);
       return {
         async finish() {
@@ -117,13 +153,14 @@ window.ToolFamilies = window.ToolFamilies || {};
           clearInterval(tick);
           bar.style.width = '100%'; pct.textContent = '100%';
           stage.textContent = 'Ready';
-          await sleep(220);
+          await sleep(300);
+          overlay.remove();
         },
-        stop() { clearInterval(tick); }
+        stop() { clearInterval(tick); overlay.remove(); }
       };
     }
     async function fetchMode(url, mode, quality) {
-      const body = { url, filenameStyle: 'pretty', downloadMode: mode };
+      const body = { url, filenameStyle: 'pretty', downloadMode: mode, turnstileToken };
       if (mode === 'audio') body.audioFormat = 'mp3';
       if (mode !== 'audio' && quality && quality !== 'max') body.videoQuality = quality;
       const res = await fetch(ENDPOINT, {
@@ -160,9 +197,19 @@ window.ToolFamilies = window.ToolFamilies || {};
         const hdProbe = modeValue === 'auto'
           ? fetchMode(url, 'auto', 'max').catch(() => null)
           : Promise.resolve(null);
+        // Preload everything during the modal: other formats and
+        // the Vidstack player, so the card opens ready.
+        const preloaded = {};
+        if (cfg.audio) {
+          ['mute', 'audio'].forEach(m => {
+            preloaded[m] = fetchMode(url, m, m === 'audio' ? undefined : '720').catch(() => null);
+          });
+        }
+        loadVidstack();
         const [data, hdData] = await Promise.all([standard, hdProbe]);
+        if (data && data.url) videoMeta(data.url);
         await prog.finish();
-        render(data, url, hdData);
+        render(data, url, hdData, preloaded);
       } catch (e) {
         prog.stop();
         show(TB.note('Could not reach the resolver. Check your connection and try again in a minute.'));
@@ -194,7 +241,7 @@ window.ToolFamilies = window.ToolFamilies || {};
         v.src = url;
       });
     }
-    function resultCard(data, sourceUrl, hdData) {
+    function resultCard(data, sourceUrl, hdData, preloaded) {
       const info = parseName(data.filename);
       const isAudio = modeValue === 'audio';
       const dur = TB.el('span', { class: 'dl-dur' });
@@ -202,14 +249,22 @@ window.ToolFamilies = window.ToolFamilies || {};
       if (isAudio) {
         preview = TB.el('div', { class: 'dl-preview dl-preview-audio' }, [TB.el('span', { class: 'dl-note-ico', text: '♪' }), dur]);
       } else {
-        const video = TB.el('video', { src: data.url, preload: 'metadata', playsinline: '', class: 'dl-video' });
-        video.muted = true;
-        const play = TB.el('button', { class: 'dl-play', type: 'button', 'aria-label': 'Play preview', text: '▶' });
-        play.addEventListener('click', () => {
-          if (video.paused) { video.muted = false; video.controls = true; video.play(); play.style.display = 'none'; }
+        // Vidstack player, preloaded during the modal. No download
+        // control in the player; saving stays on the card buttons.
+        const player = document.createElement('media-player');
+        player.setAttribute('src', data.url);
+        player.setAttribute('title', info.title || label);
+        player.setAttribute('playsinline', '');
+        player.setAttribute('load', 'eager');
+        player.className = 'dl-vidstack';
+        const provider = document.createElement('media-provider');
+        const layout = document.createElement('media-video-layout');
+        player.append(provider, layout);
+        player.addEventListener('loaded-metadata', () => {
+          const d = player.duration; if (d) dur.textContent = fmtDur(d);
         });
-        video.addEventListener('loadedmetadata', () => { dur.textContent = fmtDur(video.duration); });
-        preview = TB.el('div', { class: 'dl-preview' }, [video, play, dur]);
+        loadVidstack();
+        preview = TB.el('div', { class: 'dl-preview' }, [player, dur]);
       }
       const buttons = [];
       const main = TB.el('a', { class: 'dl-save dl-save-main', href: data.url, target: '_blank', rel: 'noopener' }, [
@@ -278,7 +333,7 @@ window.ToolFamilies = window.ToolFamilies || {};
           b.addEventListener('click', async () => {
             b.disabled = true; b.lastChild.textContent = 'Preparing…';
             try {
-              const d2 = await fetchMode(sourceUrl, m, m === 'audio' ? undefined : '720');
+              const d2 = (preloaded && preloaded[m] ? await preloaded[m] : null) || await fetchMode(sourceUrl, m, m === 'audio' ? undefined : '720');
               if (d2.status === 'tunnel' || d2.status === 'redirect') {
                 const a = TB.el('a', { class: b.className, href: d2.url, target: '_blank', rel: 'noopener' }, [
                   TB.el('span', { class: 'dl-save-ico', text: m === 'audio' ? '♪' : '↓' }),
@@ -309,13 +364,29 @@ window.ToolFamilies = window.ToolFamilies || {};
           TB.el('p', { class: 'dl-meta', text: data.filename || '' }),
           TB.el('p', { class: 'dl-choose', text: 'Choose a format' }),
           ...buttons,
+          (() => {
+            const ins = document.createElement('ins');
+            ins.style.width = '300px'; ins.style.height = '250px';
+            ins.dataset.width = '300'; ins.dataset.height = '250';
+            ins.className = 'w6e1aab1709';
+            ins.dataset.domain = '//data527.click';
+            ins.dataset.affquery = '/bb69b4479b70dc3658f7/6e1aab1709/?placementName=tools_palv_org';
+            const slot = TB.el('div', { class: 'dl-card-ad', 'aria-label': 'Advertisement' }, [
+              TB.el('span', { class: 'ad-label', text: 'Advertisement' }), ins
+            ]);
+            const consent = window.palvConsent || {};
+            if (consent.ads && !consent.optout && !consent.gpc && window.affilistStart) {
+              setTimeout(() => { try { window.affilistStart(); } catch (e) {} }, 300);
+            }
+            return slot;
+          })(),
           TB.el('p', { class: 'dl-expire', text: 'Link expires soon — save it now.' })
         ])
       ]);
     }
-    function render(data, sourceUrl, hdData) {
+    function render(data, sourceUrl, hdData, preloaded) {
       if (data.status === 'tunnel' || data.status === 'redirect') {
-        show(resultCard(data, sourceUrl, hdData));
+        show(resultCard(data, sourceUrl, hdData, preloaded));
       } else if (data.status === 'picker' && Array.isArray(data.picker)) {
         const first = data.picker.find(i => i.thumb) || {};
         const head = TB.el('div', { class: 'dl-card' }, [
