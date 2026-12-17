@@ -308,7 +308,8 @@ func hub(w http.ResponseWriter, r *http.Request) {
 		}
 		catLinks = append(catLinks, fmt.Sprintf(`<a class="card" href="/category/%s"><b>%s</b><span>%d tools</span></a>`, catSlug[c], esc(c), n))
 	}
-	ld := `<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"tools.palv.org","url":"https://tools.palv.org/","description":"Free browser tools that run entirely on your device."}</script>`
+	ld := `<meta name="monetag" content="d19add91b227bb2670044e9b78746fd1">` +
+		`<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"tools.palv.org","url":"https://tools.palv.org/","description":"Free browser tools that run entirely on your device."}</script>`
 	featured := []struct{ slug, label, cls string }{
 		{"tiktok-downloader", "Downloader", "label-important"},
 		{"instagram-downloader", "Downloader", "label-important"},
