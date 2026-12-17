@@ -127,8 +127,8 @@ func consentScript(monetag, libtl bool) string {
 			`s.onload=function(){document.querySelectorAll('.adsbygoogle').forEach(function(){(window.adsbygoogle=window.adsbygoogle||[]).push({})})};document.head.appendChild(s);`
 	}
 	loadAds += `}`
-	return `<div id="palv-consent-banner" class="consent" role="dialog" aria-modal="false" aria-labelledby="palv-consent-title" aria-describedby="palv-consent-text" tabindex="-1" hidden>` +
-		`<h2 id="palv-consent-title">Your privacy choices</h2>` +
+	return `<div id="palv-consent-banner" class="consent cookie-consent" data-cookie-consent="true" role="dialog" aria-modal="false" aria-label="Cookie consent" aria-labelledby="palv-consent-title" aria-describedby="palv-consent-text" tabindex="-1">` +
+		`<h2 id="palv-consent-title">Cookie consent and privacy choices</h2>` +
 		`<p id="palv-consent-text">We use cookies for analytics and, only with your consent, targeted advertising &mdash; the sale or sharing of personal information for cross-context behavioral advertising. ` + partnerNote +
 		` Content you enter into a tool is never shared for advertising. <a href="https://palv.org/privacy">Privacy</a> &middot; <a href="https://palv.org/cookies">Cookies</a> &middot; <a href="https://palv.org/privacy-choices">Your Privacy Choices</a></p>` +
 		`<p id="palv-consent-gpc" class="consent-gpc" hidden>Your Global Privacy Control signal is honored: targeted advertising is off, you are opted out of sale/sharing, and we will not ask you to accept targeted advertising.</p>` +
@@ -190,7 +190,7 @@ func consentScript(monetag, libtl bool) string {
 		`var prefs=document.getElementById('cookie-preferences');if(prefs)prefs.onclick=function(){openBanner()};` +
 		`if(gpc){document.getElementById('palv-consent-gpc').hidden=false;document.getElementById('palv-consent-ads-gpc').hidden=false;acceptBtn.hidden=true}` +
 		`syncToggles();` +
-		`if(decided){if(state.ads&&!state.optout&&!gpc)loadAds()}else{banner.hidden=false}` +
+		`if(decided){banner.hidden=true;if(state.ads&&!state.optout&&!gpc)loadAds()}else{banner.hidden=false}` +
 		`})()</script>`
 }
 
