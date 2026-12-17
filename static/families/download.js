@@ -264,8 +264,19 @@ window.ToolFamilies = window.ToolFamilies || {};
         player.addEventListener('loaded-metadata', () => {
           const d = player.duration; if (d) dur.textContent = fmtDur(d);
         });
-        loadVidstack();
         preview = TB.el('div', { class: 'dl-preview' }, [player, dur]);
+        // If the Vidstack CDN module does not define the element,
+        // fall back to a native preview so it never stays black.
+        Promise.race([
+          loadVidstack().then(() => customElements.whenDefined('media-player')),
+          sleep(4000)
+        ]).then(() => {
+          if (customElements.get('media-player')) return;
+          const video = TB.el('video', { src: data.url, preload: 'metadata', playsinline: '', controls: '', class: 'dl-video' });
+          video.muted = true;
+          video.addEventListener('loadedmetadata', () => { dur.textContent = fmtDur(video.duration); });
+          player.replaceWith(video);
+        });
       }
       const buttons = [];
       const main = TB.el('a', { class: 'dl-save dl-save-main', href: data.url, target: '_blank', rel: 'noopener' }, [
