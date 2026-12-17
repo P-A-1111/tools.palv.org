@@ -239,20 +239,22 @@ window.ToolFamilies = window.ToolFamilies || {};
       }
     }
     function show(node) { out.innerHTML = ''; out.append(node); }
-    function parseName(name) {
+    function parseName(name, sourceUrl) {
       let clean = (name || '').replace(/\.[a-z0-9]{2,5}$/i, '')
         .replace(/[_]+/g, ' ')
+        .replace(/\b\d{8,}\b/g, ' ')
         .replace(/\b(2160|1440|1080|720|480|360)p?\b/gi, '')
         .replace(/\b(no watermark|without watermark|hd|fhd)\b/gi, '')
         .replace(/\s{2,}/g, ' ').trim();
+      const handle = String(sourceUrl || '').match(/@([A-Za-z0-9._-]{2,})/);
       const parts = clean.split(/\s+-\s+/).map(x => x.trim()).filter(Boolean);
-      let author = label, title = clean;
-      if (parts.length > 1) { author = parts[0]; title = parts.slice(1).join(' - '); }
-      // Drop a repeated author/service prefix and bare numeric IDs
-      // so the card never shows the raw filename twice.
-      title = title.replace(new RegExp('^' + author.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*-\\s*', 'i'), '')
-        .replace(/^\d{8,}\s*-?\s*/, '').trim();
-      if (!title || title.toLowerCase() === author.toLowerCase()) title = label + ' video';
+      let author = handle ? '@' + handle[1] : label;
+      let title = parts.length > 1 ? parts.slice(1).join(' - ') : clean;
+      const service = label.replace(/[^A-Za-z0-9]/g, '');
+      title = title.replace(new RegExp('^(' + service + '\\s*)+', 'i'), '')
+        .replace(new RegExp('^@?' + (handle ? handle[1].replace(/[.*+?^${}()|[\]\\]/g, '\\$&') : '') + '\\s*-?\\s*', 'i'), '')
+        .replace(/\s{2,}/g, ' ').trim();
+      if (!title || title.toLowerCase() === author.toLowerCase() || title.toLowerCase() === label.toLowerCase()) title = label + ' video';
       if (title.length > 140) title = title.slice(0, 137).trim() + '…';
       return { author, title };
     }
@@ -274,7 +276,7 @@ window.ToolFamilies = window.ToolFamilies || {};
       });
     }
     function resultCard(data, sourceUrl, hdData, preloaded, previewPromise) {
-      const info = parseName(data.filename);
+      const info = parseName(data.filename, sourceUrl);
       const isAudio = modeValue === 'audio';
       const dur = TB.el('span', { class: 'dl-dur' });
       let preview;
@@ -428,7 +430,7 @@ window.ToolFamilies = window.ToolFamilies || {};
         preview,
         TB.el('div', { class: 'dl-body' }, [
           TB.el('div', { class: 'dl-head' }, [
-            TB.el('span', { class: 'dl-avatar', text: (info.author || label).slice(0, 1).toUpperCase() }),
+            TB.el('span', { class: 'dl-avatar', text: (info.author || label).replace(/^@/,'').slice(0, 1).toUpperCase() }),
             TB.el('div', { class: 'dl-head-text' }, [
               TB.el('p', { class: 'dl-author', text: info.author }),
               TB.el('p', { class: 'dl-source', text: label + ' · public post' })
