@@ -302,3 +302,33 @@ main{padding-top:30px}
  .ad-rail{display:flex;position:sticky;top:24px;flex:0 0 160px;width:160px;height:min(600px,calc(100dvh - 48px));margin-top:24px}
 }
 @media(min-width:1400px){.content-wrap{gap:24px}.content-wrap main{max-width:940px}}
+/* Downloader result card: preview left, actions right, purple
+   gradient save buttons. Progress is staged in download.js. */
+.dl-card{display:flex;gap:0;background:linear-gradient(135deg,#1b2440,#241a3d);border:1px solid #3a3560;border-radius:12px;overflow:hidden;margin-top:16px;box-shadow:0 18px 44px rgba(0,0,0,.45)}
+.dl-preview{position:relative;flex:0 0 240px;min-height:320px;background:#0d0d14;display:flex;align-items:center;justify-content:center}
+.dl-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dl-play{position:relative;z-index:2;width:64px;height:64px;border-radius:50%;border:0;background:rgba(255,255,255,.94);color:#241a3d;font-size:24px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.dl-dur{position:absolute;top:10px;right:10px;z-index:2;background:rgba(0,0,0,.72);color:#fff;font-size:12px;font-weight:bold;padding:2px 8px;border-radius:4px}
+.dl-dur:empty{display:none}
+.dl-preview-audio{background:linear-gradient(160deg,#3b1d6e,#7b1e5a)}
+.dl-note-ico{font-size:84px;color:#fff;opacity:.92}
+.dl-body{flex:1;padding:22px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.dl-author{margin:0;font-size:26px;font-weight:bold;color:#fff;line-height:1.15;word-break:break-word}
+.dl-title{margin:0;font-size:16px;color:#d9d4f5;line-height:1.45;word-break:break-word}
+.dl-meta{margin:0 0 6px;font-size:13px;color:#9d97c4;word-break:break-all}
+.dl-save{display:flex;align-items:center;gap:0;width:100%;box-sizing:border-box;border:0;border-radius:8px;overflow:hidden;padding:0;background:linear-gradient(90deg,#5b3df0,#a21caf);color:#fff!important;font-size:17px;font-weight:bold;text-decoration:none!important;cursor:pointer;text-align:left;min-height:56px}
+.dl-save:hover{filter:brightness(1.12)}
+.dl-save[disabled]{opacity:.65;cursor:wait}
+.dl-save-ico{flex:0 0 56px;align-self:stretch;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.22);font-size:20px}
+.dl-save>span:last-child{flex:1;text-align:center;padding:14px 10px}
+.dl-save-audio{background:linear-gradient(90deg,#c026d3,#6d28d9)}
+.dl-save-small{min-height:44px;font-size:14px;justify-content:center;padding:10px}
+.dl-expire{margin:2px 0 0;font-size:12.5px;color:#9d97c4}
+.dl-stage{margin:0;font-size:17px;color:#e6e2ff}
+.dl-track{height:10px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
+.dl-bar{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#7c3aed,#d946ef);transition:width .18s ease}
+.dl-pct{font-weight:bold;color:#e6e2ff}
+.dl-spin{width:52px;height:52px;border-radius:50%;border:5px solid rgba(255,255,255,.18);border-top-color:#d946ef;animation:dlspin .8s linear infinite}
+@keyframes dlspin{to{transform:rotate(360deg)}}
+@media(max-width:640px){.dl-card{flex-direction:column}.dl-preview{flex:none;min-height:300px}.dl-body{padding:18px}.dl-author{font-size:22px}}
+@media(prefers-reduced-motion:reduce){.dl-spin{animation:none}.dl-bar{transition:none}}

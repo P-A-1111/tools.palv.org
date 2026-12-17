@@ -104,6 +104,57 @@ window.ToolFamilies = window.ToolFamilies || {};
     urlIn.addEventListener('keydown', e => { if (e.key === 'Enter') run(); });
 
     let busy = false, last = 0;
+    // Deliberate minimum: the staged progress stays visible long
+    // enough to read (fetching -> preparing -> ready) instead of
+    // flashing. 2.4s total, never holding a ready file longer.
+    const MIN_PROGRESS_MS = 2400;
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+    function progressCard() {
+      const bar = TB.el('div', { class: 'dl-bar' });
+      const stage = TB.el('p', { class: 'dl-stage', text: 'Fetching from ' + label + '…' });
+      const pct = TB.el('span', { class: 'dl-pct', text: '0%' });
+      const card = TB.el('div', { class: 'dl-card dl-loading' }, [
+        TB.el('div', { class: 'dl-preview dl-preview-empty' }, [TB.el('span', { class: 'dl-spin' })]),
+        TB.el('div', { class: 'dl-body' }, [
+          TB.el('p', { class: 'dl-author', text: label }),
+          stage,
+          TB.el('div', { class: 'dl-track' }, [bar]),
+          TB.el('p', { class: 'dl-meta' }, [pct, document.createTextNode(' · public link only')])
+        ])
+      ]);
+      show(card);
+      const t0 = Date.now();
+      const tick = setInterval(() => {
+        const e = Date.now() - t0;
+        const v = Math.min(92, Math.round(92 * (1 - Math.exp(-e / 900))));
+        bar.style.width = v + '%'; pct.textContent = v + '%';
+        stage.textContent = e < 900 ? 'Fetching from ' + label + '…' : 'Preparing your file…';
+      }, 90);
+      return {
+        async finish() {
+          const left = MIN_PROGRESS_MS - (Date.now() - t0);
+          if (left > 0) await sleep(left);
+          clearInterval(tick);
+          bar.style.width = '100%'; pct.textContent = '100%';
+          stage.textContent = 'Ready';
+          await sleep(220);
+        },
+        stop() { clearInterval(tick); }
+      };
+    }
+    async function fetchMode(url, mode) {
+      const body = { url, filenameStyle: 'pretty', downloadMode: mode };
+      if (mode === 'audio') body.audioFormat = 'mp3';
+      if (mode !== 'audio' && quality.value !== 'max') body.videoQuality = quality.value;
+      const res = await fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json', 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + (window.TOOLS_JWT || '') },
+        body: JSON.stringify(body)
+      });
+      const data = await res.json().catch(() => null);
+      if (!data) throw new Error('bad response');
+      return data;
+    }
     async function run() {
       if (busy) return;
       let url = urlIn.value.trim();
@@ -120,49 +171,115 @@ window.ToolFamilies = window.ToolFamilies || {};
       if (wait > 0) { show(TB.note('Easy — wait a few seconds between downloads.')); return; }
       busy = true; last = Date.now();
       btn.disabled = true; btn.textContent = 'Fetching…';
+      const prog = progressCard();
       try {
-        const body = { url, filenameStyle: 'pretty' };
-        body.downloadMode = modeValue;
-        if (modeValue === 'audio') body.audioFormat = 'mp3';
-        if (modeValue !== 'audio' && quality.value !== 'max') body.videoQuality = quality.value;
-        const res = await fetch(ENDPOINT, {
-          method: 'POST',
-          headers: { 'Accept': 'application/json', 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + (window.TOOLS_JWT || '') },
-          body: JSON.stringify(body)
-        });
-        const data = await res.json().catch(() => null);
-        if (!data) throw new Error('bad response');
-        render(data);
+        const data = await fetchMode(url, modeValue);
+        await prog.finish();
+        render(data, url);
       } catch (e) {
+        prog.stop();
         show(TB.note('Could not reach the resolver. Check your connection and try again in a minute.'));
       } finally {
         busy = false; btn.disabled = false; btn.textContent = 'Download';
       }
     }
     function show(node) { out.innerHTML = ''; out.append(node); }
-    function fileButton(url, name, text) {
-      const a = TB.el('a', { class: 'btn btn-p btn-large', href: url, target: '_blank', rel: 'noopener', text: text || 'Save file' });
-      const wrap = TB.el('div', { class: 'dl-file' }, [
-        name ? TB.el('p', { class: 'dl-name', text: name }) : null,
-        TB.el('p', { class: 'note', text: 'Format: ' + ({ mute: 'Video only', auto: 'Video+audio', audio: 'Audio only (MP3)' })[modeValue] }), a,
-        TB.note('Link expires soon — save it now.')
-      ]);
-      return wrap;
+    function parseName(name) {
+      const clean = (name || '').replace(/\.[a-z0-9]{2,5}$/i, '').trim();
+      const parts = clean.split(/\s+-\s+/);
+      if (parts.length > 1) return { author: parts[0], title: parts.slice(1).join(' - ') };
+      return { author: label, title: clean || (label + ' download') };
     }
-    function render(data) {
+    function fmtDur(sec) {
+      if (!isFinite(sec) || sec <= 0) return '';
+      const m = Math.floor(sec / 60), ss = String(Math.floor(sec % 60)).padStart(2, '0');
+      return m + ':' + ss;
+    }
+    const MODE_LABEL = { auto: 'Save video + audio', mute: 'Save video only', audio: 'Save audio (MP3)' };
+    function resultCard(data, sourceUrl) {
+      const info = parseName(data.filename);
+      const isAudio = modeValue === 'audio';
+      const dur = TB.el('span', { class: 'dl-dur' });
+      let preview;
+      if (isAudio) {
+        preview = TB.el('div', { class: 'dl-preview dl-preview-audio' }, [TB.el('span', { class: 'dl-note-ico', text: '♪' }), dur]);
+      } else {
+        const video = TB.el('video', { src: data.url, preload: 'metadata', playsinline: '', class: 'dl-video' });
+        video.muted = true;
+        const play = TB.el('button', { class: 'dl-play', type: 'button', 'aria-label': 'Play preview', text: '▶' });
+        play.addEventListener('click', () => {
+          if (video.paused) { video.muted = false; video.controls = true; video.play(); play.style.display = 'none'; }
+        });
+        video.addEventListener('loadedmetadata', () => { dur.textContent = fmtDur(video.duration); });
+        preview = TB.el('div', { class: 'dl-preview' }, [video, play, dur]);
+      }
+      const buttons = [];
+      const main = TB.el('a', { class: 'dl-save dl-save-main', href: data.url, target: '_blank', rel: 'noopener' }, [
+        TB.el('span', { class: 'dl-save-ico', text: '↓' }),
+        TB.el('span', { text: MODE_LABEL[modeValue] })
+      ]);
+      buttons.push(main);
+      // Other real formats are fetched on demand, never faked:
+      // each button runs the resolver in that mode first.
+      if (cfg.audio) {
+        ['auto', 'mute', 'audio'].filter(m => m !== modeValue).forEach(m => {
+          const b = TB.el('button', { class: 'dl-save' + (m === 'audio' ? ' dl-save-audio' : ''), type: 'button' }, [
+            TB.el('span', { class: 'dl-save-ico', text: m === 'audio' ? '♪' : '↓' }),
+            TB.el('span', { text: MODE_LABEL[m] })
+          ]);
+          b.addEventListener('click', async () => {
+            b.disabled = true; b.lastChild.textContent = 'Preparing…';
+            try {
+              const d2 = await fetchMode(sourceUrl, m);
+              if (d2.status === 'tunnel' || d2.status === 'redirect') {
+                const a = TB.el('a', { class: b.className, href: d2.url, target: '_blank', rel: 'noopener' }, [
+                  TB.el('span', { class: 'dl-save-ico', text: m === 'audio' ? '♪' : '↓' }),
+                  TB.el('span', { text: MODE_LABEL[m] + ' — ready' })
+                ]);
+                b.replaceWith(a);
+              } else {
+                b.disabled = false; b.lastChild.textContent = MODE_LABEL[m] + ' unavailable';
+              }
+            } catch (e) {
+              b.disabled = false; b.lastChild.textContent = MODE_LABEL[m] + ' — try again';
+            }
+          });
+          buttons.push(b);
+        });
+      }
+      return TB.el('div', { class: 'dl-card' }, [
+        preview,
+        TB.el('div', { class: 'dl-body' }, [
+          TB.el('p', { class: 'dl-author', text: info.author }),
+          TB.el('p', { class: 'dl-title', text: info.title }),
+          TB.el('p', { class: 'dl-meta', text: data.filename || '' }),
+          ...buttons,
+          TB.el('p', { class: 'dl-expire', text: 'Link expires soon — save it now.' })
+        ])
+      ]);
+    }
+    function render(data, sourceUrl) {
       if (data.status === 'tunnel' || data.status === 'redirect') {
-        show(fileButton(data.url, data.filename));
+        show(resultCard(data, sourceUrl));
       } else if (data.status === 'picker' && Array.isArray(data.picker)) {
+        const first = data.picker.find(i => i.thumb) || {};
+        const head = TB.el('div', { class: 'dl-card' }, [
+          TB.el('div', { class: 'dl-preview' }, first.thumb ? [TB.el('img', { src: first.thumb, alt: '', class: 'dl-video' })] : []),
+          TB.el('div', { class: 'dl-body' }, [
+            TB.el('p', { class: 'dl-author', text: label }),
+            TB.el('p', { class: 'dl-title', text: data.picker.length + ' files in this post' }),
+            TB.el('p', { class: 'dl-meta', text: 'Save the ones you want — links expire soon.' })
+          ])
+        ]);
         const list = TB.el('div', { class: 'dl-picker' });
         data.picker.forEach((item, i) => {
-          const a = TB.el('a', { class: 'btn', href: item.url, target: '_blank', rel: 'noopener',
+          const a = TB.el('a', { class: 'dl-save dl-save-small', href: item.url, target: '_blank', rel: 'noopener',
             text: 'Save ' + (item.type || 'file') + ' ' + (i + 1) });
-          const cell = TB.el('div', { class: 'dl-cell' }, [
+          list.append(TB.el('div', { class: 'dl-cell' }, [
             item.thumb ? TB.el('img', { src: item.thumb, alt: '', loading: 'lazy' }) : null, a
-          ]);
-          list.append(cell);
+          ]));
         });
-        show(TB.el('div', {}, [TB.note(data.picker.length + ' files in this post — save the ones you want:'), list]));
+        show(TB.el('div', {}, [head, list]));
       } else if (data.status === 'error') {
         const code = data.error && data.error.code;
         show(TB.note(ERRORS[code] || ('That did not work (' + (code || 'unknown error') + '). Check the link is public and try again.')));
