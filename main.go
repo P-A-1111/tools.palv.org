@@ -2,11 +2,14 @@ package main
 
 import (
 	"bytes"
+	"context"
 	"compress/gzip"
 	"crypto/hmac"
+	"crypto/rand"
 	"crypto/sha256"
 	"embed"
 	"encoding/base64"
+	"encoding/hex"
 	"encoding/json"
 	"fmt"
 	"html"
@@ -16,7 +19,11 @@ import (
 	"net/http"
 	"net/url"
 	"os"
+	"os/exec"
+	"path/filepath"
+	"regexp"
 	"sort"
+	"sync"
 	"strings"
 	"time"
 )
@@ -41,7 +48,7 @@ var slugCat = map[string]string{} // slug -> category name
 
 const lastmod = "2026-12-17"
 const githubURL = "https://github.com/P-A-1111/tools.palv.org"
-const assetV = "20261217u"
+const assetV = "20261217v"
 
 // Assets (CSS/JS/libs/Pagefind index) are served from R2 via
 // static.palv.org under a versioned path when ASSET_BASE is set,
@@ -700,10 +707,15 @@ func downloadProxy(w http.ResponseWriter, r *http.Request) {
 		}
 		body, _ = json.Marshal(payload)
 	}
+	status, out := callResolver(body)
+	w.WriteHeader(status)
+	w.Write(out)
+}
+
+func callResolver(body []byte) (int, []byte) {
 	req, err := http.NewRequest(http.MethodPost, resolverURL, bytes.NewReader(body))
 	if err != nil {
-		w.WriteHeader(502)
-		return
+		return 502, []byte(`{"status":"error","error":{"code":"error.api.fetch.fail"}}`)
 	}
 	req.Header.Set("Accept", "application/json")
 	req.Header.Set("Content-Type", "application/json")
@@ -713,13 +725,192 @@ func downloadProxy(w http.ResponseWriter, r *http.Request) {
 	client := &http.Client{Timeout: 60 * time.Second}
 	res, err := client.Do(req)
 	if err != nil {
-		w.WriteHeader(502)
-		fmt.Fprint(w, `{"status":"error","error":{"code":"error.api.fetch.fail"}}`)
-		return
+		return 502, []byte(`{"status":"error","error":{"code":"error.api.fetch.fail"}}`)
 	}
 	defer res.Body.Close()
-	w.WriteHeader(res.StatusCode)
-	io.Copy(w, io.LimitReader(res.Body, 1<<20))
+	out, _ := io.ReadAll(io.LimitReader(res.Body, 1<<20))
+	return res.StatusCode, out
+}
+
+// HLS preview: the player never receives the single-file download
+// URL. The server re-resolves the public link, segments the media
+// into short-lived HLS pieces with ffmpeg (stream copy when the
+// codecs allow, transcode otherwise) and serves only the playlist
+// and segments. Segments are still capturable by dedicated tools;
+// the protection is that no single ready file is handed to the
+// player. Save buttons keep the normal download flow.
+var previewSem = make(chan struct{}, 2)
+var previewMu sync.Mutex
+var previewIDRe = regexp.MustCompile(`^[a-f0-9]{24}$`)
+var previewFileRe = regexp.MustCompile(`^(playlist\.m3u8|seg[0-9]{3}\.ts)$`)
+
+func previewDir() string {
+	dir := os.Getenv("PREVIEW_DIR")
+	if dir == "" {
+		dir = filepath.Join(os.TempDir(), "tools-preview")
+	}
+	os.MkdirAll(dir, 0o700)
+	return dir
+}
+
+func cleanPreviews() {
+	previewMu.Lock()
+	defer previewMu.Unlock()
+	entries, _ := os.ReadDir(previewDir())
+	for _, e := range entries {
+		if info, err := e.Info(); err == nil && time.Since(info.ModTime()) > 30*time.Minute {
+			os.RemoveAll(filepath.Join(previewDir(), e.Name()))
+		}
+	}
+}
+
+func previewStart(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Content-Type", "application/json")
+	if r.Method != http.MethodPost {
+		w.WriteHeader(405)
+		return
+	}
+	if origin := r.Header.Get("Origin"); origin != "" &&
+		origin != "https://tools.palv.org" &&
+		!strings.HasPrefix(origin, "http://127.0.0.1") &&
+		!strings.HasPrefix(origin, "http://localhost") {
+		w.WriteHeader(403)
+		return
+	}
+	if !validJWT(strings.TrimPrefix(r.Header.Get("Authorization"), "Bearer ")) {
+		w.WriteHeader(401)
+		return
+	}
+	var payload struct {
+		URL string `json:"url"`
+	}
+	if json.NewDecoder(io.LimitReader(r.Body, 8192)).Decode(&payload) != nil || payload.URL == "" {
+		w.WriteHeader(400)
+		return
+	}
+	select {
+	case previewSem <- struct{}{}:
+		defer func() { <-previewSem }()
+	default:
+		w.WriteHeader(429)
+		fmt.Fprint(w, `{"status":"error","error":{"code":"error.api.rate_limit"}}`)
+		return
+	}
+	cleanPreviews()
+	body, _ := json.Marshal(map[string]any{
+		"url": payload.URL, "filenameStyle": "pretty",
+		"downloadMode": "auto", "videoQuality": "720",
+	})
+	_, out := callResolver(body)
+	var data struct {
+		Status string `json:"status"`
+		URL    string `json:"url"`
+	}
+	if json.Unmarshal(out, &data) != nil ||
+		(data.Status != "tunnel" && data.Status != "redirect") || data.URL == "" {
+		w.WriteHeader(502)
+		fmt.Fprint(w, `{"status":"error","error":{"code":"error.api.fetch.empty"}}`)
+		return
+	}
+	raw := make([]byte, 12)
+	rand.Read(raw)
+	id := hex.EncodeToString(raw)
+	dir := filepath.Join(previewDir(), id)
+	if os.MkdirAll(dir, 0o700) != nil {
+		w.WriteHeader(500)
+		return
+	}
+	fail := func() {
+		os.RemoveAll(dir)
+		w.WriteHeader(502)
+		fmt.Fprint(w, `{"status":"error","error":{"code":"error.api.fetch.fail"}}`)
+	}
+	// Download the resolved file server-side only; its URL is
+	// never returned to the client.
+	res, err := (&http.Client{Timeout: 90 * time.Second}).Get(data.URL)
+	if err != nil || res.StatusCode != 200 {
+		if res != nil {
+			res.Body.Close()
+		}
+		fail()
+		return
+	}
+	src := filepath.Join(dir, "src")
+	f, err := os.Create(src)
+	if err != nil {
+		res.Body.Close()
+		fail()
+		return
+	}
+	_, copyErr := io.Copy(f, io.LimitReader(res.Body, 96<<20))
+	res.Body.Close()
+	f.Close()
+	if copyErr != nil {
+		fail()
+		return
+	}
+	ffmpeg := os.Getenv("FFMPEG_PATH")
+	if ffmpeg == "" {
+		if _, err := os.Stat("/app/ffmpeg"); err == nil {
+			ffmpeg = "/app/ffmpeg"
+		} else {
+			ffmpeg = "ffmpeg"
+		}
+	}
+	segment := func(args ...string) error {
+		ctx, cancel := context.WithTimeout(r.Context(), 120*time.Second)
+		defer cancel()
+		cmd := exec.CommandContext(ctx, ffmpeg, args...)
+		cmd.Dir = dir
+		return cmd.Run()
+	}
+	common := []string{"-y", "-v", "error", "-i", src, "-t", "900",
+		"-f", "hls", "-hls_time", "4", "-hls_list_size", "0",
+		"-hls_segment_filename", filepath.Join(dir, "seg%03d.ts"),
+		filepath.Join(dir, "playlist.m3u8")}
+	copyArgs := append([]string{"-y", "-v", "error", "-i", src, "-t", "900",
+		"-c", "copy"}, common[7:]...)
+	if segment(copyArgs...) != nil {
+		os.Remove(filepath.Join(dir, "playlist.m3u8"))
+		transArgs := append([]string{"-y", "-v", "error", "-i", src, "-t", "900",
+			"-c:v", "libx264", "-preset", "veryfast", "-crf", "28",
+			"-vf", "scale='min(720,iw)':-2", "-c:a", "aac", "-b:a", "96k"}, common[7:]...)
+		if segment(transArgs...) != nil {
+			fail()
+			return
+		}
+	}
+	os.Remove(src)
+	if _, err := os.Stat(filepath.Join(dir, "playlist.m3u8")); err != nil {
+		fail()
+		return
+	}
+	json.NewEncoder(w).Encode(map[string]string{
+		"status": "ok", "playlist": "/api/preview/" + id + "/playlist.m3u8",
+	})
+}
+
+func previewServe(w http.ResponseWriter, r *http.Request) {
+	parts := strings.Split(strings.TrimPrefix(r.URL.Path, "/api/preview/"), "/")
+	if len(parts) != 2 || !previewIDRe.MatchString(parts[0]) ||
+		!previewFileRe.MatchString(parts[1]) {
+		w.WriteHeader(404)
+		return
+	}
+	path := filepath.Join(previewDir(), parts[0], parts[1])
+	info, err := os.Stat(path)
+	if err != nil || time.Since(info.ModTime()) > 30*time.Minute {
+		w.WriteHeader(404)
+		return
+	}
+	if strings.HasSuffix(parts[1], ".m3u8") {
+		w.Header().Set("Content-Type", "application/vnd.apple.mpegurl")
+	} else {
+		w.Header().Set("Content-Type", "video/mp2t")
+	}
+	w.Header().Set("Cache-Control", "private, max-age=300")
+	w.Header().Set("Content-Disposition", "inline")
+	http.ServeFile(w, r, path)
 }
 
 func main() {
@@ -899,6 +1090,8 @@ func main() {
 		return b.String()
 	}
 	mux.HandleFunc("/api/download", downloadProxy)
+	mux.HandleFunc("/api/preview", previewStart)
+	mux.HandleFunc("/api/preview/", previewServe)
 	mux.HandleFunc("/llms.txt", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
 		w.Header().Set("Cache-Control", "public, max-age=3600")

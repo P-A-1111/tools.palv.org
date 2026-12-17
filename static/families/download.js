@@ -207,10 +207,17 @@ window.ToolFamilies = window.ToolFamilies || {};
           });
         }
         loadVidstack();
+        // HLS preview segments server-side; the player never
+        // receives the single-file download URL.
+        const previewPromise = modeValue === 'audio' ? Promise.resolve(null)
+          : fetch('/api/preview', { method: 'POST',
+              headers: { 'Accept': 'application/json', 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + (window.TOOLS_JWT || '') },
+              body: JSON.stringify({ url }) })
+            .then(r => r.json()).then(d => d.playlist || null).catch(() => null);
         const [data, hdData] = await Promise.all([standard, hdProbe]);
         if (data && data.url) videoMeta(data.url);
         await prog.finish();
-        render(data, url, hdData, preloaded);
+        render(data, url, hdData, preloaded, previewPromise);
       } catch (e) {
         prog.stop();
         show(TB.note('Could not reach the resolver. Check your connection and try again in a minute.'));
@@ -253,7 +260,7 @@ window.ToolFamilies = window.ToolFamilies || {};
         v.src = url;
       });
     }
-    function resultCard(data, sourceUrl, hdData, preloaded) {
+    function resultCard(data, sourceUrl, hdData, preloaded, previewPromise) {
       const info = parseName(data.filename);
       const isAudio = modeValue === 'audio';
       const dur = TB.el('span', { class: 'dl-dur' });
@@ -264,7 +271,7 @@ window.ToolFamilies = window.ToolFamilies || {};
         // Vidstack player, preloaded during the modal. No download
         // control in the player; saving stays on the card buttons.
         const player = document.createElement('media-player');
-        player.setAttribute('src', data.url);
+        player.addEventListener('contextmenu', e => e.preventDefault());
         player.setAttribute('title', info.title || label);
         player.setAttribute('playsinline', '');
         player.setAttribute('load', 'eager');
@@ -281,18 +288,36 @@ window.ToolFamilies = window.ToolFamilies || {};
         let playable = false;
         player.addEventListener('can-play', () => { playable = true; });
         loadVidstack();
-        sleep(4500).then(() => {
-          if (playable || !player.isConnected) return;
-          // Vidstack never became playable (CDN or tunnel range
-          // issue): native player with a real first frame instead
-          // of an endless spinner on black.
-          const video = TB.el('video', { src: data.url, preload: 'metadata', playsinline: '', controls: '', class: 'dl-video' });
-          video.muted = true;
-          video.addEventListener('loadedmetadata', () => {
-            dur.textContent = fmtDur(video.duration);
-            try { video.currentTime = Math.min(0.1, video.duration / 2 || 0); } catch (e) {}
+        // Only the segmented HLS playlist reaches the player.
+        Promise.resolve(previewPromise).then(playlist => {
+          if (!playlist) {
+            preview.replaceChildren(TB.el('p', { class: 'dl-preview-note', text: 'Preview unavailable — use the save buttons.' }), dur);
+            return;
+          }
+          player.setAttribute('src', playlist);
+          sleep(6000).then(() => {
+            if (playable || !player.isConnected) return;
+            // Native HLS fallback (Safari) or hls.js, still only
+            // segments, no download control, no save menu.
+            const video = TB.el('video', { preload: 'metadata', playsinline: '', controls: '', class: 'dl-video' });
+            video.controlsList = 'nodownload';
+            video.addEventListener('contextmenu', e => e.preventDefault());
+            video.addEventListener('loadedmetadata', () => { dur.textContent = fmtDur(video.duration); });
+            if (video.canPlayType('application/vnd.apple.mpegurl')) {
+              video.src = playlist;
+            } else {
+              const sc = document.createElement('script');
+              sc.src = 'https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js';
+              sc.onload = () => {
+                if (window.Hls && window.Hls.isSupported()) {
+                  const hls = new window.Hls();
+                  hls.loadSource(playlist); hls.attachMedia(video);
+                }
+              };
+              document.head.appendChild(sc);
+            }
+            player.replaceWith(video);
           });
-          player.replaceWith(video);
         });
       }
       const buttons = [];
@@ -410,9 +435,9 @@ window.ToolFamilies = window.ToolFamilies || {};
         ])
       ]);
     }
-    function render(data, sourceUrl, hdData, preloaded) {
+    function render(data, sourceUrl, hdData, preloaded, previewPromise) {
       if (data.status === 'tunnel' || data.status === 'redirect') {
-        show(resultCard(data, sourceUrl, hdData, preloaded));
+        show(resultCard(data, sourceUrl, hdData, preloaded, previewPromise));
       } else if (data.status === 'picker' && Array.isArray(data.picker)) {
         const first = data.picker.find(i => i.thumb) || {};
         const head = TB.el('div', { class: 'dl-card' }, [
