@@ -1082,6 +1082,98 @@ func previewServe(w http.ResponseWriter, r *http.Request) {
 	http.ServeFile(w, r, path)
 }
 
+
+// Complete robots rules, in the spirit of large travel sites:
+// public pages and every asset needed to render them stay crawlable
+// (CSS, JS, consent and ad loaders included), while APIs, health
+// checks, internal search and tracking-parameter junk stay out.
+const toolsRobots = `# tools.palv.org
+User-agent: Googlebot
+Allow: /
+Allow: /static/
+Allow: /sitemap.xml
+Allow: /sitemaps/
+Allow: /ads.txt
+Disallow: /api/
+Disallow: /healthz
+Disallow: /index.json
+Disallow: /admin
+Disallow: /login
+Disallow: /private/
+Disallow: /*?q=
+Disallow: /*?s=
+Disallow: /*?search=
+Disallow: /*?saved=
+Disallow: /*?utm_
+Disallow: /*?fbclid=
+Disallow: /*?gclid=
+
+User-agent: Mediapartners-Google
+Allow: /
+Allow: /static/
+Allow: /ads.txt
+Disallow: /api/
+Disallow: /healthz
+Disallow: /index.json
+Disallow: /admin
+Disallow: /login
+Disallow: /private/
+
+User-agent: *
+Allow: /
+Allow: /static/
+Allow: /sitemap.xml
+Allow: /sitemaps/
+Allow: /ads.txt
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /api/
+Disallow: /healthz
+Disallow: /index.json
+Disallow: /admin
+Disallow: /login
+Disallow: /private/
+Disallow: /*?q=
+Disallow: /*?s=
+Disallow: /*?search=
+Disallow: /*?saved=
+Disallow: /*?utm_
+Disallow: /*?fbclid=
+Disallow: /*?gclid=
+
+Sitemap: https://tools.palv.org/sitemap.xml
+`
+
+func sitemapNames() []string {
+	names := []string{"pages", "guides"}
+	for _, c := range categories {
+		if c == "Downloaders" {
+			continue
+		}
+		names = append(names, catSlug[c])
+	}
+	return names
+}
+
+// writeXML serves a sitemap plain or as a real gzip body for
+// .xml.gz URLs, so large catalogs stay one small fetch per file.
+func writeXML(w http.ResponseWriter, body string, gz bool) {
+	w.Header().Set("Content-Type", "application/xml; charset=utf-8")
+	w.Header().Set("Cache-Control", "public, max-age=3600")
+	w.Header().Set("X-Content-Type-Options", "nosniff")
+	if !gz {
+		fmt.Fprint(w, body)
+		return
+	}
+	var buf bytes.Buffer
+	zw, _ := gzip.NewWriterLevel(&buf, gzip.BestCompression)
+	_, _ = zw.Write([]byte(body))
+	_ = zw.Close()
+	w.Header().Set("Content-Encoding", "gzip")
+	w.Header().Set("Content-Length", fmt.Sprint(buf.Len()))
+	_, _ = w.Write(buf.Bytes())
+}
+
 func main() {
 	raw, err := assets.ReadFile("data/tools.json")
 	if err != nil {
@@ -1147,60 +1239,62 @@ func main() {
 	})))
 	mux.HandleFunc("/healthz", func(w http.ResponseWriter, r *http.Request) { fmt.Fprint(w, "ok") })
 	mux.HandleFunc("/robots.txt", func(w http.ResponseWriter, r *http.Request) {
-		w.Header().Set("Content-Type", "text/plain")
-		fmt.Fprint(w, "User-agent: *\nAllow: /\nSitemap: https://tools.palv.org/sitemap.xml\n")
+		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
+		w.Header().Set("Cache-Control", "public, max-age=3600")
+		fmt.Fprint(w, toolsRobots)
 	})
 	mux.HandleFunc("/sitemap.xml", func(w http.ResponseWriter, r *http.Request) {
-		w.Header().Set("Content-Type", "application/xml")
-		w.Header().Set("Cache-Control", "public, max-age=3600")
 		var b strings.Builder
-		b.WriteString(`<?xml version="1.0" encoding="UTF-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`)
-		b.WriteString(`<sitemap><loc>https://tools.palv.org/sitemaps/pages.xml</loc><lastmod>` + lastmod + `</lastmod></sitemap>`)
-		b.WriteString(`<sitemap><loc>https://tools.palv.org/sitemaps/guides.xml</loc><lastmod>` + lastmod + `</lastmod></sitemap>`)
-		for _, c := range categories {
-			if c == "Downloaders" {
-				continue
-			}
-			b.WriteString(`<sitemap><loc>https://tools.palv.org/sitemaps/` + catSlug[c] + `.xml</loc><lastmod>` + lastmod + `</lastmod></sitemap>`)
+		b.WriteString(`<?xml version="1.0" encoding="UTF-8"?>` + "\n" + `<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">` + "\n")
+		for _, name := range sitemapNames() {
+			b.WriteString(`<sitemap><loc>https://tools.palv.org/sitemaps/` + name + `.xml.gz</loc><lastmod>` + lastmod + `</lastmod></sitemap>` + "\n")
 		}
-		b.WriteString(`</sitemapindex>`)
-		fmt.Fprint(w, b.String())
+		b.WriteString(`</sitemapindex>` + "\n")
+		writeXML(w, b.String(), false)
 	})
 	mux.HandleFunc("/sitemaps/", func(w http.ResponseWriter, r *http.Request) {
-		name := strings.TrimSuffix(strings.TrimPrefix(r.URL.Path, "/sitemaps/"), ".xml")
-		var urls []string
+		raw := strings.TrimPrefix(r.URL.Path, "/sitemaps/")
+		gz := strings.HasSuffix(raw, ".xml.gz")
+		name := strings.TrimSuffix(strings.TrimSuffix(raw, ".xml.gz"), ".xml")
+		type entry struct{ url, mod string }
+		var urls []entry
 		if name == "guides" {
-			urls = []string{"/guides"}
+			urls = append(urls, entry{"/guides", lastmod})
 			for _, g := range guides {
-				urls = append(urls, "/guides/"+g.Slug)
+				mod := g.Updated
+				if mod == "" {
+					mod = g.Date
+				}
+				if mod == "" {
+					mod = lastmod
+				}
+				urls = append(urls, entry{"/guides/" + g.Slug, mod})
 			}
 		} else if name == "pages" {
-			urls = []string{"/", "/categories", "/guides"}
+			urls = []entry{{"/", lastmod}, {"/categories", lastmod}, {"/guides", lastmod}}
 			for _, c := range categories {
 				if c == "Downloaders" {
 					continue
 				}
-				urls = append(urls, "/category/"+catSlug[c])
+				urls = append(urls, entry{"/category/" + catSlug[c], lastmod})
 			}
 		} else if cat, ok := slugCat[name]; ok && cat != "Downloaders" {
 			for _, t := range tools {
 				if t.Category == cat {
-					urls = append(urls, "/"+t.Slug)
+					urls = append(urls, entry{"/" + t.Slug, lastmod})
 				}
 			}
 		} else {
 			http.NotFound(w, r)
 			return
 		}
-		w.Header().Set("Content-Type", "application/xml")
-		w.Header().Set("Cache-Control", "public, max-age=3600")
 		var b strings.Builder
-		b.WriteString(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`)
+		b.WriteString(`<?xml version="1.0" encoding="UTF-8"?>` + "\n" + `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">` + "\n")
 		for _, u := range urls {
-			b.WriteString(`<url><loc>https://tools.palv.org` + u + `</loc><lastmod>` + lastmod + `</lastmod></url>`)
+			b.WriteString(`<url><loc>https://tools.palv.org` + u.url + `</loc><lastmod>` + u.mod + `</lastmod></url>` + "\n")
 		}
-		b.WriteString(`</urlset>`)
-		fmt.Fprint(w, b.String())
+		b.WriteString(`</urlset>` + "\n")
+		writeXML(w, b.String(), gz)
 	})
 
 	// Institutional pages live on palv.org. The tools routes stay as
