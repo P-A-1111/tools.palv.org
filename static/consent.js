@@ -103,11 +103,13 @@
   function loadAds() {
     if (adsLoaded || !state.ads || state.optout || gpc) return;
     adsLoaded = true;
-    var a = document.createElement('script');
-    a.async = true;
-    a.src = 'https://data527.click/js/responsive.js';
-    a.onload = function () { if (window.affilistStart) window.affilistStart(); };
-    document.body.appendChild(a);
+    if (banner.dataset.advertica === '1') {
+      var a = document.createElement('script');
+      a.async = true;
+      a.src = 'https://data527.click/js/responsive.js';
+      a.onload = function () { if (window.affilistStart) window.affilistStart(); };
+      document.body.appendChild(a);
+    }
     if (banner.dataset.monetag === '1') {
       (function (s) {
         s.dataset.zone = '12514898';

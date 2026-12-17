@@ -48,7 +48,7 @@ var slugCat = map[string]string{} // slug -> category name
 
 const lastmod = "2026-12-17"
 const githubURL = "https://github.com/P-A-1111/tools.palv.org"
-const assetV = "20261217x"
+const assetV = "20261217y"
 
 // Assets (CSS/JS/libs/Pagefind index) are served from R2 via
 // static.palv.org under a versioned path when ASSET_BASE is set,
@@ -96,24 +96,38 @@ func visibleCount() int {
 	return n
 }
 
-// Advertica banners: the ins elements are inert markup. The
-// responsive.js loader is injected by loadAds() only after
-// affirmative targeted-advertising consent, no opt-out, no GPC.
+// Advertica is stored but disabled by default. Set
+// ADVERTICA_ENABLED=1 in the server environment to reactivate the
+// preserved placements below; while off, no slot is rendered and
+// the responsive.js loader is never injected. When on, the loader
+// still runs only after affirmative targeted-advertising consent,
+// no opt-out, no GPC.
+var adverticaEnabled = os.Getenv("ADVERTICA_ENABLED") == "1"
+
+const adverticaLeaderboard = `<ins style="width:728px;height:90px" data-width="728" data-height="90" class="j54b0dd76d7" data-domain="//data527.click" data-affquery="/1d568e6386c86f008ef7/54b0dd76d7/?placementName=tools_palv_org"></ins>`
+const adverticaBox = `<ins style="width:300px;height:250px" data-width="300" data-height="250" class="w6e1aab1709" data-domain="//data527.click" data-affquery="/bb69b4479b70dc3658f7/6e1aab1709/?placementName=tools_palv_org"></ins>`
+
 func adSlot() string {
-	return `<div class="ad-slot advertica advertica-leaderboard" aria-label="Advertisement"><span class="ad-label">Advertisement</span>` +
-		`<ins style="width:728px;height:90px" data-width="728" data-height="90" class="j54b0dd76d7" data-domain="//data527.click" data-affquery="/1d568e6386c86f008ef7/54b0dd76d7/?placementName=tools_palv_org"></ins>` + `</div>`
+	if !adverticaEnabled {
+		return ""
+	}
+	return `<div class="ad-slot advertica advertica-leaderboard" aria-label="Advertisement"><span class="ad-label">Advertisement</span>` + adverticaLeaderboard + `</div>`
 }
 
 func adBox() string {
-	return `<div class="ad-slot advertica advertica-box" aria-label="Advertisement"><span class="ad-label">Advertisement</span>` +
-		`<ins style="width:300px;height:250px" data-width="300" data-height="250" class="w6e1aab1709" data-domain="//data527.click" data-affquery="/bb69b4479b70dc3658f7/6e1aab1709/?placementName=tools_palv_org"></ins>` + `</div>`
+	if !adverticaEnabled {
+		return ""
+	}
+	return `<div class="ad-slot advertica advertica-box" aria-label="Advertisement"><span class="ad-label">Advertisement</span>` + adverticaBox + `</div>`
 }
 
 // Side rails: Advertica 300x250 boxes stacked two high on very
 // wide screens only, inert until consent loads responsive.js.
 func adRail(side string) string {
-	box := `<div class="advertica advertica-rail-box" aria-label="Advertisement"><span class="ad-label">Advertisement</span>` +
-		`<ins style="width:300px;height:250px" data-width="300" data-height="250" class="w6e1aab1709" data-domain="//data527.click" data-affquery="/bb69b4479b70dc3658f7/6e1aab1709/?placementName=tools_palv_org"></ins>` + `</div>`
+	if !adverticaEnabled {
+		return ""
+	}
+	box := `<div class="advertica advertica-rail-box" aria-label="Advertisement"><span class="ad-label">Advertisement</span>` + adverticaBox + `</div>`
 	return `<aside class="ad-rail ad-rail-` + side + `" aria-label="Advertisement">` + box + box + `</aside>`
 }
 
@@ -131,9 +145,12 @@ func consentScript(monetag, libtl bool) string {
 	if monetag {
 		adsID = ""
 	}
-	partnerNote := "Advertica banners run on tools pages, Monetag vignette runs on downloader pages, and the Monetag rewarded SDK runs on the home and downloader pages; all load only after you accept targeted advertising below."
+	partnerNote := "Monetag vignette runs on downloader pages and the Monetag rewarded SDK runs on the home and downloader pages; both load only after you accept targeted advertising below."
+	if adverticaEnabled {
+		partnerNote = "Advertica banners run on tools pages, Monetag vignette runs on downloader pages, and the Monetag rewarded SDK runs on the home and downloader pages; all load only after you accept targeted advertising below."
+	}
 	flag := func(on bool) string { if on { return "1" }; return "0" }
-	return `<div id="palv-consent-banner" class="consent cookie-consent" data-cookie-consent="true" data-monetag="` + flag(monetag) + `" data-libtl="` + flag(libtl) + `" data-adsense-id="` + esc(adsID) + `" role="dialog" aria-modal="false" aria-label="Cookie consent" aria-labelledby="palv-consent-title" aria-describedby="palv-consent-text" tabindex="-1">` +
+	return `<div id="palv-consent-banner" class="consent cookie-consent" data-cookie-consent="true" data-advertica="` + flag(adverticaEnabled) + `" data-monetag="` + flag(monetag) + `" data-libtl="` + flag(libtl) + `" data-adsense-id="` + esc(adsID) + `" role="dialog" aria-modal="false" aria-label="Cookie consent" aria-labelledby="palv-consent-title" aria-describedby="palv-consent-text" tabindex="-1">` +
 		`<h2 id="palv-consent-title">Cookie consent and privacy choices</h2>` +
 		`<p id="palv-consent-text">We use cookies for analytics and, only with your consent, targeted advertising &mdash; the sale or sharing of personal information for cross-context behavioral advertising. ` + partnerNote +
 		` Content you enter into a tool is never shared for advertising. <a href="https://palv.org/privacy">Privacy</a> &middot; <a href="https://palv.org/cookies">Cookies</a> &middot; <a href="https://palv.org/privacy-choices">Your Privacy Choices</a></p>` +
@@ -538,7 +555,7 @@ func toolPage(w http.ResponseWriter, r *http.Request, t *Tool) {
 		`<button class="btn" id="share" type="button">Copy link</button></div></div>` +
 		adSlot() + `<div class="panel well" id="app"></div>` + adBox() +
 		aboutHTML + rel +
-		`<script>window.TOOL=` + string(toolJSON) + `;window.TOOLS_JWT=` + fmt.Sprintf("%q", issueJWT()) + `;window.TOOLS_TURNSTILE_SITE_KEY=` + fmt.Sprintf("%q", os.Getenv("TURNSTILE_SITE_KEY")) + `</script>` +
+		`<script>window.TOOL=` + string(toolJSON) + `;window.TOOLS_JWT=` + fmt.Sprintf("%q", issueJWT()) + `;window.TOOLS_TURNSTILE_SITE_KEY=` + fmt.Sprintf("%q", os.Getenv("TURNSTILE_SITE_KEY")) + `;window.TOOLS_ADVERTICA=` + fmt.Sprintf("%t", adverticaEnabled) + `</script>` +
 		toolScripts(t)
 	writeHTML(w, pageAds(t.Name+" — Free Online Tool | tools.palv.org", desc, "https://tools.palv.org/"+t.Slug,
 		`data-slug="`+t.Slug+`"`, ld, body, t.Category == "Downloaders", t.Category == "Downloaders"))

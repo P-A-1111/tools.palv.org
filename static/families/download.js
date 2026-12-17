@@ -416,6 +416,7 @@ window.ToolFamilies = window.ToolFamilies || {};
           TB.el('p', { class: 'dl-choose', text: 'Choose a format' }),
           ...buttons,
           (() => {
+            if (!window.TOOLS_ADVERTICA) return null;
             const ins = document.createElement('ins');
             ins.style.width = '100%'; ins.style.maxWidth = '300px'; ins.style.height = '250px';
             ins.dataset.width = '300'; ins.dataset.height = '250';
